@@ -52,6 +52,26 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: '/internship-dna',
+        destination: '/career-dna',
+      },
+      {
+        source: '/internship-dna/:path*',
+        destination: '/career-dna/:path*',
+      },
+      {
+        source: '/api/internship-dna',
+        destination: '/api/career-dna',
+      },
+      {
+        source: '/api/internship-dna/:path*',
+        destination: '/api/career-dna/:path*',
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },

@@ -400,9 +400,9 @@ export default function BlogArticleClient() {
             Verified course survival guides written by seniors who have already completed the subject. Get practical tips on teacher scoring patterns, preparation strategies, important chapters, and difficulty levels. Available on Plus plans and above.
           </p>
 
-          <h3 className="text-base font-bold text-white mt-6 mb-2">Career DNA</h3>
+          <h3 className="text-base font-bold text-white mt-6 mb-2">Internship DNA</h3>
           <p>
-            Career DNA maps your technical profile — CGPA, programming skills, and GitHub experience — against live internship opportunities. It generates a tailored career roadmap and matches you with relevant opportunities from platforms like Unstop. Available on Pro and Premium plans.
+            Internship DNA maps your technical profile — CGPA, programming skills, and GitHub experience — against live internship opportunities. It generates a tailored career roadmap and matches you with relevant verified opportunities. Available on Pro and Premium plans.
           </p>
 
           <h3 className="text-base font-bold text-white mt-6 mb-2">GitHub Intelligence</h3>
@@ -426,7 +426,7 @@ export default function BlogArticleClient() {
             <FeatureCard
               href="/career-dna"
               icon={<Briefcase size={16} className="text-orange-400" />}
-              title="Career DNA"
+              title="Internship DNA"
               description="Get AI-matched career roadmaps and internship recommendations."
               badge="PRO"
             />
@@ -558,7 +558,7 @@ export default function BlogArticleClient() {
                 <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">Challenges & Pulse</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
                 <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">PDF Preview</td><td className="text-center py-2">—</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
                 <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">PYQ Analyzer</td><td className="text-center py-2">—</td><td className="text-center py-2">4/mo</td><td className="text-center py-2">11/mo</td><td className="text-center py-2">Unlimited</td></tr>
-                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">Career DNA</td><td className="text-center py-2">—</td><td className="text-center py-2">—</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
+                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">Internship DNA</td><td className="text-center py-2">—</td><td className="text-center py-2">—</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
                 <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">YouTube Study</td><td className="text-center py-2">—</td><td className="text-center py-2">—</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
                 <tr><td className="py-2 px-3 text-white font-medium">Exam Emergency</td><td className="text-center py-2">—</td><td className="text-center py-2">—</td><td className="text-center py-2">11/mo</td><td className="text-center py-2">Unlimited</td></tr>
               </tbody>
@@ -587,7 +587,7 @@ export default function BlogArticleClient() {
             If you want to contribute, head to the <Link href="/contributor/upload" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">upload page</Link> and start sharing your notes. Ten approved uploads unlock Plus for free.
           </p>
           <p>
-            For advanced AI tools like PYQ Analyzer, YouTube Study, and Career DNA, check the <Link href="/pricing" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">pricing page</Link> to find a plan that fits your needs. All paid plans are monthly subscriptions with no long-term commitment.
+            For advanced AI tools like PYQ Analyzer, YouTube Study, and Internship DNA, check the <Link href="/pricing" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">pricing page</Link> to find a plan that fits your needs. All paid plans are monthly subscriptions with no long-term commitment.
           </p>
 
           {/* CTA */}

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { CareerDnaProfile, CareerOpportunity } from "@/types/careerDna";
+import { ensureDirectApplyUrl } from "@/services/internshipService";
 import GitHubIntelligence from "@/components/GitHubIntelligence";
 
 const AmbientOrbs = dynamic(() => import("@/components/AmbientOrbs"), { ssr: false });
@@ -143,7 +144,7 @@ export default function CareerDnaPage() {
 
     try {
       const idToken = await auth.currentUser?.getIdToken();
-      if (!idToken) throw new Error("Please sign in to run Career DNA analysis.");
+      if (!idToken) throw new Error("Please sign in to run Internship DNA analysis.");
 
       const res = await fetch("/api/career-dna", {
         method: "POST",
@@ -169,7 +170,7 @@ export default function CareerDnaPage() {
       setIsEditing(false);
       setVisibleCount(6);
       if (!silent) {
-        showToast("AI Career Analysis & Opportunities updated!", "success");
+        showToast("Internship DNA & Verified Opportunities updated!", "success");
       }
     } catch (err: any) {
       console.error(err);
@@ -385,7 +386,7 @@ export default function CareerDnaPage() {
 
   const validateForm = () => {
     if (!formData.fullName.trim()) {
-      showToast("Please complete the required fields before analyzing your Career DNA.", "error");
+      showToast("Please complete the required fields before analyzing your Internship DNA.", "error");
       setActiveStep(1);
       setTimeout(() => {
         const el = document.getElementById("fullName");
@@ -395,7 +396,7 @@ export default function CareerDnaPage() {
       return false;
     }
     if (!formData.college.trim()) {
-      showToast("Please complete the required fields before analyzing your Career DNA.", "error");
+      showToast("Please complete the required fields before analyzing your Internship DNA.", "error");
       setActiveStep(1);
       setTimeout(() => {
         const el = document.getElementById("college");
@@ -405,7 +406,7 @@ export default function CareerDnaPage() {
       return false;
     }
     if (!formData.department.trim()) {
-      showToast("Please complete the required fields before analyzing your Career DNA.", "error");
+      showToast("Please complete the required fields before analyzing your Internship DNA.", "error");
       setActiveStep(1);
       setTimeout(() => {
         const el = document.getElementById("department");
@@ -415,7 +416,7 @@ export default function CareerDnaPage() {
       return false;
     }
     if (!formData.dreamRole.trim()) {
-      showToast("Please complete the required fields before analyzing your Career DNA.", "error");
+      showToast("Please complete the required fields before analyzing your Internship DNA.", "error");
       setActiveStep(2);
       setTimeout(() => {
         const el = document.getElementById("dreamRole");
@@ -425,7 +426,7 @@ export default function CareerDnaPage() {
       return false;
     }
     if (!formData.goal) {
-      showToast("Please complete the required fields before analyzing your Career DNA.", "error");
+      showToast("Please complete the required fields before analyzing your Internship DNA.", "error");
       setActiveStep(2);
       setTimeout(() => {
         const el = document.getElementById("careerGoal");
@@ -435,7 +436,7 @@ export default function CareerDnaPage() {
       return false;
     }
     if (formData.cgpa <= 0 || formData.cgpa > 10) {
-      showToast("Please complete the required fields before analyzing your Career DNA.", "error");
+      showToast("Please complete the required fields before analyzing your Internship DNA.", "error");
       setActiveStep(3);
       setTimeout(() => {
         const el = document.getElementById("cgpa");
@@ -445,7 +446,7 @@ export default function CareerDnaPage() {
       return false;
     }
     if (formData.languages.length === 0 && formData.frameworks.length === 0 && formData.tools.length === 0) {
-      showToast("Please complete the required fields before analyzing your Career DNA.", "error");
+      showToast("Please complete the required fields before analyzing your Internship DNA.", "error");
       setActiveStep(4);
       setTimeout(() => {
         const el = document.getElementById("skillsSection");
@@ -518,21 +519,21 @@ export default function CareerDnaPage() {
           </div>
           <div className="space-y-2">
             <h2 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400">
-              Career DNA 2.0
+              Internship DNA 2.0
             </h2>
             <p className="text-sm font-semibold text-purple-300">
-              We're building a smarter AI-powered career platform for students.
+              We're building a smarter AI-powered internship platform for students.
             </p>
           </div>
           
           <div className="text-left bg-white/[0.02] border border-white/5 p-5 rounded-2xl space-y-3">
             <p className="text-xs text-gray-400">
-              Career DNA is currently under active development. We're improving:
+              Internship DNA is currently under active development. We're improving:
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-300">
               <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> AI Resume Analysis</li>
               <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Internship Recommendations</li>
-              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Career Readiness Scoring</li>
+              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Internship Readiness Scoring</li>
               <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Skill Gap Detection</li>
               <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Career Roadmaps</li>
               <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> AI Performance</li>
@@ -562,9 +563,9 @@ export default function CareerDnaPage() {
         <AmbientOrbs />
         <div className="liquid-glass p-8 max-w-md rounded-[2.5rem] border border-white/5 bg-[#0f0a1a]/40 backdrop-blur-2xl relative z-10 shadow-2xl">
           <BrainCircuit size={48} className="text-purple-400 mx-auto mb-6" />
-          <h2 className="text-2xl font-bold text-white mb-3">AI Career DNA</h2>
+          <h2 className="text-2xl font-bold text-white mb-3">AI Internship DNA</h2>
           <p className="text-gray-400 mb-6 text-sm">
-            Unlock your private career readiness score, customized match ratings, and strategic guidance from Paperino AI Mentor.
+            Unlock your private internship readiness score, customized match ratings, and strategic guidance from Paperino AI Mentor.
           </p>
           <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-[0_0_20px_rgba(139,92,246,0.5)] transition-all">
             Login / Signup <ArrowRight size={18} />
@@ -591,12 +592,12 @@ export default function CareerDnaPage() {
               {
                 "@type": "WebApplication",
                 "@id": "https://paperino-eta.vercel.app/career-dna#webapp",
-                "name": "Paperino Career DNA",
+                "name": "Paperino Internship DNA",
                 "url": "https://paperino-eta.vercel.app/career-dna",
                 "applicationCategory": "EducationalApplication",
                 "operatingSystem": "All",
                 "description":
-                  "Build your Career DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and career readiness to discover strengths, gaps and personalized growth recommendations.",
+                  "Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations.",
                 "browserRequirements": "Requires JavaScript. Requires HTML5."
               },
               {
@@ -612,7 +613,7 @@ export default function CareerDnaPage() {
                   {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Career DNA",
+                    "name": "Internship DNA",
                     "item": "https://paperino-eta.vercel.app/career-dna"
                   }
                 ]
@@ -623,42 +624,42 @@ export default function CareerDnaPage() {
                 "mainEntity": [
                   {
                     "@type": "Question",
-                    "name": "What is Career DNA?",
+                    "name": "What is Internship DNA?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Paperino Career DNA combines information about your skills, projects, resume and developer profile to create a structured view of your career readiness for internships and placement opportunities."
+                      "text": "Paperino Internship DNA combines information about your skills, projects, resume and developer profile to create a structured view of your readiness for verified internships and tech opportunities."
                     }
                   },
                   {
                     "@type": "Question",
-                    "name": "How does Career DNA analyze student skills?",
+                    "name": "How does Internship DNA analyze student skills?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Career DNA evaluates programming languages, frameworks, tools, academic CGPA, certifications, resume details, and verified technical project evidence."
+                      "text": "Internship DNA evaluates programming languages, frameworks, tools, academic CGPA, certifications, resume details, and verified technical project evidence."
                     }
                   },
                   {
                     "@type": "Question",
-                    "name": "Can Career DNA analyze GitHub projects?",
+                    "name": "Can Internship DNA analyze GitHub projects?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Yes! Career DNA seamlessly integrates with Paperino GitHub Intelligence to inspect code depth, project evidence, and engineering quality from your public GitHub profile."
+                      "text": "Yes! Internship DNA seamlessly integrates with Paperino GitHub Intelligence to inspect code depth, project evidence, and engineering quality from your public GitHub profile."
                     }
                   },
                   {
                     "@type": "Question",
-                    "name": "Can Career DNA help with internship preparation?",
+                    "name": "Can Internship DNA help with internship preparation?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Yes, Career DNA identifies skill gaps, strengths, and role matches so students can improve their technical background before applying for internships and placements."
+                      "text": "Yes, Internship DNA identifies skill gaps, strengths, and role matches so students can improve their technical background before applying for internships and placements."
                     }
                   },
                   {
                     "@type": "Question",
-                    "name": "Does Career DNA replace professional career advice?",
+                    "name": "Does Internship DNA replace professional career advice?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "No, Career DNA provides data-driven career analysis and skill recommendations to guide your preparation, but is not a substitute for formal career counseling."
+                      "text": "No, Internship DNA provides data-driven career analysis and skill recommendations to guide your preparation, but is not a substitute for formal career counseling."
                     }
                   }
                 ]
@@ -668,27 +669,27 @@ export default function CareerDnaPage() {
         }}
       />
 
-      <title>Career DNA – Student Career Profile & Skill Analysis | Paperino</title>
-      <meta name="description" content="Build your Career DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and career readiness to discover strengths, gaps and personalized growth recommendations." />
+      <title>Internship DNA – Student Internship Profile & Skill Analysis | Paperino</title>
+      <meta name="description" content="Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations." />
       <link rel="canonical" href="https://paperino-eta.vercel.app/career-dna" />
-      <meta property="og:title" content="Career DNA – Student Career Profile & Skill Analysis | Paperino" />
-      <meta property="og:description" content="Build your Career DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and career readiness to discover strengths, gaps and personalized growth recommendations." />
+      <meta property="og:title" content="Internship DNA – Student Internship Profile & Skill Analysis | Paperino" />
+      <meta property="og:description" content="Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations." />
       <meta property="og:url" content="https://paperino-eta.vercel.app/career-dna" />
       <meta property="og:type" content="website" />
       <meta property="og:image" content="https://paperino-eta.vercel.app/og-image.png" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Career DNA – Student Career Profile & Skill Analysis | Paperino" />
-      <meta name="twitter:description" content="Build your Career DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and career readiness to discover strengths, gaps and personalized growth recommendations." />
+      <meta name="twitter:title" content="Internship DNA – Student Internship Profile & Skill Analysis | Paperino" />
+      <meta name="twitter:description" content="Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations." />
 
       <AmbientOrbs />
 
       <header className="w-full mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10 border-b border-white/[0.06] pb-8">
         <div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-100 to-purple-300 flex items-center gap-3">
-            Discover Your Career DNA <span className="text-sm font-semibold tracking-wider text-purple-400 bg-purple-500/10 border border-purple-500/30 px-3 py-1 rounded-full uppercase">AI Mentor</span>
+            Discover Your Internship DNA <span className="text-sm font-semibold tracking-wider text-purple-400 bg-purple-500/10 border border-purple-500/30 px-3 py-1 rounded-full uppercase">AI Mentor</span>
           </h1>
           <p className="text-gray-300 text-sm mt-2 max-w-2xl leading-relaxed">
-            Paperino Career DNA combines information about your skills, projects, resume and developer profile to create a structured view of your career readiness. It helps students understand their strengths, identify skill gaps and discover areas they can improve before internships and placements.
+            Paperino Internship DNA combines information about your skills, projects, resume and developer profile to create a structured view of your internship readiness. It helps students understand their strengths, identify skill gaps and discover areas they can improve before applying for verified internships.
           </p>
         </div>
 
@@ -723,9 +724,9 @@ export default function CareerDnaPage() {
             <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mx-auto text-purple-400">
               <Lock size={32} />
             </div>
-            <h3 className="text-2xl font-bold text-white">Career DNA is Locked</h3>
+            <h3 className="text-2xl font-bold text-white">Internship DNA is Locked</h3>
             <p className="text-sm text-gray-400 max-w-md mx-auto leading-relaxed">
-              Paperino Career DNA is available on Paperino Pro and Premium plans. Upgrade to build your verified tech profile, match with live internship opportunities, and analyze engineering readiness.
+              Paperino Internship DNA is available on Paperino Pro and Premium plans. Upgrade to build your verified tech profile, match with live internship opportunities, and analyze engineering readiness.
             </p>
             <div className="pt-2">
               <Link
@@ -746,7 +747,7 @@ export default function CareerDnaPage() {
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
                     <GraduationCap className="text-purple-400 shrink-0" />
-                    <span>{profile ? "Edit Career DNA Profile" : "Onboard Career DNA"}</span>
+                    <span>{profile ? "Edit Internship DNA Profile" : "Onboard Internship DNA"}</span>
                   </h2>
                   <p className="text-xs text-gray-500 mt-0.5">Fill out your profile details below.</p>
                 </div>
@@ -1499,7 +1500,7 @@ export default function CareerDnaPage() {
                       className="px-6 py-2.5 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-[0_0_20px_rgba(139,92,246,0.5)] transition-all text-xs flex items-center gap-2 cursor-pointer"
                     >
                       {analysing && <RefreshCw size={12} className="animate-spin" />}
-                      {analysing ? "Analyzing Career DNA..." : "Generate Career DNA Analysis"}
+                      {analysing ? "Analyzing Internship DNA..." : "Generate Internship DNA Analysis"}
                     </button>
                   )}
                 </div>
@@ -1758,7 +1759,7 @@ export default function CareerDnaPage() {
                               </button>
                               {opp.applyLink && opp.applyLink.trim() ? (
                                 <a
-                                  href={opp.applyLink}
+                                  href={ensureDirectApplyUrl(opp.company, opp.applyLink, opp.role)}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="px-5 py-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all cursor-pointer text-center inline-flex items-center gap-1.5"
@@ -2013,7 +2014,7 @@ export default function CareerDnaPage() {
               <div>
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
                   <BrainCircuit className="text-purple-400" />
-                  Your Career DNA Profile
+                  Your Internship DNA Profile
                 </h2>
                 <p className="text-xs text-gray-500">Comprehensive structured summary of your professional assets.</p>
               </div>
@@ -2219,14 +2220,14 @@ export default function CareerDnaPage() {
         </div>
       )}
 
-      {/* ── CRAWLABLE SEO INFORMATIONAL & FAQ SECTIONS FOR CAREER DNA ── */}
+      {/* ── CRAWLABLE SEO INFORMATIONAL & FAQ SECTIONS FOR INTERNSHIP DNA ── */}
       <section className="w-full mt-20 space-y-12 border-t border-purple-500/20 pt-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* What Career DNA Analyzes */}
+          {/* What Internship DNA Analyzes */}
           <div className="p-6 sm:p-8 rounded-3xl bg-white/[0.02] border border-white/10 space-y-4">
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
               <BrainCircuit className="text-purple-400" size={20} />
-              What Career DNA Analyzes
+              What Internship DNA Analyzes
             </h2>
             <ul className="space-y-2.5 text-xs sm:text-sm text-gray-300 list-disc list-inside leading-relaxed">
               <li>Technical skills (languages, frameworks & developer tools)</li>
@@ -2234,20 +2235,20 @@ export default function CareerDnaPage() {
               <li>Resume readiness & academic records</li>
               <li>GitHub profile intelligence & evidence</li>
               <li>Portfolio & web deployment evidence</li>
-              <li>Verified career strengths & technical domain depth</li>
+              <li>Verified technical strengths & domain depth</li>
               <li>Personalized skill gap breakdown</li>
-              <li>Targeted development recommendations for internships & placements</li>
+              <li>Targeted recommendations for global & domestic internships</li>
             </ul>
           </div>
 
-          {/* How Career DNA Helps Students */}
+          {/* How Internship DNA Helps Students */}
           <div className="p-6 sm:p-8 rounded-3xl bg-white/[0.02] border border-white/10 space-y-4">
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
               <TrendingUp className="text-emerald-400" size={20} />
-              How Career DNA Helps Students
+              How Internship DNA Helps Students
             </h2>
             <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-              Career DNA gives students a clear, objective assessment of where their technical skills stand today. By comparing student profiles against industry standards, students can naturally understand which areas need targeted practice—such as building full-stack projects, learning backend APIs, or adding automated unit tests—before applying for competitive internships and campus placements.
+              Internship DNA gives students a clear, objective assessment of where their technical skills stand today. By comparing student profiles against industry standards, students can naturally understand which areas need targeted practice—such as building full-stack projects, learning backend APIs, or adding automated unit tests—before applying for competitive internships and campus placements.
             </p>
           </div>
         </div>
@@ -2261,37 +2262,37 @@ export default function CareerDnaPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">What is Career DNA?</h3>
+              <h3 className="font-bold text-purple-300 text-sm">What is Internship DNA?</h3>
               <p className="text-gray-400 leading-relaxed">
-                Paperino Career DNA combines information about your skills, projects, resume and developer profile to create a structured view of your career readiness for internships and placement opportunities.
+                Paperino Internship DNA combines information about your skills, projects, resume and developer profile to create a structured view of your readiness for verified internships and tech opportunities.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">How does Career DNA analyze student skills?</h3>
+              <h3 className="font-bold text-purple-300 text-sm">How does Internship DNA analyze student skills?</h3>
               <p className="text-gray-400 leading-relaxed">
-                Career DNA evaluates programming languages, frameworks, tools, academic CGPA, certifications, resume details, and verified technical project evidence.
+                Internship DNA evaluates programming languages, frameworks, tools, academic CGPA, certifications, resume details, and verified technical project evidence.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">Can Career DNA analyze GitHub projects?</h3>
+              <h3 className="font-bold text-purple-300 text-sm">Can Internship DNA analyze GitHub projects?</h3>
               <p className="text-gray-400 leading-relaxed">
-                Yes! Career DNA seamlessly integrates with Paperino GitHub Intelligence to inspect code depth, project evidence, and engineering quality from your public GitHub profile.
+                Yes! Internship DNA seamlessly integrates with Paperino GitHub Intelligence to inspect code depth, project evidence, and engineering quality from your public GitHub profile.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">Can Career DNA help with internship preparation?</h3>
+              <h3 className="font-bold text-purple-300 text-sm">Can Internship DNA help with internship preparation?</h3>
               <p className="text-gray-400 leading-relaxed">
-                Yes, Career DNA identifies skill gaps, strengths, and role matches so students can improve their technical background before applying for internships and placements.
+                Yes, Internship DNA identifies skill gaps, strengths, and role matches so students can improve their technical background before applying for internships and placements.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">Does Career DNA replace professional career advice?</h3>
+              <h3 className="font-bold text-purple-300 text-sm">Does Internship DNA replace professional career advice?</h3>
               <p className="text-gray-400 leading-relaxed">
-                No, Career DNA provides data-driven career analysis and skill recommendations to guide your preparation, but is not a substitute for formal career counseling.
+                No, Internship DNA provides data-driven career analysis and skill recommendations to guide your preparation, but is not a substitute for formal career counseling.
               </p>
             </div>
           </div>

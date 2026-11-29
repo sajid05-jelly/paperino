@@ -320,7 +320,7 @@ export default function Navbar() {
                     onClick={() => setIsLabsOpen(false)}
                     className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item"
                   >
-                    <BrainCircuit size={15} className="text-purple-400 drop-shadow-[0_0_6px_rgba(168,85,247,0.6)] group-hover/item:text-cyan-400 transition-colors shrink-0" /> Career DNA
+                    <BrainCircuit size={15} className="text-purple-400 drop-shadow-[0_0_6px_rgba(168,85,247,0.6)] group-hover/item:text-cyan-400 transition-colors shrink-0" /> Internship DNA
                   </Link>
                   <Link
                     href="/github-intelligence"
@@ -728,7 +728,7 @@ export default function Navbar() {
                           className={`flex items-center gap-2.5 w-full min-h-[40px] px-3 py-2 rounded-lg transition-all text-xs font-semibold ${pathname === '/career-dna' ? 'bg-purple-500/15 text-purple-300 border border-purple-500/30' : 'text-gray-300 hover:text-white hover:bg-white/[0.05]'}`}
                         >
                           <BrainCircuit size={15} className="text-purple-400 shrink-0" />
-                          <span>Career DNA</span>
+                          <span>Internship DNA</span>
                         </Link>
                         <Link 
                           onClick={() => { setIsMobileMenuOpen(false); setIsLabsMobileOpen(false); }} 

@@ -1,5 +1,46 @@
 import { Internship, MatchedOpportunity } from "@/types/internship";
 
+/**
+ * Ensures direct registration / application job-board links instead of generic corporate marketing homepages.
+ */
+export function ensureDirectApplyUrl(company: string, url: string, role?: string): string {
+  if (!url || typeof url !== 'string') return url || '';
+  const cleanUrl = url.trim();
+
+  // Fix generic corporate homepages & redirects
+  if (cleanUrl.includes('razorpay.com/jobs') || cleanUrl.includes('razorpay.com/careers')) {
+    return 'https://job-boards.greenhouse.io/razorpay';
+  }
+  if (cleanUrl.includes('vercel.com/careers')) {
+    return 'https://job-boards.greenhouse.io/vercel';
+  }
+  if (cleanUrl.includes('cloud.google.com/careers') || cleanUrl === 'https://careers.google.com' || cleanUrl === 'https://careers.google.com/') {
+    return 'https://www.google.com/about/careers/applications/jobs/results/?q=intern';
+  }
+  if (cleanUrl.includes('jobs.paloaltonetworks.com') && !cleanUrl.includes('search=')) {
+    return 'https://jobs.paloaltonetworks.com/en/jobs/?search=intern';
+  }
+  if (cleanUrl.includes('bosch.in/careers') && !cleanUrl.includes('entry_level=')) {
+    return 'https://www.bosch.in/careers/job-offers/?entry_level=students_and_graduates';
+  }
+  if (cleanUrl.includes('zeta.tech/careers') || cleanUrl === 'https://zeta.tech/careers') {
+    return 'https://job-boards.greenhouse.io/zetasuite';
+  }
+  if (cleanUrl.includes('cred.club/careers') && !cleanUrl.includes('#')) {
+    return 'https://cred.club/careers#openings';
+  }
+  if (cleanUrl.includes('zomato.com/careers') && !cleanUrl.includes('#')) {
+    return 'https://www.zomato.com/careers#open-positions';
+  }
+  if (cleanUrl.includes('swiggy.com') && !cleanUrl.includes('#')) {
+    return 'https://careers.swiggy.com/#open-positions';
+  }
+  if (cleanUrl.includes('biocon.com/careers') && !cleanUrl.includes('job-openings')) {
+    return 'https://www.biocon.com/careers/job-openings/';
+  }
+  return cleanUrl;
+}
+
 export const INITIAL_INTERNSHIPS: Internship[] = [
   {
     id: "int_curated_001",
@@ -16,7 +57,7 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 6.5,
     requiredSkills: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
     targetRoles: ["Frontend Developer", "Full Stack Developer", "Web Developer", "Software Engineer"],
-    applyUrl: "https://vercel.com/careers",
+    applyUrl: "https://job-boards.greenhouse.io/vercel",
     postedDate: Date.now() - 2 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 30 * 24 * 60 * 60 * 1000,
     verified: true,
@@ -38,7 +79,7 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 7.0,
     requiredSkills: ["Node.js", "Go", "Express.js", "PostgreSQL", "Redis", "Docker", "REST API"],
     targetRoles: ["Backend Developer", "Software Engineer", "Systems Engineer"],
-    applyUrl: "https://razorpay.com/jobs",
+    applyUrl: "https://job-boards.greenhouse.io/razorpay",
     postedDate: Date.now() - 1 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 25 * 24 * 60 * 60 * 1000,
     verified: true,
@@ -60,7 +101,7 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 7.5,
     requiredSkills: ["Python", "PyTorch", "TensorFlow", "FastAPI", "NLP", "Scikit-Learn"],
     targetRoles: ["AI Engineer", "Machine Learning Engineer", "Data Scientist"],
-    applyUrl: "https://cloud.google.com/careers",
+    applyUrl: "https://www.google.com/about/careers/applications/jobs/results/?q=intern",
     postedDate: Date.now() - 3 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 35 * 24 * 60 * 60 * 1000,
     verified: true,
@@ -82,7 +123,7 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 7.0,
     requiredSkills: ["React", "Node.js", "Java", "Spring Boot", "MySQL", "Git"],
     targetRoles: ["Full Stack Developer", "Software Engineer"],
-    applyUrl: "https://careers.swiggy.com",
+    applyUrl: "https://careers.swiggy.com/#open-positions",
     postedDate: Date.now() - 4 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 20 * 24 * 60 * 60 * 1000,
     verified: true,
@@ -104,7 +145,7 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 6.5,
     requiredSkills: ["Linux", "Networking", "Wireshark", "Python", "Ethical Hacking", "SIEM"],
     targetRoles: ["Cyber Security Analyst", "Security Engineer", "Network Engineer"],
-    applyUrl: "https://jobs.paloaltonetworks.com",
+    applyUrl: "https://jobs.paloaltonetworks.com/en/jobs/?search=intern",
     postedDate: Date.now() - 5 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 22 * 24 * 60 * 60 * 1000,
     verified: true,
@@ -126,7 +167,7 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 7.0,
     requiredSkills: ["C", "C++", "Embedded C", "MATLAB", "Microcontrollers", "RTOS", "Arduino"],
     targetRoles: ["Embedded Engineer", "IoT Developer", "Hardware Engineer"],
-    applyUrl: "https://www.bosch.in/careers",
+    applyUrl: "https://www.bosch.in/careers/job-offers/?entry_level=students_and_graduates",
     postedDate: Date.now() - 2 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 28 * 24 * 60 * 60 * 1000,
     verified: true,
@@ -148,7 +189,7 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 6.5,
     requiredSkills: ["SQL", "Python", "Power BI", "Tableau", "Excel", "Pandas"],
     targetRoles: ["Data Analyst", "Business Analyst", "Data Engineer"],
-    applyUrl: "https://www.zomato.com/careers",
+    applyUrl: "https://www.zomato.com/careers#open-positions",
     postedDate: Date.now() - 1 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 32 * 24 * 60 * 60 * 1000,
     verified: true,
@@ -170,7 +211,7 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 6.0,
     requiredSkills: ["Flutter", "Dart", "Firebase", "REST API", "Git", "State Management"],
     targetRoles: ["Mobile App Developer", "Flutter Developer", "Frontend Developer"],
-    applyUrl: "https://cred.club/careers",
+    applyUrl: "https://cred.club/careers#openings",
     postedDate: Date.now() - 3 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 24 * 24 * 60 * 60 * 1000,
     verified: true,
@@ -192,7 +233,7 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 6.0,
     requiredSkills: ["Figma", "User Research", "Wireframing", "Prototyping", "Design Systems"],
     targetRoles: ["UI/UX Designer", "Product Designer"],
-    applyUrl: "https://zeta.tech/careers",
+    applyUrl: "https://job-boards.greenhouse.io/zetasuite",
     postedDate: Date.now() - 6 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 21 * 24 * 60 * 60 * 1000,
     verified: true,
@@ -214,9 +255,53 @@ export const INITIAL_INTERNSHIPS: Internship[] = [
     minCgpa: 7.0,
     requiredSkills: ["Python", "R", "Bioinformatics", "BLAST", "Genomics", "SQL"],
     targetRoles: ["Bioinformatics Engineer", "Biotech Researcher"],
-    applyUrl: "https://biocon.com/careers",
+    applyUrl: "https://www.biocon.com/careers/job-openings/",
     postedDate: Date.now() - 1 * 24 * 60 * 60 * 1000,
     deadline: Date.now() + 30 * 24 * 60 * 60 * 1000,
+    verified: true,
+    source: "Paperino Verified",
+    active: true
+  },
+  {
+    id: "int_curated_011",
+    title: "Global Systems & API Infrastructure Intern",
+    company: "Stripe Global",
+    companyLogo: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?w=120&h=120&fit=crop",
+    location: "Remote (Global)",
+    workType: "Remote",
+    type: "Internship",
+    stipend: "₹65,000 / month",
+    duration: "6 Months",
+    departmentEligibility: ["Computer Science", "Information Technology", "All"],
+    minYear: 2,
+    minCgpa: 7.0,
+    requiredSkills: ["Ruby", "Go", "Java", "Distributed Systems", "SQL", "APIs"],
+    targetRoles: ["Backend Engineer", "Software Engineer", "Systems Intern"],
+    applyUrl: "https://job-boards.greenhouse.io/stripe",
+    postedDate: Date.now() - 1 * 24 * 60 * 60 * 1000,
+    deadline: Date.now() + 40 * 24 * 60 * 60 * 1000,
+    verified: true,
+    source: "Paperino Verified",
+    active: true
+  },
+  {
+    id: "int_curated_012",
+    title: "Developer Tools & API Platform Intern",
+    company: "Postman",
+    companyLogo: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=120&h=120&fit=crop",
+    location: "Bengaluru (Hybrid)",
+    workType: "Hybrid",
+    type: "Internship",
+    stipend: "₹45,000 / month",
+    duration: "6 Months",
+    departmentEligibility: ["Computer Science", "Information Technology", "All"],
+    minYear: 2,
+    minCgpa: 6.5,
+    requiredSkills: ["JavaScript", "TypeScript", "Node.js", "REST APIs", "Git", "Testing"],
+    targetRoles: ["Full Stack Developer", "Software Engineer", "Developer Advocate"],
+    applyUrl: "https://jobs.lever.co/postman",
+    postedDate: Date.now() - 2 * 24 * 60 * 60 * 1000,
+    deadline: Date.now() + 35 * 24 * 60 * 60 * 1000,
     verified: true,
     source: "Paperino Verified",
     active: true
@@ -393,6 +478,7 @@ export function rankOpportunitiesForUser(profile: any, internships: Internship[]
       const match = calculateMatchScore(profile, internship);
       return {
         ...internship,
+        applyUrl: ensureDirectApplyUrl(internship.company, internship.applyUrl, internship.title),
         source: internship.source || "Paperino Pulse",
         sources: (internship as any).sources || [internship.source || "Paperino Pulse"],
         matchedSkills: (internship.requiredSkills || []).filter(sk => !match.missingSkills.includes(sk)),

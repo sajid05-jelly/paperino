@@ -154,7 +154,7 @@ export default function CareerDnaManagement() {
       <div className="glass-panel p-8 rounded-3xl border border-purple-500/20 relative overflow-hidden shadow-[0_0_40px_rgba(168,85,247,0.1)]">
         <div className="absolute -right-20 -top-20 w-64 h-64 bg-purple-500/20 blur-[80px] rounded-full pointer-events-none"></div>
         <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
-          <BrainCircuit className="text-purple-400" /> Career DNA Management & Analytics
+          <BrainCircuit className="text-purple-400" /> Internship DNA Management & Analytics
         </h1>
         <p className="text-purple-200/60 max-w-2xl">
           Control public access, monitor dynamic internship aggregation metrics, and manage AI opportunity sync.
@@ -221,7 +221,7 @@ export default function CareerDnaManagement() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-black/40 border border-white/5 mb-4">
               <div>
                 <h3 className="text-lg font-medium text-white mb-1 flex flex-wrap items-center gap-2">
-                  <span>Career DNA Platform Status:</span>
+                  <span>Internship DNA Platform Status:</span>
                   <span className="whitespace-nowrap">{careerDnaEnabled ? "🟢 Enabled" : "🔴 Under Development"}</span>
                 </h3>
                 <p className="text-sm text-gray-400">
@@ -248,7 +248,7 @@ export default function CareerDnaManagement() {
                   {careerDnaAdminTestMode && <span className="text-[10px] bg-purple-500/30 text-purple-300 font-bold px-2 py-0.5 rounded-full border border-purple-500/40">TEST MODE ACTIVE</span>}
                 </h3>
                 <p className="text-sm text-gray-400">
-                  Allows admins to preview experimental Career DNA features without exposing them to public students.
+                  Allows admins to preview experimental Internship DNA features without exposing them to public students.
                 </p>
               </div>
               <div className="flex justify-end w-full sm:w-auto shrink-0">
@@ -315,7 +315,7 @@ export default function CareerDnaManagement() {
                  <ShieldCheck size={16} /> Dynamic Engine Sync
                </h4>
                <p className="text-xs text-violet-200/70 leading-relaxed">
-                 The Career DNA engine continuously indexes active verified opportunities from verified corporate providers and filters out expired roles automatically.
+                 The Internship DNA engine continuously indexes active verified opportunities from verified corporate providers and filters out expired roles automatically.
                </p>
              </div>
 

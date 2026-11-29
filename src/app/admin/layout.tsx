@@ -186,7 +186,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         <span>ATS Management</span>
                       </Link>
 
-                      {/* 4. Career DNA Admin */}
+                      {/* 4. Internship DNA Admin */}
                       <Link 
                         href="/admin/career-dna" 
                         className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
@@ -194,7 +194,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         }`}
                       >
                         <BrainCircuit size={15} className="text-purple-400 shrink-0" />
-                        <span>Career DNA Admin</span>
+                        <span>Internship DNA Admin</span>
                       </Link>
 
                       {/* Challenges Control */}

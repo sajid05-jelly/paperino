@@ -1539,11 +1539,11 @@ export default function GitHubIntelligencePage() {
           {/* Internal Linking Banner */}
           <div className="p-6 rounded-2xl bg-purple-950/20 border border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div className="space-y-1">
-              <h4 className="font-bold text-white text-sm">Build a complete career profile with Career DNA</h4>
+              <h4 className="font-bold text-white text-sm">Build a complete profile with Internship DNA</h4>
               <p className="text-gray-400">Combine your GitHub intelligence with your resume, skills, and academic CGPA.</p>
             </div>
             <a href="/career-dna" className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold transition-all shrink-0">
-              Build Career DNA →
+              Build Internship DNA →
             </a>
           </div>
         </section>
