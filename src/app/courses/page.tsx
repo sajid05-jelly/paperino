@@ -23,7 +23,12 @@ import PartnerSlot from "@/components/ads/PartnerSlot";
 export default function CoursesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const { allSubjectsList, departments, loading } = useSubjects();
+  const { allSubjectsList, departments, loading, refreshSubjects } = useSubjects();
+
+  // Ensure subjects catalog is always synchronized on mount
+  useEffect(() => {
+    refreshSubjects();
+  }, [refreshSubjects]);
 
   // Fast department name lookup map
   const deptMap = useMemo(() => {
@@ -269,7 +274,10 @@ export default function CoursesPage() {
       {/* Add Subject Modal */}
       <AddSubjectModal
         isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
+        onClose={() => {
+          setIsAddModalOpen(false);
+          refreshSubjects(true);
+        }}
         initialSubjectName={searchQuery}
       />
     </div>

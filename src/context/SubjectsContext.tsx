@@ -177,7 +177,7 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
     return dummyUnsub;
   }, []);
 
-  const refreshSubjects = async (forceRefresh: boolean = false) => {
+  const refreshSubjects = useCallback(async (forceRefresh: boolean = false) => {
     try {
       let deptList: Department[] = [];
 
@@ -187,10 +187,14 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
           localStorage.removeItem("paperino_cached_depts_ts_v3");
           localStorage.removeItem("paperino_cached_dynamic_subs_v4");
           localStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
+          localStorage.removeItem("paperino_cached_dynamic_subs_v5");
+          localStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
           sessionStorage.removeItem("paperino_cached_depts_v3");
           sessionStorage.removeItem("paperino_cached_depts_ts_v3");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_v4");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_v5");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
         } catch {}
         loadedSemestersRef.current = {};
       }
@@ -255,13 +259,13 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
 
       // 2. Load dynamic subjects from Firestore & merge with comprehensive catalog
       let dynamicSubs: Subject[] = [];
-      const SUB_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h TTL
+      const SUB_CACHE_TTL_MS = 5 * 60 * 1000; // 5 min TTL
       let cachedSubsFound = false;
 
       if (!forceRefresh && typeof window !== "undefined") {
         try {
-          const cachedSubs = localStorage.getItem("paperino_cached_dynamic_subs_v4") || sessionStorage.getItem("paperino_cached_dynamic_subs_v4");
-          const cacheTs = localStorage.getItem("paperino_cached_dynamic_subs_ts_v4") || sessionStorage.getItem("paperino_cached_dynamic_subs_ts_v4");
+          const cachedSubs = localStorage.getItem("paperino_cached_dynamic_subs_v5") || sessionStorage.getItem("paperino_cached_dynamic_subs_v5");
+          const cacheTs = localStorage.getItem("paperino_cached_dynamic_subs_ts_v5") || sessionStorage.getItem("paperino_cached_dynamic_subs_ts_v5");
           if (cachedSubs && cacheTs && (Date.now() - parseInt(cacheTs)) < SUB_CACHE_TTL_MS) {
             try {
               dynamicSubs = JSON.parse(cachedSubs);
@@ -300,10 +304,10 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
 
           if (typeof window !== "undefined") {
             try {
-              localStorage.setItem("paperino_cached_dynamic_subs_v4", JSON.stringify(dynamicSubs));
-              localStorage.setItem("paperino_cached_dynamic_subs_ts_v4", Date.now().toString());
-              sessionStorage.setItem("paperino_cached_dynamic_subs_v4", JSON.stringify(dynamicSubs));
-              sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v4", Date.now().toString());
+              localStorage.setItem("paperino_cached_dynamic_subs_v5", JSON.stringify(dynamicSubs));
+              localStorage.setItem("paperino_cached_dynamic_subs_ts_v5", Date.now().toString());
+              sessionStorage.setItem("paperino_cached_dynamic_subs_v5", JSON.stringify(dynamicSubs));
+              sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v5", Date.now().toString());
             } catch {}
           }
         } catch (dynErr) {
@@ -353,7 +357,7 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   const lazyLoadSubjects = useCallback(async (deptId: string, semId: string, force: boolean = false): Promise<void> => {
     if (!deptId || !semId) return;

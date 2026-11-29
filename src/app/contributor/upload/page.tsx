@@ -257,8 +257,12 @@ export default function ContributorUploadPage() {
         if (typeof window !== "undefined") {
           localStorage.removeItem("paperino_cached_dynamic_subs_v4");
           localStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
+          localStorage.removeItem("paperino_cached_dynamic_subs_v5");
+          localStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_v4");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_v5");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
         }
         await refreshSubjects(true);
       } catch {}

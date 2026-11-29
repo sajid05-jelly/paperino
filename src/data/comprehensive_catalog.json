@@ -790,30 +790,6 @@
     "contributorName": "System"
   },
   {
-    "id": "ilvovuibceldz5obkwhb",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "sections": [
-      "pyq"
-    ],
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "Contributor"
-  },
-  {
-    "id": "qhmsze8jlspeybhzadxr",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "sections": [
-      "pyq"
-    ],
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "Contributor"
-  },
-  {
     "id": "applied-engineering-mechanic",
     "name": "applied engineering mechanic",
     "code": "",

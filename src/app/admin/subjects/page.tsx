@@ -22,8 +22,20 @@ import { useToast } from "@/components/Toast";
 import dynamic from "next/dynamic";
 import { collection, query, getDocs, limit } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import verifiedMaterialsData from "@/data/verified_materials.json";
 
 const AddSubjectModal = dynamic(() => import("@/components/AddSubjectModal"), { ssr: false });
+
+const getInitialCounts = (): Record<string, number> => {
+  const counts: Record<string, number> = {};
+  if (Array.isArray(verifiedMaterialsData)) {
+    verifiedMaterialsData.forEach((m: any) => {
+      const sId = String(m.subjectId || "").toLowerCase().trim();
+      if (sId) counts[sId] = (counts[sId] || 0) + 1;
+    });
+  }
+  return counts;
+};
 
 export default function AdminSubjectsPage() {
   const { user, isAdmin } = useAuth();
@@ -33,9 +45,9 @@ export default function AdminSubjectsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
-  // Material counts per subject
-  const [materialsCountMap, setMaterialsCountMap] = useState<Record<string, number>>({});
-  const [loadingCounts, setLoadingCounts] = useState(true);
+  // Material counts per subject: start with static verified baseline so counts never show 0 incorrectly
+  const [materialsCountMap, setMaterialsCountMap] = useState<Record<string, number>>(() => getInitialCounts());
+  const [loadingCounts, setLoadingCounts] = useState(false);
 
   // Delete modal state
   const [subjectToDelete, setSubjectToDelete] = useState<Subject | null>(null);
@@ -52,6 +64,11 @@ export default function AdminSubjectsPage() {
     setIsRefreshing(true);
     try {
       await refreshSubjects(true);
+      const res = await fetch("/api/admin/subject-material-counts");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.counts) setMaterialsCountMap(prev => ({ ...prev, ...data.counts }));
+      }
       showToast("Subjects list refreshed from database.", "success");
     } catch (err: any) {
       showToast("Failed to refresh subjects.", "error");
@@ -65,12 +82,27 @@ export default function AdminSubjectsPage() {
     refreshSubjects(true).catch(() => {});
   }, []);
 
-  // Fetch materials to calculate counts per subject
+  // Fetch materials to calculate counts per subject via resilient Server API
   useEffect(() => {
     let isMounted = true;
     const fetchMaterialCounts = async () => {
       try {
-        const q = query(collection(db, "materials"), limit(2000));
+        const res = await fetch("/api/admin/subject-material-counts");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.counts && isMounted) {
+            setMaterialsCountMap(prev => ({ ...prev, ...data.counts }));
+            setLoadingCounts(false);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn("[AdminSubjectsPage] API material counts notice, using client fallback:", err);
+      }
+
+      // Client-side fallback
+      try {
+        const q = query(collection(db, "materials"), limit(1000));
         const snap = await getDocs(q);
         const counts: Record<string, number> = {};
         snap.forEach(docSnap => {
@@ -81,11 +113,10 @@ export default function AdminSubjectsPage() {
           }
         });
         if (isMounted) {
-          setMaterialsCountMap(counts);
+          setMaterialsCountMap(prev => ({ ...prev, ...counts }));
           setLoadingCounts(false);
         }
       } catch (err) {
-        console.warn("Error fetching material counts for subjects:", err);
         if (isMounted) setLoadingCounts(false);
       }
     };
@@ -251,7 +282,8 @@ export default function AdminSubjectsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredSubjects.map((sub) => {
               const cleanId = String(sub.id).toLowerCase().trim();
-              const matCount = materialsCountMap[cleanId] ?? 0;
+              const cleanCode = String(sub.code || "").toLowerCase().trim();
+              const matCount = materialsCountMap[cleanId] ?? (cleanCode ? materialsCountMap[cleanCode] : 0) ?? 0;
               const subjectPageUrl = `/courses/${sub.departmentId || "btech"}/${sub.semesterId || "1"}/${sub.id}`;
 
               return (
