@@ -362,7 +362,7 @@ test("Paperino Ads — Campaign Publishing & Firestore Undefined-Value Preventio
       "home_top",
       "home_featured",
       "study_materials",
-      "desktop_sidebar",
+      "weekly_challenges",
       "pulse_feed",
     ];
 

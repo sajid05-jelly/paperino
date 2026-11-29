@@ -38,6 +38,7 @@ import {
   Flame,
   Info
 } from "lucide-react";
+import PartnerSlot from "@/components/ads/PartnerSlot";
 import { 
   ARENA_GAME_IDS,
   GAME_IDS, 
@@ -815,6 +816,9 @@ export default function WeeklyChallengesPage() {
               </button>
             )}
           </div>
+
+          {/* ─── AD 04: WEEKLY CHALLENGES FEATURED BANNER ─── */}
+          <PartnerSlot placement="weekly_challenges" className="w-full my-4 sm:my-6" />
 
           {/* ─── 2. MEGA WEEKLY CHALLENGE EVENT SHOWCASE ─── */}
           <MegaChallengeHero onOpenLeaderboard={() => setShowLeaderboard(true)} />

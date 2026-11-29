@@ -67,7 +67,7 @@ export async function GET(req: NextRequest) {
           enabled: configData.enabled ?? false,
           analyticsEnabled: configData.analyticsEnabled ?? true,
           revalidationVersion: configData.revalidationVersion ?? 1,
-          allowedPlacements: configData.allowedPlacements ?? ["home_top", "home_featured", "study_materials", "desktop_sidebar", "pulse_feed"],
+          allowedPlacements: configData.allowedPlacements ?? ["home_top", "home_featured", "study_materials", "weekly_challenges", "desktop_sidebar", "pulse_feed"],
           maxVideoDurationSec: configData.maxVideoDurationSec ?? 30,
           maxVideoSizeMb: configData.maxVideoSizeMb ?? 3,
           updatedAt: configData.updatedAt ?? new Date().toISOString(),
@@ -77,7 +77,7 @@ export async function GET(req: NextRequest) {
           enabled: false, // Default is OFF
           analyticsEnabled: true,
           revalidationVersion: 1,
-          allowedPlacements: ["home_top", "home_featured", "study_materials", "desktop_sidebar", "pulse_feed"],
+          allowedPlacements: ["home_top", "home_featured", "study_materials", "weekly_challenges", "desktop_sidebar", "pulse_feed"],
           maxVideoDurationSec: 30,
           maxVideoSizeMb: 3,
           updatedAt: new Date().toISOString(),
@@ -237,6 +237,7 @@ export async function POST(req: NextRequest) {
       "home_top",
       "home_featured",
       "study_materials",
+      "weekly_challenges",
       "desktop_sidebar",
       "pulse_feed",
     ];

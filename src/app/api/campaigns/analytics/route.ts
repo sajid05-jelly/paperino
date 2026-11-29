@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
     const validEvents: AdAnalyticsEvent[] = [];
     for (const evt of cappedEvents) {
       if (!evt.campaignId || typeof evt.campaignId !== "string" || evt.campaignId.length > 100) continue;
-      if (!evt.placementId || !AD_PLACEMENTS[evt.placementId as AdPlacementId]) continue;
+      if (!evt.placementId || (!(evt.placementId in AD_PLACEMENTS) && evt.placementId !== "desktop_sidebar")) continue;
       if (evt.event !== "impression" && evt.event !== "click") continue;
       if (!evt.timestamp || typeof evt.timestamp !== "number" || Math.abs(now - evt.timestamp) > 300000) continue;
 

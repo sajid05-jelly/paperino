@@ -281,10 +281,16 @@ export default function PartnerSlot({ placement, className = "" }: PartnerSlotPr
       aspectWrapper += " w-full h-full aspect-square relative overflow-hidden";
       break;
 
+    case "weekly_challenges":
+      containerStyles +=
+        " w-full rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-[0_0_25px_rgba(168,85,247,0.12)] hover:border-purple-500/50 hover:shadow-[0_0_35px_rgba(168,85,247,0.2)] transition-all overflow-hidden";
+      aspectWrapper += " w-full relative overflow-hidden";
+      break;
+
     case "desktop_sidebar":
       containerStyles +=
-        " hidden lg:block w-full rounded-2xl border border-white/10 bg-white/[0.02] my-4 sticky top-24 hover:border-purple-500/30";
-      aspectWrapper += " aspect-[1/2] min-h-[400px]";
+        " w-full rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-[0_0_25px_rgba(168,85,247,0.12)] hover:border-purple-500/50 transition-all overflow-hidden";
+      aspectWrapper += " w-full relative overflow-hidden";
       break;
 
     case "pulse_feed":

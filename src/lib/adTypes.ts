@@ -4,12 +4,14 @@
  * audience targeting, revenue, and public manifest payloads.
  */
 
-export type AdPlacementId =
+export type ActiveAdPlacementId =
   | "home_top"
   | "home_featured"
   | "study_materials"
-  | "desktop_sidebar"
+  | "weekly_challenges"
   | "pulse_feed";
+
+export type AdPlacementId = ActiveAdPlacementId | "desktop_sidebar";
 
 export type AdMediaType = "image" | "video";
 
@@ -29,7 +31,7 @@ export interface AdPlacementInfo {
   supportedMedia: ("image" | "video")[];
 }
 
-export const AD_PLACEMENTS: Record<AdPlacementId, AdPlacementInfo> = {
+export const AD_PLACEMENTS: Record<ActiveAdPlacementId, AdPlacementInfo> = {
   home_top: {
     id: "home_top",
     name: "AD 01 — Homepage Top Banner",
@@ -57,13 +59,13 @@ export const AD_PLACEMENTS: Record<AdPlacementId, AdPlacementInfo> = {
     dimensionsDescription: "Square (e.g. 300x300, 500x500)",
     supportedMedia: ["image"],
   },
-  desktop_sidebar: {
-    id: "desktop_sidebar",
-    name: "AD 04 — Desktop Sidebar Rail",
-    page: "Desktop pages with >=1280px viewports",
-    locationDescription: "Fixed right-hand sidebar rail on supported desktop screens. Hidden on mobile.",
-    recommendedRatio: "1:2 (Skyscraper)",
-    dimensionsDescription: "Desktop: 300x600 (Strictly hidden below 1280px)",
+  weekly_challenges: {
+    id: "weekly_challenges",
+    name: "AD 04 — Weekly Challenges Featured Banner",
+    page: "Weekly Challenges (/weekly-challenges)",
+    locationDescription: "Featured responsive banner directly below Weekly Challenges header, above Mega Weekly Challenge showcase.",
+    recommendedRatio: "4:1 (Desktop) / 2:1 (Mobile)",
+    dimensionsDescription: "Desktop: 1200x300, Mobile: 600x300",
     supportedMedia: ["image"],
   },
   pulse_feed: {

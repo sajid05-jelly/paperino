@@ -1025,7 +1025,7 @@ export default function AdminAdsPage() {
                     onChange={(e) => {
                       const nextPlacement = e.target.value as AdPlacementId;
                       setFormPlacement(nextPlacement);
-                      if (nextPlacement === "study_materials") {
+                      if (nextPlacement === "study_materials" || nextPlacement === "weekly_challenges") {
                         setFormMediaType("image");
                       }
                     }}
@@ -1040,19 +1040,23 @@ export default function AdminAdsPage() {
                 </div>
                 <div>
                   <label htmlFor={mediaTypeSelectId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
-                    Media Format * {formPlacement === "study_materials" && "(1:1 Square Image Only)"}
+                    Media Format * {formPlacement === "study_materials" ? "(1:1 Square Image Only)" : formPlacement === "weekly_challenges" ? "(4:1 Banner Image Only)" : ""}
                   </label>
                   <select
                     id={mediaTypeSelectId}
                     value={formMediaType}
-                    disabled={formPlacement === "study_materials"}
+                    disabled={formPlacement === "study_materials" || formPlacement === "weekly_challenges"}
                     onChange={(e) => setFormMediaType(e.target.value as "image" | "video")}
                     className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500 cursor-pointer disabled:opacity-60"
                   >
                     <option value="image" className="bg-gray-900 text-white">
-                      {formPlacement === "study_materials" ? "Image (True 1:1 Square Required)" : "Image (WebP / PNG / JPEG)"}
+                      {formPlacement === "study_materials"
+                        ? "Image (True 1:1 Square Required)"
+                        : formPlacement === "weekly_challenges"
+                        ? "Image (4:1 Desktop Banner)"
+                        : "Image (WebP / PNG / JPEG)"}
                     </option>
-                    {formPlacement !== "study_materials" && (
+                    {formPlacement !== "study_materials" && formPlacement !== "weekly_challenges" && (
                       <option value="video" className="bg-gray-900 text-white">Video (MP4 ≤ 30s)</option>
                     )}
                   </select>
@@ -1165,6 +1169,36 @@ export default function AdminAdsPage() {
                     </div>
                     <p className="text-[10px] text-gray-400 text-center">
                       Edge-to-edge 1:1 square fit with zero distortion, zero letterboxing, and zero empty padding.
+                    </p>
+                  </div>
+                )}
+
+                {/* AD 04: Weekly Challenges Banner Preview */}
+                {formPlacement === "weekly_challenges" && formDesktopUrl && (
+                  <div className="p-4 rounded-2xl bg-purple-950/20 border border-purple-500/30 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Sparkles size={15} className="text-purple-400" />
+                        <span className="text-xs font-bold text-white uppercase tracking-wider">AD 04 Banner Preview (4:1 Desktop)</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-purple-300">1200x300 recommended</span>
+                    </div>
+
+                    {/* Live Responsive Banner Preview Box matching PartnerSlot */}
+                    <div className="w-full rounded-2xl border border-purple-500/40 overflow-hidden relative shadow-[0_0_25px_rgba(168,85,247,0.25)] bg-[#0d071a]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={formDesktopUrl}
+                        alt="AD 04 Weekly Challenges Placement Preview"
+                        className="w-full h-auto block object-cover"
+                      />
+                      <div className="absolute top-2 right-2 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[9px] uppercase tracking-wider font-extrabold text-gray-300 pointer-events-none">
+                        <span>Sponsored</span>
+                        <ExternalLink size={9} className="text-gray-400" />
+                      </div>
+                    </div>
+                    <p className="text-[10px] text-gray-400 text-center">
+                      Full-width responsive banner (4:1 desktop, optional 2:1 mobile) rendering on /weekly-challenges.
                     </p>
                   </div>
                 )}
