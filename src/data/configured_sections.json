@@ -1491,5 +1491,1371 @@
     "departmentId": "btech",
     "semesterId": "7",
     "sectionType": "pyq"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem1_english-for-heathcare-professional-s_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "subjectId": "english-for-heathcare-professional-s",
+    "subjectName": "English for Heathcare Professional's",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_service-oriented-architecture_pyq",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "service-oriented-architecture",
+    "subjectName": "Service Oriented Architecture",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem4_business-environment-and-public-policy_pyq",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "subjectId": "business-environment-and-public-policy",
+    "subjectName": "Business environment and public policy",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem4_biomedical-instrumentation_pyq",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "subjectId": "biomedical-instrumentation",
+    "subjectName": "Biomedical Instrumentation",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem4_design-thinking-and-innovation_pyq",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "subjectId": "design-thinking-and-innovation",
+    "subjectName": "Design thinking and innovation",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_computer-vision_pyq",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "computer-vision",
+    "subjectName": "Computer Vision",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem2_systemic-physiology_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "2",
+    "subjectId": "systemic-physiology",
+    "subjectName": "Systemic Physiology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem2_analyzing-occupation-and-activities_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "2",
+    "subjectId": "analyzing-occupation-and-activities",
+    "subjectName": "Analyzing Occupation and Activities",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem4_biomaterial-and-tissue-interaction_pyq",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "subjectId": "biomaterial-and-tissue-interaction",
+    "subjectName": "Biomaterial And Tissue Interaction",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem3_business-reserach-method_pyq",
+    "departmentId": "bba",
+    "semesterId": "3",
+    "subjectId": "business-reserach-method",
+    "subjectName": "business reserach method",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_software-network-analysis_pyq",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "software-network-analysis",
+    "subjectName": "Social Network Analysis",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem1_sociology_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "subjectId": "sociology",
+    "subjectName": "Sociology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_wireless-mobile-communication_pyq",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "wireless-mobile-communication",
+    "subjectName": "Wireless Mobile Communication",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem2_first-aid-and-emergency-care_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "2",
+    "subjectId": "first-aid-and-emergency-care",
+    "subjectName": "First Aid and Emergency Care",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem2_anatomy---lower-limb--abdomen-and-pelvis_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "2",
+    "subjectId": "anatomy---lower-limb--abdomen-and-pelvis",
+    "subjectName": "Anatomy – Lower Limb, Abdomen and Pelvis",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem4_developmental-biology_pyq",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "subjectId": "developmental-biology",
+    "subjectName": "Developmental Biology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem4_numerical-methods_pyq",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "subjectId": "numerical-methods",
+    "subjectName": "Numerical Methods",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem4_business-research-methodology_pyq",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "subjectId": "business-research-methodology",
+    "subjectName": "business research methodology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem4_introduction-to-research-methods_pyq",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "subjectId": "introduction-to-research-methods",
+    "subjectName": "Introduction to research methods",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem1_english_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "subjectId": "english",
+    "subjectName": "English",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem1_maths-algebra-and-calculas-_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "subjectId": "maths-algebra-and-calculas-",
+    "subjectName": "maths(ALGEBRA AND CALCULAS)",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem1_programming-in-c-and-data-structure_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "subjectId": "programming-in-c-and-data-structure",
+    "subjectName": "PROGRAMMING IN C AND DATA STRUCTURE",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem1_tamil_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "subjectId": "tamil",
+    "subjectName": "Tamil",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem1_value-education_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "subjectId": "value-education",
+    "subjectName": "VALUE EDUCATION",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem2_eng-general-english-_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "subjectId": "eng-general-english-",
+    "subjectName": "eng(GENERAL ENGLISH)",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem2_environmental-studies_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "subjectId": "environmental-studies",
+    "subjectName": "ENVIRONMENTAL STUDIES",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem2_maths-numerical-analysisand-probability-_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "subjectId": "maths-numerical-analysisand-probability-",
+    "subjectName": "MATHS(NUMERICAL ANALYSISAND PROBABILITY)",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem2_maths-operationsresearch-_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "subjectId": "maths-operationsresearch-",
+    "subjectName": "MATHS(OPERATIONSRESEARCH)",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem2_professional-english-for-physical-science-1_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "subjectId": "professional-english-for-physical-science-1",
+    "subjectName": "PROFESSIONAL ENGLISH FOR PHYSICAL SCIENCE-1",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem2_tamil----------------------2-_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "subjectId": "tamil----------------------2-",
+    "subjectName": "tamil(தமிழ் இலக்கிய வரலாறு-2)",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem3_applied-physics--1_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "subjectId": "applied-physics--1",
+    "subjectName": "APPLIED PHYSICS -1",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem3_professional-english-for-physical-science_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "subjectId": "professional-english-for-physical-science",
+    "subjectName": "PROFESSIONAL ENGLISH FOR PHYSICAL SCIENCE",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem3_programming-in-python_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "subjectId": "programming-in-python",
+    "subjectName": "PROGRAMMING IN PYTHON",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem3_tamil--------------------------_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "subjectId": "tamil--------------------------",
+    "subjectName": "tamil(தமிழக வரலாறும் பண்பாடும்)",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem3_tour-operations_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "subjectId": "tour-operations",
+    "subjectName": "TOUR OPERATIONS",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem4_applied-physics-2_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "subjectId": "applied-physics-2",
+    "subjectName": "APPLIED PHYSICS 2",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem4_cultural-tourism_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "subjectId": "cultural-tourism",
+    "subjectName": "CULTURAL TOURISM",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem4_database-management-system_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "subjectId": "database-management-system",
+    "subjectName": "DATABASE MANAGEMENT SYSTEM",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem4_english--general-english-_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "subjectId": "english--general-english-",
+    "subjectName": "English (GENERAL ENGLISH)",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem4_tamil--------------------_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "subjectId": "tamil--------------------",
+    "subjectName": "Tamil(தமிழும் அறிவியலும்)",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem5_computer-graphics_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "subjectId": "computer-graphics",
+    "subjectName": "computer graphics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem5_computer-network_questions",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "subjectId": "computer-network",
+    "subjectName": "Unit 1 Important Questions",
+    "sectionType": "questions",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem5_digital-electronics-and-microprocessors_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "subjectId": "digital-electronics-and-microprocessors",
+    "subjectName": "digital electronics and microprocessors",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem5_fundamentals-of-algorithm_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "subjectId": "fundamentals-of-algorithm",
+    "subjectName": "Fundamentals of algorithm",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "b---sc_sem5_web-technology_pyq",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "subjectId": "web-technology",
+    "subjectName": "web technology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem1_statistics_questions",
+    "departmentId": "bba",
+    "semesterId": "1",
+    "subjectId": "statistics",
+    "subjectName": "Statistics",
+    "sectionType": "questions",
+    "status": "active"
+  },
+  {
+    "id": "bca_sem1_digital-logic-design_questions",
+    "departmentId": "bca",
+    "semesterId": "1",
+    "subjectId": "digital-logic-design",
+    "subjectName": "Digital logic design",
+    "sectionType": "questions",
+    "status": "active"
+  },
+  {
+    "id": "bca_sem1_tamil_pyq",
+    "departmentId": "bca",
+    "semesterId": "1",
+    "subjectId": "tamil",
+    "subjectName": "Tamil",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "be-cse_sem1_engineering-chemistry_pyq",
+    "departmentId": "be-cse",
+    "semesterId": "1",
+    "subjectId": "engineering-chemistry",
+    "subjectName": "Study material",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "be-cse_sem1_matrices-and-calculus_pyq",
+    "departmentId": "be-cse",
+    "semesterId": "1",
+    "subjectId": "matrices-and-calculus",
+    "subjectName": "Matrices and Calculus",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_26cse1001t_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "26cse1001t",
+    "subjectName": "Data science and artificial intelligence",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_26cyb1002j_notes",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "26cyb1002j",
+    "subjectName": "Chemistry for computer science",
+    "sectionType": "notes",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_26cyb1002j_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "26cyb1002j",
+    "subjectName": "Chemistry for computer science",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_applied-engineering-mechanic_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "applied-engineering-mechanic",
+    "subjectName": "applied engineering mechanic",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_basic-chemical-engineering_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "basic-chemical-engineering",
+    "subjectName": "Basic Chemical engineering",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_big-data-analytics_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "big-data-analytics",
+    "subjectName": "Big Data Analytics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_bio-separation-technology_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "bio-separation-technology",
+    "subjectName": "Bio Separation Technology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_biomechanics_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "biomechanics",
+    "subjectName": "biomechanics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_biomedical-equipments-for-clinical-applications_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "biomedical-equipments-for-clinical-applications",
+    "subjectName": "biomedical_equipments_for_clinical_applications",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_chem_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "chem",
+    "subjectName": "Chemistry",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_chem_notes",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "chem",
+    "subjectName": "Chemistry",
+    "sectionType": "notes",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_computational-physics_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "computational-physics",
+    "subjectName": "Computational Physics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_data-structures-and-algorithms_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "data-structures-and-algorithms",
+    "subjectName": "data structures and algorithms",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_deep-learning-techniques_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "deep-learning-techniques",
+    "subjectName": "Deep Learning Techniques",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_electromagnetic-theory_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "electromagnetic-theory",
+    "subjectName": "Electromagnetic theory",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_entrepreneurship-and-family-business-management_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "entrepreneurship-and-family-business-management",
+    "subjectName": "Entrepreneurship and Family Business Management",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_fl_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "fl",
+    "subjectName": "fl",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_fpga-based-embedded-systems_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "fpga-based-embedded-systems",
+    "subjectName": "FPGA Based Embedded Systems",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_icb_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "icb",
+    "subjectName": "Introduction To Computational Biology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_icb_questions",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "icb",
+    "subjectName": "Introduction To Computational Biology",
+    "sectionType": "questions",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_inferential-statistics-and-predictive-analytics_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "inferential-statistics-and-predictive-analytics",
+    "subjectName": "inferential_statistics_and_predictive_analytics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_pps_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "pps",
+    "subjectName": "pps",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_process-economics-and-project-management_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "process-economics-and-project-management",
+    "subjectName": "Process Economics and Project Management",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_process-equipment-design-and-drawing_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "process-equipment-design-and-drawing",
+    "subjectName": "Process Equipment Design and Drawing",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_programming-with-python_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "programming-with-python",
+    "subjectName": "Programming with Python",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_services-science-and-service-operations-management_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "services-science-and-service-operations-management",
+    "subjectName": "Services Science and Service Operations Management",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_software-measurements-and-metrics_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "software-measurements-and-metrics",
+    "subjectName": "Software Measurements and Metrics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem2_eee_notes",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "subjectId": "eee",
+    "subjectName": "Electrical and electronics Engineering - 2026 Question Paper",
+    "sectionType": "notes",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem2_eee_questions",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "subjectId": "eee",
+    "subjectName": "Electrical and electronics Engineering - 2026 Question Paper",
+    "sectionType": "questions",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem3_21bmc202t_pyq",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "subjectId": "21bmc202t",
+    "subjectName": "Biomedical signals and systems",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem3_21bmc203t_pyq",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "subjectId": "21bmc203t",
+    "subjectName": "Electric and electronic circuit",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem3_21bmc204j_pyq",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "subjectId": "21bmc204j",
+    "subjectName": "Digital logic for medical system",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem3_21pys202t_pyq",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "subjectId": "21pys202t",
+    "subjectName": "Medical Physics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem3_app_notes",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "subjectId": "app",
+    "subjectName": "Advanced Programming Practice",
+    "sectionType": "notes",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem3_fds_questions",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "subjectId": "fds",
+    "subjectName": "Foundation of Data Science (FDS)",
+    "sectionType": "questions",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem3_tbvp_pyq",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "subjectId": "tbvp",
+    "subjectName": "tbvp",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem4_automation-in-manufacturing-system_pyq",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "subjectId": "automation-in-manufacturing-system",
+    "subjectName": "Automation in Manufacturing System",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem5_21eco101t_notes",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "subjectId": "21eco101t",
+    "subjectName": "Short range wireless communication",
+    "sectionType": "notes",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem5_big-data-essentials_pyq",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "subjectId": "big-data-essentials",
+    "subjectName": "Big Data Essentials",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem5_cn5_questions",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "subjectId": "cn5",
+    "subjectName": "Computer-Network-MCQ",
+    "sectionType": "questions",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem5_fla_notes",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "subjectId": "fla",
+    "subjectName": "Formal_Languages_Automata_Part_A_Question_Bank",
+    "sectionType": "notes",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem5_formallanguagesautomatapartaquestionbank_pyq",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "subjectId": "formallanguagesautomatapartaquestionbank",
+    "subjectName": "Complete Notes",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem5_formallanguagesautomatapartaquestionbank_notes",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "subjectId": "formallanguagesautomatapartaquestionbank",
+    "subjectName": "Complete Notes",
+    "sectionType": "notes",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem5_introduction-to-sensors_pyq",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "subjectId": "introduction-to-sensors",
+    "subjectName": "Introduction to Sensors",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem5_microprocessor--microcontroller-and-interfacing-techniques_pyq",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "subjectId": "microprocessor--microcontroller-and-interfacing-techniques",
+    "subjectName": "Microprocessor, Microcontroller And Interfacing Techniques",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem5_vlsi-design-and-technology_pyq",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "subjectId": "vlsi-design-and-technology",
+    "subjectName": "VLSI design and technology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_smart-sensor-system_pyq",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "smart-sensor-system",
+    "subjectName": "Smart Sensor System",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_software-defined-network_pyq",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "software-defined-network",
+    "subjectName": "Software Defined Network",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_sustainable-energy-engineering_pyq",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "sustainable-energy-engineering",
+    "subjectName": "Sustainable Energy Engineering",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_ilvovuibceldz5obkwhb_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "ilvovuibceldz5obkwhb",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_wireless-sensor-networks_pyq",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "wireless-sensor-networks",
+    "subjectName": "Wireless Sensor Networks",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem4_integrated-circuit-design-for-bioinstrumentation_pyq",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "subjectId": "integrated-circuit-design-for-bioinstrumentation",
+    "subjectName": "Integrated Circuit Design For Bioinstrumentation",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_speech-recognition_pyq",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "speech-recognition",
+    "subjectName": "Speech Recognition",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem4_international-business_pyq",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "subjectId": "international-business",
+    "subjectName": "International Business",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem1_accounting-for-management_pyq",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "subjectId": "accounting-for-management",
+    "subjectName": "Accounting for Management",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem1_economic-analysis-for-business_questions",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "subjectId": "economic-analysis-for-business",
+    "subjectName": "economic-analysis-for-business",
+    "sectionType": "questions",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem1_entrepreneurship-development_pyq",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "subjectId": "entrepreneurship-development",
+    "subjectName": "Entrepreneurship Development",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem1_legal-aspects-of-business_pyq",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "subjectId": "legal-aspects-of-business",
+    "subjectName": "Legal Aspects of Business",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem1_management-concepts-and-organisational-behaviour_notes",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "subjectId": "management-concepts-and-organisational-behaviour",
+    "subjectName": "management-concepts-and-organisational-behaviour",
+    "sectionType": "notes",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem1_management-information-systems_pyq",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "subjectId": "management-information-systems",
+    "subjectName": "Management Information Systems",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem1_managerial-economics_pyq",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "subjectId": "managerial-economics",
+    "subjectName": "Managerial economics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem1_spreadsheet-modelling-laboratory_pyq",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "subjectId": "spreadsheet-modelling-laboratory",
+    "subjectName": "Spreadsheet Modelling Laboratory",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem1_statistics-for-management_pyq",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "subjectId": "statistics-for-management",
+    "subjectName": "Statistics for Management",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem4_behavioral-finance_pyq",
+    "departmentId": "mba",
+    "semesterId": "4",
+    "subjectId": "behavioral-finance",
+    "subjectName": "Behavioral Finance",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem4_mbg24b07t_pyq",
+    "departmentId": "mba",
+    "semesterId": "4",
+    "subjectId": "mbg24b07t",
+    "subjectName": "Social Media Analytics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem4_mbg24f06t_pyq",
+    "departmentId": "mba",
+    "semesterId": "4",
+    "subjectId": "mbg24f06t",
+    "subjectName": "Behavioral Finance",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem4_mbg24f10t_pyq",
+    "departmentId": "mba",
+    "semesterId": "4",
+    "subjectId": "mbg24f10t",
+    "subjectName": "Forensic finance",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mba_sem4_mbg24f11t_pyq",
+    "departmentId": "mba",
+    "semesterId": "4",
+    "subjectId": "mbg24f11t",
+    "subjectName": "SUSTAINALABLE AND GREEN FINANCE",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem1_anatomy--lower-limb--abdomen-and-pelvis_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "subjectId": "anatomy--lower-limb--abdomen-and-pelvis",
+    "subjectName": "Anatomy- Lower Limb, Abdomen and Pelvis",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem1_advanced-database-technology-lab_pyq",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "subjectId": "advanced-database-technology-lab",
+    "subjectName": "Advanced Database Technology Lab",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem1_career-advancement---i_pyq",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "subjectId": "career-advancement---i",
+    "subjectName": "Career Advancement – I",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem1_java-programming-lab_pyq",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "subjectId": "java-programming-lab",
+    "subjectName": "Java Programming Lab",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem1_object-oriented-programming-in-java_pyq",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "subjectId": "object-oriented-programming-in-java",
+    "subjectName": "Object-Oriented Programming in Java",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem1_operating-system_pyq",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "subjectId": "operating-system",
+    "subjectName": "Operating System",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem1_software-engineering_pyq",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "subjectId": "software-engineering",
+    "subjectName": "Software Engineering",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem2_android-application-development_pyq",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "subjectId": "android-application-development",
+    "subjectName": "Android Application Development",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem2_computer-communication_pyq",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "subjectId": "computer-communication",
+    "subjectName": "Computer Communication",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem2_cyber-security_pyq",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "subjectId": "cyber-security",
+    "subjectName": "Cyber Security",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem2_data-analysis-using-r_pyq",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "subjectId": "data-analysis-using-r",
+    "subjectName": "Data Analysis Using R",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem2_full-stack-development_pyq",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "subjectId": "full-stack-development",
+    "subjectName": "Full Stack Development",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem2_modern-optimization-techniques_pyq",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "subjectId": "modern-optimization-techniques",
+    "subjectName": "Modern Optimization Techniques",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem2_natural-language-processing_pyq",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "subjectId": "natural-language-processing",
+    "subjectName": "Natural Language Processing",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem2_programming-using-python_pyq",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "subjectId": "programming-using-python",
+    "subjectName": "Programming using Python",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem2_python-programming-lab_pyq",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "subjectId": "python-programming-lab",
+    "subjectName": "Python Programming Lab",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem3_cloud-computing-and-virtualization_pyq",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "subjectId": "cloud-computing-and-virtualization",
+    "subjectName": "Cloud Computing and Virtualization",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem3_cyber-law-and-security_pyq",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "subjectId": "cyber-law-and-security",
+    "subjectName": "Cyber Law and Security",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem3_cyber-laws-and-ethics_pyq",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "subjectId": "cyber-laws-and-ethics",
+    "subjectName": "Cyber Laws and Ethics",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem3_cyber-security-governance--risk-and-compliance_pyq",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "subjectId": "cyber-security-governance--risk-and-compliance",
+    "subjectName": "Cyber Security Governance, Risk and Compliance",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem3_data-warehouse-and-data-mining_pyq",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "subjectId": "data-warehouse-and-data-mining",
+    "subjectName": "Data Warehouse and Data Mining",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem3_generative-ai---large-language-models_pyq",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "subjectId": "generative-ai---large-language-models",
+    "subjectName": "Generative AI & Large Language Models",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem3_oops-virtual-lab_pyq",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "subjectId": "oops-virtual-lab",
+    "subjectName": "OOPS Virtual Lab",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "mca_sem3_software-project-management_pyq",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "subjectId": "software-project-management",
+    "subjectName": "Software Project Management",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem1_systemic-physiology_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "subjectId": "systemic-physiology",
+    "subjectName": "Systemic Physiology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem2_21btb104t_pyq",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "subjectId": "21btb104t",
+    "subjectName": "Biology - Human physiology and Anatomy",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem4_programming-in-java_pyq",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "subjectId": "programming-in-java",
+    "subjectName": "Programming In Java",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem1_qhmsze8jlspeybhzadxr_pyq",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "subjectId": "qhmsze8jlspeybhzadxr",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem2_business-environment-and-public-policy_pyq",
+    "departmentId": "bba",
+    "semesterId": "2",
+    "subjectId": "business-environment-and-public-policy",
+    "subjectName": "Business environment and public policy",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem1_anotomy---uppr-limb-head-neck-thorax_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "subjectId": "anotomy---uppr-limb-head-neck-thorax",
+    "subjectName": "Anotomy - Upper Limb,Head,Neck,Thorax",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem4_consumer-behaviour_pyq",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "subjectId": "consumer-behaviour",
+    "subjectName": "Consumer behaviour",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bba_sem4_research-methodology_pyq",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "subjectId": "research-methodology",
+    "subjectName": "Research Methodology",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "bachelor-of-occupational-therapy--bot-_sem1_theoretical-foundations-in-occupational-therapy_pyq",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "subjectId": "theoretical-foundations-in-occupational-therapy",
+    "subjectName": "Theoretical Foundations in Occupational Therapy",
+    "sectionType": "pyq",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem4_biomems_pyq",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "subjectId": "biomems",
+    "subjectName": "Biomems",
+    "sectionType": "pyq",
+    "status": "active"
   }
 ]

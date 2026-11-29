@@ -31,9 +31,10 @@ type MaterialCategory = "pyq" | "notes" | "questions";
 export default function ContributorUploadPage() {
   const { user } = useAuth();
   const { showToast } = useToast();
-  const { departments, allSubjectsList, loading: contextLoading } = useSubjects();
+  const { departments, allSubjectsList, loading: contextLoading, refreshSubjects } = useSubjects();
 
   const [selectedDeptId, setSelectedDeptId] = useState("btech");
+  const [selectedSemesterId, setSelectedSemesterId] = useState("1");
   const [customDeptName, setCustomDeptName] = useState("");
   const [subjectName, setSubjectName] = useState("");
   const [subjectCode, setSubjectCode] = useState("");
@@ -68,6 +69,8 @@ export default function ContributorUploadPage() {
   });
 
   const isDuplicate = subjectName.trim().length > 0 && Boolean(existingSubject);
+  const selectedDeptObj = departments.find((d) => d.id === selectedDeptId);
+  const totalSemesters = selectedDeptObj?.totalSemesters || 8;
 
   const getCategoryLabel = (cat: MaterialCategory) => {
     switch (cat) {
@@ -181,7 +184,7 @@ export default function ContributorUploadPage() {
         ? subjectCode.toLowerCase().trim().replace(/[^a-z0-9]/g, "")
         : subjectName.toLowerCase().trim().replace(/[^a-z0-9]/g, "-");
 
-      const targetSemId = existingSubject?.semesterId || "1";
+      const targetSemId = existingSubject?.semesterId || selectedSemesterId || "1";
 
       // 1. Upload file to Google Drive
       const uploadResult = await uploadToDriveDirect(file, targetSemId, generatedSubId);
@@ -248,6 +251,17 @@ export default function ContributorUploadPage() {
       if (!serverSaved) {
         await addDoc(collection(db, "materials"), newMaterialRecord);
       }
+
+      // Always clear client cache and refresh subjects directory
+      try {
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("paperino_cached_dynamic_subs_v4");
+          localStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_v4");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
+        }
+        await refreshSubjects(true);
+      } catch {}
 
       // 3. Notify admins in real-time
       await notifyAdmins(
@@ -361,45 +375,68 @@ export default function ContributorUploadPage() {
                 )}
               </div>
 
-              {/* DEPARTMENT */}
-              <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">
-                  DEPARTMENT <span className="text-rose-500">*</span>
-                </label>
-                <select
-                  value={selectedDeptId}
-                  onChange={(e) => setSelectedDeptId(e.target.value)}
-                  disabled={loading}
-                  className="w-full bg-[#18112c] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-purple-500/60 transition-colors cursor-pointer"
-                >
-                  {departments.map((dept) => (
-                    <option key={dept.id} value={dept.id} className="bg-[#18112c] text-white">
-                      {dept.name} ({dept.code || dept.id.toUpperCase()})
+              {/* DEPARTMENT & SEMESTER */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">
+                    DEPARTMENT <span className="text-rose-500">*</span>
+                  </label>
+                  <select
+                    value={selectedDeptId}
+                    onChange={(e) => {
+                      setSelectedDeptId(e.target.value);
+                      setSelectedSemesterId("1");
+                    }}
+                    disabled={loading}
+                    className="w-full bg-[#18112c] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-purple-500/60 transition-colors cursor-pointer"
+                  >
+                    {departments.map((dept) => (
+                      <option key={dept.id} value={dept.id} className="bg-[#18112c] text-white">
+                        {dept.name} ({dept.code || dept.id.toUpperCase()})
+                      </option>
+                    ))}
+                    {!departments.some((d) => d.id === "btech") && (
+                      <option value="btech" className="bg-[#18112c] text-white">
+                        Bachelor of Technology (B.Tech)
+                      </option>
+                    )}
+                    <option value="new" className="bg-[#18112c] text-purple-300 font-medium">
+                      + Add / Specify New Department
                     </option>
-                  ))}
-                  {!departments.some((d) => d.id === "btech") && (
-                    <option value="btech" className="bg-[#18112c] text-white">
-                      Bachelor of Technology (B.Tech)
-                    </option>
-                  )}
-                  <option value="new" className="bg-[#18112c] text-purple-300 font-medium">
-                    + Add / Specify New Department
-                  </option>
-                </select>
+                  </select>
 
-                {selectedDeptId === "new" && (
-                  <div className="mt-2.5 animate-in fade-in duration-200">
-                    <input
-                      type="text"
-                      placeholder="Enter Department Name (e.g. Master of Computer Applications / MCA)"
-                      value={customDeptName}
-                      onChange={(e) => setCustomDeptName(e.target.value)}
-                      required={selectedDeptId === "new"}
-                      disabled={loading}
-                      className="w-full bg-white/5 border border-purple-500/40 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-purple-400 transition-colors"
-                    />
-                  </div>
-                )}
+                  {selectedDeptId === "new" && (
+                    <div className="mt-2.5 animate-in fade-in duration-200">
+                      <input
+                        type="text"
+                        placeholder="Enter Department Name (e.g. Master of Computer Applications / MCA)"
+                        value={customDeptName}
+                        onChange={(e) => setCustomDeptName(e.target.value)}
+                        required={selectedDeptId === "new"}
+                        disabled={loading}
+                        className="w-full bg-white/5 border border-purple-500/40 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-purple-400 transition-colors"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">
+                    SEMESTER <span className="text-rose-500">*</span>
+                  </label>
+                  <select
+                    value={selectedSemesterId}
+                    onChange={(e) => setSelectedSemesterId(e.target.value)}
+                    disabled={loading}
+                    className="w-full bg-[#18112c] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-purple-500/60 transition-colors cursor-pointer"
+                  >
+                    {Array.from({ length: totalSemesters }, (_, i) => String(i + 1)).map((sem) => (
+                      <option key={sem} value={sem} className="bg-[#18112c] text-white">
+                        Semester {sem}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               {/* SUBJECT CODE (OPTIONAL) */}

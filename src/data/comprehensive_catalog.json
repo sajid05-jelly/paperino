@@ -1,1715 +1,5 @@
 [
   {
-    "id": "calc",
-    "name": "Calculus And Linear Algebra",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "chem",
-    "name": "Chemistry",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "poe",
-    "name": "Philosophy Of Engineering",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "icb",
-    "name": "Introduction To Computational Biology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "pps",
-    "name": "Programming For Problem Solving",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "foe",
-    "name": "Fundamental Of Economics (FOE)",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "bs",
-    "name": "Biomedical Sensors",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "fl",
-    "name": "Foreign Languages",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cb",
-    "name": "Cell Biology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "mb",
-    "name": "Microbiology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "pac",
-    "name": "Physical And Analytical Chemistry",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "biochem",
-    "name": "Biochemistry",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "bcmw",
-    "name": "Basic Civil & Mechanical Workshop",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "bio",
-    "name": "Biology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "acca",
-    "name": "Advanced Calculus And Complex Analysis",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "eee",
-    "name": "Electrical And Electronics Engineering",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "spcm",
-    "name": "Semiconductor Physics And Computational Methods",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "oodp",
-    "name": "Object Oriented Design And Programming",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "ce",
-    "name": "Communicative English",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "ep",
-    "name": "Electromagnetic Physics",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "em",
-    "name": "Engineering Mechanics",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "espcb",
-    "name": "Electronic System And PCB Design",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "bmtbe",
-    "name": "Building Materials In The Built Environment",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "bac",
-    "name": "Basic Of Accounting And Costing",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "ps",
-    "name": "Probability And Statistics",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "dsa",
-    "name": "Data Structures And Algorithm",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "coa",
-    "name": "Computer Organization And Architecture",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "os",
-    "name": "Operating Systems",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "tbvp",
-    "name": "Transforms And Boundary Value Problems",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "app",
-    "name": "Advanced Programming Practice",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "dtm",
-    "name": "Design Thinking And Methodology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "dld",
-    "name": "Digital Logic Design",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "ssd",
-    "name": "Solid State Devices",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "biochem3",
-    "name": "Biochemistry",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "eti",
-    "name": "Electromagnetic Theory And Interference",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "bce",
-    "name": "Basic Chemical Engineering",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "bp",
-    "name": "Bioprocess Principles",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "gc",
-    "name": "Genetics And Cytogenetics",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "se",
-    "name": "Social Engineering",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "nma",
-    "name": "Numerical Methods & Analysis",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "fds",
-    "name": "Foundation of Data Science (FDS)",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "daa",
-    "name": "Design And Analysis Of Algorithms",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "dbms4",
-    "name": "Database Management Systems",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "ai4",
-    "name": "Artificial Intelligence",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "pqt",
-    "name": "Probability And Queueing Theory",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "se4",
-    "name": "Social Engineering",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "bpe",
-    "name": "Bioprocess Engineering",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "ccs",
-    "name": "Cell Communication And Signaling",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "sp",
-    "name": "Software Process",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cep",
-    "name": "Chemical Engineering Principles",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "mb4",
-    "name": "Molecular Biology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "iot4",
-    "name": "Internet Of Things (IOT)",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "pas",
-    "name": "Probability & Applied Statistics",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "dip",
-    "name": "Digital Image Processing",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "sigp",
-    "name": "Signal Processing",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cga",
-    "name": "CGA",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "pft",
-    "name": "Programming for Financial Technologies [Honours]",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "bdtt",
-    "name": "Big Data Tools And Techniques",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "dm",
-    "name": "Discrete Mathematics",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "5",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "fla",
-    "name": "Formal Language And Automata",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "5",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cn5",
-    "name": "Computer Networks",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "5",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "ml5",
-    "name": "Machine Learning",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "5",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "fswd",
-    "name": "Full Stack Web Development",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "5",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "wtwtw",
-    "name": "Waste To Wealth To Wheels",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "5",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cc5",
-    "name": "Community Connect",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "5",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "sepm",
-    "name": "Software Engineering And Project Management",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "6",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cd6",
-    "name": "Compiler Design",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "6",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "ds6",
-    "name": "Data Science",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "6",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "nlp",
-    "name": "Natural Language Processing",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "6",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cc6",
-    "name": "Cloud Computing",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "6",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "tqmre",
-    "name": "TQM And Reliability Engineering",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "6",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "pb",
-    "name": "Plant Biotechnology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "6",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "ab",
-    "name": "Animal Biotechnology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "6",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "mt",
-    "name": "Marine Technology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "6",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "fake-1",
-    "name": "fake 1",
-    "code": "",
-    "departmentId": "mba",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "fake-2",
-    "name": "fake 2",
-    "code": "",
-    "departmentId": "mba",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "applied-operations-research",
-    "name": "Applied Operations Research",
-    "code": "BA3261",
-    "departmentId": "mba",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "business-research-methods",
-    "name": "Business Research Methods",
-    "code": "BA3262",
-    "departmentId": "mba",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "financial-management",
-    "name": "Financial Management",
-    "code": "BA3263",
-    "departmentId": "mba",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "human-resource-management",
-    "name": "Human Resource Management",
-    "code": "BA3264",
-    "departmentId": "mba",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "operations-management",
-    "name": "Operations Management",
-    "code": "BA3265",
-    "departmentId": "mba",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "marketing-management",
-    "name": "Marketing Management",
-    "code": "BA3266",
-    "departmentId": "mba",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "business-analytics",
-    "name": "Business Analytics",
-    "code": "BA3267",
-    "departmentId": "mba",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "data-analysis-and-business-modelling-laboratory",
-    "name": "Data Analysis And Business Modelling Laboratory",
-    "code": "BA3241",
-    "departmentId": "mba",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "supply-chain-management",
-    "name": "Supply Chain Management",
-    "code": "PBA506",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "digital-marketing",
-    "name": "Digital Marketing",
-    "code": "PBA106",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "software-project-management-and-quality",
-    "name": "Software Project Management and Quality",
-    "code": "PBA404",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "materials-management",
-    "name": "Materials Management",
-    "code": "PBA502",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "brand-management",
-    "name": "Brand Management",
-    "code": "PBA101",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "data-mining-for-business-intelligence",
-    "name": "Data Mining for Business Intelligence",
-    "code": "PBA402",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "project-management",
-    "name": "Project Management",
-    "code": "PBA504",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "services-marketing",
-    "name": "Services Marketing",
-    "code": "PBA105",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "enterprise-resource-planning",
-    "name": "Enterprise Resource Planning",
-    "code": "PBA403",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "international-trade-finance",
-    "name": "International Trade Finance",
-    "code": "PBA206",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cross-cultural-and-diversity-management",
-    "name": "Cross Cultural and Diversity Management",
-    "code": "PBA301",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "security-analysis-and-portfolio-management",
-    "name": "Security Analysis and Portfolio Management",
-    "code": "PBA205",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "labour-legislations",
-    "name": "Labour Legislations",
-    "code": "PBA303",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "merchant-banking-and-financial-services",
-    "name": "Merchant Banking and Financial Services",
-    "code": "PBA204",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "international-business-management",
-    "name": "International Business Management",
-    "code": "BA3362",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "strategic-management",
-    "name": "Strategic Management",
-    "code": "BA3361",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "services-operations-management",
-    "name": "Services Operations Management",
-    "code": "PBA505",
-    "departmentId": "mba",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "entrepreneurship-essentials",
-    "name": "Entrepreneurship Essentials",
-    "code": "ABA404",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "english-for-research-paper-writing",
-    "name": "English for Research Paper Writing",
-    "code": "AEN401",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "computer-networks-and-management",
-    "name": "Computer Networks and Management",
-    "code": "MC4164",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "python-programming",
-    "name": "Python Programming",
-    "code": "MC4163",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-database-technology",
-    "name": "Advanced Database Technology",
-    "code": "MC4162",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "data-structures-laboratory",
-    "name": "Data Structures Laboratory",
-    "code": "MC4165",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-data-structures-and-algorithms",
-    "name": "Advanced Data Structures and Algorithms",
-    "code": "MC4161",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "research-methods-and-intellectual-property-rights",
-    "name": "Research Methods and Intellectual Property Rights",
-    "code": "BA4171",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "applied-probability-and-statistics",
-    "name": "Applied Probability and Statistics",
-    "code": "MA4121",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "disaster-management",
-    "name": "Disaster Management",
-    "code": "ACE402",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "python-programming-laboratory",
-    "name": "Python Programming Laboratory",
-    "code": "MC4167",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "database-technologies-laboratory",
-    "name": "Database Technologies Laboratory",
-    "code": "MC4166",
-    "departmentId": "mca",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "full-stack-web-development",
-    "name": "Full Stack Web Development",
-    "code": "MC4261",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cloud-computing-and-mobile-app-development",
-    "name": "Cloud Computing and Mobile Application Development",
-    "code": "MC4262",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-data-science",
-    "name": "Advanced Data Science",
-    "code": "MC4263",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cyber-security-reg2024",
-    "name": "Cyber Security",
-    "code": "MC4264",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "object-oriented-software-engineering",
-    "name": "Object Oriented Software Engineering",
-    "code": "MC4265",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "full-stack-web-development-laboratory",
-    "name": "Full Stack Web Development Laboratory",
-    "code": "MC4266",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "mobile-application-development-laboratory",
-    "name": "Mobile Application Development Laboratory",
-    "code": "MC4267",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "data-visualization",
-    "name": "Data Visualization",
-    "code": "PMC302",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "big-data-analytics",
-    "name": "Big Data Analytics",
-    "code": "PMC304",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "communication-skills-enhancement-i",
-    "name": "Communication Skills Enhancement - I",
-    "code": "EN3117",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cyber-forensics",
-    "name": "Cyber Forensics",
-    "code": "PMC505",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "internet-of-things",
-    "name": "Internet of Things",
-    "code": "MC4362",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cryptography-and-cyber-security",
-    "name": "Cryptography and Cyber Security",
-    "code": "PMC503",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "machine-learning",
-    "name": "Machine Learning",
-    "code": "MC4361",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "communication-skills-enhancement-ii",
-    "name": "Communication Skills Enhancement - II",
-    "code": "EN4348",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "internet-of-things-laboratory",
-    "name": "Internet of Things Laboratory",
-    "code": "MC4364",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "machine-learning-laboratory",
-    "name": "Machine Learning Laboratory",
-    "code": "MC4363",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "operating-systems-and-security",
-    "name": "Operating Systems and Security",
-    "code": "PMC502",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "engineering-secure-software-systems",
-    "name": "Engineering Secure Software Systems",
-    "code": "PMC504",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "data-analytics-and-computing",
-    "name": "Data Analytics and Computing",
-    "code": "PMC103",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "neural-network-and-deep-learning",
-    "name": "Neural Network and Deep Learning",
-    "code": "PMC102",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "image-processing-and-machine-vision",
-    "name": "Image Processing and Machine Vision",
-    "code": "PMC104",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "structural-engineering-laboratory",
-    "name": "Structural Engineering Laboratory",
-    "code": "ST3164",
-    "departmentId": "me-se",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "structural-design-and-drawing-laboratory",
-    "name": "Structural Design and Drawing Laboratory",
-    "code": "ST3165",
-    "departmentId": "me-se",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "matrix-methods-of-structural-analysis",
-    "name": "Matrix Methods of Structural Analysis",
-    "code": "PST203",
-    "departmentId": "me-se",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-concrete-structures",
-    "name": "Advanced Concrete Structures",
-    "code": "ST3163",
-    "departmentId": "me-se",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "structural-dynamics-and-earthquake-engineering",
-    "name": "Structural Dynamics and Earthquake Engineering",
-    "code": "ST3162",
-    "departmentId": "me-se",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "theory-of-elasticity-and-plasticity",
-    "name": "Theory of Elasticity and Plasticity",
-    "code": "ST3161",
-    "departmentId": "me-se",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "maintenance-repair-and-rehabilitation-of-structures",
-    "name": "Maintenance, Repair and Rehabilitation of Structures",
-    "code": "PST102",
-    "departmentId": "me-se",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-steel-structures",
-    "name": "Advanced Steel Structures",
-    "code": "ST3261",
-    "departmentId": "me-se",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "industrial-structures",
-    "name": "Industrial Structures",
-    "code": "ST3262",
-    "departmentId": "me-se",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "experimental-techniques-and-instrumentation",
-    "name": "Experimental Techniques and Instrumentation",
-    "code": "ST3263",
-    "departmentId": "me-se",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "finite-element-analysis-in-structural-engineering",
-    "name": "Finite Element Analysis in Structural Engineering",
-    "code": "ST3264",
-    "departmentId": "me-se",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "structural-design-studio",
-    "name": "Structural Design Studio",
-    "code": "ST3265",
-    "departmentId": "me-se",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-prestressed-concrete",
-    "name": "Advanced Prestressed Concrete",
-    "code": "PST403",
-    "departmentId": "me-se",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-concrete-technology",
-    "name": "Advanced Concrete Technology",
-    "code": "1917302",
-    "departmentId": "me-se",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "research-methodology-and-intellectual-property-rights",
-    "name": "Research Methodology and Intellectual Property Rights",
-    "code": "BA3371",
-    "departmentId": "me-se",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "design-of-bridges",
-    "name": "Design of Bridges",
-    "code": "PST503",
-    "departmentId": "me-se",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "design-of-sub-structures",
-    "name": "Design of Sub Structures",
-    "code": "PST603",
-    "departmentId": "me-se",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-concrete-technology",
-    "name": "Advanced Concrete Technology",
-    "code": "1917302",
-    "departmentId": "me-se",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-mathematics-for-computer-science-and-engineering",
-    "name": "Advanced Mathematics for Computer Science and Engineering",
-    "code": "MA3128",
-    "departmentId": "me-cse",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "machine-learning",
-    "name": "Machine Learning",
-    "code": "DS3162",
-    "departmentId": "me-cse",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-data-structures-and-algorithms",
-    "name": "Advanced Data Structures and Algorithms",
-    "code": "CP3161",
-    "departmentId": "me-cse",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "database-practices",
-    "name": "Database Practices",
-    "code": "CP3162",
-    "departmentId": "me-cse",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "network-technologies",
-    "name": "Network Technologies",
-    "code": "CP3163",
-    "departmentId": "me-cse",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "agile-methodologies",
-    "name": "Agile Methodologies",
-    "code": "CP3164",
-    "departmentId": "me-cse",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-data-structures-and-algorithms-laboratory",
-    "name": "Advanced Data Structures and Algorithms Laboratory",
-    "code": "CP3165",
-    "departmentId": "me-cse",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "machine-learning-laboratory",
-    "name": "Machine Learning Laboratory",
-    "code": "DS3165",
-    "departmentId": "me-cse",
-    "semesterId": "1",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "internet-of-things",
-    "name": "Internet of Things",
-    "code": "CP3261",
-    "departmentId": "me-cse",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cloud-computing-technologies",
-    "name": "Cloud Computing Technologies",
-    "code": "CP3262",
-    "departmentId": "me-cse",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-data-science",
-    "name": "Advanced Data Science",
-    "code": "CP3263",
-    "departmentId": "me-cse",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "software-testing-and-quality-assurance",
-    "name": "Software Testing and Quality Assurance",
-    "code": "PCP101",
-    "departmentId": "me-cse",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "deep-learning",
-    "name": "Deep Learning",
-    "code": "DS3264",
-    "departmentId": "me-cse",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "web-design-and-management",
-    "name": "Web Design and Management",
-    "code": "PDS104",
-    "departmentId": "me-cse",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "advanced-data-science-laboratory",
-    "name": "Advanced Data Science Laboratory",
-    "code": "CP3264",
-    "departmentId": "me-cse",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "soft-computing",
-    "name": "Soft Computing",
-    "code": "PCP503",
-    "departmentId": "me-cse",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cyber-security",
-    "name": "Cyber Security",
-    "code": "PCP401",
-    "departmentId": "me-cse",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "research-methodology-and-intellectual-property-rights",
-    "name": "Research Methodology and Intellectual Property Rights",
-    "code": "BA3371",
-    "departmentId": "me-cse",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
     "id": "english-for-heathcare-professional-s",
     "name": "English for Heathcare Professional's",
     "code": "",
@@ -1778,6 +68,630 @@
     "status": "approved",
     "contributorId": "system",
     "contributorName": "System"
+  },
+  {
+    "id": "english",
+    "name": "English",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "maths-algebra-and-calculas-",
+    "name": "maths(ALGEBRA AND CALCULAS)",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "programming-in-c-and-data-structure",
+    "name": "PROGRAMMING IN C AND DATA STRUCTURE",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "tamil",
+    "name": "Tamil",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "Nandha",
+    "contributorName": "hallwaytv90"
+  },
+  {
+    "id": "value-education",
+    "name": "VALUE EDUCATION",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "eng-general-english-",
+    "name": "eng(GENERAL ENGLISH)",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "environmental-studies",
+    "name": "ENVIRONMENTAL STUDIES",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "maths-numerical-analysisand-probability-",
+    "name": "MATHS(NUMERICAL ANALYSISAND PROBABILITY)",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "maths-operationsresearch-",
+    "name": "MATHS(OPERATIONSRESEARCH)",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "professional-english-for-physical-science-1",
+    "name": "PROFESSIONAL ENGLISH FOR PHYSICAL SCIENCE-1",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "tamil----------------------2-",
+    "name": "tamil(தமிழ் இலக்கிய வரலாறு-2)",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "applied-physics--1",
+    "name": "APPLIED PHYSICS -1",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "professional-english-for-physical-science",
+    "name": "PROFESSIONAL ENGLISH FOR PHYSICAL SCIENCE",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "programming-in-python",
+    "name": "PROGRAMMING IN PYTHON",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "tamil--------------------------",
+    "name": "tamil(தமிழக வரலாறும் பண்பாடும்)",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "tour-operations",
+    "name": "TOUR OPERATIONS",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "applied-physics-2",
+    "name": "APPLIED PHYSICS 2",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "cultural-tourism",
+    "name": "CULTURAL TOURISM",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "database-management-system",
+    "name": "DATABASE MANAGEMENT SYSTEM",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "english--general-english-",
+    "name": "English (GENERAL ENGLISH)",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "tamil--------------------",
+    "name": "Tamil(தமிழும் அறிவியலும்)",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "computer-graphics",
+    "name": "computer graphics",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "digital-electronics-and-microprocessors",
+    "name": "digital electronics and microprocessors",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "fundamentals-of-algorithm",
+    "name": "Fundamentals of algorithm",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "computer-network",
+    "name": "Unit 1 Important Questions",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "web-technology",
+    "name": "web technology",
+    "code": "",
+    "departmentId": "b---sc",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "anatomy--lower-limb--abdomen-and-pelvis",
+    "name": "Anatomy- Lower Limb, Abdomen and Pelvis",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "anotomy---uppr-limb-head-neck-thorax",
+    "name": "Anotomy - Upper Limb,Head,Neck,Thorax",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "english-for-heathcare-professional-s",
+    "name": "English for Heathcare Professional's",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "sociology",
+    "name": "Sociology",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "systemic-physiology",
+    "name": "Systemic Physiology",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "theoretical-foundations-in-occupational-therapy",
+    "name": "Theoretical Foundations in Occupational Therapy",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "analyzing-occupation-and-activities",
+    "name": "Analyzing Occupation and Activities",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "anatomy---lower-limb--abdomen-and-pelvis",
+    "name": "Anatomy – Lower Limb, Abdomen and Pelvis",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "first-aid-and-emergency-care",
+    "name": "First Aid and Emergency Care",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "systemic-physiology",
+    "name": "Systemic Physiology",
+    "code": "",
+    "departmentId": "bachelor-of-occupational-therapy--bot-",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "statistics",
+    "name": "Statistics",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "7a0a5Wly7iVOkLbdLDtkcQwJUBh1",
+    "contributorName": "SUGANTHA SHREE"
+  },
+  {
+    "id": "business-environment-and-public-policy",
+    "name": "Business environment and public policy",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "mRD8Sm0MUuNVrZVQ9pDN92rFv6H2",
+    "contributorName": "kumaran"
+  },
+  {
+    "id": "business-reserach-method",
+    "name": "business reserach method",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "k0GrZBt40OVnaizfiykGIXJI4Iz1",
+    "contributorName": "Sajid Conquer"
+  },
+  {
+    "id": "business-environment-and-public-policy",
+    "name": "Business environment and public policy",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "mRD8Sm0MUuNVrZVQ9pDN92rFv6H2",
+    "contributorName": "kumaran"
+  },
+  {
+    "id": "business-research-methodology",
+    "name": "business research methodology",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "consumer-behaviour",
+    "name": "Consumer behaviour",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "mRD8Sm0MUuNVrZVQ9pDN92rFv6H2",
+    "contributorName": "kumaran"
+  },
+  {
+    "id": "design-thinking-and-innovation",
+    "name": "Design thinking and innovation",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "mRD8Sm0MUuNVrZVQ9pDN92rFv6H2",
+    "contributorName": "kumaran"
+  },
+  {
+    "id": "international-business",
+    "name": "International Business",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "introduction-to-research-methods",
+    "name": "Introduction to research methods",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "mRD8Sm0MUuNVrZVQ9pDN92rFv6H2",
+    "contributorName": "kumaran"
+  },
+  {
+    "id": "research-methodology",
+    "name": "Research Methodology",
+    "code": "",
+    "departmentId": "bba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "digital-logic-design",
+    "name": "Digital logic design",
+    "code": "",
+    "departmentId": "bca",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "tekBPY9bxNQmtxlHY1kIygwvYDM2",
+    "contributorName": "Danya Sri"
+  },
+  {
+    "id": "tamil",
+    "name": "Tamil",
+    "code": "",
+    "departmentId": "bca",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "YhOnx0xs8nPXcnSs0voOI9R1Tvr1",
+    "contributorName": "Umesh Kumar"
   },
   {
     "id": "engineering-chemistry",
@@ -1850,271 +764,87 @@
     "contributorName": "System"
   },
   {
-    "id": "advanced-database-technology-lab",
-    "name": "Advanced Database Technology Lab",
-    "code": "",
-    "departmentId": "mca",
+    "id": "matrices-and-calculus",
+    "name": "Matrices and Calculus",
+    "code": "MA3122",
+    "departmentId": "be-cse",
     "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
     "status": "approved",
     "contributorId": "system",
     "contributorName": "System"
   },
   {
-    "id": "java-programming-lab",
-    "name": "Java Programming Lab",
+    "id": "engineering-chemistry",
+    "name": "Study material",
     "code": "",
-    "departmentId": "mca",
+    "departmentId": "be-cse",
     "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
     "status": "approved",
     "contributorId": "system",
     "contributorName": "System"
   },
   {
-    "id": "object-oriented-programming-in-java",
-    "name": "Object-Oriented Programming in Java",
+    "id": "ilvovuibceldz5obkwhb",
     "code": "",
-    "departmentId": "mca",
+    "departmentId": "btech",
     "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "Contributor"
   },
   {
-    "id": "operating-system",
-    "name": "Operating System",
+    "id": "qhmsze8jlspeybhzadxr",
     "code": "",
-    "departmentId": "mca",
+    "departmentId": "btech",
     "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "Contributor"
   },
   {
-    "id": "software-engineering",
-    "name": "Software Engineering",
+    "id": "applied-engineering-mechanic",
+    "name": "applied engineering mechanic",
     "code": "",
-    "departmentId": "mca",
+    "departmentId": "btech",
     "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
     "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
   },
   {
-    "id": "android-application-development",
-    "name": "Android Application Development",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "computer-communication",
-    "name": "Computer Communication",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cyber-security",
-    "name": "Cyber Security",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "data-analysis-using-r",
-    "name": "Data Analysis Using R",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "full-stack-development",
-    "name": "Full Stack Development",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "modern-optimization-techniques",
-    "name": "Modern Optimization Techniques",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "natural-language-processing",
-    "name": "Natural Language Processing",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "programming-using-python",
-    "name": "Programming using Python",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "python-programming-lab",
-    "name": "Python Programming Lab",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "2",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cloud-computing-and-virtualization",
-    "name": "Cloud Computing and Virtualization",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cyber-law-and-security",
-    "name": "Cyber Law and Security",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "cyber-laws-and-ethics",
-    "name": "Cyber Laws and Ethics",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "data-warehouse-and-data-mining",
-    "name": "Data Warehouse and Data Mining",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "oops-virtual-lab",
-    "name": "OOPS Virtual Lab",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "software-project-management",
-    "name": "Software Project Management",
-    "code": "",
-    "departmentId": "mca",
-    "semesterId": "3",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "biomaterial-and-tissue-interaction",
-    "name": "Biomaterial And Tissue Interaction",
+    "id": "basic-chemical-engineering",
+    "name": "Basic Chemical engineering",
     "code": "",
     "departmentId": "btech",
-    "semesterId": "4",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
     "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
   },
   {
-    "id": "biomedical-instrumentation",
-    "name": "Biomedical Instrumentation",
+    "id": "bcmw",
+    "name": "Basic Civil & Mechanical Workshop",
     "code": "",
     "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "biomems",
-    "name": "Biomems",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "developmental-biology",
-    "name": "Developmental Biology",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "integrated-circuit-design-for-bioinstrumentation",
-    "name": "Integrated Circuit Design For Bioinstrumentation",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "numerical-methods",
-    "name": "Numerical Methods",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
-    "status": "approved",
-    "contributorId": "system",
-    "contributorName": "System"
-  },
-  {
-    "id": "programming-in-java",
-    "name": "Programming In Java",
-    "code": "",
-    "departmentId": "btech",
-    "semesterId": "4",
+    "semesterId": "1",
     "status": "approved",
     "contributorId": "system",
     "contributorName": "System"
@@ -2125,6 +855,642 @@
     "code": "",
     "departmentId": "btech",
     "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "bio-separation-technology",
+    "name": "Bio Separation Technology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "biochem",
+    "name": "Biochemistry",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "bio",
+    "name": "Biology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "biomechanics",
+    "name": "biomechanics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "bs",
+    "name": "Biomedical Sensors",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "biomedical-equipments-for-clinical-applications",
+    "name": "biomedical_equipments_for_clinical_applications",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "calc",
+    "name": "Calculus And Linear Algebra",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq",
+      "notes",
+      "questions"
+    ]
+  },
+  {
+    "id": "cb",
+    "name": "Cell Biology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "chem",
+    "name": "Chemistry",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq",
+      "notes"
+    ]
+  },
+  {
+    "id": "26cyb1002j",
+    "name": "Chemistry for computer science",
+    "code": "26CYB1002J",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "tirXo38NHLaalBLHNhBNuos2hTL2",
+    "contributorName": "harininiri"
+  },
+  {
+    "id": "computational-physics",
+    "name": "Computational Physics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "26cse1001t",
+    "name": "Data science and artificial intelligence",
+    "code": "26CSE1001T",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "Akilan. R",
+    "contributorName": "akilan.anusha17"
+  },
+  {
+    "id": "data-structures-and-algorithms",
+    "name": "data structures and algorithms",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "deep-learning-techniques",
+    "name": "Deep Learning Techniques",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "electromagnetic-theory",
+    "name": "Electromagnetic theory",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "electromagnetic-theory--quantum-mechnanics-waves-and-optics",
+    "name": "Electromagnetic Theory, Quantum Mechnanics Waves and Optics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "notes",
+      "pyq",
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "engineering-hydrology",
+    "name": "Engineering Hydrology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "yOiHVAKZiRQU3sOL8DrZmGJpdbs2",
+    "contributorName": "malyajitkundu2005"
+  },
+  {
+    "id": "entrepreneurship-and-family-business-management",
+    "name": "Entrepreneurship and Family Business Management",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "fl",
+    "name": "Foreign Languages",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "fpga-based-embedded-systems",
+    "name": "FPGA Based Embedded Systems",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "foe",
+    "name": "Fundamental Of Economics (FOE)",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "inferential-statistics-and-predictive-analytics",
+    "name": "inferential_statistics_and_predictive_analytics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "icb",
+    "name": "Introduction To Computational Biology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq",
+      "questions"
+    ]
+  },
+  {
+    "id": "mb",
+    "name": "Microbiology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "poe",
+    "name": "Philosophy Of Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "pac",
+    "name": "Physical And Analytical Chemistry",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "process-economics-and-project-management",
+    "name": "Process Economics and Project Management",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "process-equipment-design-and-drawing",
+    "name": "Process Equipment Design and Drawing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "pps",
+    "name": "Programming For Problem Solving",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "programming-with-python",
+    "name": "Programming with Python",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "services-science-and-service-operations-management",
+    "name": "Services Science and Service Operations Management",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "software-measurements-and-metrics",
+    "name": "Software Measurements and Metrics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa"
+  },
+  {
+    "id": "acca",
+    "name": "Advanced Calculus And Complex Analysis",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "bac",
+    "name": "Basic Of Accounting And Costing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21btb104t",
+    "name": "Biology - Human physiology and Anatomy",
+    "code": "21BTB104T",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "S2hFeo8lMtQ2oZ2xmNkifJe8hTV2",
+    "contributorName": "Joela28"
+  },
+  {
+    "id": "bmtbe",
+    "name": "Building Materials In The Built Environment",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "ce",
+    "name": "Communicative English",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq",
+      "notes"
+    ]
+  },
+  {
+    "id": "eee",
+    "name": "Electrical And Electronics Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq",
+      "notes",
+      "questions"
+    ]
+  },
+  {
+    "id": "ep",
+    "name": "Electromagnetic Physics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "espcb",
+    "name": "Electronic System And PCB Design",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "em",
+    "name": "Engineering Mechanics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "oodp",
+    "name": "Object Oriented Design And Programming",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "ps",
+    "name": "Probability And Statistics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "spcm",
+    "name": "Semiconductor Physics And Computational Methods",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "app",
+    "name": "Advanced Programming Practice",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "notes"
+    ]
+  },
+  {
+    "id": "bce",
+    "name": "Basic Chemical Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "biochem3",
+    "name": "Biochemistry",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bmc202t",
+    "name": "Biomedical signals and systems",
+    "code": "21BMC202T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "dhivya darsine",
+    "contributorName": "dhivyadarsine"
+  },
+  {
+    "id": "bp",
+    "name": "Bioprocess Principles",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "coa",
+    "name": "Computer Organization And Architecture",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "dsa",
+    "name": "Data Structures And Algorithm",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "dtm",
+    "name": "Design Thinking And Methodology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "dld",
+    "name": "Digital Logic Design",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
     "status": "approved",
     "contributorId": "system",
     "contributorName": "System"
@@ -2140,8 +1506,397 @@
     "contributorName": "System"
   },
   {
+    "id": "21bmc204j",
+    "name": "Digital logic for medical system",
+    "code": "21BMC204J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "dhivya darsine",
+    "contributorName": "dhivyadarsine"
+  },
+  {
+    "id": "21bmc203t",
+    "name": "Electric and electronic circuit",
+    "code": "21BMC203T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "dhivya darsine",
+    "contributorName": "dhivyadarsine"
+  },
+  {
+    "id": "eti",
+    "name": "Electromagnetic Theory And Interference",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "fds",
+    "name": "Foundation of Data Science (FDS)",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "gc",
+    "name": "Genetics And Cytogenetics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21pys202t",
+    "name": "Medical Physics",
+    "code": "21PYS202T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "S2hFeo8lMtQ2oZ2xmNkifJe8hTV2",
+    "contributorName": "Joela28"
+  },
+  {
+    "id": "nma",
+    "name": "Numerical Methods & Analysis",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "os",
+    "name": "Operating Systems",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "se",
+    "name": "Social Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "ssd",
+    "name": "Solid State Devices",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "tbvp",
+    "name": "Transforms And Boundary Value Problems",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "ai4",
+    "name": "Artificial Intelligence",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
     "id": "automation-in-manufacturing-system",
     "name": "Automation in Manufacturing System",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "bdtt",
+    "name": "Big Data Tools And Techniques",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "biomaterial-and-tissue-interaction",
+    "name": "Biomaterial And Tissue Interaction",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "biomedical-instrumentation",
+    "name": "Biomedical Instrumentation",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "biomems",
+    "name": "Biomems",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "bpe",
+    "name": "Bioprocess Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "ccs",
+    "name": "Cell Communication And Signaling",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "cga",
+    "name": "CGA",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "cep",
+    "name": "Chemical Engineering Principles",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "dbms4",
+    "name": "Database Management Systems",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "daa",
+    "name": "Design And Analysis Of Algorithms",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "developmental-biology",
+    "name": "Developmental Biology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "dip",
+    "name": "Digital Image Processing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "integrated-circuit-design-for-bioinstrumentation",
+    "name": "Integrated Circuit Design For Bioinstrumentation",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "iot4",
+    "name": "Internet Of Things (IOT)",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "mb4",
+    "name": "Molecular Biology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "numerical-methods",
+    "name": "Numerical Methods",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "pas",
+    "name": "Probability & Applied Statistics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "pqt",
+    "name": "Probability And Queueing Theory",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "pft",
+    "name": "Programming for Financial Technologies [Honours]",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "programming-in-java",
+    "name": "Programming In Java",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "sigp",
+    "name": "Signal Processing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "se4",
+    "name": "Social Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "sp",
+    "name": "Software Process",
     "code": "",
     "departmentId": "btech",
     "semesterId": "4",
@@ -2152,6 +1907,79 @@
   {
     "id": "big-data-essentials",
     "name": "Big Data Essentials",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "cc5",
+    "name": "Community Connect",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "formallanguagesautomatapartaquestionbank",
+    "name": "Complete Notes",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "Contributor"
+  },
+  {
+    "id": "cn5",
+    "name": "Computer Networks",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "dm",
+    "name": "Discrete Mathematics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "fla",
+    "name": "Formal Language And Automata",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "notes"
+    ]
+  },
+  {
+    "id": "fswd",
+    "name": "Full Stack Web Development",
     "code": "",
     "departmentId": "btech",
     "semesterId": "5",
@@ -2172,6 +2000,19 @@
   {
     "id": "introduction-to-sensors",
     "name": "Introduction to Sensors",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "ml5",
+    "name": "Machine Learning",
     "code": "",
     "departmentId": "btech",
     "semesterId": "5",
@@ -2200,11 +2041,110 @@
     "contributorName": "System"
   },
   {
+    "id": "microprocessor--microcontroller-and-interfacing-techniques",
+    "name": "Microprocessor, Microcontroller And Interfacing Techniques",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "Nadeen",
+    "contributorName": "nmdkaren"
+  },
+  {
+    "id": "21eco101t",
+    "name": "Short range wireless communication",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "zm9iCS8ewMe7WANNyqd3B04JNTl2",
+    "contributorName": "Dakshini S"
+  },
+  {
     "id": "vlsi-design-and-technology",
     "name": "VLSI design and technology",
     "code": "",
     "departmentId": "btech",
     "semesterId": "5",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "wtwtw",
+    "name": "Waste To Wealth To Wheels",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "ab",
+    "name": "Animal Biotechnology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "cc6",
+    "name": "Cloud Computing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "cd6",
+    "name": "Compiler Design",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "ds6",
+    "name": "Data Science",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "mt",
+    "name": "Marine Technology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "nlp",
+    "name": "Natural Language Processing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
     "status": "approved",
     "contributorId": "system",
     "contributorName": "System"
@@ -2220,6 +2160,36 @@
     "contributorName": "System"
   },
   {
+    "id": "pb",
+    "name": "Plant Biotechnology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "sepm",
+    "name": "Software Engineering And Project Management",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "tqmre",
+    "name": "TQM And Reliability Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
     "id": "computer-vision",
     "name": "Computer Vision",
     "code": "",
@@ -2227,7 +2197,20 @@
     "semesterId": "7",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "design-of-artificial-intelligence-products",
+    "name": "Design of Artificial Intelligence Products",
+    "code": "21AIC402T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "service-oriented-architecture",
@@ -2237,7 +2220,10 @@
     "semesterId": "7",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "smart-sensor-system",
@@ -2247,7 +2233,10 @@
     "semesterId": "7",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "social-network-analysis",
@@ -2267,7 +2256,10 @@
     "semesterId": "7",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "software-network-analysis",
@@ -2277,7 +2269,10 @@
     "semesterId": "7",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "speech-recognition",
@@ -2287,7 +2282,10 @@
     "semesterId": "7",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "sustainable-energy-engineering",
@@ -2297,7 +2295,10 @@
     "semesterId": "7",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "wireless-mobile-communication",
@@ -2307,7 +2308,10 @@
     "semesterId": "7",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "wireless-sensor-networks",
@@ -2317,7 +2321,10 @@
     "semesterId": "7",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "tamil",
@@ -2337,7 +2344,10 @@
     "semesterId": "1",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "economic-analysis-for-business",
@@ -2347,11 +2357,37 @@
     "semesterId": "1",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
   },
   {
     "id": "entrepreneurship-development",
     "name": "Entrepreneurship Development",
+    "code": "",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "fake-1",
+    "name": "fake 1",
+    "code": "",
+    "departmentId": "mba",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "fake-2",
+    "name": "fake 2",
     "code": "",
     "departmentId": "mba",
     "semesterId": "1",
@@ -2367,7 +2403,10 @@
     "semesterId": "1",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "management-concepts-and-organisational-behaviour",
@@ -2377,7 +2416,10 @@
     "semesterId": "1",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "notes"
+    ]
   },
   {
     "id": "management-information-systems",
@@ -2387,7 +2429,10 @@
     "semesterId": "1",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "managerial-economics",
@@ -2397,7 +2442,10 @@
     "semesterId": "1",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "marketing-management",
@@ -2417,7 +2465,10 @@
     "semesterId": "1",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "statistics-for-management",
@@ -2427,7 +2478,36 @@
     "semesterId": "1",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "applied-operations-research",
+    "name": "Applied Operations Research",
+    "code": "BA3261",
+    "departmentId": "mba",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "business-analytics",
+    "name": "Business Analytics",
+    "code": "BA3267",
+    "departmentId": "mba",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
   },
   {
     "id": "business-environment-and-public-policy",
@@ -2440,6 +2520,97 @@
     "contributorName": "System"
   },
   {
+    "id": "business-research-methods",
+    "name": "Business Research Methods",
+    "code": "BA3262",
+    "departmentId": "mba",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "data-analysis-and-business-modelling-laboratory",
+    "name": "Data Analysis And Business Modelling Laboratory",
+    "code": "BA3241",
+    "departmentId": "mba",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "financial-management",
+    "name": "Financial Management",
+    "code": "BA3263",
+    "departmentId": "mba",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "human-resource-management",
+    "name": "Human Resource Management",
+    "code": "BA3264",
+    "departmentId": "mba",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "marketing-management",
+    "name": "Marketing Management",
+    "code": "BA3266",
+    "departmentId": "mba",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "operations-management",
+    "name": "Operations Management",
+    "code": "BA3265",
+    "departmentId": "mba",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "brand-management",
+    "name": "Brand Management",
+    "code": "PBA101",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
     "id": "business-reserach-method",
     "name": "business reserach method",
     "code": "",
@@ -2450,6 +2621,227 @@
     "contributorName": "System"
   },
   {
+    "id": "cross-cultural-and-diversity-management",
+    "name": "Cross Cultural and Diversity Management",
+    "code": "PBA301",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "data-mining-for-business-intelligence",
+    "name": "Data Mining for Business Intelligence",
+    "code": "PBA402",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "digital-marketing",
+    "name": "Digital Marketing",
+    "code": "PBA106",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "enterprise-resource-planning",
+    "name": "Enterprise Resource Planning",
+    "code": "PBA403",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "international-business-management",
+    "name": "International Business Management",
+    "code": "BA3362",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "international-trade-finance",
+    "name": "International Trade Finance",
+    "code": "PBA206",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "labour-legislations",
+    "name": "Labour Legislations",
+    "code": "PBA303",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "materials-management",
+    "name": "Materials Management",
+    "code": "PBA502",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "merchant-banking-and-financial-services",
+    "name": "Merchant Banking and Financial Services",
+    "code": "PBA204",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "organizational-theory--design-and-development",
+    "name": "Organizational Theory, Design and Development",
+    "code": "PBA305",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "project-management",
+    "name": "Project Management",
+    "code": "PBA504",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "security-analysis-and-portfolio-management",
+    "name": "Security Analysis and Portfolio Management",
+    "code": "PBA205",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "services-marketing",
+    "name": "Services Marketing",
+    "code": "PBA105",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "services-operations-management",
+    "name": "Services Operations Management",
+    "code": "PBA505",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "software-project-management-and-quality",
+    "name": "Software Project Management and Quality",
+    "code": "PBA404",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "strategic-management",
+    "name": "Strategic Management",
+    "code": "BA3361",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "supply-chain-management",
+    "name": "Supply Chain Management",
+    "code": "PBA506",
+    "departmentId": "mba",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
     "id": "behavioral-finance",
     "name": "Behavioral Finance",
     "code": "",
@@ -2457,7 +2849,23 @@
     "semesterId": "4",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "mbg24f06t",
+    "name": "Behavioral Finance",
+    "code": "MBG24F06T",
+    "departmentId": "mba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
   },
   {
     "id": "business-environment-and-public-policy",
@@ -2500,6 +2908,19 @@
     "contributorName": "System"
   },
   {
+    "id": "mbg24f10t",
+    "name": "Forensic finance",
+    "code": "MBG24F10T",
+    "departmentId": "mba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
     "id": "international-business",
     "name": "International Business",
     "code": "",
@@ -2528,6 +2949,1601 @@
     "status": "approved",
     "contributorId": "system",
     "contributorName": "System"
+  },
+  {
+    "id": "mbg24b07t",
+    "name": "Social Media Analytics",
+    "code": "MBG24B07T",
+    "departmentId": "mba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "mbg24f11t",
+    "name": "SUSTAINALABLE AND GREEN FINANCE",
+    "code": "MBG24F11T",
+    "departmentId": "mba",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-data-structures-and-algorithms",
+    "name": "Advanced Data Structures and Algorithms",
+    "code": "MC4161",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "advanced-database-technology",
+    "name": "Advanced Database Technology",
+    "code": "MC4162",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "advanced-database-technology-lab",
+    "name": "Advanced Database Technology Lab",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "applied-probability-and-statistics",
+    "name": "Applied Probability and Statistics",
+    "code": "MA4121",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "career-advancement---i",
+    "name": "Career Advancement – I",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "computer-networks-and-management",
+    "name": "Computer Networks and Management",
+    "code": "MC4164",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "data-structures-laboratory",
+    "name": "Data Structures Laboratory",
+    "code": "MC4165",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "database-technologies-laboratory",
+    "name": "Database Technologies Laboratory",
+    "code": "MC4166",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "disaster-management",
+    "name": "Disaster Management",
+    "code": "ACE402",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "english-for-research-paper-writing",
+    "name": "English for Research Paper Writing",
+    "code": "AEN401",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "entrepreneurship-essentials",
+    "name": "Entrepreneurship Essentials",
+    "code": "ABA404",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "java-programming-lab",
+    "name": "Java Programming Lab",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "object-oriented-programming-in-java",
+    "name": "Object-Oriented Programming in Java",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "operating-system",
+    "name": "Operating System",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "python-programming",
+    "name": "Python Programming",
+    "code": "MC4163",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "python-programming-laboratory",
+    "name": "Python Programming Laboratory",
+    "code": "MC4167",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "research-methods-and-intellectual-property-rights",
+    "name": "Research Methods and Intellectual Property Rights",
+    "code": "BA4171",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "software-engineering",
+    "name": "Software Engineering",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "advanced-data-science",
+    "name": "Advanced Data Science",
+    "code": "MC4263",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "android-application-development",
+    "name": "Android Application Development",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "big-data-analytics",
+    "name": "Big Data Analytics",
+    "code": "PMC304",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "cloud-computing-and-mobile-app-development",
+    "name": "Cloud Computing and Mobile Application Development",
+    "code": "MC4262",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "communication-skills-enhancement-i",
+    "name": "Communication Skills Enhancement - I",
+    "code": "EN3117",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "computer-communication",
+    "name": "Computer Communication",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "cyber-security-reg2024",
+    "name": "Cyber Security",
+    "code": "MC4264",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "cyber-security",
+    "name": "Cyber Security",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "data-analysis-using-r",
+    "name": "Data Analysis Using R",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "data-visualization",
+    "name": "Data Visualization",
+    "code": "PMC302",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "full-stack-development",
+    "name": "Full Stack Development",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "full-stack-web-development",
+    "name": "Full Stack Web Development",
+    "code": "MC4261",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "full-stack-web-development-laboratory",
+    "name": "Full Stack Web Development Laboratory",
+    "code": "MC4266",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "mobile-application-development-laboratory",
+    "name": "Mobile Application Development Laboratory",
+    "code": "MC4267",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "modern-optimization-techniques",
+    "name": "Modern Optimization Techniques",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "natural-language-processing",
+    "name": "Natural Language Processing",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "object-oriented-software-engineering",
+    "name": "Object Oriented Software Engineering",
+    "code": "MC4265",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "programming-using-python",
+    "name": "Programming using Python",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "python-programming-lab",
+    "name": "Python Programming Lab",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "cloud-computing-and-virtualization",
+    "name": "Cloud Computing and Virtualization",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "communication-skills-enhancement-ii",
+    "name": "Communication Skills Enhancement - II",
+    "code": "EN4348",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "cryptography-and-cyber-security",
+    "name": "Cryptography and Cyber Security",
+    "code": "PMC503",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "cyber-forensics",
+    "name": "Cyber Forensics",
+    "code": "PMC505",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "cyber-law-and-security",
+    "name": "Cyber Law and Security",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "cyber-laws-and-ethics",
+    "name": "Cyber Laws and Ethics",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "cyber-security-governance--risk-and-compliance",
+    "name": "Cyber Security Governance, Risk and Compliance",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "data-analytics-and-computing",
+    "name": "Data Analytics and Computing",
+    "code": "PMC103",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "data-warehouse-and-data-mining",
+    "name": "Data Warehouse and Data Mining",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "engineering-secure-software-systems",
+    "name": "Engineering Secure Software Systems",
+    "code": "PMC504",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "generative-ai---large-language-models",
+    "name": "Generative AI & Large Language Models",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "image-processing-and-machine-vision",
+    "name": "Image Processing and Machine Vision",
+    "code": "PMC104",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "internet-of-things",
+    "name": "Internet of Things",
+    "code": "MC4362",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "internet-of-things-laboratory",
+    "name": "Internet of Things Laboratory",
+    "code": "MC4364",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "machine-learning",
+    "name": "Machine Learning",
+    "code": "MC4361",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "machine-learning-laboratory",
+    "name": "Machine Learning Laboratory",
+    "code": "MC4363",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "neural-network-and-deep-learning",
+    "name": "Neural Network and Deep Learning",
+    "code": "PMC102",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "oops-virtual-lab",
+    "name": "OOPS Virtual Lab",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "operating-systems-and-security",
+    "name": "Operating Systems and Security",
+    "code": "PMC502",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "questions"
+    ]
+  },
+  {
+    "id": "software-project-management",
+    "name": "Software Project Management",
+    "code": "",
+    "departmentId": "mca",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
+  },
+  {
+    "id": "advanced-data-structures-and-algorithms",
+    "name": "Advanced Data Structures and Algorithms",
+    "code": "CP3161",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-data-structures-and-algorithms-laboratory",
+    "name": "Advanced Data Structures and Algorithms Laboratory",
+    "code": "CP3165",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-mathematics-for-computer-science-and-engineering",
+    "name": "Advanced Mathematics for Computer Science and Engineering",
+    "code": "MA3128",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "agile-methodologies",
+    "name": "Agile Methodologies",
+    "code": "CP3164",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "database-practices",
+    "name": "Database Practices",
+    "code": "CP3162",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "machine-learning",
+    "name": "Machine Learning",
+    "code": "DS3162",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "machine-learning-laboratory",
+    "name": "Machine Learning Laboratory",
+    "code": "DS3165",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "network-technologies",
+    "name": "Network Technologies",
+    "code": "CP3163",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-data-science",
+    "name": "Advanced Data Science",
+    "code": "CP3263",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-data-science-laboratory",
+    "name": "Advanced Data Science Laboratory",
+    "code": "CP3264",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "cloud-computing-technologies",
+    "name": "Cloud Computing Technologies",
+    "code": "CP3262",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "deep-learning",
+    "name": "Deep Learning",
+    "code": "DS3264",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "internet-of-things",
+    "name": "Internet of Things",
+    "code": "CP3261",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "software-testing-and-quality-assurance",
+    "name": "Software Testing and Quality Assurance",
+    "code": "PCP101",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "web-design-and-management",
+    "name": "Web Design and Management",
+    "code": "PDS104",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "cyber-security",
+    "name": "Cyber Security",
+    "code": "PCP401",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "3",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "research-methodology-and-intellectual-property-rights",
+    "name": "Research Methodology and Intellectual Property Rights",
+    "code": "BA3371",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "3",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "soft-computing",
+    "name": "Soft Computing",
+    "code": "PCP503",
+    "departmentId": "me-computer-science-engineering",
+    "semesterId": "3",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-data-structures-and-algorithms",
+    "name": "Advanced Data Structures and Algorithms",
+    "code": "CP3161",
+    "departmentId": "me-cse",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-data-structures-and-algorithms-laboratory",
+    "name": "Advanced Data Structures and Algorithms Laboratory",
+    "code": "CP3165",
+    "departmentId": "me-cse",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-mathematics-for-computer-science-and-engineering",
+    "name": "Advanced Mathematics for Computer Science and Engineering",
+    "code": "MA3128",
+    "departmentId": "me-cse",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "agile-methodologies",
+    "name": "Agile Methodologies",
+    "code": "CP3164",
+    "departmentId": "me-cse",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "database-practices",
+    "name": "Database Practices",
+    "code": "CP3162",
+    "departmentId": "me-cse",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "machine-learning",
+    "name": "Machine Learning",
+    "code": "DS3162",
+    "departmentId": "me-cse",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "machine-learning-laboratory",
+    "name": "Machine Learning Laboratory",
+    "code": "DS3165",
+    "departmentId": "me-cse",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "network-technologies",
+    "name": "Network Technologies",
+    "code": "CP3163",
+    "departmentId": "me-cse",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-data-science",
+    "name": "Advanced Data Science",
+    "code": "CP3263",
+    "departmentId": "me-cse",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-data-science-laboratory",
+    "name": "Advanced Data Science Laboratory",
+    "code": "CP3264",
+    "departmentId": "me-cse",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "cloud-computing-technologies",
+    "name": "Cloud Computing Technologies",
+    "code": "CP3262",
+    "departmentId": "me-cse",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "deep-learning",
+    "name": "Deep Learning",
+    "code": "DS3264",
+    "departmentId": "me-cse",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "internet-of-things",
+    "name": "Internet of Things",
+    "code": "CP3261",
+    "departmentId": "me-cse",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "software-testing-and-quality-assurance",
+    "name": "Software Testing and Quality Assurance",
+    "code": "PCP101",
+    "departmentId": "me-cse",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "web-design-and-management",
+    "name": "Web Design and Management",
+    "code": "PDS104",
+    "departmentId": "me-cse",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "cyber-security",
+    "name": "Cyber Security",
+    "code": "PCP401",
+    "departmentId": "me-cse",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "research-methodology-and-intellectual-property-rights",
+    "name": "Research Methodology and Intellectual Property Rights",
+    "code": "BA3371",
+    "departmentId": "me-cse",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "soft-computing",
+    "name": "Soft Computing",
+    "code": "PCP503",
+    "departmentId": "me-cse",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-concrete-structures",
+    "name": "Advanced Concrete Structures",
+    "code": "ST3163",
+    "departmentId": "me-se",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "maintenance-repair-and-rehabilitation-of-structures",
+    "name": "Maintenance, Repair and Rehabilitation of Structures",
+    "code": "PST102",
+    "departmentId": "me-se",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "matrix-methods-of-structural-analysis",
+    "name": "Matrix Methods of Structural Analysis",
+    "code": "PST203",
+    "departmentId": "me-se",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "structural-design-and-drawing-laboratory",
+    "name": "Structural Design and Drawing Laboratory",
+    "code": "ST3165",
+    "departmentId": "me-se",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "structural-dynamics-and-earthquake-engineering",
+    "name": "Structural Dynamics and Earthquake Engineering",
+    "code": "ST3162",
+    "departmentId": "me-se",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "structural-engineering-laboratory",
+    "name": "Structural Engineering Laboratory",
+    "code": "ST3164",
+    "departmentId": "me-se",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "theory-of-elasticity-and-plasticity",
+    "name": "Theory of Elasticity and Plasticity",
+    "code": "ST3161",
+    "departmentId": "me-se",
+    "semesterId": "1",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-concrete-technology",
+    "name": "Advanced Concrete Technology",
+    "code": "1917302",
+    "departmentId": "me-se",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-prestressed-concrete",
+    "name": "Advanced Prestressed Concrete",
+    "code": "PST403",
+    "departmentId": "me-se",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-steel-structures",
+    "name": "Advanced Steel Structures",
+    "code": "ST3261",
+    "departmentId": "me-se",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "experimental-techniques-and-instrumentation",
+    "name": "Experimental Techniques and Instrumentation",
+    "code": "ST3263",
+    "departmentId": "me-se",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "finite-element-analysis-in-structural-engineering",
+    "name": "Finite Element Analysis in Structural Engineering",
+    "code": "ST3264",
+    "departmentId": "me-se",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "industrial-structures",
+    "name": "Industrial Structures",
+    "code": "ST3262",
+    "departmentId": "me-se",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "structural-design-studio",
+    "name": "Structural Design Studio",
+    "code": "ST3265",
+    "departmentId": "me-se",
+    "semesterId": "2",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-concrete-technology",
+    "name": "Advanced Concrete Technology",
+    "code": "1917302",
+    "departmentId": "me-se",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "design-of-bridges",
+    "name": "Design of Bridges",
+    "code": "PST503",
+    "departmentId": "me-se",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "design-of-sub-structures",
+    "name": "Design of Sub Structures",
+    "code": "PST603",
+    "departmentId": "me-se",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "research-methodology-and-intellectual-property-rights",
+    "name": "Research Methodology and Intellectual Property Rights",
+    "code": "BA3371",
+    "departmentId": "me-se",
+    "semesterId": "3",
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "advanced-concrete-structures",
+    "name": "Advanced Concrete Structures",
+    "code": "ST3163",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "maintenance-repair-and-rehabilitation-of-structures",
+    "name": "Maintenance, Repair and Rehabilitation of Structures",
+    "code": "PST102",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "matrix-methods-of-structural-analysis",
+    "name": "Matrix Methods of Structural Analysis",
+    "code": "PST203",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "structural-design-and-drawing-laboratory",
+    "name": "Structural Design and Drawing Laboratory",
+    "code": "ST3165",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "structural-dynamics-and-earthquake-engineering",
+    "name": "Structural Dynamics and Earthquake Engineering",
+    "code": "ST3162",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "structural-engineering-laboratory",
+    "name": "Structural Engineering Laboratory",
+    "code": "ST3164",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "theory-of-elasticity-and-plasticity",
+    "name": "Theory of Elasticity and Plasticity",
+    "code": "ST3161",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "1",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-concrete-technology",
+    "name": "Advanced Concrete Technology",
+    "code": "1917302",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-prestressed-concrete",
+    "name": "Advanced Prestressed Concrete",
+    "code": "PST403",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-steel-structures",
+    "name": "Advanced Steel Structures",
+    "code": "ST3261",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "experimental-techniques-and-instrumentation",
+    "name": "Experimental Techniques and Instrumentation",
+    "code": "ST3263",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "finite-element-analysis-in-structural-engineering",
+    "name": "Finite Element Analysis in Structural Engineering",
+    "code": "ST3264",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "industrial-structures",
+    "name": "Industrial Structures",
+    "code": "ST3262",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "structural-design-studio",
+    "name": "Structural Design Studio",
+    "code": "ST3265",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "2",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "advanced-concrete-technology",
+    "name": "Advanced Concrete Technology",
+    "code": "1917302",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "3",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "design-of-bridges",
+    "name": "Design of Bridges",
+    "code": "PST503",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "3",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "design-of-sub-structures",
+    "name": "Design of Sub Structures",
+    "code": "PST603",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "3",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
+  },
+  {
+    "id": "research-methodology-and-intellectual-property-rights",
+    "name": "Research Methodology and Intellectual Property Rights",
+    "code": "BA3371",
+    "departmentId": "me-structural-engineering",
+    "semesterId": "3",
+    "sections": [
+      "questions"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid s"
   },
   {
     "id": "english",
@@ -2728,12 +4744,5 @@
     "status": "approved",
     "contributorId": "system",
     "contributorName": "System"
-  },
-  {
-    "id": "design-of-artificial-intelligence-products",
-    "name": "Design of Artificial Intelligence Products",
-    "code": "21AIC402T",
-    "departmentId": "btech",
-    "semesterId": "7"
   }
 ]

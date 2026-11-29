@@ -13,7 +13,8 @@ import {
   Loader2, 
   AlertTriangle,
   FileText,
-  Sparkles
+  Sparkles,
+  RefreshCw
 } from "lucide-react";
 import { useSubjects, Subject } from "@/context/SubjectsContext";
 import { useAuth } from "@/context/AuthContext";
@@ -45,6 +46,24 @@ export default function AdminSubjectsPage() {
   const [editName, setEditName] = useState("");
   const [editCode, setEditCode] = useState("");
   const [isSavingEdit, setIsSavingEdit] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const handleManualRefresh = async () => {
+    setIsRefreshing(true);
+    try {
+      await refreshSubjects(true);
+      showToast("Subjects list refreshed from database.", "success");
+    } catch (err: any) {
+      showToast("Failed to refresh subjects.", "error");
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
+  // Always fetch fresh real-time subjects when Admin opens Manage Subjects
+  useEffect(() => {
+    refreshSubjects(true).catch(() => {});
+  }, []);
 
   // Fetch materials to calculate counts per subject
   useEffect(() => {
@@ -154,6 +173,16 @@ export default function AdminSubjectsPage() {
         </div>
 
         <div className="flex items-center gap-3">
+          <button
+            onClick={handleManualRefresh}
+            disabled={isRefreshing}
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white font-medium text-sm transition-all cursor-pointer disabled:opacity-50"
+            title="Refresh subjects directory from database"
+          >
+            <RefreshCw size={15} className={isRefreshing ? "animate-spin text-purple-400" : ""} />
+            <span>Refresh</span>
+          </button>
+
           <button
             onClick={() => setIsAddModalOpen(true)}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-[0_0_20px_rgba(168,85,247,0.35)] cursor-pointer"
@@ -433,7 +462,10 @@ export default function AdminSubjectsPage() {
       {/* Add Subject Modal */}
       <AddSubjectModal
         isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
+        onClose={() => {
+          setIsAddModalOpen(false);
+          refreshSubjects(true).catch(() => {});
+        }}
       />
     </div>
   );
