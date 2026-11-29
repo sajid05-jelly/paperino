@@ -63,7 +63,7 @@ export const AD_PLACEMENTS: Record<ActiveAdPlacementId, AdPlacementInfo> = {
     id: "weekly_challenges",
     name: "AD 04 — Weekly Challenges Featured Banner",
     page: "Weekly Challenges (/weekly-challenges)",
-    locationDescription: "Hero showcase banner matching the exact Mega Weekly Challenge event box directly below Weekly Challenges header.",
+    locationDescription: "Featured responsive hero banner directly below Weekly Challenges header, above challenge content.",
     recommendedRatio: "2.22:1 (Hero Banner)",
     dimensionsDescription: "Desktop: 1200x540 (or 1024x460), Mobile: 600x270",
     supportedMedia: ["image"],
