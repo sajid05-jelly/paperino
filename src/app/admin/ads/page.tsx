@@ -25,6 +25,9 @@ import {
   Upload,
   X,
   FileUp,
+  Crop,
+  Sparkles,
+  Sliders,
 } from "lucide-react";
 
 export default function AdminAdsPage() {
@@ -70,6 +73,17 @@ export default function AdminAdsPage() {
   // Desktop file name display
   const [desktopFileName, setDesktopFileName] = useState<string | null>(null);
   const [mobileFileName, setMobileFileName] = useState<string | null>(null);
+
+  // AD 03 Square Crop Modal State
+  const [isCropModalOpen, setIsCropModalOpen] = useState(false);
+  const [cropSourceDataUrl, setCropSourceDataUrl] = useState<string>("");
+  const [cropTargetField, setCropTargetField] = useState<"desktop" | "mobile">("desktop");
+  const [cropFileName, setCropFileName] = useState<string>("");
+  const [cropWidth, setCropWidth] = useState<number>(0);
+  const [cropHeight, setCropHeight] = useState<number>(0);
+  const [cropRatio, setCropRatio] = useState<number>(1);
+  const [cropOffsetPercent, setCropOffsetPercent] = useState<number>(50); // 50% = center
+  const [applyingCrop, setApplyingCrop] = useState(false);
 
   // Current timestamp for schedule comparison
   const [currentTime] = useState(() => Date.now());
@@ -242,6 +256,20 @@ export default function AdminAdsPage() {
     try {
       const token = await getAuthToken();
       if (!token) throw new Error("Authentication missing");
+
+      // Strict AD 03 1:1 Square Creative Requirement
+      if (formPlacement === "study_materials") {
+        if (!formDesktopUrl.trim()) {
+          throw new Error("AD 03 requires an uploaded creative image");
+        }
+        const squareCheck = await checkImageSquare(formDesktopUrl.trim());
+        if (!squareCheck.isSquare) {
+          openSquareCropForUrl(formDesktopUrl.trim(), "desktop");
+          throw new Error(
+            `AD 03 requires a true 1:1 square creative. Current creative is ${squareCheck.width}×${squareCheck.height} (${squareCheck.ratio.toFixed(2)}:1). Please crop to 1:1 square before publishing.`
+          );
+        }
+      }
 
       const payload: Record<string, unknown> = {
         title: formTitle.trim(),
@@ -477,9 +505,133 @@ export default function AdminAdsPage() {
     }
   };
 
+  const checkImageSquare = useCallback((src: string): Promise<{ isSquare: boolean; width: number; height: number; ratio: number }> => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        const r = w / (h || 1);
+        resolve({
+          isSquare: Math.abs(r - 1) <= 0.03,
+          width: w,
+          height: h,
+          ratio: r,
+        });
+      };
+      img.onerror = () => {
+        resolve({ isSquare: true, width: 0, height: 0, ratio: 1 });
+      };
+      img.src = src;
+    });
+  }, []);
+
+  const openSquareCropForUrl = useCallback(async (url: string, target: "desktop" | "mobile") => {
+    const check = await checkImageSquare(url);
+    setCropSourceDataUrl(url);
+    setCropTargetField(target);
+    setCropFileName(target === "desktop" ? (desktopFileName || "creative.png") : (mobileFileName || "mobile.png"));
+    setCropWidth(check.width);
+    setCropHeight(check.height);
+    setCropRatio(check.ratio);
+    setCropOffsetPercent(50);
+    setIsCropModalOpen(true);
+  }, [checkImageSquare, desktopFileName, mobileFileName]);
+
+  const handleFileSelection = useCallback(async (file: File, target: "desktop" | "mobile" | "poster") => {
+    if (!file) return;
+
+    // For AD 03 (study_materials): check if image is 1:1 square
+    if (formPlacement === "study_materials" && target !== "poster" && file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target?.result as string;
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          const r = w / (h || 1);
+          const isSquare = Math.abs(r - 1) <= 0.03;
+          if (!isSquare) {
+            setCropSourceDataUrl(dataUrl);
+            setCropTargetField(target);
+            setCropFileName(file.name);
+            setCropWidth(w);
+            setCropHeight(h);
+            setCropRatio(r);
+            setCropOffsetPercent(50);
+            setIsCropModalOpen(true);
+          } else {
+            handleFileUpload(file, target);
+          }
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+
+    handleFileUpload(file, target);
+  }, [formPlacement, handleFileUpload]);
+
+  const handleApplyCrop = async () => {
+    if (!cropSourceDataUrl) return;
+    setApplyingCrop(true);
+    try {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("Failed to load creative for cropping"));
+        img.src = cropSourceDataUrl;
+      });
+
+      const nw = img.naturalWidth;
+      const nh = img.naturalHeight;
+      const side = Math.min(nw, nh);
+      const outSize = Math.max(side, 600);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = outSize;
+      canvas.height = outSize;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas rendering context unavailable");
+
+      let sx = 0;
+      let sy = 0;
+      if (nw > nh) {
+        sx = (nw - nh) * (cropOffsetPercent / 100);
+        sy = 0;
+      } else {
+        sx = 0;
+        sy = (nh - nw) * (cropOffsetPercent / 100);
+      }
+
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, outSize, outSize);
+
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/png", 0.95)
+      );
+      if (!blob) throw new Error("Failed to export square cropped image");
+
+      const croppedFile = new File([blob], `${cropFileName.replace(/\.[^/.]+$/, "")}_1x1_square.png`, {
+        type: "image/png",
+      });
+
+      await handleFileUpload(croppedFile, cropTargetField);
+      setIsCropModalOpen(false);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Crop failed";
+      setModalError(msg);
+    } finally {
+      setApplyingCrop(false);
+    }
+  };
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>, target: "desktop" | "mobile" | "poster") => {
     const file = e.target.files?.[0];
-    if (file) handleFileUpload(file, target);
+    if (file) handleFileSelection(file, target);
   };
 
   const handleDrop = (e: React.DragEvent, target: "desktop" | "mobile") => {
@@ -487,7 +639,7 @@ export default function AdminAdsPage() {
     if (target === "desktop") setDraggingDesktop(false);
     if (target === "mobile") setDraggingMobile(false);
     const file = e.dataTransfer.files?.[0];
-    if (file) handleFileUpload(file, target);
+    if (file) handleFileSelection(file, target);
   };
 
   // Compute stats locally
@@ -636,7 +788,9 @@ export default function AdminAdsPage() {
                 <p className="text-[11px] text-gray-400 mb-3">{slot.locationDescription}</p>
 
                 {/* Creative Preview */}
-                <div className="w-full rounded-xl bg-black/40 border border-white/10 overflow-hidden flex items-center justify-center mb-3 min-h-[72px]">
+                <div className={`w-full rounded-xl bg-black/40 border border-white/10 overflow-hidden flex items-center justify-center mb-3 ${
+                  slot.id === "study_materials" ? "w-28 h-28 aspect-square mx-auto p-0" : "min-h-[72px]"
+                }`}>
                   {activeNow ? (
                     activeNow.mediaType === "video" ? (
                       <div className="relative w-full aspect-[16/7] sm:aspect-[21/9] flex items-center justify-center bg-black">
@@ -653,7 +807,11 @@ export default function AdminAdsPage() {
                       <img
                         src={activeNow.desktopCreativeUrl}
                         alt={activeNow.accessibleDescription || "Ad"}
-                        className="w-full h-auto max-h-[140px] block object-cover"
+                        className={
+                          slot.id === "study_materials"
+                            ? "w-full h-full block object-cover"
+                            : "w-full h-auto max-h-[140px] block object-cover"
+                        }
                       />
                     )
                   ) : (
@@ -864,7 +1022,13 @@ export default function AdminAdsPage() {
                   <select
                     id={placementSelectId}
                     value={formPlacement}
-                    onChange={(e) => setFormPlacement(e.target.value as AdPlacementId)}
+                    onChange={(e) => {
+                      const nextPlacement = e.target.value as AdPlacementId;
+                      setFormPlacement(nextPlacement);
+                      if (nextPlacement === "study_materials") {
+                        setFormMediaType("image");
+                      }
+                    }}
                     className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500 cursor-pointer"
                   >
                     {Object.values(AD_PLACEMENTS).map((p) => (
@@ -876,16 +1040,21 @@ export default function AdminAdsPage() {
                 </div>
                 <div>
                   <label htmlFor={mediaTypeSelectId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
-                    Media Format *
+                    Media Format * {formPlacement === "study_materials" && "(1:1 Square Image Only)"}
                   </label>
                   <select
                     id={mediaTypeSelectId}
                     value={formMediaType}
+                    disabled={formPlacement === "study_materials"}
                     onChange={(e) => setFormMediaType(e.target.value as "image" | "video")}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500 cursor-pointer"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500 cursor-pointer disabled:opacity-60"
                   >
-                    <option value="image" className="bg-gray-900 text-white">Image (WebP / PNG / JPEG)</option>
-                    <option value="video" className="bg-gray-900 text-white">Video (MP4 ≤ 30s)</option>
+                    <option value="image" className="bg-gray-900 text-white">
+                      {formPlacement === "study_materials" ? "Image (True 1:1 Square Required)" : "Image (WebP / PNG / JPEG)"}
+                    </option>
+                    {formPlacement !== "study_materials" && (
+                      <option value="video" className="bg-gray-900 text-white">Video (MP4 ≤ 30s)</option>
+                    )}
                   </select>
                 </div>
               </div>
@@ -962,6 +1131,43 @@ export default function AdminAdsPage() {
                     {formDesktopUrl ? "Change URL" : "Or paste URL"}
                   </button>
                 </div>
+
+                {/* AD 03 1:1 Square Placement Preview & Crop Trigger */}
+                {formPlacement === "study_materials" && formDesktopUrl && (
+                  <div className="p-4 rounded-2xl bg-[#140b27] border border-purple-500/30 space-y-3 shadow-lg">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Sparkles size={15} className="text-purple-400" />
+                        <span className="text-xs font-bold text-white uppercase tracking-wider">AD 03 Square Preview (1:1)</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => openSquareCropForUrl(formDesktopUrl, "desktop")}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-[0_0_15px_rgba(168,85,247,0.3)] cursor-pointer"
+                      >
+                        <Crop size={13} />
+                        <span>Crop / Adjust 1:1 Square</span>
+                      </button>
+                    </div>
+
+                    {/* Live Square Preview Box matching PartnerSlot */}
+                    <div className="w-40 h-40 aspect-square mx-auto rounded-2xl border border-purple-500/40 overflow-hidden relative shadow-[0_0_25px_rgba(168,85,247,0.25)] bg-[#0d071a]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={formDesktopUrl}
+                        alt="AD 03 Square Placement Preview"
+                        className="w-full h-full object-cover block"
+                      />
+                      <div className="absolute top-2 right-2 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[9px] uppercase tracking-wider font-extrabold text-gray-300 pointer-events-none">
+                        <span>Sponsored</span>
+                        <ExternalLink size={9} className="text-gray-400" />
+                      </div>
+                    </div>
+                    <p className="text-[10px] text-gray-400 text-center">
+                      Edge-to-edge 1:1 square fit with zero distortion, zero letterboxing, and zero empty padding.
+                    </p>
+                  </div>
+                )}
 
                 {/* Optional Mobile Creative */}
                 <div
@@ -1173,6 +1379,156 @@ export default function AdminAdsPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* ── AD 03 Square Crop & Preview Modal (Strict 1:1 Ratio Enforcer) ── */}
+      {isCropModalOpen && cropSourceDataUrl && (
+        <div className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-[#0f0a1c] border border-purple-500/40 rounded-3xl p-6 w-full max-w-xl space-y-5 shadow-2xl animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                  <Crop size={18} />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white">AD 03 — 1:1 Square Crop Required</h3>
+                  <p className="text-[11px] text-gray-400">
+                    AD 03 requires a 1:1 square image so it fills the placement with 0 empty space.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsCropModalOpen(false)}
+                className="p-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Dimension alert */}
+            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-center justify-between">
+              <span>Original dimensions: <strong>{cropWidth} × {cropHeight}</strong> ({cropRatio.toFixed(2)}:1 banner)</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 px-2 py-0.5 rounded-full">Not 1:1</span>
+            </div>
+
+            {/* Crop Alignment Presets */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-gray-300 uppercase tracking-wider block">
+                Square Alignment Presets
+              </span>
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCropOffsetPercent(0)}
+                  className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                    cropOffsetPercent === 0
+                      ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                      : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  {cropWidth > cropHeight ? "Left Frame" : "Top Frame"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCropOffsetPercent(50)}
+                  className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                    cropOffsetPercent === 50
+                      ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                      : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  Center (Default)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCropOffsetPercent(100)}
+                  className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                    cropOffsetPercent === 100
+                      ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                      : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  {cropWidth > cropHeight ? "Right Frame" : "Bottom Frame"}
+                </button>
+              </div>
+            </div>
+
+            {/* Custom offset slider */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs text-gray-400">
+                <span className="flex items-center gap-1.5">
+                  <Sliders size={13} className="text-purple-400" />
+                  <span>Fine-Tune Crop Offset</span>
+                </span>
+                <span className="font-mono text-purple-300 font-bold">{cropOffsetPercent}%</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={cropOffsetPercent}
+                onChange={(e) => setCropOffsetPercent(Number(e.target.value))}
+                className="w-full accent-purple-500 cursor-pointer"
+              />
+            </div>
+
+            {/* Live Placement Preview Box */}
+            <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2 text-center">
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+                Live Preview in AD 03 Square Slot (/courses)
+              </span>
+              <div className="w-44 h-44 aspect-square mx-auto rounded-2xl border border-purple-500/40 bg-[#0d071a] overflow-hidden relative shadow-[0_0_30px_rgba(168,85,247,0.3)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={cropSourceDataUrl}
+                  alt="Crop preview"
+                  style={{
+                    objectPosition: cropWidth > cropHeight ? `${cropOffsetPercent}% center` : `center ${cropOffsetPercent}%`,
+                    objectFit: "cover",
+                  }}
+                  className="w-full h-full block"
+                />
+                <div className="absolute top-2 right-2 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[9px] uppercase tracking-wider font-extrabold text-gray-300 pointer-events-none">
+                  <span>Sponsored</span>
+                  <ExternalLink size={9} className="text-gray-400" />
+                </div>
+              </div>
+              <p className="text-[10px] text-gray-500">
+                Guaranteed: No letterboxing, no distortion, 100% square fit.
+              </p>
+            </div>
+
+            {/* Actions */}
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => setIsCropModalOpen(false)}
+                className="px-4 py-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer text-xs font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleApplyCrop}
+                disabled={applyingCrop}
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-[0_0_20px_rgba(168,85,247,0.4)] transition-all cursor-pointer disabled:opacity-50 flex items-center gap-2"
+              >
+                {applyingCrop ? (
+                  <>
+                    <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <span>Exporting Square Image...</span>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 size={14} />
+                    <span>Confirm &amp; Apply 1:1 Square Crop</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       )}

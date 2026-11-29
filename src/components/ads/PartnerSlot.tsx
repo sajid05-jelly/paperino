@@ -278,7 +278,7 @@ export default function PartnerSlot({ placement, className = "" }: PartnerSlotPr
     case "study_materials":
       containerStyles +=
         " rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-[0_0_25px_rgba(168,85,247,0.15)] hover:border-purple-500/50 hover:shadow-[0_0_35px_rgba(168,85,247,0.25)]";
-      aspectWrapper += " w-full h-full aspect-square relative flex items-center justify-center overflow-hidden bg-black/40";
+      aspectWrapper += " w-full h-full aspect-square relative overflow-hidden";
       break;
 
     case "desktop_sidebar":
@@ -366,7 +366,7 @@ export default function PartnerSlot({ placement, className = "" }: PartnerSlotPr
               </div>
             </div>
           ) : (
-            <picture className={placement === "study_materials" ? "w-full h-full flex items-center justify-center p-2" : "w-full block"}>
+            <picture className={placement === "study_materials" ? "w-full h-full block" : "w-full block"}>
               {ad.mobileCreativeUrl && (
                 <source media="(max-width: 640px)" srcSet={ad.mobileCreativeUrl} />
               )}
@@ -375,10 +375,14 @@ export default function PartnerSlot({ placement, className = "" }: PartnerSlotPr
                 alt={ad.accessibleDescription || ad.brandName}
                 loading="lazy"
                 onError={() => ad?.id && setFailedCampaignId(ad.id)}
-                style={placement === "study_materials" ? { maxWidth: "100%", maxHeight: "100%", objectFit: "contain" } : undefined}
+                style={
+                  placement === "study_materials"
+                    ? { width: "100%", height: "100%", objectFit: "cover" }
+                    : undefined
+                }
                 className={
                   placement === "study_materials"
-                    ? "max-w-full max-h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 rounded-lg"
+                    ? "w-full h-full block object-cover group-hover:scale-[1.02] transition-transform duration-300"
                     : "w-full h-auto block group-hover:scale-[1.01] transition-transform duration-500"
                 }
               />

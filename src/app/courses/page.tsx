@@ -127,6 +127,12 @@ export default function CoursesPage() {
         </div>
       </div>
 
+      {/* Mobile AD 03 Square Showcase (Centered on screens < lg; returns null if no ad active) */}
+      <PartnerSlot
+        placement="study_materials"
+        className="block lg:hidden w-44 sm:w-52 aspect-square mx-auto mb-6 relative z-10"
+      />
+
       {/* Search Bar & Add Subject Action Bar (Centered cleanly below heading section) */}
       <div className="w-full max-w-3xl mx-auto mb-10 relative z-10">
         <div className="flex flex-col sm:flex-row items-center gap-3">
