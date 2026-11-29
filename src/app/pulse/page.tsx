@@ -746,6 +746,9 @@ export default function PulsePage() {
           })}
         </nav>
 
+        {/* ── AD 05: PULSE BANNER (Directly below category filters, before opportunities grid) ── */}
+        <PartnerSlot placement="pulse_feed" className="w-full my-6 sm:my-8" />
+
         {/* ── CARDS GRID ── */}
         <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start w-full max-w-full">
           {loading ? (
@@ -776,11 +779,6 @@ export default function PulsePage() {
           ) : (
             filteredUpdates.map((update, idx) => (
               <React.Fragment key={update.id}>
-                {idx === 2 && (
-                  <div className="col-span-full">
-                    <PartnerSlot placement="pulse_feed" />
-                  </div>
-                )}
                 {STRUCTURED_CATEGORIES.includes(update.category)
                   ? <StructuredCard update={update} idx={idx} />
                   : <DynamicCard update={update} idx={idx} />}

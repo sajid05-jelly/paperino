@@ -289,8 +289,8 @@ export default function PartnerSlot({ placement, className = "" }: PartnerSlotPr
 
     case "pulse_feed":
       containerStyles +=
-        " w-full my-4 rounded-2xl border border-purple-500/20 bg-white/[0.02] hover:border-purple-500/40";
-      aspectWrapper += " aspect-[16/7] sm:aspect-[3/1] min-h-[120px] max-h-[220px]";
+        " w-full rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-[0_0_25px_rgba(168,85,247,0.12)] hover:border-purple-500/50 hover:shadow-[0_0_35px_rgba(168,85,247,0.2)] transition-all overflow-hidden";
+      aspectWrapper += " w-full relative overflow-hidden";
       break;
   }
 

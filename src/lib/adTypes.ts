@@ -70,7 +70,7 @@ export const AD_PLACEMENTS: Record<AdPlacementId, AdPlacementInfo> = {
     id: "pulse_feed",
     name: "AD 05 — Paperino Pulse Sponsored Card",
     page: "Paperino Pulse (/pulse)",
-    locationDescription: "Injected as a clearly marked sponsored opportunity in the feed.",
+    locationDescription: "Directly below category filter buttons and above the opportunities grid on Paperino Pulse (/pulse).",
     recommendedRatio: "Feed Card (approx 3:1)",
     dimensionsDescription: "Desktop: 800x240, Mobile: 500x200",
     supportedMedia: ["image", "video"],
