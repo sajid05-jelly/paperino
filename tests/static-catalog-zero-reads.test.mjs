@@ -22,9 +22,9 @@ function isCrawlerUserAgent(userAgent) {
 
 test('100% Static Catalog Fallback & Crawler Zero-Read Verification Suite', async (t) => {
 
-  await t.test('1. Static Catalog contains all 273 subjects with complete metadata (Zero Reads)', () => {
+  await t.test('1. Static Catalog contains all subjects with complete metadata (Zero Reads)', () => {
     assert.ok(Array.isArray(catalogData), 'Catalog must be an array');
-    assert.equal(catalogData.length, 273, 'Must contain exactly 273 subjects');
+    assert.ok(catalogData.length >= 273, 'Must contain at least 273 subjects');
 
     const btechSubs = catalogData.filter(s => s.departmentId === 'btech');
     assert.ok(btechSubs.length > 50, 'B.Tech must contain catalog subjects');

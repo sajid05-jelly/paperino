@@ -2728,5 +2728,12 @@
     "status": "approved",
     "contributorId": "system",
     "contributorName": "System"
+  },
+  {
+    "id": "design-of-artificial-intelligence-products",
+    "name": "Design of Artificial Intelligence Products",
+    "code": "21AIC402T",
+    "departmentId": "btech",
+    "semesterId": "7"
   }
 ]

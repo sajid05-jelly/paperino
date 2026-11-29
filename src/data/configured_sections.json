@@ -1482,5 +1482,14 @@
     "approvedByAdminId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
     "approvedByAdminEmail": "mohamedsajid.sa@gmail.com",
     "createdAt": "2026-11-28T17:24:23.494Z"
+  },
+  {
+    "id": "btech_sem7_design-of-artificial-intelligence-products_pyq",
+    "subjectId": "design-of-artificial-intelligence-products",
+    "subjectName": "Design of Artificial Intelligence Products",
+    "subjectCode": "21AIC402T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sectionType": "pyq"
   }
 ]
