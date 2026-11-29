@@ -74,26 +74,9 @@ export default function SuggestSubjectModal({
     }
   };
 
-  const autoGenerateMaterialTitle = (selectedFile: File, cat: MaterialCategory, subName: string) => {
-    const cleanSubName = subName.trim() || "Subject";
-    const catLabel = getCategoryLabel(cat);
-
-    // Try detecting unit from filename
-    const unitMatch = selectedFile.name.match(/unit[\s_-]*(\d+)/i);
-    if (unitMatch && unitMatch[1]) {
-      return `${cleanSubName} - Unit ${unitMatch[1]} ${catLabel}`;
-    }
-
-    // Try detecting year for PYQs
-    if (cat === "pyq") {
-      const yearMatch = selectedFile.name.match(/(20\d{2})/);
-      if (yearMatch && yearMatch[1]) {
-        return `${cleanSubName} - ${yearMatch[1]} Question Paper`;
-      }
-      return `${cleanSubName} - Past Question Paper`;
-    }
-
-    return `${cleanSubName} - ${catLabel}`;
+  const autoGenerateMaterialTitle = (selectedFile: File) => {
+    const nameWithoutExt = selectedFile.name.replace(/\.[^/.]+$/, "").trim();
+    return nameWithoutExt || selectedFile.name;
   };
 
   const handleFileChange = (selectedFile: File | null) => {
@@ -101,10 +84,9 @@ export default function SuggestSubjectModal({
     setFile(selectedFile);
     setError("");
 
-    // Auto-fill material title if user hasn't typed one yet
-    if (!materialTitle.trim()) {
-      setMaterialTitle(autoGenerateMaterialTitle(selectedFile, selectedCategory, subjectName));
-    }
+    // Auto-fill material title directly from the uploaded PDF's name
+    const autoTitle = autoGenerateMaterialTitle(selectedFile);
+    setMaterialTitle(autoTitle);
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -371,9 +353,6 @@ export default function SuggestSubjectModal({
                   value={subjectName}
                   onChange={(e) => {
                     setSubjectName(e.target.value);
-                    if (file && !materialTitle.trim()) {
-                      setMaterialTitle(autoGenerateMaterialTitle(file, selectedCategory, e.target.value));
-                    }
                   }}
                   required
                   className={`w-full bg-white/5 border rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none transition-colors ${
@@ -409,10 +388,7 @@ export default function SuggestSubjectModal({
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedCategory("pyq");
-                      if (file) setMaterialTitle(autoGenerateMaterialTitle(file, "pyq", subjectName));
-                    }}
+                    onClick={() => setSelectedCategory("pyq")}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                       selectedCategory === "pyq"
                         ? "bg-purple-600/30 border-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)] ring-1 ring-purple-500"
@@ -424,10 +400,7 @@ export default function SuggestSubjectModal({
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedCategory("notes");
-                      if (file) setMaterialTitle(autoGenerateMaterialTitle(file, "notes", subjectName));
-                    }}
+                    onClick={() => setSelectedCategory("notes")}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                       selectedCategory === "notes"
                         ? "bg-purple-600/30 border-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)] ring-1 ring-purple-500"
@@ -439,10 +412,7 @@ export default function SuggestSubjectModal({
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedCategory("questions");
-                      if (file) setMaterialTitle(autoGenerateMaterialTitle(file, "questions", subjectName));
-                    }}
+                    onClick={() => setSelectedCategory("questions")}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                       selectedCategory === "questions"
                         ? "bg-purple-600/30 border-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)] ring-1 ring-purple-500"
@@ -462,7 +432,7 @@ export default function SuggestSubjectModal({
                 </label>
                 <input
                   type="text"
-                  placeholder={`e.g. ${subjectName ? subjectName + " " : ""}Unit 1 ${getCategoryLabel(selectedCategory)}`}
+                  placeholder="e.g. Unit 1 Notes or Biomechanics PYQ"
                   value={materialTitle}
                   onChange={(e) => setMaterialTitle(e.target.value)}
                   required
@@ -529,7 +499,10 @@ export default function SuggestSubjectModal({
                     </div>
                     <button
                       type="button"
-                      onClick={() => setFile(null)}
+                      onClick={() => {
+                        setFile(null);
+                        if (fileInputRef.current) fileInputRef.current.value = "";
+                      }}
                       className="text-gray-400 hover:text-rose-400 p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
                       title="Remove file"
                     >

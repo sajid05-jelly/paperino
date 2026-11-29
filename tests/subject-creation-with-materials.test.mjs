@@ -66,6 +66,35 @@ test("Subject Creation With Mandatory Study Material Flow", async (t) => {
         assert.equal(res.valid, true);
       });
     });
+
+    await t.test("auto-generates material title directly from uploaded PDF / document filename", () => {
+      function autoGenerateMaterialTitle(selectedFile) {
+        const nameWithoutExt = selectedFile.name.replace(/\.[^/.]+$/, "").trim();
+        return nameWithoutExt || selectedFile.name;
+      }
+
+      // Verifying user's exact uploaded file case
+      assert.equal(
+        autoGenerateMaterialTitle({ name: "biomechanics_clean.pdf" }),
+        "biomechanics_clean",
+        "Must populate exact PDF base name without forcing generic Subject - Notes"
+      );
+
+      assert.equal(
+        autoGenerateMaterialTitle({ name: "Design of Artificial Intelligence Products.pdf" }),
+        "Design of Artificial Intelligence Products"
+      );
+
+      assert.equal(
+        autoGenerateMaterialTitle({ name: "21AIC402T_Nov2025_PYQ.pdf" }),
+        "21AIC402T_Nov2025_PYQ"
+      );
+
+      assert.equal(
+        autoGenerateMaterialTitle({ name: "Module 1 Lecture Notes.docx" }),
+        "Module 1 Lecture Notes"
+      );
+    });
   });
 
   await t.test("2. Admin Review & Approval establishes both subject and material", async (t) => {
