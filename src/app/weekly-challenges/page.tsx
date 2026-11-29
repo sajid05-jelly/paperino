@@ -264,18 +264,19 @@ function LeaderboardModal({ isOpen, onClose }: { isOpen: boolean, onClose: () =>
         </div>
 
         {/* Mega Event Reward Banner */}
-        <div className="mb-5 p-3 rounded-2xl bg-gradient-to-r from-lime-500/20 via-emerald-500/10 to-yellow-500/20 border border-lime-500/40 flex items-center justify-between gap-3 shadow-[0_0_20px_rgba(34,197,94,0.15)]">
+        <div className="mb-5 p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-lime-500/20 border border-yellow-400/50 flex items-center justify-between gap-3 shadow-[0_0_25px_rgba(234,179,8,0.2)]">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-xl bg-yellow-400/20 text-yellow-300 border border-yellow-400/30">
-              <Crown size={16} />
+            <div className="p-1.5 rounded-xl bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 shadow-[0_0_15px_rgba(234,179,8,0.3)]">
+              <Crown size={16} className="text-yellow-400" />
             </div>
             <div>
-              <p className="text-[10px] font-mono uppercase tracking-wider text-lime-400 font-bold">Mega Weekly Event</p>
-              <p className="text-xs font-bold text-white">#1 Wins Free Paperino Premium!</p>
+              <p className="text-[10px] font-mono uppercase tracking-wider text-yellow-400 font-extrabold">🏆 Event Champion Crowned</p>
+              <p className="text-xs font-bold text-white">Winner: <span className="text-amber-300">Robin Virgil</span> (1,031 pts)</p>
+              <p className="text-[10px] text-gray-300">Awarded 30 Days Free Paperino Premium!</p>
             </div>
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-lime-500/20 text-lime-300 border border-lime-500/30 font-bold shrink-0">
-            ACTIVE
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 font-bold shrink-0">
+            CHAMPION
           </span>
         </div>
 
@@ -324,8 +325,8 @@ function LeaderboardModal({ isOpen, onClose }: { isOpen: boolean, onClose: () =>
                       {entry.displayName}
                     </span>
                     {idx === 0 && (
-                      <span className="text-[10px] font-mono font-bold text-lime-400 flex items-center gap-1 mt-0.5">
-                        <Crown size={11} className="text-yellow-400" /> #1 Free Premium Winner
+                      <span className="text-[10px] font-mono font-bold text-amber-300 flex items-center gap-1 mt-0.5">
+                        <Crown size={11} className="text-yellow-400" /> 🏆 Official Winner • 30D Free Premium Awarded
                       </span>
                     )}
                   </div>
@@ -408,32 +409,32 @@ function MegaChallengeHero({ onOpenLeaderboard }: { onOpenLeaderboard: () => voi
               A special, high-stakes edition of our Weekly Challenge! Run the race across coding, puzzle, and logic arenas to claim the ultimate championship prize.
             </p>
 
-            {/* Prize Callout Box */}
-            <div className="relative overflow-hidden p-4 sm:p-5 rounded-2xl bg-black/70 border-2 border-lime-500/50 shadow-[0_0_30px_rgba(34,197,94,0.25)] text-left flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            {/* Grand Prize Winner Callout Box */}
+            <div className="relative overflow-hidden p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-950/70 via-black/80 to-lime-950/70 border-2 border-yellow-400/60 shadow-[0_0_35px_rgba(234,179,8,0.25)] text-left flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <div className="p-3 rounded-2xl bg-gradient-to-br from-yellow-500/20 to-lime-500/20 text-yellow-300 border border-yellow-400/40 shadow-[0_0_20px_rgba(234,179,8,0.3)] flex-shrink-0">
-                  <Crown size={28} className="animate-bounce" />
+                <div className="p-3 rounded-2xl bg-gradient-to-br from-yellow-400/30 to-amber-500/20 text-yellow-300 border border-yellow-400/50 shadow-[0_0_20px_rgba(234,179,8,0.4)] flex-shrink-0">
+                  <Crown size={28} className="text-yellow-400 animate-pulse" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded border border-yellow-400/30">
-                      Grand Prize
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-yellow-300 bg-yellow-400/20 px-2.5 py-0.5 rounded-full border border-yellow-400/40">
+                      🏆 Event Champion Crowned
                     </span>
-                    <span className="text-[11px] font-mono text-lime-400 font-bold">Rank #1 Global Leader</span>
+                    <span className="text-[11px] font-mono text-lime-400 font-bold">Mega Weekly Edition</span>
                   </div>
-                  <h3 className="text-sm sm:text-base md:text-lg font-black text-white mt-1 leading-snug">
-                    Rank #1 & Win a <span className="text-transparent bg-clip-text bg-gradient-to-r from-lime-300 via-emerald-300 to-green-400 underline decoration-lime-400/50">Free Premium Subscription</span>!
+                  <h3 className="text-sm sm:text-base md:text-lg font-black text-white mt-1.5 leading-snug">
+                    Winner: <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-200 to-lime-300">Robin Virgil</span> <span className="text-xs font-mono font-bold text-amber-300">(1,031 pts • 14/14 Games)</span>
                   </h3>
-                  <p className="text-xs text-gray-400 mt-0.5">
-                    Whoever finishes top on the global leaderboard wins Paperino Premium unlocked free on their account.
+                  <p className="text-xs text-gray-300 mt-1 leading-relaxed">
+                    Congratulations to Robin Virgil for conquering all 14 weekly challenges! Awarded <strong>30 Days Free Paperino Premium Subscription</strong>.
                   </p>
                 </div>
               </div>
 
-              <div className="hidden sm:flex flex-col items-center justify-center p-3 rounded-xl bg-lime-500/10 border border-lime-500/30 text-lime-300 text-center flex-shrink-0 min-w-[110px]">
-                <Gift className="w-6 h-6 text-lime-400 mb-1" />
-                <span className="text-[9px] font-mono uppercase tracking-wider text-gray-300">Reward</span>
-                <span className="text-xs font-black text-white">PREMIUM</span>
+              <div className="flex sm:flex-col items-center justify-center p-3 rounded-xl bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 text-center flex-shrink-0 min-w-[130px]">
+                <Gift className="w-5 h-5 text-yellow-400 sm:mb-1 mr-2 sm:mr-0" />
+                <span className="text-[9px] font-mono uppercase tracking-wider text-gray-300">Awarded</span>
+                <span className="text-xs font-black text-white font-mono">30D PREMIUM</span>
               </div>
             </div>
 
