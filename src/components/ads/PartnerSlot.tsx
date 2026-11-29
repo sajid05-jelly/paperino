@@ -283,8 +283,8 @@ export default function PartnerSlot({ placement, className = "" }: PartnerSlotPr
 
     case "weekly_challenges":
       containerStyles +=
-        " w-full rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-[0_0_25px_rgba(168,85,247,0.12)] hover:border-purple-500/50 hover:shadow-[0_0_35px_rgba(168,85,247,0.2)] transition-all overflow-hidden";
-      aspectWrapper += " w-full relative overflow-hidden";
+        " w-full rounded-3xl border-2 border-lime-500/40 bg-gradient-to-br from-[#0a180d]/95 via-[#06110a]/95 to-[#0e071c]/95 shadow-[0_0_50px_rgba(34,197,94,0.18)] hover:border-lime-400/60 transition-all overflow-hidden";
+      aspectWrapper += " w-full aspect-[1024/460] sm:aspect-[2.22/1] relative overflow-hidden";
       break;
 
     case "desktop_sidebar":
@@ -372,7 +372,7 @@ export default function PartnerSlot({ placement, className = "" }: PartnerSlotPr
               </div>
             </div>
           ) : (
-            <picture className={placement === "study_materials" ? "w-full h-full block" : "w-full block"}>
+            <picture className={placement === "study_materials" || placement === "weekly_challenges" ? "w-full h-full block" : "w-full block"}>
               {ad.mobileCreativeUrl && (
                 <source media="(max-width: 640px)" srcSet={ad.mobileCreativeUrl} />
               )}
@@ -382,13 +382,13 @@ export default function PartnerSlot({ placement, className = "" }: PartnerSlotPr
                 loading="lazy"
                 onError={() => ad?.id && setFailedCampaignId(ad.id)}
                 style={
-                  placement === "study_materials"
+                  placement === "study_materials" || placement === "weekly_challenges"
                     ? { width: "100%", height: "100%", objectFit: "cover" }
                     : undefined
                 }
                 className={
-                  placement === "study_materials"
-                    ? "w-full h-full block object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  placement === "study_materials" || placement === "weekly_challenges"
+                    ? "w-full h-full block object-cover group-hover:scale-[1.01] transition-transform duration-300"
                     : "w-full h-auto block group-hover:scale-[1.01] transition-transform duration-500"
                 }
               />

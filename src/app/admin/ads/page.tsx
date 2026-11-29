@@ -83,6 +83,7 @@ export default function AdminAdsPage() {
   const [cropHeight, setCropHeight] = useState<number>(0);
   const [cropRatio, setCropRatio] = useState<number>(1);
   const [cropOffsetPercent, setCropOffsetPercent] = useState<number>(50); // 50% = center
+  const [cropTargetRatio, setCropTargetRatio] = useState<number>(1);
   const [applyingCrop, setApplyingCrop] = useState(false);
 
   // Current timestamp for schedule comparison
@@ -535,6 +536,20 @@ export default function AdminAdsPage() {
     setCropWidth(check.width);
     setCropHeight(check.height);
     setCropRatio(check.ratio);
+    setCropTargetRatio(1);
+    setCropOffsetPercent(50);
+    setIsCropModalOpen(true);
+  }, [checkImageSquare, desktopFileName, mobileFileName]);
+
+  const openHeroCropForUrl = useCallback(async (url: string, target: "desktop" | "mobile") => {
+    const check = await checkImageSquare(url);
+    setCropSourceDataUrl(url);
+    setCropTargetField(target);
+    setCropFileName(target === "desktop" ? (desktopFileName || "hero_banner.png") : (mobileFileName || "hero_mobile.png"));
+    setCropWidth(check.width);
+    setCropHeight(check.height);
+    setCropRatio(check.ratio);
+    setCropTargetRatio(1024 / 460); // Exact 2.226 ratio matching Mega Challenge Hero
     setCropOffsetPercent(50);
     setIsCropModalOpen(true);
   }, [checkImageSquare, desktopFileName, mobileFileName]);
@@ -560,6 +575,38 @@ export default function AdminAdsPage() {
             setCropWidth(w);
             setCropHeight(h);
             setCropRatio(r);
+            setCropTargetRatio(1);
+            setCropOffsetPercent(50);
+            setIsCropModalOpen(true);
+          } else {
+            handleFileUpload(file, target);
+          }
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+
+    // For AD 04 (weekly_challenges): check if image is ~2.22:1 hero banner
+    if (formPlacement === "weekly_challenges" && target !== "poster" && file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target?.result as string;
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          const r = w / (h || 1);
+          const isTargetHero = Math.abs(r - (1024 / 460)) <= 0.15;
+          if (!isTargetHero) {
+            setCropSourceDataUrl(dataUrl);
+            setCropTargetField(target);
+            setCropFileName(file.name);
+            setCropWidth(w);
+            setCropHeight(h);
+            setCropRatio(r);
+            setCropTargetRatio(1024 / 460);
             setCropOffsetPercent(50);
             setIsCropModalOpen(true);
           } else {
@@ -589,33 +636,46 @@ export default function AdminAdsPage() {
 
       const nw = img.naturalWidth;
       const nh = img.naturalHeight;
-      const side = Math.min(nw, nh);
-      const outSize = Math.max(side, 600);
+      const targetRatio = cropTargetRatio || 1;
+
+      let targetW = nw;
+      let targetH = nh;
+      if (nw / nh > targetRatio) {
+        targetW = nh * targetRatio;
+        targetH = nh;
+      } else {
+        targetW = nw;
+        targetH = nw / targetRatio;
+      }
+
+      const outW = targetRatio === 1 ? Math.max(Math.min(nw, nh), 600) : 1024;
+      const outH = targetRatio === 1 ? outW : 460;
 
       const canvas = document.createElement("canvas");
-      canvas.width = outSize;
-      canvas.height = outSize;
+      canvas.width = outW;
+      canvas.height = outH;
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Canvas rendering context unavailable");
 
       let sx = 0;
       let sy = 0;
-      if (nw > nh) {
-        sx = (nw - nh) * (cropOffsetPercent / 100);
+      if (nw / nh > targetRatio) {
+        sx = (nw - targetW) * (cropOffsetPercent / 100);
         sy = 0;
       } else {
         sx = 0;
-        sy = (nh - nw) * (cropOffsetPercent / 100);
+        sy = (nh - targetH) * (cropOffsetPercent / 100);
       }
 
-      ctx.drawImage(img, sx, sy, side, side, 0, 0, outSize, outSize);
+      ctx.drawImage(img, sx, sy, targetW, targetH, 0, 0, outW, outH);
 
       const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, "image/png", 0.95)
       );
-      if (!blob) throw new Error("Failed to export square cropped image");
+      if (!blob) throw new Error("Failed to export cropped image");
 
-      const croppedFile = new File([blob], `${cropFileName.replace(/\.[^/.]+$/, "")}_1x1_square.png`, {
+      const suffix = targetRatio === 1 ? "_1x1_square.png" : "_2x1_hero_banner.png";
+      const croppedFile = new File([blob], `${cropFileName.replace(/\.[^/.]+$/, "")}${suffix}`, {
         type: "image/png",
       });
 
@@ -789,7 +849,11 @@ export default function AdminAdsPage() {
 
                 {/* Creative Preview */}
                 <div className={`w-full rounded-xl bg-black/40 border border-white/10 overflow-hidden flex items-center justify-center mb-3 ${
-                  slot.id === "study_materials" ? "w-28 h-28 aspect-square mx-auto p-0" : "min-h-[72px]"
+                  slot.id === "study_materials"
+                    ? "w-28 h-28 aspect-square mx-auto p-0"
+                    : slot.id === "weekly_challenges"
+                    ? "w-full aspect-[1024/460] p-0 border-lime-500/30"
+                    : "min-h-[72px]"
                 }`}>
                   {activeNow ? (
                     activeNow.mediaType === "video" ? (
@@ -808,7 +872,7 @@ export default function AdminAdsPage() {
                         src={activeNow.desktopCreativeUrl}
                         alt={activeNow.accessibleDescription || "Ad"}
                         className={
-                          slot.id === "study_materials"
+                          slot.id === "study_materials" || slot.id === "weekly_challenges"
                             ? "w-full h-full block object-cover"
                             : "w-full h-auto max-h-[140px] block object-cover"
                         }
@@ -1175,30 +1239,42 @@ export default function AdminAdsPage() {
 
                 {/* AD 04: Weekly Challenges Banner Preview */}
                 {formPlacement === "weekly_challenges" && formDesktopUrl && (
-                  <div className="p-4 rounded-2xl bg-purple-950/20 border border-purple-500/30 space-y-3">
-                    <div className="flex items-center justify-between">
+                  <div className="p-4 rounded-2xl bg-[#0a180d]/60 border border-lime-500/30 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <Sparkles size={15} className="text-purple-400" />
-                        <span className="text-xs font-bold text-white uppercase tracking-wider">AD 04 Banner Preview (4:1 Desktop)</span>
+                        <Sparkles size={15} className="text-lime-400" />
+                        <span className="text-xs font-bold text-white uppercase tracking-wider">
+                          AD 04 Hero Banner Preview (2.22:1 Mega Challenge Ratio)
+                        </span>
                       </div>
-                      <span className="text-[10px] font-mono text-purple-300">1200x300 recommended</span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-mono text-lime-300">1024x460 (2.22:1)</span>
+                        <button
+                          type="button"
+                          onClick={() => openHeroCropForUrl(formDesktopUrl, "desktop")}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lime-600 hover:bg-lime-500 text-black text-xs font-black transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] cursor-pointer"
+                        >
+                          <Crop size={13} />
+                          <span>Crop / Adjust to 2.22:1</span>
+                        </button>
+                      </div>
                     </div>
 
-                    {/* Live Responsive Banner Preview Box matching PartnerSlot */}
-                    <div className="w-full rounded-2xl border border-purple-500/40 overflow-hidden relative shadow-[0_0_25px_rgba(168,85,247,0.25)] bg-[#0d071a]">
+                    {/* Live Responsive Hero Banner Preview matching Mega Challenge Box */}
+                    <div className="w-full aspect-[1024/460] rounded-3xl border-2 border-lime-500/40 bg-gradient-to-br from-[#0a180d]/95 via-[#06110a]/95 to-[#0e071c]/95 overflow-hidden relative shadow-[0_0_40px_rgba(34,197,94,0.2)]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={formDesktopUrl}
                         alt="AD 04 Weekly Challenges Placement Preview"
-                        className="w-full h-auto block object-cover"
+                        className="w-full h-full block object-cover"
                       />
-                      <div className="absolute top-2 right-2 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[9px] uppercase tracking-wider font-extrabold text-gray-300 pointer-events-none">
+                      <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[9px] uppercase tracking-wider font-extrabold text-gray-300 pointer-events-none">
                         <span>Sponsored</span>
                         <ExternalLink size={9} className="text-gray-400" />
                       </div>
                     </div>
                     <p className="text-[10px] text-gray-400 text-center">
-                      Full-width responsive banner (4:1 desktop, optional 2:1 mobile) rendering on /weekly-challenges.
+                      Exact 2.22:1 aspect ratio (1024x460 / 1200x540) matching the Mega Weekly Challenge hero banner.
                     </p>
                   </div>
                 )}
@@ -1423,13 +1499,21 @@ export default function AdminAdsPage() {
           <div className="bg-[#0f0a1c] border border-purple-500/40 rounded-3xl p-6 w-full max-w-xl space-y-5 shadow-2xl animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                  cropTargetRatio === 1
+                    ? "bg-purple-500/20 border border-purple-500/30 text-purple-400"
+                    : "bg-lime-500/20 border border-lime-500/30 text-lime-400"
+                }`}>
                   <Crop size={18} />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">AD 03 — 1:1 Square Crop Required</h3>
+                  <h3 className="text-base font-bold text-white">
+                    {cropTargetRatio === 1 ? "AD 03 — 1:1 Square Crop Required" : "AD 04 — 2.22:1 Hero Banner Crop (Mega Edition)"}
+                  </h3>
                   <p className="text-[11px] text-gray-400">
-                    AD 03 requires a 1:1 square image so it fills the placement with 0 empty space.
+                    {cropTargetRatio === 1
+                      ? "AD 03 requires a 1:1 square image so it fills the placement with 0 empty space."
+                      : "AD 04 requires a 2.22:1 banner matching the exact Mega Weekly Challenge hero showcase."}
                   </p>
                 </div>
               </div>
@@ -1444,14 +1528,16 @@ export default function AdminAdsPage() {
 
             {/* Dimension alert */}
             <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-center justify-between">
-              <span>Original dimensions: <strong>{cropWidth} × {cropHeight}</strong> ({cropRatio.toFixed(2)}:1 banner)</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 px-2 py-0.5 rounded-full">Not 1:1</span>
+              <span>Original dimensions: <strong>{cropWidth} × {cropHeight}</strong> ({cropRatio.toFixed(2)}:1)</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 px-2 py-0.5 rounded-full">
+                {cropTargetRatio === 1 ? "Target: 1:1 Square" : "Target: 2.22:1 Hero (1024×460)"}
+              </span>
             </div>
 
             {/* Crop Alignment Presets */}
             <div className="space-y-2">
               <span className="text-[11px] font-bold text-gray-300 uppercase tracking-wider block">
-                Square Alignment Presets
+                {cropTargetRatio === 1 ? "Square Alignment Presets" : "Hero Banner Alignment Presets"}
               </span>
               <div className="grid grid-cols-3 gap-2">
                 <button
@@ -1459,18 +1545,22 @@ export default function AdminAdsPage() {
                   onClick={() => setCropOffsetPercent(0)}
                   className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                     cropOffsetPercent === 0
-                      ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                      ? cropTargetRatio === 1
+                        ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                        : "bg-lime-600 text-black font-black border-lime-400 shadow-[0_0_15px_rgba(34,197,94,0.4)]"
                       : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  {cropWidth > cropHeight ? "Left Frame" : "Top Frame"}
+                  {(cropWidth / cropHeight) > cropTargetRatio ? "Left Frame" : "Top Frame"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setCropOffsetPercent(50)}
                   className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                     cropOffsetPercent === 50
-                      ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                      ? cropTargetRatio === 1
+                        ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                        : "bg-lime-600 text-black font-black border-lime-400 shadow-[0_0_15px_rgba(34,197,94,0.4)]"
                       : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white"
                   }`}
                 >
@@ -1481,11 +1571,13 @@ export default function AdminAdsPage() {
                   onClick={() => setCropOffsetPercent(100)}
                   className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                     cropOffsetPercent === 100
-                      ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                      ? cropTargetRatio === 1
+                        ? "bg-purple-600 text-white border-purple-400 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                        : "bg-lime-600 text-black font-black border-lime-400 shadow-[0_0_15px_rgba(34,197,94,0.4)]"
                       : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  {cropWidth > cropHeight ? "Right Frame" : "Bottom Frame"}
+                  {(cropWidth / cropHeight) > cropTargetRatio ? "Right Frame" : "Bottom Frame"}
                 </button>
               </div>
             </div>
@@ -1494,10 +1586,10 @@ export default function AdminAdsPage() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs text-gray-400">
                 <span className="flex items-center gap-1.5">
-                  <Sliders size={13} className="text-purple-400" />
+                  <Sliders size={13} className={cropTargetRatio === 1 ? "text-purple-400" : "text-lime-400"} />
                   <span>Fine-Tune Crop Offset</span>
                 </span>
-                <span className="font-mono text-purple-300 font-bold">{cropOffsetPercent}%</span>
+                <span className={`font-mono font-bold ${cropTargetRatio === 1 ? "text-purple-300" : "text-lime-300"}`}>{cropOffsetPercent}%</span>
               </div>
               <input
                 type="range"
@@ -1505,22 +1597,30 @@ export default function AdminAdsPage() {
                 max="100"
                 value={cropOffsetPercent}
                 onChange={(e) => setCropOffsetPercent(Number(e.target.value))}
-                className="w-full accent-purple-500 cursor-pointer"
+                className={`w-full cursor-pointer ${cropTargetRatio === 1 ? "accent-purple-500" : "accent-lime-500"}`}
               />
             </div>
 
             {/* Live Placement Preview Box */}
             <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2 text-center">
               <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
-                Live Preview in AD 03 Square Slot (/courses)
+                {cropTargetRatio === 1
+                  ? "Live Preview in AD 03 Square Slot (/courses)"
+                  : "Live Preview in AD 04 Hero Banner Slot (/weekly-challenges)"}
               </span>
-              <div className="w-44 h-44 aspect-square mx-auto rounded-2xl border border-purple-500/40 bg-[#0d071a] overflow-hidden relative shadow-[0_0_30px_rgba(168,85,247,0.3)]">
+              <div
+                className={
+                  cropTargetRatio === 1
+                    ? "w-44 h-44 aspect-square mx-auto rounded-2xl border border-purple-500/40 bg-[#0d071a] overflow-hidden relative shadow-[0_0_30px_rgba(168,85,247,0.3)]"
+                    : "w-full aspect-[1024/460] mx-auto rounded-3xl border-2 border-lime-500/40 bg-gradient-to-br from-[#0a180d]/95 via-[#06110a]/95 to-[#0e071c]/95 overflow-hidden relative shadow-[0_0_40px_rgba(34,197,94,0.3)]"
+                }
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={cropSourceDataUrl}
                   alt="Crop preview"
                   style={{
-                    objectPosition: cropWidth > cropHeight ? `${cropOffsetPercent}% center` : `center ${cropOffsetPercent}%`,
+                    objectPosition: (cropWidth / cropHeight) > cropTargetRatio ? `${cropOffsetPercent}% center` : `center ${cropOffsetPercent}%`,
                     objectFit: "cover",
                   }}
                   className="w-full h-full block"
@@ -1531,7 +1631,9 @@ export default function AdminAdsPage() {
                 </div>
               </div>
               <p className="text-[10px] text-gray-500">
-                Guaranteed: No letterboxing, no distortion, 100% square fit.
+                {cropTargetRatio === 1
+                  ? "Guaranteed: No letterboxing, no distortion, 100% square fit."
+                  : "Guaranteed: Exact 2.22:1 fit matching the Mega Weekly Challenge hero banner."}
               </p>
             </div>
 
@@ -1548,17 +1650,21 @@ export default function AdminAdsPage() {
                 type="button"
                 onClick={handleApplyCrop}
                 disabled={applyingCrop}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-[0_0_20px_rgba(168,85,247,0.4)] transition-all cursor-pointer disabled:opacity-50 flex items-center gap-2"
+                className={`px-5 py-2.5 rounded-xl font-bold text-xs shadow-lg transition-all cursor-pointer disabled:opacity-50 flex items-center gap-2 ${
+                  cropTargetRatio === 1
+                    ? "bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-[0_0_20px_rgba(168,85,247,0.4)]"
+                    : "bg-gradient-to-r from-lime-500 via-emerald-500 to-green-600 hover:from-lime-400 hover:to-emerald-400 text-black font-black shadow-[0_0_20px_rgba(34,197,94,0.4)]"
+                }`}
               >
                 {applyingCrop ? (
                   <>
-                    <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Exporting Square Image...</span>
+                    <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+                    <span>{cropTargetRatio === 1 ? "Exporting Square Image..." : "Exporting Hero Banner..."}</span>
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 size={14} />
-                    <span>Confirm &amp; Apply 1:1 Square Crop</span>
+                    <Crop size={14} />
+                    <span>{cropTargetRatio === 1 ? "Confirm & Apply 1:1 Square Crop" : "Confirm & Apply 2.22:1 Hero Crop"}</span>
                   </>
                 )}
               </button>
