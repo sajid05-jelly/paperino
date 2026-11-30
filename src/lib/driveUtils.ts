@@ -209,9 +209,14 @@ export async function triggerSecureDownload(
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
     );
 
+    let downloadFileName = mat.fileName || mat.title || "material.pdf";
+    if (!downloadFileName.includes(".") && (!mat.fileUrl || !mat.fileUrl.match(/\.(docx|pptx|xlsx|zip|png|jpg|jpeg)/i))) {
+      downloadFileName = `${downloadFileName}.pdf`;
+    }
+
     const link = document.createElement("a");
     link.href = downloadUrl;
-    link.setAttribute("download", mat.fileName || mat.title || "material.pdf");
+    link.setAttribute("download", downloadFileName);
     if (isMobile) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";

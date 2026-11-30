@@ -412,8 +412,24 @@ export async function GET(req: NextRequest) {
 
     try {
       if (isPdf && isActualPdf) {
-        const pdfDoc = await PDFDocument.load(fileBuffer, { ignoreEncryption: true });
-        const pages = pdfDoc.getPages();
+        let pdfDoc: PDFDocument;
+        let pages: any[];
+
+        // Reconstruct PDF into a clean container to eliminate corrupted cross-reference tables
+        // and broken object streams (objstm) that cause strict PDF viewers (Adobe / mobile) to fail
+        try {
+          const srcDoc = await PDFDocument.load(fileBuffer, { ignoreEncryption: true });
+          const cleanDoc = await PDFDocument.create();
+          const copiedPages = await cleanDoc.copyPages(srcDoc, srcDoc.getPageIndices());
+          copiedPages.forEach(p => cleanDoc.addPage(p));
+          pdfDoc = cleanDoc;
+          pages = pdfDoc.getPages();
+        } catch (copyErr) {
+          console.warn("[Download Route] Clean copyPages fallback:", copyErr);
+          pdfDoc = await PDFDocument.load(fileBuffer, { ignoreEncryption: true });
+          pages = pdfDoc.getPages();
+        }
+
         const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
         const watermarkColor = rgb(0.545, 0.361, 0.965); // #8B5CF6 Paperino Purple
         const watermarkOpacity = 0.14;
@@ -448,7 +464,7 @@ export async function GET(req: NextRequest) {
             });
           });
         }
-        const pdfBytes = await pdfDoc.save();
+        const pdfBytes = await pdfDoc.save({ useObjectStreams: false });
         // Rigorous validation: Only replace fileBuffer if pdfDoc generated valid non-empty PDF bytes
         if (pdfBytes && pdfBytes.length > 100 && Buffer.from(pdfBytes.slice(0, 4)).toString("ascii") === "%PDF") {
           fileBuffer = Buffer.from(pdfBytes);
@@ -499,7 +515,7 @@ export async function GET(req: NextRequest) {
           });
         });
 
-        const pdfBytes = await pdfDoc.save();
+        const pdfBytes = await pdfDoc.save({ useObjectStreams: false });
         if (pdfBytes && pdfBytes.length > 100 && Buffer.from(pdfBytes.slice(0, 4)).toString("ascii") === "%PDF") {
           fileBuffer = Buffer.from(pdfBytes);
           matName = `${matName.split('.')[0]}_watermarked.pdf`;
@@ -578,6 +594,9 @@ export async function GET(req: NextRequest) {
   }
 
   // 5. Return raw Response with binary buffer preserving exact file MIME
+  if (isPdf && !matName.toLowerCase().endsWith(".pdf")) {
+    matName = `${matName}.pdf`;
+  }
   const finalMime = (isPdf && !isInline) ? "application/pdf" : mimeType;
   const safeAsciiName = matName.replace(/[^\x20-\x7E]/g, "_").replace(/["\\]/g, "_");
   const encodedMatName = encodeURIComponent(matName);
