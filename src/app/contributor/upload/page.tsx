@@ -263,6 +263,14 @@ export default function ContributorUploadPage() {
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_v5");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
+          const toRemove: string[] = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.includes(generatedSubId) || k.includes("paperino_subject_"))) {
+              toRemove.push(k);
+            }
+          }
+          toRemove.forEach(k => sessionStorage.removeItem(k));
         }
         await refreshSubjects(true);
       } catch {}

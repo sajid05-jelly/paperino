@@ -101,9 +101,9 @@ function getVerifiedFallbackMaterials(departmentId: string, semId: string, candi
   }));
 }
 
-// Server-side in-memory cache for materials (30-minute TTL)
+// Server-side in-memory cache for materials (60-second TTL)
 const materialsApiCache = new Map<string, { materials: MaterialRecord[]; timestamp: number }>();
-const CACHE_TTL_MS = 30 * 60 * 1000;
+const CACHE_TTL_MS = 60 * 1000;
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -152,7 +152,7 @@ export async function GET(req: NextRequest) {
           { success: true, materials: cached.materials, count: cached.materials.length, source: "cache" },
           {
             headers: {
-              "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+              "Cache-Control": "public, s-maxage=10, stale-while-revalidate=60",
             },
           }
         );
@@ -249,13 +249,19 @@ export async function GET(req: NextRequest) {
       return matchSem && matchSub && matchDept;
     });
 
-    // If Firestore returned no materials, check verified materials store (0 reads, 100% resilient)
-    if (materials.length === 0) {
-      const verifiedList = getVerifiedFallbackMaterials(departmentId, semId, candidateSubjectIds);
-      if (verifiedList.length > 0) {
-        materials.push(...verifiedList);
-      }
-    }
+    // Always merge baseline verified materials with live database records
+    const verifiedList = getVerifiedFallbackMaterials(departmentId, semId, candidateSubjectIds);
+    const combinedMap = new Map<string, MaterialRecord>();
+    verifiedList.forEach((m) => {
+      const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
+      combinedMap.set(key, m);
+    });
+    materials.forEach((m) => {
+      const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
+      combinedMap.set(key, m);
+    });
+    materials.length = 0;
+    materials.push(...Array.from(combinedMap.values()));
 
     if (materials.length === 0 && matchingSections.length > 0) {
       matchingSections.forEach((sec: any) => {
@@ -300,7 +306,7 @@ export async function GET(req: NextRequest) {
       },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+          "Cache-Control": "public, s-maxage=10, stale-while-revalidate=60",
         },
       }
     );
@@ -505,6 +511,27 @@ export async function POST(req: NextRequest) {
       } catch (subErr) {
         console.warn("[Materials API] Failed to auto-create dynamic subject record:", subErr);
       }
+    }
+
+    // Ensure the subject's dynamic record includes the uploaded category in sections
+    try {
+      const targetDept = String(departmentId || "btech").toLowerCase().trim();
+      const targetSem = String(semesterId || "1").trim();
+      const cleanSubId = String(subjectId || "").toLowerCase().trim();
+      if (cleanSubId) {
+        const subjectDocId = `${targetDept}_sem${targetSem}_${cleanSubId}`;
+        const subjectDocRef = adminDb.collection("dynamic_subjects").doc(subjectDocId);
+        const subSnap = await subjectDocRef.get();
+        if (subSnap.exists) {
+          const cat = String(category || "pyq").trim();
+          const currSections = Array.isArray(subSnap.data()?.sections) ? subSnap.data()?.sections : [];
+          if (!currSections.includes(cat)) {
+            await subjectDocRef.set({ sections: [...currSections, cat] }, { merge: true });
+          }
+        }
+      }
+    } catch (e) {
+      console.warn("[Materials API] Failed to update dynamic_subjects sections:", e);
     }
 
     // Invalidate in-memory server cache so new materials appear immediately

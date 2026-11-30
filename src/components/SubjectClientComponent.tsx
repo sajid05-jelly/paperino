@@ -28,7 +28,8 @@ import { logFirestoreRead, logFirestoreCacheHit } from "@/lib/firestoreDiagnosti
 
 import { getSubjectSlug } from "@/lib/seoUtils";
 import { SITE_CONFIG } from "@/lib/siteConfig";
-import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG } from "@/lib/subjects";
+import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, isMatchingDepartment } from "@/lib/subjects";
+import verifiedMaterialsData from "@/data/verified_materials.json";
 
 const contributorCache: Record<string, string> = {};
 const getCachedContributorLevel = (uid: string): string | null => {
@@ -60,7 +61,7 @@ const setCachedContributorLevel = (uid: string, level: string) => {
   }
 };
 const subjectDataCache: Record<string, { materials: any[], sections?: string[], timestamp: number, fetched?: boolean }> = {};
-const CACHE_TTL_MS = 10 * 60 * 1000; // 10-minute cache TTL
+const CACHE_TTL_MS = 30 * 1000; // 30-second cache TTL to ensure newly uploaded materials appear promptly
 
 interface ServerOverview {
   subjectName: string;
@@ -217,7 +218,7 @@ export default function SubjectClientComponent({
   const subjectName = subject?.name || subjectId.replace(/([a-zA-Z]+)(\d+)/, '$1 $2').toUpperCase();
 
   const fetchMaterials = useCallback(async (forceRefetch = false) => {
-    const cacheKey = `paperino_subject_v6_cache_${deptId}_${semId}_${realSubjectId}`;
+    const cacheKey = `paperino_subject_v7_cache_${deptId}_${semId}_${realSubjectId}`;
     
     if (forceRefetch) {
       delete subjectDataCache[cacheKey];
@@ -243,7 +244,7 @@ export default function SubjectClientComponent({
     }
 
     const hasCachedContent = !!cachedData && Array.isArray(cachedData.materials) && cachedData.materials.length > 0;
-    if (!forceRefetch && hasCachedContent && (now - cachedData.timestamp < CACHE_TTL_MS)) {
+    if (!forceRefetch && !isAdmin && hasCachedContent && (now - cachedData.timestamp < CACHE_TTL_MS)) {
       logFirestoreCacheHit(`SubjectClientComponent (${cacheKey})`, "Serving materials from session cache");
       setMaterials(cachedData.materials);
       if (Array.isArray(cachedData.sections)) {
@@ -254,24 +255,10 @@ export default function SubjectClientComponent({
       return;
     }
 
-    // If initialMaterials was provided by SSR with items and not forceRefetch, use them
-    if (!forceRefetch && Array.isArray(initialMaterials) && initialMaterials.length > 0 && !cachedData) {
-      const approvedCats = Array.from(
-        new Set(
-          initialMaterials
-            .filter((m: any) => m.status === "approved" || (!m.status && !m.rejectedAt))
-            .map((m: any) => m.category)
-            .filter((c: any) => ["pyq", "notes", "questions"].includes(c))
-        )
-      );
-      setMaterials(initialMaterials);
-      setSubjectSections(approvedCats);
-      setFetchError(null);
-      setLoading(false);
-      return;
+    // Only set loading true if we do not already have materials rendered
+    if (!materialsRef.current || materialsRef.current.length === 0) {
+      setLoading(true);
     }
-
-    setLoading(true);
     setFetchError(null);
 
     // Resolve all possible candidate IDs/slugs for this subject
@@ -360,10 +347,36 @@ export default function SubjectClientComponent({
         matList = collected;
       }
 
+      // Seamlessly combine static verified materials + live API/Firestore materials
+      const cleanSem = String(semId).replace(/^semester-/, "").trim();
+      const verifiedList = (verifiedMaterialsData as any[]).filter(m => {
+        const matchSem = String(m.semesterId).replace(/^semester-/, "") === cleanSem;
+        const matchDept = !deptId || deptId === "all" || isMatchingDepartment(deptId, m.departmentId);
+        const mSub = String(m.subjectId || "").toLowerCase();
+        const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
+        return matchSem && matchDept && candidateList.some(cand => {
+          const candClean = cand.toLowerCase().replace(/[^a-z0-9]/g, "");
+          return mSub === cand.toLowerCase() || mSubClean === candClean || (mSubClean.length >= 3 && candClean.includes(mSubClean)) || (candClean.length >= 3 && mSubClean.includes(candClean));
+        });
+      });
+
+      const mergedMap = new Map<string, any>();
+      // 1. Add static verified materials baseline
+      verifiedList.forEach((m: any) => {
+        const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
+        mergedMap.set(key, m);
+      });
+      // 2. Overlay live Firestore/API materials (higher priority, live timestamps)
+      (matList || []).forEach((m: any) => {
+        const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
+        mergedMap.set(key, m);
+      });
+      const combinedMaterials = Array.from(mergedMap.values());
+
       // Only include categories that actually have approved materials uploaded!
       const categoriesWithApprovedMaterials = Array.from(
         new Set(
-          (matList || [])
+          combinedMaterials
             .filter((m: any) => m.status === "approved" || (!m.status && !m.rejectedAt))
             .map((m: any) => m.category)
             .filter((c: any) => ["pyq", "notes", "questions"].includes(c))
@@ -371,13 +384,13 @@ export default function SubjectClientComponent({
       );
 
       const finalCacheData = {
-        materials: matList || [],
+        materials: combinedMaterials,
         sections: categoriesWithApprovedMaterials,
         timestamp: Date.now(),
         fetched: true
       };
 
-      if (matList && matList.length > 0) {
+      if (combinedMaterials.length > 0) {
         // Save to memory cache
         subjectDataCache[cacheKey] = finalCacheData;
         
@@ -392,7 +405,7 @@ export default function SubjectClientComponent({
         }
       }
 
-      setMaterials(matList || []);
+      setMaterials(combinedMaterials);
       setSubjectSections(categoriesWithApprovedMaterials);
       setFetchError(null);
     } catch (error: any) {
@@ -430,7 +443,7 @@ export default function SubjectClientComponent({
   // Synchronize cache ONLY when initialMaterials actually has content from SSR
   useEffect(() => {
     if (Array.isArray(initialMaterials) && initialMaterials.length > 0) {
-      const cacheKey = `paperino_subject_v6_cache_${deptId}_${semId}_${realSubjectId}`;
+      const cacheKey = `paperino_subject_v7_cache_${deptId}_${semId}_${realSubjectId}`;
       const approvedCats = Array.from(
         new Set(
           initialMaterials
@@ -456,10 +469,9 @@ export default function SubjectClientComponent({
 
   const currentKey = `${deptId}_${semId}_${realSubjectId}`;
   useEffect(() => {
-    // If SSR already provided non-empty materials, no dynamic fetch needed
+    // If SSR already provided initial materials, user sees content instantly (no skeleton)
     if (Array.isArray(initialMaterials) && initialMaterials.length > 0) {
       setLoading(false);
-      return;
     }
 
     if (fetchedSubjectKeysRef.current.has(currentKey)) {
@@ -467,8 +479,9 @@ export default function SubjectClientComponent({
     }
     fetchedSubjectKeysRef.current.add(currentKey);
 
-    void fetchMaterials(false);
-  }, [currentKey, initialMaterials, fetchMaterials]);
+    // Always run background revalidation to pick up newly uploaded materials
+    void fetchMaterials(isAdmin ? true : false);
+  }, [currentKey, isAdmin, initialMaterials, fetchMaterials]);
 
   // Analytics tracking for Most Visited Subject (deduplicated per session)
   useEffect(() => {

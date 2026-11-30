@@ -2857,5 +2857,23 @@
     "subjectName": "Biomems",
     "sectionType": "pyq",
     "status": "active"
+  },
+  {
+    "id": "btech_sem7_software-defined-network_notes",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "software-defined-network",
+    "subjectName": "Software Defined Network",
+    "sectionType": "notes",
+    "status": "active"
+  },
+  {
+    "id": "btech_sem7_software-defined-network_questions",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "subjectId": "software-defined-network",
+    "subjectName": "Software Defined Network",
+    "sectionType": "questions",
+    "status": "active"
   }
 ]

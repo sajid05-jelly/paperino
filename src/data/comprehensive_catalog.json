@@ -2234,7 +2234,9 @@
     "contributorId": "system",
     "contributorName": "System",
     "sections": [
-      "pyq"
+      "pyq",
+      "notes",
+      "questions"
     ]
   },
   {

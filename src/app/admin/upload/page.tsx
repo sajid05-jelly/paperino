@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Upload, FileText, CheckCircle2, AlertCircle, X, Loader2, Plus } from "lucide-react";
-import { collection, addDoc } from "firebase/firestore";
+import { collection, addDoc, doc, setDoc, arrayUnion } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useSubjects } from "@/context/SubjectsContext";
 import { uploadToDriveDirect } from "@/lib/driveUpload";
@@ -116,6 +116,16 @@ export default function AdminUploadPage() {
           createdAt: Date.now(),
         });
 
+        // Ensure dynamic subject sections include the uploaded category
+        try {
+          const subDocId = `${formData.department}_sem${formData.semester}_${formData.subject}`;
+          await setDoc(doc(db, "dynamic_subjects", subDocId), {
+            sections: arrayUnion(formData.category)
+          }, { merge: true });
+        } catch (subErr) {
+          console.warn("Notice: dynamic subject section sync:", subErr);
+        }
+
         setFileEntries(prev => prev.map(e => e.id === entry.id ? { ...e, status: "done" } : e));
         successTotal++;
         setSuccessCount(successTotal);
@@ -125,6 +135,21 @@ export default function AdminUploadPage() {
         ));
       }
     }
+
+    // Clear subject browser caches and bust API cache so new materials show immediately
+    if (typeof window !== "undefined") {
+      try {
+        const toRemove: string[] = [];
+        for (let i = 0; i < sessionStorage.length; i++) {
+          const k = sessionStorage.key(i);
+          if (k && (k.includes(formData.subject) || k.includes("paperino_subject_"))) {
+            toRemove.push(k);
+          }
+        }
+        toRemove.forEach(k => sessionStorage.removeItem(k));
+      } catch {}
+    }
+    fetch(`/api/materials?deptId=${formData.department}&semId=${formData.semester}&subjectId=${formData.subject}&refresh=true`).catch(() => {});
 
     setLoading(false);
   };

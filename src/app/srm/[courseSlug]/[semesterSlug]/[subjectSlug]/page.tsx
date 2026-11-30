@@ -107,7 +107,7 @@ export async function generateMetadata({
  * see real crawlable text without needing JavaScript interaction.
  */
 const serverMaterialsCache = new Map<string, { data: any[]; timestamp: number }>();
-const SERVER_MATS_CACHE_TTL = 15 * 60 * 1000;
+const SERVER_MATS_CACHE_TTL = 60 * 1000; // 1-minute server cache TTL
 
 async function fetchServerMaterials(deptId: string, semId: string, subjectId: string, subjectSlug?: string, isCrawler: boolean = false) {
   // During SSG static build generation or for crawlers/bots, skip Firestore materials queries to avoid burning reads.
@@ -192,27 +192,35 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
       }
     });
 
-    if (materials.length === 0) {
-      const cands = Array.from(candidateIds).map(c => c.toLowerCase());
-      const verified = (verifiedMaterialsData as any[]).filter(m => {
-        const matchSem = String(m.semesterId).replace(/^semester-/, "") === cleanSemId;
-        const matchDept = !deptId || deptId === "all" || isMatchingDepartment(deptId, m.departmentId);
-        const mSub = String(m.subjectId || "").toLowerCase();
-        const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
-        const matchSub = cands.some(cand => {
-          const candClean = cand.replace(/[^a-z0-9]/g, "");
-          return mSub === cand || mSubClean === candClean || (mSubClean.length >= 3 && candClean.includes(mSubClean)) || (candClean.length >= 3 && mSubClean.includes(candClean));
-        });
-        return matchSem && matchDept && matchSub;
+    // Seamlessly combine baseline verified materials + live Firestore materials
+    const cands = Array.from(candidateIds).map(c => c.toLowerCase());
+    const verified = (verifiedMaterialsData as any[]).filter(m => {
+      const matchSem = String(m.semesterId).replace(/^semester-/, "") === cleanSemId;
+      const matchDept = !deptId || deptId === "all" || isMatchingDepartment(deptId, m.departmentId);
+      const mSub = String(m.subjectId || "").toLowerCase();
+      const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
+      const matchSub = cands.some(cand => {
+        const candClean = cand.replace(/[^a-z0-9]/g, "");
+        return mSub === cand || mSubClean === candClean || (mSubClean.length >= 3 && candClean.includes(mSubClean)) || (candClean.length >= 3 && mSubClean.includes(candClean));
       });
-      if (verified.length > 0) {
-        serverMaterialsCache.set(cacheKey, { data: verified, timestamp: now });
-        return verified;
-      }
-    }
+      return matchSem && matchDept && matchSub;
+    });
 
-    serverMaterialsCache.set(cacheKey, { data: materials, timestamp: now });
-    return materials;
+    const combinedMap = new Map<string, any>();
+    // 1. Add static verified materials baseline
+    verified.forEach((m: any) => {
+      const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
+      combinedMap.set(key, m);
+    });
+    // 2. Overlay live Firestore materials (ensures newly uploaded PYQs & notes always show)
+    materials.forEach((m: any) => {
+      const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
+      combinedMap.set(key, m);
+    });
+
+    const combined = Array.from(combinedMap.values());
+    serverMaterialsCache.set(cacheKey, { data: combined, timestamp: now });
+    return combined;
   } catch (e) {
     const cands = Array.from(candidateIds).map(c => c.toLowerCase());
     const verified = (verifiedMaterialsData as any[]).filter(m => {

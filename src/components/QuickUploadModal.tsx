@@ -227,6 +227,20 @@ if (!isOpen) return null;
 
       setSuccess(true);
       
+      // Clear subject cache in storage so new material is visible immediately
+      if (typeof window !== "undefined") {
+        try {
+          const toRemove: string[] = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.includes(subjectId) || k.includes("paperino_subject_"))) {
+              toRemove.push(k);
+            }
+          }
+          toRemove.forEach(k => sessionStorage.removeItem(k));
+        } catch {}
+      }
+
       // Pass the new material back to the parent to update UI instantly
       setTimeout(() => {
         onSuccess({ id: savedDocId, ...newMaterial });
