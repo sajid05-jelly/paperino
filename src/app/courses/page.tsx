@@ -27,7 +27,7 @@ export default function CoursesPage() {
 
   // Ensure subjects catalog is always synchronized on mount
   useEffect(() => {
-    refreshSubjects();
+    refreshSubjects(true);
   }, [refreshSubjects]);
 
   // Fast department name lookup map

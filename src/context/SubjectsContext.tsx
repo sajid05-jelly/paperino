@@ -28,6 +28,7 @@ export interface Subject {
   contributorId?: string;
   contributorName?: string;
   createdAt?: any;
+  hideSemester?: boolean;
 }
 
 interface SubjectsContextType {
@@ -81,7 +82,8 @@ const getComprehensiveCatalogSubjects = (): Subject[] => {
         sections: s.sections,
         status: "approved",
         contributorId: s.contributorId || "system",
-        contributorName: s.contributorName || "System"
+        contributorName: s.contributorName || "System",
+        hideSemester: (s as any).hideSemester || false
       });
     }
   });
@@ -189,12 +191,16 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
           localStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
           localStorage.removeItem("paperino_cached_dynamic_subs_v5");
           localStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
+          localStorage.removeItem("paperino_cached_dynamic_subs_v6");
+          localStorage.removeItem("paperino_cached_dynamic_subs_ts_v6");
           sessionStorage.removeItem("paperino_cached_depts_v3");
           sessionStorage.removeItem("paperino_cached_depts_ts_v3");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_v4");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_v5");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_v6");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v6");
         } catch {}
         loadedSemestersRef.current = {};
       }
@@ -264,8 +270,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
 
       if (!forceRefresh && typeof window !== "undefined") {
         try {
-          const cachedSubs = localStorage.getItem("paperino_cached_dynamic_subs_v5") || sessionStorage.getItem("paperino_cached_dynamic_subs_v5");
-          const cacheTs = localStorage.getItem("paperino_cached_dynamic_subs_ts_v5") || sessionStorage.getItem("paperino_cached_dynamic_subs_ts_v5");
+          const cachedSubs = localStorage.getItem("paperino_cached_dynamic_subs_v6") || sessionStorage.getItem("paperino_cached_dynamic_subs_v6");
+          const cacheTs = localStorage.getItem("paperino_cached_dynamic_subs_ts_v6") || sessionStorage.getItem("paperino_cached_dynamic_subs_ts_v6");
           if (cachedSubs && cacheTs && (Date.now() - parseInt(cacheTs)) < SUB_CACHE_TTL_MS) {
             try {
               dynamicSubs = JSON.parse(cachedSubs);
@@ -296,7 +302,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
                   status: data.status || "approved",
                   contributorId: data.contributorId || null,
                   contributorName: data.contributorName || null,
-                  createdAt: data.createdAt
+                  createdAt: data.createdAt,
+                  hideSemester: data.hideSemester || false
                 });
               }
             }
@@ -304,10 +311,10 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
 
           if (typeof window !== "undefined") {
             try {
-              localStorage.setItem("paperino_cached_dynamic_subs_v5", JSON.stringify(dynamicSubs));
-              localStorage.setItem("paperino_cached_dynamic_subs_ts_v5", Date.now().toString());
-              sessionStorage.setItem("paperino_cached_dynamic_subs_v5", JSON.stringify(dynamicSubs));
-              sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v5", Date.now().toString());
+              localStorage.setItem("paperino_cached_dynamic_subs_v6", JSON.stringify(dynamicSubs));
+              localStorage.setItem("paperino_cached_dynamic_subs_ts_v6", Date.now().toString());
+              sessionStorage.setItem("paperino_cached_dynamic_subs_v6", JSON.stringify(dynamicSubs));
+              sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v6", Date.now().toString());
             } catch {}
           }
         } catch (dynErr) {
