@@ -5,6 +5,7 @@ import { User, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedir
 import { doc, getDoc, setDoc, serverTimestamp, onSnapshot } from "firebase/firestore";
 import { auth, db, googleProvider } from "@/lib/firebase";
 import { PlanType, FeatureKey, getEffectivePlan, isFeatureAllowed, getCurrentMonthKey } from "@/lib/subscription";
+import { getISTDateKey } from "@/lib/analyticsUtils";
 
 
 interface UserCredits {
@@ -178,19 +179,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const profileCacheKey = `paperino_user_profile_${currentUser.uid}`;
         const USER_PROFILE_TTL_MS = 15 * 60 * 1000;
 
-        // Daily Active User touch: ensure every active visitor marks lastLogin once per day
-        if (typeof window !== "undefined") {
-          try {
-            const todayStr = new Date().toISOString().split("T")[0];
-            const activeTouchKey = `paperino_active_touch_${currentUser.uid}_${todayStr}`;
-            if (!sessionStorage.getItem(activeTouchKey)) {
-              setDoc(userRef, { lastLogin: serverTimestamp() }, { merge: true })
-                .then(() => sessionStorage.setItem(activeTouchKey, "1"))
-                .catch(() => {});
-            }
-          } catch {}
-        }
-
         // Check persistent localStorage & sessionStorage cache first
         const profileEmailCacheKey = currentUser.email ? `paperino_user_profile_email_${currentUser.email.toLowerCase()}` : null;
         if (typeof window !== "undefined") {
@@ -214,8 +202,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           } catch {}
         }
 
+        const todayIstKey = getISTDateKey();
+        const activeTouchKey = `paperino_active_touch_${currentUser.uid}_${todayIstKey}`;
+
         if (!finalUserData) {
-          // 1. Preferred path: Fetch profile via Server Admin API (bypasses Firestore client permission restrictions)
+          // 1. Preferred path: Fetch profile via Server Admin API (creates/heals doc & updates daily IST lastLogin)
           try {
             const token = await currentUser.getIdToken();
             const res = await fetch("/api/user/profile", {
@@ -225,11 +216,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               const json = await res.json();
               if (json?.user) {
                 finalUserData = json.user;
+                if (typeof window !== "undefined") {
+                  try { sessionStorage.setItem(activeTouchKey, "1"); } catch {}
+                }
               }
             }
           } catch (apiErr) {
             console.warn("[AuthContext] User profile API fetch notice:", apiErr);
           }
+        } else if (typeof window !== "undefined") {
+          // Profile served from cache: still ensure once-per-IST-day active touch for accurate DAU reset at 12 AM IST
+          try {
+            if (!sessionStorage.getItem(activeTouchKey)) {
+              setDoc(
+                userRef,
+                {
+                  lastLogin: serverTimestamp(),
+                  ...(userEmailClean ? { email: userEmailClean } : {}),
+                },
+                { merge: true }
+              )
+                .then(() => sessionStorage.setItem(activeTouchKey, "1"))
+                .catch(() => {});
+            }
+          } catch {}
         }
 
         if (!finalUserData) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyServerAuth } from "@/lib/auth-verify";
 import { adminDb } from "@/lib/firebase-admin";
+import { getISTDateKey } from "@/lib/analyticsUtils";
 
 export const dynamic = "force-dynamic";
 
@@ -85,7 +86,26 @@ export async function GET(req: NextRequest) {
       updates.plan = "admin";
     }
 
-    // Update lastLogin once per day
+    // Ensure required profile fields exist (heals stub docs created by partial merges)
+    if (!data.email && cleanEmail) {
+      updates.email = cleanEmail;
+    }
+    if (!data.displayName) {
+      updates.displayName = toProperCase(
+        (verifiedUser as any).name || cleanEmail.split("@")[0] || "Student"
+      );
+    }
+    if (!data.role) {
+      updates.role = isAdmin ? "admin" : "student";
+    }
+    if (!data.status) {
+      updates.status = "active";
+    }
+    if (!data.createdAt) {
+      updates.createdAt = new Date();
+    }
+
+    // Update lastLogin once per IST calendar day (resets strictly at 12:00 AM IST)
     const now = new Date();
     const lastLoginDate = data.lastLogin?.toDate
       ? data.lastLogin.toDate()
@@ -93,9 +113,8 @@ export async function GET(req: NextRequest) {
       ? new Date(data.lastLogin)
       : new Date(0);
     if (
-      lastLoginDate.getDate() !== now.getDate() ||
-      lastLoginDate.getMonth() !== now.getMonth() ||
-      lastLoginDate.getFullYear() !== now.getFullYear()
+      isNaN(lastLoginDate.getTime()) ||
+      getISTDateKey(lastLoginDate) !== getISTDateKey(now)
     ) {
       updates.lastLogin = now;
     }

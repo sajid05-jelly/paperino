@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { adminDb, adminAuth } from "@/lib/firebase-admin";
 import { verifyServerAuth } from "@/lib/auth-verify";
+import {
+  getStartOfTodayIST,
+  isRegisteredAuthUser,
+  aggregateDailyActiveUserCount,
+} from "@/lib/analyticsUtils";
 
 export const dynamic = "force-dynamic";
 
@@ -47,25 +52,48 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    // 24 hours rolling window for Daily Active Users
+    // Strict IST calendar day boundary: 12:00:00 AM IST to 11:59:59 PM IST (resets at 12:00 AM IST)
     const now = new Date();
-    const twentyFourHoursAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-    const startOfToday = new Date(now);
-    startOfToday.setHours(0, 0, 0, 0);
+    const startOfTodayIST = getStartOfTodayIST(now);
 
     // Keep the requesting admin marked active in the database
     if (verifiedUser.uid) {
       adminDb.collection("users").doc(verifiedUser.uid).set({
-        lastLogin: new Date()
+        lastLogin: now
       }, { merge: true }).catch(() => {});
     }
+
+    // Fetch authoritative registered accounts and today's Auth sign-ins alongside Firestore queries
+    const fetchAuthSummary = async () => {
+      if (!adminAuth) return { registeredCount: 0, authTodayUids: [] as string[] };
+      let registeredCount = 0;
+      const authTodayUids: string[] = [];
+      let nextPageToken: string | undefined;
+      do {
+        const res = await adminAuth.listUsers(1000, nextPageToken);
+        for (const u of res.users) {
+          if (isRegisteredAuthUser(u)) {
+            registeredCount++;
+            if (u.metadata?.lastSignInTime) {
+              const signInDate = new Date(u.metadata.lastSignInTime);
+              if (!isNaN(signInDate.getTime()) && signInDate >= startOfTodayIST) {
+                authTodayUids.push(u.uid);
+              }
+            }
+          }
+        }
+        nextPageToken = res.pageToken;
+      } while (nextPageToken);
+      return { registeredCount, authTodayUids };
+    };
 
     const [
       materialsCountSnap,
       usersCountSnap,
-      dailyUsersSnap24h,
+      dailyUsersSnapToday,
       recentDownloadsSnap,
       recentChallengesSnap,
+      authSummaryRes,
       pyqsSnap,
       notesSnap,
       questionsSnap,
@@ -79,9 +107,10 @@ export async function GET(req: NextRequest) {
     ] = await Promise.allSettled([
       adminDb.collection("materials").count().get(),
       adminDb.collection("users").count().get(),
-      adminDb.collection("users").where("lastLogin", ">=", twentyFourHoursAgo).select("lastLogin").get(),
-      adminDb.collection("download_logs").where("downloadTime", ">=", twentyFourHoursAgo).select("userId").get(),
-      adminDb.collection("challenge_sessions").where("startedAt", ">=", twentyFourHoursAgo).select("userId").get(),
+      adminDb.collection("users").where("lastLogin", ">=", startOfTodayIST).select("lastLogin").get(),
+      adminDb.collection("download_logs").where("downloadTime", ">=", startOfTodayIST).select("userId").get(),
+      adminDb.collection("challenge_sessions").where("startedAt", ">=", startOfTodayIST).select("userId").get(),
+      fetchAuthSummary(),
       adminDb.collection("materials").where("category", "==", "pyq").count().get(),
       adminDb.collection("materials").where("category", "==", "notes").count().get(),
       adminDb.collection("materials").where("category", "==", "questions").count().get(),
@@ -102,33 +131,47 @@ export async function GET(req: NextRequest) {
     };
 
     const totalMaterials = getCount(materialsCountSnap, 0);
-    const totalUsers = getCount(usersCountSnap, 0);
+    const firestoreUsersCount = getCount(usersCountSnap, 0);
+    const authSummary =
+      authSummaryRes.status === "fulfilled"
+        ? authSummaryRes.value
+        : { registeredCount: 0, authTodayUids: [] as string[] };
+    const totalUsers = Math.max(authSummary.registeredCount, firestoreUsersCount);
 
-    // Aggregate true unique Daily Active Users across active logins, downloads, and challenge sessions in the last 24h
-    const activeUserSet = new Set<string>();
-    if (verifiedUser.uid) activeUserSet.add(verifiedUser.uid);
-
-    if (dailyUsersSnap24h.status === "fulfilled" && dailyUsersSnap24h.value?.docs) {
-      dailyUsersSnap24h.value.docs.forEach((d: any) => {
-        if (d.id) activeUserSet.add(d.id);
+    // Aggregate true unique Daily Active Users strictly since 12:00 AM IST today
+    const loginUids: string[] = [];
+    if (dailyUsersSnapToday.status === "fulfilled" && dailyUsersSnapToday.value?.docs) {
+      dailyUsersSnapToday.value.docs.forEach((d: any) => {
+        if (d.id) loginUids.push(d.id);
       });
     }
 
+    const downloadUids: string[] = [];
     if (recentDownloadsSnap.status === "fulfilled" && recentDownloadsSnap.value?.docs) {
       recentDownloadsSnap.value.docs.forEach((d: any) => {
         const uid = d.data()?.userId;
-        if (uid && uid !== "GUEST") activeUserSet.add(uid);
+        if (uid) downloadUids.push(uid);
       });
     }
 
+    const challengeUids: string[] = [];
     if (recentChallengesSnap.status === "fulfilled" && recentChallengesSnap.value?.docs) {
       recentChallengesSnap.value.docs.forEach((d: any) => {
         const uid = d.data()?.userId;
-        if (uid && uid !== "GUEST") activeUserSet.add(uid);
+        if (uid) challengeUids.push(uid);
       });
     }
 
-    const dailyActive = Math.max(activeUserSet.size, 1);
+    const dailyActive = Math.max(
+      aggregateDailyActiveUserCount({
+        requestingAdminUid: verifiedUser.uid,
+        loginUids,
+        downloadUids,
+        challengeUids,
+        authTodayUids: authSummary.authTodayUids,
+      }),
+      1
+    );
     const pyqs = getCount(pyqsSnap, 0);
     const notes = getCount(notesSnap, 0);
     const questions = getCount(questionsSnap, 0);
@@ -156,31 +199,38 @@ export async function GET(req: NextRequest) {
       highestDownloadedFile = doc.data().name || doc.id;
     }
 
-    return NextResponse.json({
-      success: true,
-      stats: {
-        totalUsers,
-        dailyActive,
-        totalMaterials,
-        atsUsage: globalData.atsUsage || 0,
-        aiUsage: globalData.aiUsage || 0,
-        mostVisited,
-        topDepartment: "B.Tech",
-        highestDownloadedFile,
-        totalDepts,
-        pendingDepts,
-        approvedDepts,
-        totalSubjects
+    return NextResponse.json(
+      {
+        success: true,
+        stats: {
+          totalUsers,
+          dailyActive,
+          totalMaterials,
+          atsUsage: globalData.atsUsage || 0,
+          aiUsage: globalData.aiUsage || 0,
+          mostVisited,
+          topDepartment: "B.Tech",
+          highestDownloadedFile,
+          totalDepts,
+          pendingDepts,
+          approvedDepts,
+          totalSubjects
+        },
+        materialCounts: {
+          pyqs,
+          notes,
+          manuals: 0,
+          syllabus: 0,
+          questions,
+          other
+        }
       },
-      materialCounts: {
-        pyqs,
-        notes,
-        manuals: 0,
-        syllabus: 0,
-        questions,
-        other
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+        },
       }
-    });
+    );
   } catch (error: any) {
     console.error("[Admin Analytics API Error]:", error);
     return NextResponse.json(

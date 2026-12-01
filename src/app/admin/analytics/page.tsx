@@ -6,10 +6,13 @@ import { collection, query, where, getCountFromServer, getDoc, doc, orderBy, lim
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/context/AuthContext";
 import { useSubjects } from "@/context/SubjectsContext";
+import { getStartOfTodayIST, getISTDateKey } from "@/lib/analyticsUtils";
 
-// Module-level cache for Platform Analytics statistics to prevent repeated getCountFromServer calls on dashboard re-mounts
+// Module-level cache for Platform Analytics statistics (invalidates after 30s or at 12:00 AM IST)
 let cachedStats: any = null;
 let cachedMaterialCounts: any = null;
+let cachedStatsDateKey: string | null = null;
+let cachedStatsTimestamp = 0;
 let cachedQuotaExceeded = false;
 
 export default function AdminDashboard() {
@@ -90,7 +93,16 @@ export default function AdminDashboard() {
       return;
     }
 
-    if (!forceRefetch && cachedStats && cachedMaterialCounts && (cachedStats.totalUsers > 0 || cachedStats.totalMaterials > 0)) {
+    const currentDateKey = getISTDateKey();
+    const isCacheFresh =
+      !forceRefetch &&
+      cachedStats &&
+      cachedMaterialCounts &&
+      cachedStatsDateKey === currentDateKey &&
+      Date.now() - cachedStatsTimestamp < 30 * 1000 &&
+      (cachedStats.totalUsers > 0 || cachedStats.totalMaterials > 0);
+
+    if (isCacheFresh) {
       console.log("[Analytics] Serving dashboard statistics from session cache");
       setStats(cachedStats);
       setMaterialCounts(cachedMaterialCounts);
@@ -108,6 +120,7 @@ export default function AdminDashboard() {
       try {
         const token = await user.getIdToken();
         const res = await fetch("/api/admin/analytics", {
+          cache: "no-store",
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -122,6 +135,8 @@ export default function AdminDashboard() {
             }
             cachedStats = json.stats;
             cachedMaterialCounts = json.materialCounts;
+            cachedStatsDateKey = currentDateKey;
+            cachedStatsTimestamp = Date.now();
             cachedQuotaExceeded = false;
             setIsQuotaExceeded(false);
             setLoading(false);
@@ -136,8 +151,7 @@ export default function AdminDashboard() {
       const matsColl = collection(db, "materials");
       const usersColl = collection(db, "users");
 
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
+      const today = getStartOfTodayIST();
 
       // Fetch using allSettled to prevent one failing collection from bringing down the entire dashboard
       const results = await Promise.allSettled([
@@ -251,6 +265,8 @@ export default function AdminDashboard() {
       if (totalUsers > 0 || totalMaterials > 0) {
         cachedStats = newStats;
         cachedMaterialCounts = newCounts;
+        cachedStatsDateKey = currentDateKey;
+        cachedStatsTimestamp = Date.now();
         cachedQuotaExceeded = false;
       }
 
