@@ -193,6 +193,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
           localStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
           localStorage.removeItem("paperino_cached_dynamic_subs_v6");
           localStorage.removeItem("paperino_cached_dynamic_subs_ts_v6");
+          localStorage.removeItem("paperino_cached_dynamic_subs_v7");
+          localStorage.removeItem("paperino_cached_dynamic_subs_ts_v7");
           sessionStorage.removeItem("paperino_cached_depts_v3");
           sessionStorage.removeItem("paperino_cached_depts_ts_v3");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_v4");
@@ -201,6 +203,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_v6");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v6");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_v7");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v7");
         } catch {}
         loadedSemestersRef.current = {};
       }
@@ -270,8 +274,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
 
       if (!forceRefresh && typeof window !== "undefined") {
         try {
-          const cachedSubs = localStorage.getItem("paperino_cached_dynamic_subs_v6") || sessionStorage.getItem("paperino_cached_dynamic_subs_v6");
-          const cacheTs = localStorage.getItem("paperino_cached_dynamic_subs_ts_v6") || sessionStorage.getItem("paperino_cached_dynamic_subs_ts_v6");
+          const cachedSubs = localStorage.getItem("paperino_cached_dynamic_subs_v7") || sessionStorage.getItem("paperino_cached_dynamic_subs_v7");
+          const cacheTs = localStorage.getItem("paperino_cached_dynamic_subs_ts_v7") || sessionStorage.getItem("paperino_cached_dynamic_subs_ts_v7");
           if (cachedSubs && cacheTs && (Date.now() - parseInt(cacheTs)) < SUB_CACHE_TTL_MS) {
             try {
               dynamicSubs = JSON.parse(cachedSubs);
@@ -311,10 +315,10 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
 
           if (typeof window !== "undefined") {
             try {
-              localStorage.setItem("paperino_cached_dynamic_subs_v6", JSON.stringify(dynamicSubs));
-              localStorage.setItem("paperino_cached_dynamic_subs_ts_v6", Date.now().toString());
-              sessionStorage.setItem("paperino_cached_dynamic_subs_v6", JSON.stringify(dynamicSubs));
-              sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v6", Date.now().toString());
+              localStorage.setItem("paperino_cached_dynamic_subs_v7", JSON.stringify(dynamicSubs));
+              localStorage.setItem("paperino_cached_dynamic_subs_ts_v7", Date.now().toString());
+              sessionStorage.setItem("paperino_cached_dynamic_subs_v7", JSON.stringify(dynamicSubs));
+              sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v7", Date.now().toString());
             } catch {}
           }
         } catch (dynErr) {

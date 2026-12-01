@@ -2083,7 +2083,10 @@
     "semesterId": "6",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq"
+    ]
   },
   {
     "id": "cd6",
@@ -4400,7 +4403,8 @@
     "departmentId": "me-structural-engineering",
     "semesterId": "2",
     "sections": [
-      "questions"
+      "questions",
+      "pyq"
     ],
     "status": "approved",
     "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
@@ -6406,6 +6410,1168 @@
   {
     "id": "wireless-and-mobile-communication",
     "name": "Wireless and Mobile Communication",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "2d-materials-and-applications",
+    "name": "2D Materials and Applications",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "5g-technology-an-overview",
+    "name": "5G Technology - An Overview",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "ai-for-perception-planning-and-control",
+    "name": "AI for Perception Planning and Control",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "advanced-computational-techniques",
+    "name": "Advanced Computational Techniques",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "advanced-machine-learning",
+    "name": "Advanced Machine Learning",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "advanced-malware-analysis",
+    "name": "Advanced Malware Analysis",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "advanced-mobile-communications",
+    "name": "Advanced Mobile Communications",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "advanced-power-train-technology",
+    "name": "Advanced Power Train Technology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "advanced-robotics",
+    "name": "Advanced Robotics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "aircraft-engine-and-instrument-systems",
+    "name": "Aircraft Engine and Instrument Systems",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "application-of-nanotechnology",
+    "name": "Application of Nanotechnology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "applied-gamification",
+    "name": "Applied Gamification",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "applied-graph-theory",
+    "name": "Applied Graph Theory",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "applied-mechatronics-systems",
+    "name": "Applied Mechatronics Systems",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "applied-software-techniques-in-iot-engineering",
+    "name": "Applied Software Techniques in IoT Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "artificial-intelligence-in-banking-and-financial-sector",
+    "name": "Artificial Intelligence in Banking and Financial Sector",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "artificial-intelligence-in-health-care",
+    "name": "Artificial Intelligence in Health Care",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "atomistic-modelling",
+    "name": "Atomistic Modelling",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "augmented-and-virtual-reality",
+    "name": "Augmented and Virtual Reality",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "augmented-virtual-and-mixed-reality",
+    "name": "Augmented, Virtual and Mixed Reality",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "automotive-component-testing-and-certification",
+    "name": "Automotive Component Testing and Certification",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "autonomous-navigation-and-vehicles",
+    "name": "Autonomous Navigation and Vehicles",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "big-data-analytics-hadoop-spark-and-nosql",
+    "name": "Big Data Analytics Hadoop, Spark, and NoSQL",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "big-data-analytics-tools",
+    "name": "Big Data Analytics Tools",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "big-data-visualization",
+    "name": "Big Data Visualization",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "bio-inspired-computing",
+    "name": "Bio Inspired Computing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "bio-optical-instrumentation",
+    "name": "Bio-Optical Instrumentation",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "biology-for-everyday-life",
+    "name": "Biology for Everyday Life",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "biomechanics-of-human-movement",
+    "name": "Biomechanics of Human Movement",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "biometrics",
+    "name": "Biometrics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "bioprocess-plant-design",
+    "name": "Bioprocess Plant Design",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "bitcoin-essentials-and-use-cases",
+    "name": "Bitcoin Essentials and Use Cases",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "blockchain-business-models",
+    "name": "Blockchain Business Models",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "building-information-modelling",
+    "name": "Building Information Modelling",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "building-private-blockchain",
+    "name": "Building Private Blockchain",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "business-intelligence-and-analytics",
+    "name": "Business Intelligence and Analytics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cancer-biology-and-therapeutics",
+    "name": "Cancer Biology and Therapeutics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "clean-and-green-energy",
+    "name": "Clean and Green Energy",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cloud-application-development",
+    "name": "Cloud Application Development",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cloud-based-remote-sensing-and-gis",
+    "name": "Cloud Based Remote Sensing and GIS",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cloud-native-architecture-for-modern-platforms",
+    "name": "Cloud Native Architecture for Modern Platforms",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cloud-security",
+    "name": "Cloud Security",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cloud-strategy-planning-and-management",
+    "name": "Cloud Strategy Planning and Management",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "combustion-and-flow-diagnostics",
+    "name": "Combustion and Flow Diagnostics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "computational-fluid-dynamics",
+    "name": "Computational Fluid Dynamics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "computational-logic",
+    "name": "Computational Logic",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "computer-application-in-structural-engineering",
+    "name": "Computer Application in Structural Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "computer-application-in-surface-hydrology",
+    "name": "Computer Application in Surface Hydrology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "construction-equipment-and-automation",
+    "name": "Construction Equipment and Automation",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "convolutional-neural-networks",
+    "name": "Convolutional Neural Networks",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cyber-crime-and-digital-forensics",
+    "name": "Cyber Crime and Digital Forensics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cyber-crimes-and-cyber-security",
+    "name": "Cyber Crimes and Cyber Security",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cyber-security-for-industrial-automation",
+    "name": "Cyber Security for Industrial Automation",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "cyberwarfare",
+    "name": "Cyberwarfare",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "data-analytics-with-spark-using-python",
+    "name": "Data Analytics with Spark Using Python",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "data-mining-and-analytics",
+    "name": "Data Mining and Analytics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "data-science-for-internet-of-things",
+    "name": "Data Science for Internet of Things",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "database-security",
+    "name": "Database Security",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "database-security-and-privacy",
+    "name": "Database Security and Privacy",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "decentralized-applications-on-block-chain",
+    "name": "Decentralized Applications on Block Chain",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "deep-learning-for-iot",
+    "name": "Deep Learning for IoT",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "design-for-manufacture",
+    "name": "Design for Manufacture",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "design-of-cyber-physical-system",
+    "name": "Design of Cyber Physical System",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "developmental-biology-in-tissue-engineering",
+    "name": "Developmental Biology in Tissue Engineering",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "digital-manufacturing",
+    "name": "Digital Manufacturing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "digital-marketing-and-publishing",
+    "name": "Digital Marketing and Publishing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "disaster-mitigation-and-management",
+    "name": "Disaster Mitigation and Management",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "distributed-computing",
+    "name": "Distributed Computing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "distributed-ledger-technology",
+    "name": "Distributed Ledger Technology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "e-waste-management",
+    "name": "E-waste Management",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "earthquake-resistant-design-of-structures",
+    "name": "Earthquake Resistant Design of Structures",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "edge-computing",
+    "name": "Edge Computing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "electric-vehicle-technology-and-testing",
+    "name": "Electric Vehicle Technology and Testing",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "elements-of-aeronautics",
+    "name": "Elements of Aeronautics",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "energy-conservation-and-efficiency",
+    "name": "Energy Conservation and Efficiency",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "energy-conversion-systems",
+    "name": "Energy Conversion Systems",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "energy-harvesting-methods-and-applications",
+    "name": "Energy Harvesting Methods and Applications",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "energy-management-for-iot-devices",
+    "name": "Energy Management for IoT Devices",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "energy-systems-for-sustainable-buildings",
+    "name": "Energy Systems for Sustainable Buildings",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "environmental-hydrology-for-data-science",
+    "name": "Environmental Hydrology for Data Science",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "environmental-impact-assessment",
+    "name": "Environmental Impact Assessment",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "environmental-nanotechnology",
+    "name": "Environmental Nanotechnology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
+    "contributorName": "mohamedsajid.sa",
+    "hideSemester": true
+  },
+  {
+    "id": "fiber-optics-and-optoelectronics",
+    "name": "Fiber Optics and Optoelectronics",
     "code": "",
     "departmentId": "btech",
     "semesterId": "7",

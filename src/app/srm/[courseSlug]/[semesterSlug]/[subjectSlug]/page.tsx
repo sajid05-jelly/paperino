@@ -62,8 +62,10 @@ export async function generateMetadata({
   const deptCode = deptObj ? deptObj.code : (finalSubject.departmentId === "btech" ? "B.Tech" : finalSubject.departmentId.toUpperCase());
   const codeDisplay = finalSubject.code ? ` (${finalSubject.code})` : "";
 
-  const title = `${finalSubject.name}${codeDisplay} Notes, PYQs & Study Materials | ${deptCode} Sem ${semId} | ${SITE_CONFIG.siteName}`;
-  const description = `Access ${finalSubject.name}${codeDisplay} study materials, notes, previous year question papers (PYQs), important questions, and academic resources for ${SITE_CONFIG.universityShortName} ${deptCode} Semester ${semId} students on ${SITE_CONFIG.siteName}.`;
+  const semLabelTitle = (finalSubject as any).hideSemester ? "" : ` Sem ${semId}`;
+  const semLabelDesc = (finalSubject as any).hideSemester ? "" : ` Semester ${semId}`;
+  const title = `${finalSubject.name}${codeDisplay} Notes, PYQs & Study Materials | ${deptCode}${semLabelTitle} | ${SITE_CONFIG.siteName}`;
+  const description = `Access ${finalSubject.name}${codeDisplay} study materials, notes, previous year question papers (PYQs), important questions, and academic resources for ${SITE_CONFIG.universityShortName} ${deptCode}${semLabelDesc} students on ${SITE_CONFIG.siteName}.`;
   const canonicalUrl = getSubjectCanonicalUrl(finalSubject);
 
   return {
