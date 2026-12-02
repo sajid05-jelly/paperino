@@ -6086,20 +6086,6 @@
     "hideSemester": true
   },
   {
-    "id": "smart-sensor-systems",
-    "name": "Smart Sensor Systems",
-    "code": "21NTO308T",
-    "departmentId": "btech",
-    "semesterId": "7",
-    "sections": [
-      "pyq"
-    ],
-    "status": "approved",
-    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
-    "contributorName": "mohamedsajid.sa",
-    "hideSemester": true
-  },
-  {
     "id": "smartphone-computing-and-its-applications",
     "name": "Smartphone Computing and its Applications",
     "code": "21CSE498T",
@@ -6145,20 +6131,6 @@
     "id": "soft-robotics",
     "name": "Soft Robotics",
     "code": "21MHE463T",
-    "departmentId": "btech",
-    "semesterId": "7",
-    "sections": [
-      "pyq"
-    ],
-    "status": "approved",
-    "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
-    "contributorName": "mohamedsajid.sa",
-    "hideSemester": true
-  },
-  {
-    "id": "software-defined-networks",
-    "name": "Software Defined Networks",
-    "code": "21CSE456T",
     "departmentId": "btech",
     "semesterId": "7",
     "sections": [

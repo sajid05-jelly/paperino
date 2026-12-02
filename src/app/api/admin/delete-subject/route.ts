@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyServerAuth } from "@/lib/auth-verify";
 import { adminDb } from "@/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
+import { invalidateDeletedSubjectsCache } from "@/lib/deletedSubjectsStore";
 
 export const dynamic = "force-dynamic";
 
@@ -120,15 +121,17 @@ export async function POST(req: NextRequest) {
       await adminDb.collection("subject_sections").doc(cleanSubjectId).delete();
     } catch (e) {}
 
-    // 4. Mark in platform_settings/deleted_subjects so static B.Tech subjects are permanently excluded
+    // 4. Mark in platform_settings/deleted_subjects so static & bundled catalog subjects are permanently excluded
+    const compositeKey = `${deptId}_${semId}_${cleanSubjectId}`;
     try {
       await adminDb.collection("platform_settings").doc("deleted_subjects").set(
         {
-          deletedIds: FieldValue.arrayUnion(cleanSubjectId, subjectId),
+          deletedKeys: FieldValue.arrayUnion(compositeKey),
           updatedAt: FieldValue.serverTimestamp()
         },
         { merge: true }
       );
+      invalidateDeletedSubjectsCache();
     } catch (setErr) {
       console.warn("Error marking deleted subject in platform_settings:", setErr);
     }

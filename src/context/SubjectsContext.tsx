@@ -4,6 +4,28 @@ import React, { createContext, useContext, useState, useEffect, useRef, useCallb
 import { collection, getDocs, serverTimestamp, setDoc, doc, query, where, getDoc, deleteDoc } from "firebase/firestore";
 import { db, auth } from "@/lib/firebase";
 import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, DEFAULT_DEPARTMENTS } from "@/lib/subjects";
+import { isSubjectDeleted, LEGACY_GLOBAL_DELETED_IDS } from "@/lib/deletedSubjects";
+
+const DELETED_IDS_CACHE_KEY = "paperino_deleted_subject_ids_v1";
+const DELETED_KEYS_CACHE_KEY = "paperino_deleted_subject_keys_v1";
+
+function getLocalDeletedTombstones(): { deletedIds: string[]; deletedKeys: string[] } {
+  const idSet = new Set<string>(LEGACY_GLOBAL_DELETED_IDS);
+  const keySet = new Set<string>();
+  if (typeof window !== "undefined") {
+    try {
+      const rawIds = localStorage.getItem(DELETED_IDS_CACHE_KEY);
+      if (rawIds) {
+        JSON.parse(rawIds).forEach((x: string) => x && idSet.add(String(x).toLowerCase().trim()));
+      }
+      const rawKeys = localStorage.getItem(DELETED_KEYS_CACHE_KEY);
+      if (rawKeys) {
+        JSON.parse(rawKeys).forEach((x: string) => x && keySet.add(String(x).toLowerCase().trim()));
+      }
+    } catch {}
+  }
+  return { deletedIds: Array.from(idSet), deletedKeys: Array.from(keySet) };
+}
 
 export interface Department {
   id: string;
@@ -65,12 +87,17 @@ interface SubjectsContextType {
 // Convert COMPREHENSIVE_CATALOG to our Subject[] format across all departments and semesters
 const getComprehensiveCatalogSubjects = (): Subject[] => {
   const map = new Map<string, Subject>();
+  const { deletedIds, deletedKeys } = getLocalDeletedTombstones();
 
   COMPREHENSIVE_CATALOG.forEach((s) => {
     const dDept = (s.departmentId || "btech").toLowerCase().trim();
     const dSem = String(s.semesterId || "1").trim();
     const cleanId = (s.id || "").toLowerCase().trim();
     const key = `${dDept}_${dSem}_${cleanId}`;
+
+    if (isSubjectDeleted({ id: cleanId, departmentId: dDept, semesterId: dSem }, deletedIds, deletedKeys)) {
+      return;
+    }
 
     if (!map.has(key)) {
       map.set(key, {
@@ -197,6 +224,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
           localStorage.removeItem("paperino_cached_dynamic_subs_ts_v7");
           localStorage.removeItem("paperino_cached_dynamic_subs_v8");
           localStorage.removeItem("paperino_cached_dynamic_subs_ts_v8");
+          localStorage.removeItem("paperino_cached_dynamic_subs_v9");
+          localStorage.removeItem("paperino_cached_dynamic_subs_ts_v9");
           sessionStorage.removeItem("paperino_cached_depts_v3");
           sessionStorage.removeItem("paperino_cached_depts_ts_v3");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_v4");
@@ -209,6 +238,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v7");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_v8");
           sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v8");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_v9");
+          sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v9");
         } catch {}
         loadedSemestersRef.current = {};
       }
@@ -271,15 +302,41 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
       finalDeptList.sort((a, b) => a.code.localeCompare(b.code));
       setDepartments(finalDeptList);
 
-      // 2. Load dynamic subjects from Firestore & merge with comprehensive catalog
+      // 2. Fetch authoritative deleted-subject tombstones so deleted catalog/dynamic subjects never reappear
+      const localTombstones = getLocalDeletedTombstones();
+      const deletedIdSet = new Set<string>(localTombstones.deletedIds);
+      const deletedKeySet = new Set<string>(localTombstones.deletedKeys);
+      try {
+        const delRes = await fetch("/api/subjects/deleted", { cache: "no-store" });
+        if (delRes.ok) {
+          const delData = await delRes.json();
+          const serverIds: string[] = Array.isArray(delData.deletedIds) ? delData.deletedIds : [];
+          const serverKeys: string[] = Array.isArray(delData.deletedKeys) ? delData.deletedKeys : [];
+          serverIds.forEach((id) => id && deletedIdSet.add(String(id).toLowerCase().trim()));
+          serverKeys.forEach((k) => k && deletedKeySet.add(String(k).toLowerCase().trim()));
+          if (typeof window !== "undefined") {
+            try {
+              localStorage.setItem(DELETED_IDS_CACHE_KEY, JSON.stringify(Array.from(deletedIdSet)));
+              localStorage.setItem(DELETED_KEYS_CACHE_KEY, JSON.stringify(Array.from(deletedKeySet)));
+            } catch {}
+          }
+        }
+      } catch (delErr) {
+        console.warn("[SubjectsContext] Failed to fetch deleted subjects tombstone list:", delErr);
+      }
+
+      const deletedIds = Array.from(deletedIdSet);
+      const deletedKeys = Array.from(deletedKeySet);
+
+      // 3. Load dynamic subjects from Firestore & merge with comprehensive catalog
       let dynamicSubs: Subject[] = [];
       const SUB_CACHE_TTL_MS = 5 * 60 * 1000; // 5 min TTL
       let cachedSubsFound = false;
 
       if (!forceRefresh && typeof window !== "undefined") {
         try {
-          const cachedSubs = localStorage.getItem("paperino_cached_dynamic_subs_v8") || sessionStorage.getItem("paperino_cached_dynamic_subs_v8");
-          const cacheTs = localStorage.getItem("paperino_cached_dynamic_subs_ts_v8") || sessionStorage.getItem("paperino_cached_dynamic_subs_ts_v8");
+          const cachedSubs = localStorage.getItem("paperino_cached_dynamic_subs_v9") || sessionStorage.getItem("paperino_cached_dynamic_subs_v9");
+          const cacheTs = localStorage.getItem("paperino_cached_dynamic_subs_ts_v9") || sessionStorage.getItem("paperino_cached_dynamic_subs_ts_v9");
           if (cachedSubs && cacheTs && (Date.now() - parseInt(cacheTs)) < SUB_CACHE_TTL_MS) {
             try {
               dynamicSubs = JSON.parse(cachedSubs);
@@ -319,10 +376,10 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
 
           if (typeof window !== "undefined") {
             try {
-              localStorage.setItem("paperino_cached_dynamic_subs_v8", JSON.stringify(dynamicSubs));
-              localStorage.setItem("paperino_cached_dynamic_subs_ts_v8", Date.now().toString());
-              sessionStorage.setItem("paperino_cached_dynamic_subs_v8", JSON.stringify(dynamicSubs));
-              sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v8", Date.now().toString());
+              localStorage.setItem("paperino_cached_dynamic_subs_v9", JSON.stringify(dynamicSubs));
+              localStorage.setItem("paperino_cached_dynamic_subs_ts_v9", Date.now().toString());
+              sessionStorage.setItem("paperino_cached_dynamic_subs_v9", JSON.stringify(dynamicSubs));
+              sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v9", Date.now().toString());
             } catch {}
           }
         } catch (dynErr) {
@@ -330,17 +387,19 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
         }
       }
 
-      // Merge base catalog subjects with Firestore live subjects
+      // Merge base catalog subjects with Firestore live subjects (excluding any admin-deleted subjects)
       const combinedMap = new Map<string, Subject>();
 
-      // Baseline: Add all comprehensive catalog subjects first (zero hidden subjects)
+      // Baseline: Add all comprehensive catalog subjects first (excluding deleted tombstones)
       getComprehensiveCatalogSubjects().forEach((s) => {
+        if (isSubjectDeleted(s, deletedIds, deletedKeys)) return;
         const key = `${s.departmentId}_${s.semesterId}_${s.id.toLowerCase().trim()}`;
         combinedMap.set(key, s);
       });
 
-      // Overlay live Firestore dynamic subjects
+      // Overlay live Firestore dynamic subjects (excluding deleted tombstones)
       dynamicSubs.forEach((s) => {
+        if (isSubjectDeleted(s, deletedIds, deletedKeys)) return;
         const key = `${s.departmentId}_${s.semesterId}_${s.id.toLowerCase().trim()}`;
         const existing = combinedMap.get(key);
         if (existing) {
@@ -412,13 +471,19 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
           subSnapshot = await getDocs(fallbackQ);
         }
 
+        const { deletedIds, deletedKeys } = getLocalDeletedTombstones();
         const newSubjects: Subject[] = [];
 
         subSnapshot.forEach((docSnap) => {
           const data = docSnap.data();
-          if (data.status !== "rejected" && data.name) {
+          const subId = data.subjectId || docSnap.id;
+          if (
+            data.status !== "rejected" &&
+            data.name &&
+            !isSubjectDeleted({ id: subId, departmentId: normDept, semesterId: normSem }, deletedIds, deletedKeys)
+          ) {
             newSubjects.push({
-              id: data.subjectId || docSnap.id,
+              id: subId,
               name: data.name,
               code: data.code || "",
               departmentId: normDept,
@@ -639,9 +704,13 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
       }
     }
 
+    const cleanSubjectId = String(subjectId).toLowerCase().trim();
+    const normDept = String(deptId || "btech").toLowerCase().trim();
+    const normSem = String(semId || "1").trim();
+    const compositeKey = `${normDept}_${normSem}_${cleanSubjectId}`;
+
     if (!apiSuccess) {
-      const cleanSubjectId = String(subjectId).toLowerCase().trim();
-      const constructedDocId = `${deptId}_sem${semId}_${cleanSubjectId}`;
+      const constructedDocId = `${normDept}_sem${normSem}_${cleanSubjectId}`;
       try {
         await deleteDoc(doc(db, "dynamic_subjects", constructedDocId));
       } catch (e) {}
@@ -651,10 +720,23 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
     }
 
     if (typeof window !== "undefined") {
-      sessionStorage.removeItem("paperino_cached_dynamic_subs_v3");
-      sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v1");
-      sessionStorage.removeItem("paperino_deleted_subjects");
+      try {
+        const existingKeys = JSON.parse(localStorage.getItem(DELETED_KEYS_CACHE_KEY) || "[]");
+        if (!existingKeys.includes(compositeKey)) {
+          existingKeys.push(compositeKey);
+          localStorage.setItem(DELETED_KEYS_CACHE_KEY, JSON.stringify(existingKeys));
+        }
+      } catch {}
+      sessionStorage.removeItem("paperino_cached_dynamic_subs_v9");
+      sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v9");
+      localStorage.removeItem("paperino_cached_dynamic_subs_v9");
+      localStorage.removeItem("paperino_cached_dynamic_subs_ts_v9");
     }
+
+    // Optimistically strip deleted subject from live UI state immediately
+    setAllSubjectsList((prev) =>
+      prev.filter((s) => !isSubjectDeleted(s, [], [compositeKey]))
+    );
     await refreshSubjects(true);
   };
 
