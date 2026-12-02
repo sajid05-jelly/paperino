@@ -231,7 +231,7 @@ export default function PricingPage() {
         subscription_id: data.subscriptionId,
         name: "Paperino",
         description: selectedPlan.name,
-        image: "https://paperino-eta.vercel.app/logo-final.png",
+        image: "https://www.paperino.site/logo-final.png",
         handler: async function (response: any) {
           setBillingNotice(`Payment successful! Activating your ${selectedPlan.name} plan... Please wait.`);
           try {

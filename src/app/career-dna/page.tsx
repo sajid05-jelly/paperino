@@ -591,9 +591,9 @@ export default function CareerDnaPage() {
             "@graph": [
               {
                 "@type": "WebApplication",
-                "@id": "https://paperino-eta.vercel.app/career-dna#webapp",
+                "@id": "https://www.paperino.site/career-dna#webapp",
                 "name": "Paperino Internship DNA",
-                "url": "https://paperino-eta.vercel.app/career-dna",
+                "url": "https://www.paperino.site/career-dna",
                 "applicationCategory": "EducationalApplication",
                 "operatingSystem": "All",
                 "description":
@@ -602,25 +602,25 @@ export default function CareerDnaPage() {
               },
               {
                 "@type": "BreadcrumbList",
-                "@id": "https://paperino-eta.vercel.app/career-dna#breadcrumb",
+                "@id": "https://www.paperino.site/career-dna#breadcrumb",
                 "itemListElement": [
                   {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Paperino",
-                    "item": "https://paperino-eta.vercel.app"
+                    "item": "https://www.paperino.site"
                   },
                   {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Internship DNA",
-                    "item": "https://paperino-eta.vercel.app/career-dna"
+                    "item": "https://www.paperino.site/career-dna"
                   }
                 ]
               },
               {
                 "@type": "FAQPage",
-                "@id": "https://paperino-eta.vercel.app/career-dna#faq",
+                "@id": "https://www.paperino.site/career-dna#faq",
                 "mainEntity": [
                   {
                     "@type": "Question",
@@ -671,12 +671,12 @@ export default function CareerDnaPage() {
 
       <title>Internship DNA – Student Internship Profile & Skill Analysis | Paperino</title>
       <meta name="description" content="Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations." />
-      <link rel="canonical" href="https://paperino-eta.vercel.app/career-dna" />
+      <link rel="canonical" href="https://www.paperino.site/career-dna" />
       <meta property="og:title" content="Internship DNA – Student Internship Profile & Skill Analysis | Paperino" />
       <meta property="og:description" content="Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations." />
-      <meta property="og:url" content="https://paperino-eta.vercel.app/career-dna" />
+      <meta property="og:url" content="https://www.paperino.site/career-dna" />
       <meta property="og:type" content="website" />
-      <meta property="og:image" content="https://paperino-eta.vercel.app/og-image.png" />
+      <meta property="og:image" content="https://www.paperino.site/og-image.png" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Internship DNA – Student Internship Profile & Skill Analysis | Paperino" />
       <meta name="twitter:description" content="Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations." />

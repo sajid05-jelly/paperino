@@ -144,9 +144,9 @@ export default function GitHubIntelligencePage() {
             "@graph": [
               {
                 "@type": "WebApplication",
-                "@id": "https://paperino-eta.vercel.app/github-intelligence#webapp",
+                "@id": "https://www.paperino.site/github-intelligence#webapp",
                 "name": "Paperino GitHub Intelligence",
-                "url": "https://paperino-eta.vercel.app/github-intelligence",
+                "url": "https://www.paperino.site/github-intelligence",
                 "applicationCategory": "DeveloperApplication",
                 "operatingSystem": "All",
                 "description":
@@ -155,31 +155,31 @@ export default function GitHubIntelligencePage() {
               },
               {
                 "@type": "BreadcrumbList",
-                "@id": "https://paperino-eta.vercel.app/github-intelligence#breadcrumb",
+                "@id": "https://www.paperino.site/github-intelligence#breadcrumb",
                 "itemListElement": [
                   {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Paperino",
-                    "item": "https://paperino-eta.vercel.app"
+                    "item": "https://www.paperino.site"
                   },
                   {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Paperino Labs",
-                    "item": "https://paperino-eta.vercel.app/#labs"
+                    "item": "https://www.paperino.site/#labs"
                   },
                   {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "GitHub Intelligence",
-                    "item": "https://paperino-eta.vercel.app/github-intelligence"
+                    "item": "https://www.paperino.site/github-intelligence"
                   }
                 ]
               },
               {
                 "@type": "FAQPage",
-                "@id": "https://paperino-eta.vercel.app/github-intelligence#faq",
+                "@id": "https://www.paperino.site/github-intelligence#faq",
                 "mainEntity": [
                   {
                     "@type": "Question",
@@ -238,12 +238,12 @@ export default function GitHubIntelligencePage() {
 
       <title>GitHub Profile Analyzer for Developers & Students | Paperino GitHub Intelligence</title>
       <meta name="description" content="Analyze your public GitHub profile with Paperino GitHub Intelligence. Discover project quality, technical skills, repository health, developer score, portfolio strengths and improvement opportunities." />
-      <link rel="canonical" href="https://paperino-eta.vercel.app/github-intelligence" />
+      <link rel="canonical" href="https://www.paperino.site/github-intelligence" />
       <meta property="og:title" content="GitHub Profile Analyzer for Developers & Students | Paperino GitHub Intelligence" />
       <meta property="og:description" content="Analyze your public GitHub profile with Paperino GitHub Intelligence. Discover project quality, technical skills, repository health, developer score, portfolio strengths and improvement opportunities." />
-      <meta property="og:url" content="https://paperino-eta.vercel.app/github-intelligence" />
+      <meta property="og:url" content="https://www.paperino.site/github-intelligence" />
       <meta property="og:type" content="website" />
-      <meta property="og:image" content="https://paperino-eta.vercel.app/og-image.png" />
+      <meta property="og:image" content="https://www.paperino.site/og-image.png" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="GitHub Profile Analyzer for Developers & Students | Paperino GitHub Intelligence" />
       <meta name="twitter:description" content="Analyze your public GitHub profile with Paperino GitHub Intelligence. Discover project quality, technical skills, repository health, developer score, portfolio strengths and improvement opportunities." />

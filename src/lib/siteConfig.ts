@@ -5,8 +5,14 @@
  * Supports custom domain migration via NEXT_PUBLIC_SITE_URL environment variable.
  */
 
+const rawBaseUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const resolvedBaseUrl =
+  !rawBaseUrl || rawBaseUrl.includes('paperino-eta.vercel.app')
+    ? 'https://www.paperino.site'
+    : rawBaseUrl.replace(/\/+$/, '');
+
 export const SITE_CONFIG = {
-  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.paperino.site',
+  baseUrl: resolvedBaseUrl,
   siteName: 'Paperino',
   universityName: 'SRM Institute of Science and Technology',
   universityShortName: 'SRM University',

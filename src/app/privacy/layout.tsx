@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
-import { SITE_CONFIG, getAbsoluteUrl } from '@/lib/siteConfig';
+import { getAbsoluteUrl } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
-  title: `Privacy Policy | ${SITE_CONFIG.siteName}`,
-  description: "Privacy policy and terms of service for Paperino.",
+  title: 'Privacy Policy',
+  description: "Privacy policy and data handling practices for Paperino.",
   alternates: {
     canonical: getAbsoluteUrl('/privacy'),
   }

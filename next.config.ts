@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/calculator',
+        destination: '/gpa',
+        permanent: true,
+      },
+      {
         source: '/btech',
         destination: '/srm/btech',
         permanent: true,
