@@ -105,7 +105,7 @@ export async function GET(req: NextRequest) {
       updates.createdAt = new Date();
     }
 
-    // Update lastLogin once per IST calendar day (resets strictly at 12:00 AM IST)
+    // Update lastLogin on new IST calendar day or when >5m stale (for accurate DAU & live online count)
     const now = new Date();
     const lastLoginDate = data.lastLogin?.toDate
       ? data.lastLogin.toDate()
@@ -114,7 +114,8 @@ export async function GET(req: NextRequest) {
       : new Date(0);
     if (
       isNaN(lastLoginDate.getTime()) ||
-      getISTDateKey(lastLoginDate) !== getISTDateKey(now)
+      getISTDateKey(lastLoginDate) !== getISTDateKey(now) ||
+      now.getTime() - lastLoginDate.getTime() > 5 * 60 * 1000
     ) {
       updates.lastLogin = now;
     }

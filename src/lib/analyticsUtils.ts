@@ -39,6 +39,27 @@ export function isRegisteredAuthUser(user: {
 }
 
 /**
+ * Checks whether a Firebase Auth record shows activity (initial sign-in, token refresh, or account creation)
+ * on or after `sinceDate`. Checking `lastRefreshTime` captures returning users who already had an active session.
+ */
+export function isAuthUserActiveSince(
+  metadata: {
+    lastSignInTime?: string | null;
+    lastRefreshTime?: string | null;
+    creationTime?: string | null;
+  } | null | undefined,
+  sinceDate: Date
+): boolean {
+  if (!metadata) return false;
+  const timestamps = [metadata.lastSignInTime, metadata.lastRefreshTime, metadata.creationTime];
+  return timestamps.some((raw) => {
+    if (!raw) return false;
+    const d = new Date(raw);
+    return !isNaN(d.getTime()) && d >= sinceDate;
+  });
+}
+
+/**
  * Computes deduplicated Daily Active Users count from multi-source UID sets strictly within today's IST day.
  */
 export function aggregateDailyActiveUserCount(sources: {

@@ -4,6 +4,7 @@ import {
   getStartOfTodayIST,
   getISTDateKey,
   isRegisteredAuthUser,
+  isAuthUserActiveSince,
   aggregateDailyActiveUserCount,
 } from "../src/lib/analyticsUtils.ts";
 
@@ -59,6 +60,38 @@ describe("Paperino Analytics — IST 12 AM Reset & Registered User Counting", ()
         authTodayUids: ["u1", "u5"],
       });
       assert.equal(count, 6); // admin_1, u1, u2, u3, u4, u5
+    });
+  });
+
+  describe("4. Auth Activity Detection (isAuthUserActiveSince)", () => {
+    const startOfTodayIST = new Date("2026-12-01T18:30:00.000Z");
+
+    test("counts returning users whose token refreshed today even when lastSignInTime was earlier", () => {
+      assert.equal(
+        isAuthUserActiveSince(
+          {
+            lastSignInTime: "2026-11-28T10:00:00.000Z",
+            lastRefreshTime: "2026-12-02T15:30:00.000Z",
+            creationTime: "2026-10-01T10:00:00.000Z",
+          },
+          startOfTodayIST
+        ),
+        true
+      );
+    });
+
+    test("excludes users active only before today's 12:00 AM IST reset", () => {
+      assert.equal(
+        isAuthUserActiveSince(
+          {
+            lastSignInTime: "2026-12-01T18:20:00.000Z",
+            lastRefreshTime: "2026-12-01T18:29:59.000Z",
+            creationTime: "2026-11-15T10:00:00.000Z",
+          },
+          startOfTodayIST
+        ),
+        false
+      );
     });
   });
 });

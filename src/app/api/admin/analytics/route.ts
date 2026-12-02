@@ -4,6 +4,7 @@ import { verifyServerAuth } from "@/lib/auth-verify";
 import {
   getStartOfTodayIST,
   isRegisteredAuthUser,
+  isAuthUserActiveSince,
   aggregateDailyActiveUserCount,
 } from "@/lib/analyticsUtils";
 
@@ -55,6 +56,7 @@ export async function GET(req: NextRequest) {
     // Strict IST calendar day boundary: 12:00:00 AM IST to 11:59:59 PM IST (resets at 12:00 AM IST)
     const now = new Date();
     const startOfTodayIST = getStartOfTodayIST(now);
+    const fifteenMinutesAgo = new Date(now.getTime() - 15 * 60 * 1000);
 
     // Keep the requesting admin marked active in the database
     if (verifiedUser.uid) {
@@ -63,28 +65,43 @@ export async function GET(req: NextRequest) {
       }, { merge: true }).catch(() => {});
     }
 
-    // Fetch authoritative registered accounts and today's Auth sign-ins alongside Firestore queries
+    // Fetch authoritative registered accounts and today's Auth activity (sign-in + token refresh + new signups)
     const fetchAuthSummary = async () => {
-      if (!adminAuth) return { registeredCount: 0, authTodayUids: [] as string[] };
+      if (!adminAuth) {
+        return {
+          registeredCount: 0,
+          newUsersToday: 0,
+          authTodayUids: [] as string[],
+          authLiveUids: [] as string[],
+        };
+      }
       let registeredCount = 0;
+      let newUsersToday = 0;
       const authTodayUids: string[] = [];
+      const authLiveUids: string[] = [];
       let nextPageToken: string | undefined;
       do {
         const res = await adminAuth.listUsers(1000, nextPageToken);
         for (const u of res.users) {
           if (isRegisteredAuthUser(u)) {
             registeredCount++;
-            if (u.metadata?.lastSignInTime) {
-              const signInDate = new Date(u.metadata.lastSignInTime);
-              if (!isNaN(signInDate.getTime()) && signInDate >= startOfTodayIST) {
-                authTodayUids.push(u.uid);
+            if (u.metadata?.creationTime) {
+              const createdAt = new Date(u.metadata.creationTime);
+              if (!isNaN(createdAt.getTime()) && createdAt >= startOfTodayIST) {
+                newUsersToday++;
               }
+            }
+            if (isAuthUserActiveSince(u.metadata, startOfTodayIST)) {
+              authTodayUids.push(u.uid);
+            }
+            if (isAuthUserActiveSince(u.metadata, fifteenMinutesAgo)) {
+              authLiveUids.push(u.uid);
             }
           }
         }
         nextPageToken = res.pageToken;
       } while (nextPageToken);
-      return { registeredCount, authTodayUids };
+      return { registeredCount, newUsersToday, authTodayUids, authLiveUids };
     };
 
     const [
@@ -135,14 +152,27 @@ export async function GET(req: NextRequest) {
     const authSummary =
       authSummaryRes.status === "fulfilled"
         ? authSummaryRes.value
-        : { registeredCount: 0, authTodayUids: [] as string[] };
+        : {
+            registeredCount: 0,
+            newUsersToday: 0,
+            authTodayUids: [] as string[],
+            authLiveUids: [] as string[],
+          };
     const totalUsers = Math.max(authSummary.registeredCount, firestoreUsersCount);
 
-    // Aggregate true unique Daily Active Users strictly since 12:00 AM IST today
+    // Aggregate true unique Daily Active Users strictly since 12:00 AM IST today (plus Live Now in last 15 mins)
     const loginUids: string[] = [];
+    const liveLoginUids: string[] = [];
     if (dailyUsersSnapToday.status === "fulfilled" && dailyUsersSnapToday.value?.docs) {
       dailyUsersSnapToday.value.docs.forEach((d: any) => {
-        if (d.id) loginUids.push(d.id);
+        if (d.id) {
+          loginUids.push(d.id);
+          const ll = d.data()?.lastLogin;
+          const llDate = ll?.toDate ? ll.toDate() : ll ? new Date(ll) : null;
+          if (llDate && !isNaN(llDate.getTime()) && llDate >= fifteenMinutesAgo) {
+            liveLoginUids.push(d.id);
+          }
+        }
       });
     }
 
@@ -169,6 +199,14 @@ export async function GET(req: NextRequest) {
         downloadUids,
         challengeUids,
         authTodayUids: authSummary.authTodayUids,
+      }),
+      1
+    );
+    const liveActiveNow = Math.max(
+      aggregateDailyActiveUserCount({
+        requestingAdminUid: verifiedUser.uid,
+        loginUids: liveLoginUids,
+        authTodayUids: authSummary.authLiveUids,
       }),
       1
     );
@@ -205,6 +243,8 @@ export async function GET(req: NextRequest) {
         stats: {
           totalUsers,
           dailyActive,
+          liveActiveNow,
+          newUsersToday: authSummary.newUsersToday,
           totalMaterials,
           atsUsage: globalData.atsUsage || 0,
           aiUsage: globalData.aiUsage || 0,

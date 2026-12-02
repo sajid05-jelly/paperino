@@ -21,6 +21,8 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState({
     totalUsers: 0,
     dailyActive: 0,
+    liveActiveNow: 0,
+    newUsersToday: 0,
     totalMaterials: 0,
     atsUsage: 0,
     aiUsage: 0,
@@ -94,24 +96,23 @@ export default function AdminDashboard() {
     }
 
     const currentDateKey = getISTDateKey();
-    const isCacheFresh =
+    const hasWarmCache =
       !forceRefetch &&
       cachedStats &&
       cachedMaterialCounts &&
       cachedStatsDateKey === currentDateKey &&
-      Date.now() - cachedStatsTimestamp < 30 * 1000 &&
       (cachedStats.totalUsers > 0 || cachedStats.totalMaterials > 0);
 
-    if (isCacheFresh) {
-      console.log("[Analytics] Serving dashboard statistics from session cache");
-      setStats(cachedStats);
+    if (hasWarmCache) {
+      // Show warm stats immediately while fetching fresh live counts from server in background
+      setStats((prev) => ({ ...prev, ...cachedStats }));
       setMaterialCounts(cachedMaterialCounts);
       setIsQuotaExceeded(false);
       setLoading(false);
-      return;
+    } else {
+      setLoading(true);
     }
 
-    setLoading(true);
     try {
       console.log("[Analytics] Starting statistics fetch...");
       setError(null);
@@ -245,6 +246,8 @@ export default function AdminDashboard() {
         totalMaterials,
         totalUsers,
         dailyActive,
+        liveActiveNow: 1,
+        newUsersToday: 0,
         atsUsage,
         aiUsage,
         mostVisited,
@@ -284,7 +287,7 @@ export default function AdminDashboard() {
         } else {
           // If no successful fetch has occurred yet, initialize cache with empty state instead of hardcoded fake data
           cachedStats = {
-            totalUsers: 0, dailyActive: 0, totalMaterials: 0, atsUsage: 0, aiUsage: 0,
+            totalUsers: 0, dailyActive: 0, liveActiveNow: 0, newUsersToday: 0, totalMaterials: 0, atsUsage: 0, aiUsage: 0,
             mostVisited: "N/A", topDepartment: "N/A", highestDownloadedFile: "N/A",
             totalDepts: 0, pendingDepts: 0, approvedDepts: 0, totalSubjects: 0
           };
@@ -451,6 +454,11 @@ export default function AdminDashboard() {
                 <div className="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(var(--primary-rgb),0.2)]">
                   <Users size={24} />
                 </div>
+                {stats.newUsersToday > 0 && (
+                  <span className="text-[11px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/25 px-2.5 py-0.5 rounded-full">
+                    +{stats.newUsersToday} today
+                  </span>
+                )}
               </div>
               <h3 className="text-gray-400 text-sm font-medium mb-1">Total Registered Users</h3>
               <p className="text-3xl font-bold text-white">{stats.totalUsers.toLocaleString()}</p>
@@ -462,9 +470,16 @@ export default function AdminDashboard() {
                 <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(var(--accent-rgb),0.2)]">
                   <Activity size={24} />
                 </div>
+                {stats.liveActiveNow > 0 && (
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-cyan-300 bg-cyan-500/15 border border-cyan-500/25 px-2.5 py-0.5 rounded-full">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    Live: {stats.liveActiveNow}
+                  </span>
+                )}
               </div>
               <h3 className="text-gray-400 text-sm font-medium mb-1">Daily Active Users</h3>
               <p className="text-3xl font-bold text-white">{stats.dailyActive.toLocaleString()}</p>
+              <p className="text-[11px] text-gray-500 mt-1">Resets daily at 12:00 AM IST</p>
             </div>
 
             {/* Stat Card 4 */}

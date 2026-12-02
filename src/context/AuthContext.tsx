@@ -225,19 +225,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             console.warn("[AuthContext] User profile API fetch notice:", apiErr);
           }
         } else if (typeof window !== "undefined") {
-          // Profile served from cache: still ensure once-per-IST-day active touch for accurate DAU reset at 12 AM IST
+          // Profile served from cache: ping server Admin API once per IST calendar day so DAU never drops on blocked/slow clients
           try {
             if (!sessionStorage.getItem(activeTouchKey)) {
-              setDoc(
-                userRef,
-                {
-                  lastLogin: serverTimestamp(),
-                  ...(userEmailClean ? { email: userEmailClean } : {}),
-                },
-                { merge: true }
-              )
-                .then(() => sessionStorage.setItem(activeTouchKey, "1"))
-                .catch(() => {});
+              currentUser.getIdToken().then((token) =>
+                fetch("/api/user/profile", {
+                  headers: { Authorization: `Bearer ${token}` }
+                }).then((res) => {
+                  if (res.ok) {
+                    try { sessionStorage.setItem(activeTouchKey, "1"); } catch {}
+                  }
+                })
+              ).catch(() => {});
             }
           } catch {}
         }
@@ -586,6 +585,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const [showTimeoutWarning, setShowTimeoutWarning] = useState(false);
   const [countdown, setCountdown] = useState(60);
+
+  useEffect(() => {
+    if (!user || typeof window === "undefined") return;
+
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState && document.visibilityState !== "visible") return;
+      const todayKey = `paperino_active_touch_${user.uid}_${getISTDateKey()}`;
+      if (!sessionStorage.getItem(todayKey)) {
+        user.getIdToken().then((token) =>
+          fetch("/api/user/profile", {
+            headers: { Authorization: `Bearer ${token}` }
+          }).then((res) => {
+            if (res.ok) {
+              try { sessionStorage.setItem(todayKey, "1"); } catch {}
+            }
+          })
+        ).catch(() => {});
+      }
+    };
+
+    window.addEventListener("focus", handleVisibilityOrFocus);
+    document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+    return () => {
+      window.removeEventListener("focus", handleVisibilityOrFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+    };
+  }, [user]);
 
   useEffect(() => {
     if (!user) {
