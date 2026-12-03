@@ -688,7 +688,7 @@ export default function SubjectClientComponent({
                       Study materials, lecture notes, and previous year question papers for {serverOverview.subjectName} at {serverOverview.universityName}.
                       {mCount > 0
                         ? ` This subject currently has ${mCount} verified study ${mCount === 1 ? 'resource' : 'resources'} available on Paperino, including ${nCount > 0 ? `${nCount} set${nCount === 1 ? '' : 's'} of notes` : ''}${nCount > 0 && pCount > 0 ? ', ' : ''}${pCount > 0 ? `${pCount} previous year question paper${pCount === 1 ? '' : 's'}` : ''}${(nCount > 0 || pCount > 0) && qCount > 0 ? ', and ' : ''}${qCount > 0 ? `${qCount} question bank${qCount === 1 ? '' : 's'}` : ''}.`
-                        : ' Study materials, notes, and question papers for this subject are being collected and will be available soon.'
+                        : ` Browse syllabus-aligned resources, community lecture notes, and exam preparation guides for ${serverOverview.subjectName}. Verified PDFs uploaded by students and contributors are organized by Previous Year Question Papers (PYQs), Notes, and Question Banks.`
                       }
                     </p>
                   );

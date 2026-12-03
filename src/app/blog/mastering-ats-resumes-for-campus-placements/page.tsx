@@ -4,7 +4,7 @@ import { ArrowLeft, Clock, Calendar, CheckCircle2, ShieldCheck, FileText, Zap } 
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Mastering ATS Resumes for College Campus Placements & Tech Internships | Paperino",
+  title: "Mastering ATS Resumes for College Campus Placements & Tech Internships",
   description: "An actionable guide for engineering students to optimize resumes for Applicant Tracking Systems (ATS), target keyword density, and secure placement shortlists.",
   alternates: {
     canonical: `${SITE_CONFIG.baseUrl}/blog/mastering-ats-resumes-for-campus-placements`,

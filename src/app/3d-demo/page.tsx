@@ -4,6 +4,10 @@ import { Overlay } from "@/components/ui/Overlay";
 export const metadata = {
   title: "Nexus 3D | Premium Futuristic Experience",
   description: "A premium 3D futuristic website built with Next.js, React Three Fiber, and Tailwind CSS.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function ThreeDemoPage() {

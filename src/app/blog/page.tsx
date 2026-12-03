@@ -4,7 +4,7 @@ import { BookOpen, Calendar, Clock, ArrowRight, Sparkles, GraduationCap } from "
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Engineering Blog & Study Guides | Paperino",
+  title: "Engineering Blog & Study Guides",
   description: "Comprehensive guides, exam preparation tips, GPA scoring strategies, and study materials for engineering students at SRM University.",
   alternates: {
     canonical: `${SITE_CONFIG.baseUrl}/blog`,

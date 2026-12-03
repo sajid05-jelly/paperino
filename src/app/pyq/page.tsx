@@ -36,23 +36,52 @@ export default function PYQPredictorPage() {
 
   if (!isAdmin && plan === "free") {
     return (
-      <div className="w-full min-h-screen relative flex items-center justify-center overflow-hidden bg-[#050308]">
+      <div className="w-full min-h-screen relative flex flex-col items-center justify-center overflow-hidden bg-[#050308] py-16 px-6">
         {/* Background Gradients */}
         <div style={{ position: "absolute", top: "-10%", left: "-5%", width: "600px", height: "600px", background: "radial-gradient(circle, rgba(109,40,217,0.14) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(60px)" }} />
         <div style={{ position: "absolute", top: "40%", right: "-10%", width: "500px", height: "500px", background: "radial-gradient(circle, rgba(76,29,149,0.10) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(80px)" }} />
         
-        <div className="relative z-10 text-center animate-in fade-in slide-in-from-bottom-5 duration-700 max-w-md px-6">
-          <div className="mx-auto w-20 h-20 bg-violet-900/40 rounded-full flex items-center justify-center mb-6 border border-violet-500/30">
-            <Lock className="w-10 h-10 text-violet-400" />
+        <div className="relative z-10 max-w-4xl w-full space-y-10 animate-in fade-in slide-in-from-bottom-5 duration-700">
+          <div className="text-center max-w-xl mx-auto">
+            <div className="mx-auto w-20 h-20 bg-violet-900/40 rounded-full flex items-center justify-center mb-6 border border-violet-500/30">
+              <Lock className="w-10 h-10 text-violet-400" />
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">AI Previous Year Question Paper (PYQ) Analyzer</h1>
+            <p className="text-gray-300 mb-6 text-base sm:text-lg leading-relaxed">
+              Upload up to 5 past university question papers (PDFs) and get AI-powered topic clustering, repeated question detection, module weightage analysis, and focused exam revision priorities.
+            </p>
+            <p className="text-sm text-violet-300/80 mb-6">Interactive AI upload &amp; analysis is available on Paperino Plus and above.</p>
+            <button 
+              onClick={() => showPlanGate("PYQ Analyzer", "plus", "Upgrade to Plus to unlock PYQ Analyzer.")}
+              className="px-8 py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 rounded-xl font-bold text-white shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all hover:scale-105 cursor-pointer"
+            >
+              Upgrade Plan
+            </button>
           </div>
-          <h1 className="text-3xl font-bold text-white mb-4">PYQ Analyzer Locked</h1>
-          <p className="text-gray-400 mb-8 text-lg">PYQ Analyzer is available on Paperino Plus and above.</p>
-          <button 
-            onClick={() => showPlanGate("PYQ Analyzer", "plus", "Upgrade to Plus to unlock PYQ Analyzer.")}
-            className="px-8 py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 rounded-xl font-bold text-white shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all hover:scale-105"
-          >
-            Upgrade Plan
-          </button>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
+              <Repeat className="w-6 h-6 text-violet-400 mb-3" />
+              <h2 className="text-base font-bold text-white mb-2">Repeated Question Detection</h2>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Cross-compares multiple semesters of SRM question papers to highlight high-frequency 8-mark and 15-mark concepts.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
+              <Target className="w-6 h-6 text-fuchsia-400 mb-3" />
+              <h2 className="text-base font-bold text-white mb-2">Unit Weightage Breakdown</h2>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Breaks down question distribution unit by unit so you can prioritize high-scoring derivations and core theory first.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
+              <BrainCircuit className="w-6 h-6 text-cyan-400 mb-3" />
+              <h2 className="text-base font-bold text-white mb-2">OCR Support for Scanned PDFs</h2>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Extracts text cleanly from both typed and scanned exam PDFs before running structured exam pattern analysis.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     );

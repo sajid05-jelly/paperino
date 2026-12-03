@@ -4,7 +4,7 @@ import { ArrowLeft, Clock, Calendar, CheckCircle2, TrendingUp, HelpCircle } from
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "The Ultimate Guide to Engineering Exam Preparation: Why PYQs Are Your Secret Weapon | Paperino",
+  title: "The Ultimate Guide to Engineering Exam Preparation: Why PYQs Are Your Secret Weapon",
   description: "Learn how systematic previous year question paper (PYQ) analysis unlocks higher semester grades, predicts repeated derivation patterns, and reduces exam anxiety.",
   alternates: {
     canonical: `${SITE_CONFIG.baseUrl}/blog/engineering-exam-pyq-preparation-guide`,

@@ -4,7 +4,7 @@ import { ArrowLeft, Clock, Calendar, BookOpen, Target, CheckCircle2, Award } fro
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "How to Score 9+ CGPA in SRM University: Proven Semester Study Strategies | Paperino",
+  title: "How to Score 9+ CGPA in SRM University: Proven Semester Study Strategies",
   description: "A comprehensive guide for SRM engineering students on balancing internal marks, semester exams, credit distribution, and practical study routines to achieve a 9+ CGPA.",
   alternates: {
     canonical: `${SITE_CONFIG.baseUrl}/blog/how-to-score-9-cgpa-in-srm`,

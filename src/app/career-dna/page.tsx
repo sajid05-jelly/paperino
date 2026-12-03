@@ -500,75 +500,67 @@ export default function CareerDnaPage() {
     await triggerAnalysis();
   };
 
-  if (authLoading || (loading && user)) {
+  if (authLoading || (loading && user) || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#05030a] text-white">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-purple-500"></div>
-      </div>
-    );
-  }
-
-  if (!careerDnaEnabled) {
-    return (
-      <div className="min-h-[85vh] flex flex-col items-center justify-center text-center p-6 bg-[#05030a] text-white relative">
+      <div className="min-h-[85vh] flex flex-col items-center justify-center p-6 bg-[#05030a] text-white relative py-16">
         <AmbientOrbs />
-        <div className="liquid-glass p-8 max-w-xl rounded-[2.5rem] border border-purple-500/20 bg-[#0f0a1a]/60 backdrop-blur-2xl relative z-10 shadow-2xl space-y-6">
-          <div className="relative inline-block">
-            <div className="absolute -inset-1 rounded-full bg-purple-500/30 blur-[20px] pointer-events-none"></div>
-            <BrainCircuit size={64} className="text-purple-400 mx-auto relative z-10 animate-pulse" />
-          </div>
-          <div className="space-y-2">
-            <h2 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400">
-              Internship DNA 2.0
-            </h2>
-            <p className="text-sm font-semibold text-purple-300">
-              We're building a smarter AI-powered internship platform for students.
+        <div className="max-w-4xl w-full relative z-10 space-y-8">
+          <div className="liquid-glass p-8 max-w-xl mx-auto text-center rounded-[2.5rem] border border-white/10 bg-[#0f0a1a]/60 backdrop-blur-2xl shadow-2xl">
+            <BrainCircuit size={48} className="text-purple-400 mx-auto mb-5" />
+            <h1 className="text-3xl font-bold text-white mb-3">AI Internship DNA &amp; Career Readiness</h1>
+            <p className="text-gray-300 mb-6 text-sm leading-relaxed">
+              Paperino Internship DNA analyzes your programming languages, frameworks, projects, CGPA, resume, and public GitHub profile to calculate your internship readiness score and tailored skill roadmap.
             </p>
-          </div>
-          
-          <div className="text-left bg-white/[0.02] border border-white/5 p-5 rounded-2xl space-y-3">
-            <p className="text-xs text-gray-400">
-              Internship DNA is currently under active development. We're improving:
-            </p>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-300">
-              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> AI Resume Analysis</li>
-              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Internship Recommendations</li>
-              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Internship Readiness Scoring</li>
-              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Skill Gap Detection</li>
-              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Career Roadmaps</li>
-              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> AI Performance</li>
-              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Recommendation Accuracy</li>
-            </ul>
-            <p className="text-xs text-gray-500 pt-1">
-              Please check back soon.
-            </p>
+            {authLoading || (loading && user) ? (
+              <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-200 text-xs font-semibold">
+                <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-purple-400" />
+                <span>Checking session...</span>
+              </div>
+            ) : (
+              <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-[0_0_20px_rgba(139,92,246,0.5)] transition-all">
+                Login / Signup <ArrowRight size={18} />
+              </Link>
+            )}
           </div>
 
-          <div className="pt-2">
-            <Link 
-              href="/" 
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-all text-sm font-medium"
-            >
-              ← Back to Paperino Labs
-            </Link>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
+              <Code className="w-6 h-6 text-purple-400 mb-3" />
+              <h2 className="text-base font-bold text-white mb-2">Skill &amp; Stack Profiling</h2>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Maps your languages, frameworks, developer tools, and academic coursework against current software engineering internship tracks.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
+              <Briefcase className="w-6 h-6 text-fuchsia-400 mb-3" />
+              <h2 className="text-base font-bold text-white mb-2">Role &amp; Opportunity Matching</h2>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Identifies high-match, medium-match, and stretch internship roles along with concrete skill gaps to bridge before placements.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
+              <Award className="w-6 h-6 text-cyan-400 mb-3" />
+              <h2 className="text-base font-bold text-white mb-2">GitHub &amp; Resume Evidence</h2>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Combines resume parsing with GitHub Intelligence metrics so your readiness rating reflects verified engineering depth.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     );
   }
 
-  if (!user) {
+  if (!careerDnaEnabled && !isAdmin) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center text-center p-6 bg-[#05030a] text-white relative">
+      <div className="min-h-[85vh] flex flex-col items-center justify-center text-center p-6 bg-[#05030a] text-white relative">
         <AmbientOrbs />
-        <div className="liquid-glass p-8 max-w-md rounded-[2.5rem] border border-white/5 bg-[#0f0a1a]/40 backdrop-blur-2xl relative z-10 shadow-2xl">
-          <BrainCircuit size={48} className="text-purple-400 mx-auto mb-6" />
-          <h2 className="text-2xl font-bold text-white mb-3">AI Internship DNA</h2>
-          <p className="text-gray-400 mb-6 text-sm">
-            Unlock your private internship readiness score, customized match ratings, and strategic guidance from Paperino AI Mentor.
-          </p>
-          <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-[0_0_20px_rgba(139,92,246,0.5)] transition-all">
-            Login / Signup <ArrowRight size={18} />
+        <div className="liquid-glass p-8 max-w-xl rounded-[2.5rem] border border-purple-500/20 bg-[#0f0a1a]/60 backdrop-blur-2xl relative z-10 shadow-2xl space-y-6">
+          <BrainCircuit size={56} className="text-purple-400 mx-auto animate-pulse" />
+          <h2 className="text-2xl font-extrabold text-white">Internship DNA 2.0</h2>
+          <p className="text-sm text-gray-300">Internship DNA is temporarily paused for maintenance. Please check back shortly.</p>
+          <Link href="/courses" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-gray-200 hover:bg-white/10 text-sm font-medium">
+            Browse Study Materials <ArrowRight size={16} />
           </Link>
         </div>
       </div>

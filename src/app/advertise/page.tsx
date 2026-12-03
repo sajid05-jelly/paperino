@@ -2,10 +2,14 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Megaphone, Mail, ShieldCheck, ArrowRight, Layout, Sparkles, CheckCircle2 } from "lucide-react";
 import AmbientOrbs from "@/components/AmbientOrbs";
+import { getAbsoluteUrl } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Advertise With Us | Paperino",
+  title: "Advertise With Us",
   description: "Promote your brand, educational programs, and developer tools directly to thousands of engineering students across SRM University and partner colleges on Paperino.",
+  alternates: {
+    canonical: getAbsoluteUrl("/advertise"),
+  },
 };
 
 export default function AdvertisePage() {

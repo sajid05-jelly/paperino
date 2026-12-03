@@ -116,12 +116,11 @@ export default function RootLayout({
         <meta name="theme-color" content="#05030a" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <Script
-          id="google-adsense"
+        {/* Google AdSense verification & Auto Ads script in <head> */}
+        <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7388792038614675"
           crossOrigin="anonymous"
-          strategy="lazyOnload"
         />
         <Script
           id="paperino-theme-init"

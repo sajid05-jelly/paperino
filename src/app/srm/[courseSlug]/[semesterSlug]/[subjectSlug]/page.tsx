@@ -64,7 +64,7 @@ export async function generateMetadata({
 
   const semLabelTitle = (finalSubject as any).hideSemester ? "" : ` Sem ${semId}`;
   const semLabelDesc = (finalSubject as any).hideSemester ? "" : ` Semester ${semId}`;
-  const title = `${finalSubject.name}${codeDisplay} Notes, PYQs & Study Materials | ${deptCode}${semLabelTitle} | ${SITE_CONFIG.siteName}`;
+  const title = `${finalSubject.name}${codeDisplay} Notes, PYQs & Study Materials | ${deptCode}${semLabelTitle}`;
   const description = `Access ${finalSubject.name}${codeDisplay} study materials, notes, previous year question papers (PYQs), important questions, and academic resources for ${SITE_CONFIG.universityShortName} ${deptCode}${semLabelDesc} students on ${SITE_CONFIG.siteName}.`;
   const canonicalUrl = getSubjectCanonicalUrl(finalSubject);
 
