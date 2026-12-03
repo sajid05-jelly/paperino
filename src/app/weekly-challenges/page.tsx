@@ -447,9 +447,31 @@ export default function WeeklyChallengesPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] w-full flex-col items-center justify-center text-center">
-        <div className="mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-t-2 border-purple-500"></div>
-        <h2 className="text-xl font-bold text-white tracking-wide">Connecting to Weekly Challenges...</h2>
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-10">
+        <div className="text-center max-w-2xl mx-auto space-y-4">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+            Weekly Coding &amp; Logic Challenges
+          </h1>
+          <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+            Compete with SRM students in weekly timed rounds across debugging, algorithmic logic, typing speed, memory pattern recognition, and digital circuits to climb the official leaderboard.
+          </p>
+          <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-200 text-xs font-semibold">
+            <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-t-2 border-purple-400" />
+            <span>Loading live weekly schedule &amp; leaderboard...</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {ARENA_GAME_IDS.map((gId) => {
+            const info = GAME_INFO[gId];
+            return (
+              <div key={gId} className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-purple-300">{info.badge}</span>
+                <h2 className="text-lg font-bold text-white">{info.name}</h2>
+                <p className="text-xs text-gray-400 leading-relaxed">{info.description}</p>
+              </div>
+            );
+          })}
+        </div>
       </div>
     );
   }

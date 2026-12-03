@@ -269,6 +269,17 @@ export default function DeveloperPage() {
           </div>
         </div>
 
+        {/* Platform Vision & Architecture Story */}
+        <div className="mt-16 max-w-4xl mx-auto rounded-3xl bg-white/[0.02] border border-white/10 p-6 md:p-10 space-y-4">
+          <h2 className="text-xl md:text-2xl font-bold text-white">About Building Paperino</h2>
+          <p className="text-sm text-gray-300 leading-relaxed">
+            Paperino started at SRM Institute of Science and Technology to solve a practical everyday problem: scattered Google Drive folders, broken notes links, and unorganized previous year question papers during exam week. Together with our student contributors and resource managers, we structured semester-wise subjects, verified PYQs, a credit-weighted SRM GPA/CGPA calculator, and AI-assisted study and placement tools under one fast, free platform.
+          </p>
+          <p className="text-xs text-gray-400 leading-relaxed">
+            Have feedback, technical suggestions, or academic material contributions? Reach out via our Contact page or browse our engineering study guides to learn more about Paperino&apos;s mission.
+          </p>
+        </div>
+
       </div>
     </div>
   );

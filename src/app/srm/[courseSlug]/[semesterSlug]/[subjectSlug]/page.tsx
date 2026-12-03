@@ -112,20 +112,7 @@ const serverMaterialsCache = new Map<string, { data: any[]; timestamp: number }>
 const SERVER_MATS_CACHE_TTL = 60 * 1000; // 1-minute server cache TTL
 
 async function fetchServerMaterials(deptId: string, semId: string, subjectId: string, subjectSlug?: string, isCrawler: boolean = false) {
-  // During SSG static build generation or for crawlers/bots, skip Firestore materials queries to avoid burning reads.
-  // The client component seamlessly fetches fresh materials at runtime via /api/materials or sessionStorage cache.
-  if (isCrawler || process.env.NEXT_PHASE === "phase-production-build" || process.env.IS_NEXT_BUILD === "true") {
-    return [];
-  }
-  if (!adminDb) return [];
   const cleanSemId = String(semId).replace(/^semester-/, "").trim();
-  const cacheKey = `${deptId.toLowerCase()}_${cleanSemId}_${subjectId.toLowerCase()}`;
-  const now = Date.now();
-  const cached = serverMaterialsCache.get(cacheKey);
-  if (cached && (now - cached.timestamp < SERVER_MATS_CACHE_TTL)) {
-    return cached.data;
-  }
-
   const candidateIds = new Set<string>();
   if (subjectId) candidateIds.add(subjectId);
   if (subjectSlug) candidateIds.add(subjectSlug);
@@ -138,6 +125,33 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
       candidateIds.add(sub.id.toLowerCase());
       candidateIds.add(sSlug);
     }
+  }
+
+  const getStaticVerified = () => {
+    const cands = Array.from(candidateIds).map(c => c.toLowerCase());
+    return (verifiedMaterialsData as any[]).filter(m => {
+      const matchSem = String(m.semesterId).replace(/^semester-/, "") === cleanSemId;
+      const matchDept = !deptId || deptId === "all" || isMatchingDepartment(deptId, m.departmentId);
+      const mSub = String(m.subjectId || "").toLowerCase();
+      const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
+      const matchSub = cands.some(cand => {
+        const candClean = cand.replace(/[^a-z0-9]/g, "");
+        return mSub === cand || mSubClean === candClean || (mSubClean.length >= 3 && candClean.includes(mSubClean)) || (candClean.length >= 3 && mSubClean.includes(candClean));
+      });
+      return matchSem && matchDept && matchSub;
+    });
+  };
+
+  // During SSG build or crawler visits, serve static verified_materials.json directly (Zero Firestore reads!)
+  if (isCrawler || process.env.NEXT_PHASE === "phase-production-build" || process.env.IS_NEXT_BUILD === "true") {
+    return getStaticVerified();
+  }
+  if (!adminDb) return getStaticVerified();
+  const cacheKey = `${deptId.toLowerCase()}_${cleanSemId}_${subjectId.toLowerCase()}`;
+  const now = Date.now();
+  const cached = serverMaterialsCache.get(cacheKey);
+  if (cached && (now - cached.timestamp < SERVER_MATS_CACHE_TTL)) {
+    return cached.data;
   }
 
   try {

@@ -572,6 +572,36 @@ export default function GPACalculatorPage() {
           </div>
         </div>
         ))}
+
+      {/* Educational SRM Grading Guide */}
+      <section className="w-full max-w-6xl mx-auto mt-14 glass-panel p-6 md:p-8 rounded-2xl border border-white/10 space-y-5">
+        <h2 className="text-xl md:text-2xl font-bold text-white">How SRM GPA &amp; CGPA Calculation Works</h2>
+        <p className="text-sm text-gray-300 leading-relaxed">
+          SRM Institute of Science and Technology calculates Semester Grade Point Average (SGPA) using a credit-weighted average across all registered courses: multiply each subject&apos;s grade point by its credit value, sum those products, and divide by total credits attempted in that semester.
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5 text-center text-xs">
+          {[
+            { g: "O", p: "10", r: "91–100" },
+            { g: "A+", p: "9", r: "81–90" },
+            { g: "A", p: "8", r: "71–80" },
+            { g: "B+", p: "7", r: "61–70" },
+            { g: "B", p: "6", r: "56–60" },
+            { g: "C", p: "5", r: "50–55" },
+            { g: "F / Ab", p: "0", r: "< 50" },
+          ].map((item) => (
+            <div key={item.g} className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+              <div className="font-bold text-purple-300 text-sm">{item.g} ({item.p})</div>
+              <div className="text-gray-400 mt-0.5">{item.r} Marks</div>
+            </div>
+          ))}
+        </div>
+        <p className="text-xs text-gray-400">
+          Need study strategies? Read our step-by-step guide on{" "}
+          <Link href="/blog/how-to-score-9-cgpa-in-srm" className="text-purple-400 hover:text-purple-300 underline">
+            How to Score 9+ CGPA in SRM University
+          </Link>.
+        </p>
+      </section>
     </div>
   );
 }

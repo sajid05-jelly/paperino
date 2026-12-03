@@ -752,7 +752,28 @@ export default function PulsePage() {
         {/* ── CARDS GRID ── */}
         <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start w-full max-w-full">
           {loading ? (
-            Array.from({ length: 6 }).map((_, i) => (
+            <>
+              <div className="col-span-full grid grid-cols-1 md:grid-cols-3 gap-4 mb-2">
+                <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.07]">
+                  <h2 className="text-sm font-bold text-white mb-1.5">Internships &amp; Placements</h2>
+                  <p className="text-xs text-gray-400 leading-relaxed">
+                    Verified off-campus internship openings, SRM campus placement notices, role eligibility criteria, and direct application deadlines.
+                  </p>
+                </div>
+                <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.07]">
+                  <h2 className="text-sm font-bold text-white mb-1.5">Hackathons &amp; Workshops</h2>
+                  <p className="text-xs text-gray-400 leading-relaxed">
+                    Curated technical hackathons, hands-on coding bootcamps, team size details, registration links, and campus tech fests.
+                  </p>
+                </div>
+                <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.07]">
+                  <h2 className="text-sm font-bold text-white mb-1.5">Verified Academic Updates</h2>
+                  <p className="text-xs text-gray-400 leading-relaxed">
+                    Important university announcements, scholarship calls, and curated career opportunities refreshed automatically for students.
+                  </p>
+                </div>
+              </div>
+              {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="rounded-3xl p-6 animate-pulse space-y-4"
                 style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)", backdropFilter: "blur(20px)" }}>
                 <div className="flex gap-2">
@@ -766,7 +787,8 @@ export default function PulsePage() {
                   ))}
                 </div>
               </div>
-            ))
+              ))}
+            </>
           ) : filteredUpdates.length === 0 ? (
             <div className="col-span-full text-center py-24 rounded-3xl"
               style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", backdropFilter: "blur(20px)" }}>

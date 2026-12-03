@@ -669,6 +669,28 @@ export default function ATSAnalyzerPage() {
           </div>
         </div>
       )}
+
+      {/* Educational ATS Guide */}
+      <section className="w-full max-w-5xl mx-auto mt-14 backdrop-blur-2xl bg-white/[0.02] p-6 md:p-8 rounded-3xl border border-white/10 space-y-5 relative z-10">
+        <h2 className="text-xl md:text-2xl font-bold text-white">How Applicant Tracking Systems (ATS) Evaluate Engineering Resumes</h2>
+        <p className="text-sm text-gray-300 leading-relaxed">
+          Most tech companies and campus placement portals parse uploaded PDFs into plain text before human recruiters review them. An ATS-friendly resume uses single-column typography, clear section headings, standard bullet phrasing, and measurable technical impact aligned to the target engineering role.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-gray-400">
+          <div className="p-4 rounded-2xl bg-black/30 border border-white/5">
+            <h3 className="text-white font-semibold mb-1.5">Keyword &amp; Stack Relevance</h3>
+            <p className="leading-relaxed">Mirror exact frameworks, languages, databases, and cloud tools listed in software engineering job descriptions.</p>
+          </div>
+          <div className="p-4 rounded-2xl bg-black/30 border border-white/5">
+            <h3 className="text-white font-semibold mb-1.5">Quantified Project Impact</h3>
+            <p className="leading-relaxed">Include latency drops, accuracy percentages, or active user metrics so recruiters immediately verify engineering depth.</p>
+          </div>
+          <div className="p-4 rounded-2xl bg-black/30 border border-white/5">
+            <h3 className="text-white font-semibold mb-1.5">Clean PDF Structure</h3>
+            <p className="leading-relaxed">Avoid nested tables, multi-column sidebars, or embedded text graphics that scramble automated parser extraction.</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

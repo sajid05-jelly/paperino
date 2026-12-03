@@ -693,6 +693,28 @@ export default function SubjectClientComponent({
                     </p>
                   );
                 })()}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-white/[0.06] text-xs text-gray-400">
+                  <div>
+                    <h2 className="text-white font-semibold mb-1">Unit-Wise Concept Preparation</h2>
+                    <p className="leading-relaxed">
+                      Start {serverOverview.subjectName} revision by reviewing core definitions, derivations, and problem frameworks across {serverOverview.deptName} modules before solving full papers.
+                    </p>
+                  </div>
+                  <div>
+                    <h2 className="text-white font-semibold mb-1">PYQ Pattern Strategy</h2>
+                    <p className="leading-relaxed">
+                      Solve past end-semester and cycle test questions under timed conditions to spot recurring high-weightage problems in {serverOverview.subjectName}.
+                    </p>
+                  </div>
+                  <div>
+                    <h2 className="text-white font-semibold mb-1">Academic Tools &amp; Guides</h2>
+                    <p className="leading-relaxed">
+                      Pair these materials with our{" "}
+                      <Link href="/gpa" className="text-purple-400 hover:text-purple-300 underline">GPA Calculator</Link> and{" "}
+                      <Link href="/blog/engineering-exam-pyq-preparation-guide" className="text-purple-400 hover:text-purple-300 underline">Exam PYQ Guide</Link>.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           )}

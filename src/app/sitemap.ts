@@ -136,33 +136,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return new Date();
   };
 
-  // Dynamically generate Course landing URLs for primary /srm/[course] hierarchy
-  const coursePages: MetadataRoute.Sitemap = [];
-  departments.forEach((d) => {
-    const lastMod = parseLastModified(d.updatedAt || d.createdAt);
-    coursePages.push({
-      url: getAbsoluteUrl(`/srm/${d.id.toLowerCase()}`),
-      lastModified: lastMod,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    });
-  });
-
-  // Dynamically generate Semester URLs for all courses (/srm/[course]/semester-[sem])
-  const semesterPages: MetadataRoute.Sitemap = [];
-  departments.forEach((d) => {
-    const lastMod = parseLastModified(d.updatedAt || d.createdAt);
-    for (let sem = 1; sem <= (d.totalSemesters || 8); sem++) {
-      semesterPages.push({
-        url: getAbsoluteUrl(`/srm/${d.id.toLowerCase()}/semester-${sem}`),
-        lastModified: lastMod,
-        changeFrequency: 'weekly',
-        priority: 0.85,
-      });
-    }
-  });
-
   // Dynamically generate ALL Canonical Subject URLs across ALL courses & semesters
+  // (Course & semester wrapper URLs redirect to /courses, so only canonical 200 OK URLs are listed here)
   const subjectPages: MetadataRoute.Sitemap = [];
   const subjectUrlSet = new Set<string>();
 
@@ -181,5 +156,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   });
 
-  return [...staticPages, ...coursePages, ...semesterPages, ...subjectPages];
+  return [...staticPages, ...subjectPages];
 }

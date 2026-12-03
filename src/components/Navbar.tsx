@@ -249,6 +249,7 @@ export default function Navbar() {
             <div className="relative inline-flex items-center">
               <Link href="/pulse" className={getLinkClass("/pulse", true)}>Paperino Pulse</Link>
             </div>
+            <Link href="/blog" className={getLinkClass("/blog")}>Guides</Link>
             {user && !isAdmin && (
               <div className="relative inline-flex items-center">
                 <Link href="/contributor" className={getLinkClass("/contributor", true)}>Dashboard</Link>
@@ -643,6 +644,22 @@ export default function Navbar() {
                       )}
                     </Link>
                   </div>
+
+                  {/* Study Guides / Blog */}
+                  <Link
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    href="/blog"
+                    className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
+                      (pathname === '/blog' || pathname?.startsWith('/blog/'))
+                        ? 'bg-violet-500/15 text-violet-200 border-violet-500/35 font-semibold shadow-[0_0_15px_rgba(139,92,246,0.15)]'
+                        : 'bg-white/[0.03] border-white/[0.06] text-gray-300 hover:text-white hover:bg-white/[0.07] hover:border-white/15 font-medium'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <BookOpen size={17} className={(pathname === '/blog' || pathname?.startsWith('/blog/')) ? 'text-violet-400' : 'text-gray-400'} />
+                      <span>Study Guides &amp; Blog</span>
+                    </span>
+                  </Link>
 
                   {/* Dashboard (Contributor) */}
                   {user && !isAdmin && (
