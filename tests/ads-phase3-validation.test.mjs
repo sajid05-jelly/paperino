@@ -5,6 +5,9 @@ import {
   validateMediaUrl,
   validateMediaMagicBytes,
   inspectMp4VideoProperties,
+  extractCloudinaryAssetInfo,
+  buildCloudinaryDestroyPayload,
+  deleteCampaignCreativesFromCloudinary,
 } from "../src/lib/adSecurity.ts";
 
 /** Helper: builds a minimal synthetic MP4 buffer for ISOBMFF box parser testing */
@@ -247,5 +250,79 @@ describe("Paperino Ads Phase 3 — Production Security, Video Validation & Analy
     }
 
     assert.strictEqual(minDelta, 45000, "Next boundary must be exactly the 45-second start transition");
+  });
+
+  it("9. Cloudinary Asset Parsing: Extracts publicId and resourceType for paperino_ads URLs only", () => {
+    const imgInfo = extractCloudinaryAssetInfo(
+      "https://res.cloudinary.com/ykdgsee2/image/upload/v1733389000/paperino_ads/ad_image_123_banner.webp"
+    );
+    assert.deepStrictEqual(imgInfo, {
+      cloudName: "ykdgsee2",
+      resourceType: "image",
+      publicId: "paperino_ads/ad_image_123_banner",
+    });
+
+    const vidInfo = extractCloudinaryAssetInfo(
+      "https://res.cloudinary.com/ykdgsee2/video/upload/q_auto,f_mp4/v1733389000/paperino_ads/ad_video_456_promo.mp4"
+    );
+    assert.deepStrictEqual(vidInfo, {
+      cloudName: "ykdgsee2",
+      resourceType: "video",
+      publicId: "paperino_ads/ad_video_456_promo",
+    });
+
+    // Reject unrelated folders or external domains safely
+    assert.strictEqual(
+      extractCloudinaryAssetInfo("https://res.cloudinary.com/ykdgsee2/image/upload/v1/other_folder/file.png"),
+      null
+    );
+    assert.strictEqual(
+      extractCloudinaryAssetInfo("https://res.cloudinary.com/wrong_cloud/image/upload/v1/paperino_ads/file.png"),
+      null
+    );
+    assert.strictEqual(
+      extractCloudinaryAssetInfo("https://www.paperino.site/og-image.png"),
+      null
+    );
+  });
+
+  it("10. Cloudinary Destroy Pipeline: Signs payload cleanly & deduplicates deletion requests", async () => {
+    const params = buildCloudinaryDestroyPayload({
+      publicId: "paperino_ads/ad_image_123_banner",
+      apiKey: "key123",
+      apiSecret: "secret456",
+      timestamp: 1733389000,
+    });
+    assert.strictEqual(params.get("public_id"), "paperino_ads/ad_image_123_banner");
+    assert.strictEqual(params.get("invalidate"), "true");
+    assert.strictEqual(params.get("api_key"), "key123");
+    assert.ok(params.get("signature")?.length === 40, "SHA-1 signature must be 40 hex chars");
+
+    const calls = [];
+    const mockFetch = async (url, init) => {
+      calls.push({ url, body: init.body });
+      return new Response(JSON.stringify({ result: "ok" }), { status: 200 });
+    };
+
+    const result = await deleteCampaignCreativesFromCloudinary(
+      [
+        "https://res.cloudinary.com/ykdgsee2/image/upload/v1/paperino_ads/ad_image_123.png",
+        "https://res.cloudinary.com/ykdgsee2/image/upload/v1/paperino_ads/ad_image_123.png", // duplicate
+        "https://res.cloudinary.com/ykdgsee2/video/upload/v1/paperino_ads/ad_video_456.mp4",
+        null,
+        "https://www.paperino.site/logo-final.png", // ignored non-Cloudinary
+      ],
+      mockFetch
+    );
+
+    assert.strictEqual(result.attempted, 2);
+    assert.deepStrictEqual(result.deleted, [
+      "paperino_ads/ad_image_123",
+      "paperino_ads/ad_video_456",
+    ]);
+    assert.strictEqual(result.errors.length, 0);
+    assert.strictEqual(calls.length, 2);
+    assert.ok(calls[0].url.endsWith("/ykdgsee2/image/destroy"));
+    assert.ok(calls[1].url.endsWith("/ykdgsee2/video/destroy"));
   });
 });

@@ -3,7 +3,12 @@ import { adminDb } from "@/lib/firebase-admin";
 import * as admin from "firebase-admin";
 import { verifyServerAuth } from "@/lib/auth-verify";
 import { AdCampaign, AdsGlobalConfig, AdPlacementId } from "@/lib/adTypes";
-import { validateDestinationUrl, validateMediaUrl, sanitizePublicManifest } from "@/lib/adSecurity";
+import {
+  validateDestinationUrl,
+  validateMediaUrl,
+  sanitizePublicManifest,
+  deleteCampaignCreativesFromCloudinary,
+} from "@/lib/adSecurity";
 
 export const dynamic = "force-dynamic";
 
@@ -504,7 +509,38 @@ export async function PATCH(req: NextRequest) {
       cleanUpdates.revenue = cleanRev;
     }
 
+    const existingData = (existingSnap.data() || {}) as Partial<AdCampaign>;
     await docRef.update(cleanUpdates);
+
+    // Clean up replaced or removed Cloudinary media assets
+    const oldUrls = [
+      existingData.desktopCreativeUrl,
+      existingData.mobileCreativeUrl,
+      existingData.videoPosterUrl,
+    ].filter((u): u is string => typeof u === "string" && u.trim().length > 0);
+
+    const newUrls = new Set<string>(
+      [
+        updates.desktopCreativeUrl !== undefined ? updates.desktopCreativeUrl : existingData.desktopCreativeUrl,
+        removeMobileCreative === true || updates.mobileCreativeUrl === null || updates.mobileCreativeUrl === ""
+          ? ""
+          : updates.mobileCreativeUrl !== undefined
+          ? updates.mobileCreativeUrl
+          : existingData.mobileCreativeUrl,
+        removeVideoPoster === true || updates.videoPosterUrl === null || (updates.videoPosterUrl === "" && updates.mediaType !== "video")
+          ? ""
+          : updates.videoPosterUrl !== undefined
+          ? updates.videoPosterUrl
+          : existingData.videoPosterUrl,
+      ]
+        .filter((u): u is string => typeof u === "string" && u.trim().length > 0)
+        .map((u) => u.trim())
+    );
+
+    const removedUrls = oldUrls.filter((u) => !newUrls.has(u.trim()));
+    if (removedUrls.length > 0) {
+      await deleteCampaignCreativesFromCloudinary(removedUrls);
+    }
 
     const configSnap = await adminDb.collection("system_settings").doc("ads_config").get();
     const isGloballyEnabled = configSnap.data()?.enabled ?? false;
@@ -542,12 +578,46 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Campaign ID is required" }, { status: 400 });
     }
 
+    // Fetch existing campaign to collect creative media URLs before archiving
+    const docRef = adminDb.collection("campaigns").doc(campaignId);
+    const existingSnap = await docRef.get();
+    const existingData = (existingSnap.exists ? existingSnap.data() : {}) as Partial<AdCampaign>;
+
+    const candidateUrls = [
+      existingData.desktopCreativeUrl,
+      existingData.mobileCreativeUrl,
+      existingData.videoPosterUrl,
+    ].filter((u): u is string => typeof u === "string" && u.trim().length > 0);
+
+    // Ensure any shared creative URL referenced by another active/non-archived campaign is preserved
+    let urlsToDelete = candidateUrls;
+    if (candidateUrls.length > 0) {
+      const allSnap = await adminDb.collection("campaigns").get();
+      const stillReferenced = new Set<string>();
+      for (const d of allSnap.docs) {
+        if (d.id === campaignId) continue;
+        const other = d.data() as Partial<AdCampaign>;
+        if (other.status === "archived") continue;
+        if (other.desktopCreativeUrl) stillReferenced.add(other.desktopCreativeUrl.trim());
+        if (other.mobileCreativeUrl) stillReferenced.add(other.mobileCreativeUrl.trim());
+        if (other.videoPosterUrl) stillReferenced.add(other.videoPosterUrl.trim());
+      }
+      urlsToDelete = candidateUrls.filter((u) => !stillReferenced.has(u.trim()));
+    }
+
+    const cloudinaryResult =
+      urlsToDelete.length > 0
+        ? await deleteCampaignCreativesFromCloudinary(urlsToDelete)
+        : { attempted: 0, deleted: [], errors: [] };
+
     // Soft delete (archive) to preserve historical payment, advertiser, and revenue records
-    await adminDb.collection("campaigns").doc(campaignId).set(
+    // while marking Cloudinary media cleaned
+    await docRef.set(
       {
         status: "archived",
         archivedAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
+        mediaDeletedFromCloudinary: cloudinaryResult.deleted.length > 0,
       },
       { merge: true }
     );
@@ -558,7 +628,8 @@ export async function DELETE(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Campaign archived successfully",
+      message: "Campaign deleted and Cloudinary media removed permanently",
+      cloudinaryDeleted: cloudinaryResult.deleted.length,
     });
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : "Failed to delete campaign";

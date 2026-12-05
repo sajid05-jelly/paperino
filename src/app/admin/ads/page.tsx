@@ -337,7 +337,12 @@ export default function AdminAdsPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to delete");
 
-      setFeedback({ type: "success", message: "Campaign deleted ✓" });
+      setFeedback({
+        type: "success",
+        message: data.cloudinaryDeleted
+          ? `Campaign & ${data.cloudinaryDeleted} Cloudinary media file(s) permanently deleted ✓`
+          : "Campaign deleted ✓",
+      });
       loadAdsData();
     } catch (err: unknown) {
       const errorMsg = err instanceof Error ? err.message : "Failed to delete campaign";

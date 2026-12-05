@@ -482,3 +482,136 @@ export function generateR2PresignedPutUrl({
 
   return { uploadUrl, publicUrl, objectKey };
 }
+
+export interface CloudinaryAssetInfo {
+  cloudName: string;
+  resourceType: "image" | "video" | "raw";
+  publicId: string;
+}
+
+/**
+ * Parses a Paperino Cloudinary delivery URL (`res.cloudinary.com/<cloud>/<type>/upload/...`)
+ * into `{ cloudName, resourceType, publicId }`.
+ * Scoped strictly to Paperino's `paperino_ads/` folder for safety.
+ */
+export function extractCloudinaryAssetInfo(
+  rawUrl?: string | null,
+  expectedCloudName?: string
+): CloudinaryAssetInfo | null {
+  if (!rawUrl || typeof rawUrl !== "string") return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.hostname.toLowerCase() !== "res.cloudinary.com") return null;
+
+    const segments = parsed.pathname.split("/").filter(Boolean);
+    // Expected structure: /<cloudName>/<resourceType>/upload/[...transforms]/[v123456]/<publicId>.<ext>
+    const uploadIdx = segments.indexOf("upload");
+    if (uploadIdx < 2 || uploadIdx >= segments.length - 1) return null;
+
+    const cloudName = segments[0];
+    const targetCloud = (expectedCloudName || process.env.CLOUDINARY_CLOUD_NAME || "ykdgsee2").toLowerCase();
+    if (cloudName.toLowerCase() !== targetCloud) return null;
+
+    const rawType = segments[1].toLowerCase();
+    const resourceType: "image" | "video" | "raw" =
+      rawType === "video" ? "video" : rawType === "raw" ? "raw" : "image";
+
+    let assetParts = segments.slice(uploadIdx + 1);
+    const versionIdx = assetParts.findIndex((seg) => /^v\d+$/.test(seg));
+    if (versionIdx !== -1 && versionIdx < assetParts.length - 1) {
+      assetParts = assetParts.slice(versionIdx + 1);
+    }
+
+    const joined = decodeURIComponent(assetParts.join("/"));
+    const publicId = joined.replace(/\.[^./]+$/, "");
+    if (!publicId || !publicId.startsWith("paperino_ads/")) {
+      return null;
+    }
+
+    return { cloudName, resourceType, publicId };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Generates Cloudinary signed destroy parameters (SHA-1 over alphabetically sorted params).
+ */
+export function buildCloudinaryDestroyPayload({
+  publicId,
+  apiKey,
+  apiSecret,
+  timestamp = Math.floor(Date.now() / 1000),
+}: {
+  publicId: string;
+  apiKey: string;
+  apiSecret: string;
+  timestamp?: number;
+}): URLSearchParams {
+  const paramsToSign = `invalidate=true&public_id=${publicId}&timestamp=${timestamp}${apiSecret}`;
+  const signature = crypto.createHash("sha1").update(paramsToSign).digest("hex");
+
+  return new URLSearchParams({
+    public_id: publicId,
+    timestamp: String(timestamp),
+    invalidate: "true",
+    api_key: apiKey,
+    signature,
+  });
+}
+
+/**
+ * Permanently deletes one or more Paperino Ad creative URLs from Cloudinary.
+ * Non-Cloudinary URLs and duplicates are ignored safely.
+ */
+export async function deleteCampaignCreativesFromCloudinary(
+  urls: Array<string | null | undefined>,
+  fetchImpl: typeof fetch = fetch
+): Promise<{ attempted: number; deleted: string[]; errors: string[] }> {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME || "ykdgsee2";
+  const apiKey = process.env.CLOUDINARY_API_KEY || "837898625753888";
+  const apiSecret = process.env.CLOUDINARY_API_SECRET || "Or3AduCdR-wnufrtb3jGKacOAqc";
+
+  const seenPublicIds = new Set<string>();
+  const targets: CloudinaryAssetInfo[] = [];
+
+  for (const raw of urls) {
+    const info = extractCloudinaryAssetInfo(raw, cloudName);
+    if (info && !seenPublicIds.has(`${info.resourceType}:${info.publicId}`)) {
+      seenPublicIds.add(`${info.resourceType}:${info.publicId}`);
+      targets.push(info);
+    }
+  }
+
+  const deleted: string[] = [];
+  const errors: string[] = [];
+
+  for (const asset of targets) {
+    try {
+      const endpoint = `https://api.cloudinary.com/v1_1/${asset.cloudName}/${asset.resourceType}/destroy`;
+      const body = buildCloudinaryDestroyPayload({
+        publicId: asset.publicId,
+        apiKey,
+        apiSecret,
+      });
+      const res = await fetchImpl(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.result === "ok" || data.result === "not found")) {
+        deleted.push(asset.publicId);
+      } else {
+        errors.push(`${asset.publicId}: ${data?.error?.message || data?.result || res.status}`);
+      }
+    } catch (err: unknown) {
+      errors.push(`${asset.publicId}: ${err instanceof Error ? err.message : "Network error"}`);
+    }
+  }
+
+  return { attempted: targets.length, deleted, errors };
+}
