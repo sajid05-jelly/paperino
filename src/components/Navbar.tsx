@@ -135,7 +135,7 @@ export default function Navbar() {
 
   const getLinkClass = (href: string, isSpecial = false) => {
     const isActive = pathname === href || (href !== '/' && pathname?.startsWith(href + "/"));
-    const baseClass = `px-2.5 py-1.5 lg:px-3 lg:py-1.5 xl:px-3.5 xl:py-2 rounded-full text-xs xl:text-sm font-medium transition-all duration-300 border flex-shrink-0 whitespace-nowrap`;
+    const baseClass = `px-2 py-1.5 2xl:px-3.5 2xl:py-2 rounded-full text-xs 2xl:text-sm font-medium transition-all duration-300 border flex-shrink-0 whitespace-nowrap`;
     
     if (href === '/contributor') {
       return `${baseClass} menu-team-glossy ${isActive ? 'active shadow-[0_0_20px_rgba(139,92,246,0.4)]' : ''}`;
@@ -195,8 +195,8 @@ export default function Navbar() {
   return (
     <>
       <nav className={`sticky top-0 z-50 w-full transition-all duration-300 ${isScrolled ? 'bg-black/20 backdrop-blur-[40px] saturate-150 border-b border-white/10 shadow-[0_10px_30px_rgba(var(--primary-rgb),0.1)]' : 'bg-transparent border-b border-transparent'}`}>
-        <div className={`mx-auto flex max-w-[1600px] w-full items-center justify-between px-3 sm:px-4 lg:px-6 transition-all duration-300 gap-2 lg:gap-4 ${isScrolled ? 'py-2 lg:py-2.5 xl:py-3' : 'py-3 lg:py-4 xl:py-5'}`}>
-          <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
+        <div className={`mx-auto flex max-w-[1600px] w-full items-center justify-between px-3 sm:px-4 lg:px-5 2xl:px-6 transition-all duration-300 gap-2 2xl:gap-4 ${isScrolled ? 'py-2 lg:py-2.5 2xl:py-3' : 'py-3 lg:py-4 2xl:py-5'}`}>
+          <Link href="/" className="flex items-center gap-2 2xl:gap-2.5 group flex-shrink-0">
             <div className="relative flex-shrink-0">
               <div className="h-9 w-9 sm:h-10 sm:w-10 relative overflow-hidden rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(167,139,250,0.5)] group-hover:shadow-[0_0_30px_rgba(167,139,250,0.8)] transition-all duration-500 bg-black border border-white/5">
                 <Logo className="w-full h-full object-cover scale-[1.3] group-hover:scale-[1.4] transition-transform duration-500" aria-hidden="true" />
@@ -212,16 +212,15 @@ export default function Navbar() {
                 <rect x="2" y="15" width="18" height="4.5" rx="2.2" fill="#FFFFFF" />
               </svg>
             </div>
-            <div className="hidden sm:flex flex-col select-none items-start">
-              <span className="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-glow transition-all duration-300 leading-none flex items-center gap-1.5">
+            <div className="hidden sm:flex flex-col select-none items-start min-w-0">
+              <span className="text-base sm:text-lg 2xl:text-xl font-bold tracking-tight text-white group-hover:text-glow transition-all duration-300 leading-tight whitespace-nowrap">
                 Paperino
-                <span aria-hidden="true" className="text-xs leading-none" title="Merry Christmas">🎄</span>
               </span>
-              <span suppressHydrationWarning className="text-[9px] text-gray-400 font-bold tracking-wider uppercase opacity-80 mt-0.5 max-w-[160px] truncate transition-opacity duration-500 hover:opacity-100" title={tagline}>{tagline}</span>
+              <span suppressHydrationWarning className="text-[9px] text-gray-400 font-bold tracking-wider uppercase opacity-80 mt-0.5 max-w-[125px] 2xl:max-w-[160px] truncate transition-opacity duration-500 hover:opacity-100" title={tagline}>{tagline}</span>
             </div>
           </Link>
           
-            <div className="hidden xl:flex flex-1 items-center justify-center gap-1 xl:gap-2 font-medium min-w-0"
+            <div className="hidden xl:flex items-center justify-center gap-0.5 2xl:gap-1.5 font-medium flex-shrink-0"
           >
             <Link href="/courses" className={getLinkClass("/courses")}>Materials ❄️</Link>
             <Link href="/gpa" className={getLinkClass("/gpa")}>GPA Calc ✨</Link>
@@ -232,7 +231,7 @@ export default function Navbar() {
               return (
                 <Link 
                   href="/weekly-challenges" 
-                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-bold tracking-wide transition-all duration-300 group flex-shrink-0 cursor-pointer overflow-hidden ${
+                  className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 2xl:px-3.5 rounded-full text-xs 2xl:text-sm font-bold tracking-wide transition-all duration-300 group flex-shrink-0 whitespace-nowrap cursor-pointer overflow-hidden ${
                     isActive 
                       ? 'bg-gradient-to-r from-purple-900/90 via-purple-950 to-black text-purple-200 border border-purple-400/50 shadow-[0_0_20px_rgba(168,85,247,0.45)] ring-1 ring-purple-400/30 -translate-y-0.5 scale-[1.02]' 
                       : 'bg-gradient-to-r from-purple-950/60 via-purple-900/40 to-black/80 text-gray-200 border border-purple-500/25 border-t-white/25 hover:border-purple-400/60 hover:text-white shadow-[0_0_12px_rgba(147,51,234,0.2)] hover:shadow-[0_0_22px_rgba(168,85,247,0.5)] hover:-translate-y-0.5 hover:scale-[1.02] backdrop-blur-md'
@@ -243,8 +242,8 @@ export default function Navbar() {
                   
                   {/* Game Icon */}
                   <Gamepad2 
-                    size={15} 
-                    className={`transition-all duration-300 ${
+                    size={14} 
+                    className={`transition-all duration-300 flex-shrink-0 ${
                       isActive 
                         ? 'text-purple-300 drop-shadow-[0_0_8px_rgba(168,85,247,0.9)] animate-pulse' 
                         : 'text-purple-400 group-hover:text-purple-300 group-hover:rotate-12 group-hover:scale-110 drop-shadow-[0_0_5px_rgba(168,85,247,0.5)]'
@@ -259,14 +258,14 @@ export default function Navbar() {
               );
             })()}
             
-            <div className="w-[1px] h-4 bg-white/10 mx-1 hidden xl:block flex-shrink-0"></div>
+            <div className="w-[1px] h-4 bg-white/10 mx-1 hidden 2xl:block flex-shrink-0"></div>
             
-            <div className="relative inline-flex items-center">
+            <div className="relative inline-flex items-center flex-shrink-0">
               <Link href="/pulse" className={getLinkClass("/pulse", true)}>Paperino Pulse ✨</Link>
             </div>
             <Link href="/blog" className={getLinkClass("/blog")}>Guides 🎄</Link>
             {user && !isAdmin && (
-              <div className="relative inline-flex items-center">
+              <div className="relative inline-flex items-center flex-shrink-0">
                 <Link href="/contributor" className={getLinkClass("/contributor", true)}>Dashboard</Link>
                 {dashboardUnreadCount > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 z-20 flex h-4 min-w-[18px] items-center justify-center rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-500 px-1 text-[9px] font-black text-white shadow-[0_0_10px_rgba(217,70,239,0.7)] ring-2 ring-[#07050e] animate-in zoom-in duration-300">
@@ -281,17 +280,17 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsLabsOpen(prev => !prev)}
-                className="relative px-3.5 py-1.5 rounded-full bg-gradient-to-r from-violet-600/10 to-cyan-500/10 backdrop-blur-xl border border-violet-500/20 hover:border-cyan-500/40 shadow-[0_0_15px_rgba(139,92,246,0.08)] hover:shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all duration-500 flex items-center gap-2 font-bold text-xs xl:text-sm text-white hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer group"
+                className="relative px-2.5 py-1.5 2xl:px-3.5 rounded-full bg-gradient-to-r from-violet-600/10 to-cyan-500/10 backdrop-blur-xl border border-violet-500/20 hover:border-cyan-500/40 shadow-[0_0_15px_rgba(139,92,246,0.08)] hover:shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all duration-500 flex items-center gap-1.5 2xl:gap-2 font-bold text-xs 2xl:text-sm text-white hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer group whitespace-nowrap flex-shrink-0"
               >
                 <span className="flex items-center gap-1.5 text-glow relative z-10">
                   <FlaskConical 
                     size={14} 
-                    className="text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.85)] animate-pulse group-hover:rotate-12 transition-transform duration-300"
+                    className="text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.85)] animate-pulse group-hover:rotate-12 transition-transform duration-300 flex-shrink-0"
                   />
                   Paperino Labs ❄️
                 </span>
 
-                <ChevronDown size={14} className={`transition-transform duration-300 relative z-10 text-cyan-400 ${isLabsOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown size={14} className={`transition-transform duration-300 relative z-10 text-cyan-400 flex-shrink-0 ${isLabsOpen ? 'rotate-180' : ''}`} />
               </button>
               
               {isLabsOpen && (
@@ -361,7 +360,7 @@ export default function Navbar() {
             <Link href="/developer" className={getLinkClass("/developer", true)}>Developer</Link>
             
             {isAdmin && (
-              <div className="relative inline-flex items-center">
+              <div className="relative inline-flex items-center flex-shrink-0">
                 <Link href="/admin/upload" className={getLinkClass("/admin", true)}>Admin</Link>
                 {adminTotalUnreadCount > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 z-20 flex h-4 min-w-[18px] items-center justify-center rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-1 text-[9px] font-black text-white shadow-[0_0_10px_rgba(239,68,68,0.7)] ring-2 ring-[#07050e] animate-in zoom-in duration-300">
@@ -412,7 +411,7 @@ export default function Navbar() {
             </button>
           </div>
 
-          <div className="flex items-center justify-end gap-2 lg:gap-3 flex-shrink-0">
+          <div className="flex items-center justify-end gap-1.5 2xl:gap-3 flex-shrink-0">
             {/* Mobile Utility Controls - WhatsApp, Instagram, Sound, Theme */}
             <div className="flex sm:hidden items-center gap-1.5 bg-white/5 border border-white/10 rounded-full p-1 backdrop-blur-md mr-1">
               {/* WhatsApp */}
@@ -458,24 +457,24 @@ export default function Navbar() {
 
             <Link
               href="/pricing"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/15 hover:from-purple-500/25 hover:to-pink-500/25 border border-purple-500/30 border-t-white/25 text-purple-200 hover:text-white text-xs font-bold transition-all shadow-[0_0_15px_rgba(168,85,247,0.15)]"
+              className="flex flex-shrink-0 whitespace-nowrap items-center gap-1.5 px-2.5 py-1.5 2xl:px-3 rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/15 hover:from-purple-500/25 hover:to-pink-500/25 border border-purple-500/30 border-t-white/25 text-purple-200 hover:text-white text-xs font-bold transition-all shadow-[0_0_15px_rgba(168,85,247,0.15)]"
             >
-              <Crown size={12} className="text-purple-400" />
+              <Crown size={12} className="text-purple-400 flex-shrink-0" />
               <span>Plans 🎁</span>
             </Link>
 
             {user ? (
-              <div className="flex items-center gap-2 lg:gap-3">
+              <div className="flex items-center gap-1.5 2xl:gap-3 flex-shrink-0">
                 <Link 
                   href="/avatar-studio" 
-                  className="flex flex-shrink-0 items-center gap-2 group p-1 pr-3 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-all cursor-pointer"
+                  className="flex flex-shrink-0 items-center gap-1.5 2xl:gap-2 group p-1 pr-2.5 2xl:pr-3 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-all cursor-pointer whitespace-nowrap"
                   title="Avatar Studio"
                   aria-label="Avatar Studio"
                 >
-                  <div className="flex items-center justify-center flex-shrink-0 relative overflow-hidden rounded-full border border-white/10 w-8 h-8">
+                  <div className="flex items-center justify-center flex-shrink-0 relative overflow-hidden rounded-full border border-white/10 w-7 h-7 2xl:w-8 2xl:h-8">
                     <UserAvatar avatarId={paperinoAvatar} frameId={avatarFrame} companionId="none" size={7} plan={null} />
                   </div>
-                  <span className="text-xs font-bold text-gray-300 group-hover:text-white transition-colors hidden sm:block max-w-[80px] xl:max-w-[100px] truncate">
+                  <span className="text-xs font-bold text-gray-300 group-hover:text-white transition-colors hidden sm:block max-w-[68px] 2xl:max-w-[100px] truncate">
                     {user.displayName?.split(' ')[0] || 'Student'}
                   </span>
                   {isAdmin ? (
@@ -495,16 +494,16 @@ export default function Navbar() {
                     onClick={logout} 
                     title="Logout"
                     aria-label="Logout"
-                    className="flex flex-shrink-0 items-center justify-center w-9 h-9 rounded-full bg-red-500/5 border border-red-500/20 text-gray-400 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/30 transition-all duration-300 hover:shadow-[0_0_15px_rgba(239,68,68,0.2)] group"
+                    className="flex flex-shrink-0 items-center justify-center w-8 h-8 2xl:w-9 2xl:h-9 rounded-full bg-red-500/5 border border-red-500/20 text-gray-400 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/30 transition-all duration-300 hover:shadow-[0_0_15px_rgba(239,68,68,0.2)] group"
                   >
-                    <LogOut size={16} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
+                    <LogOut size={15} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
                   </button>
                 </div>
               </div>
             ) : (
               <Link 
                 href="/login" 
-                className="rounded-full bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-black transition-all hover:bg-gray-200 active:scale-95 shadow-[0_0_12px_rgba(255,255,255,0.2)]"
+                className="flex-shrink-0 whitespace-nowrap rounded-full bg-white px-3 2xl:px-3.5 py-1.5 text-xs 2xl:text-sm font-semibold text-black transition-all hover:bg-gray-200 active:scale-95 shadow-[0_0_12px_rgba(255,255,255,0.2)]"
               >
                 Log In ❄️
               </Link>
