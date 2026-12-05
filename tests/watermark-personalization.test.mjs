@@ -1,7 +1,18 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
+import { PDFDocument, StandardFonts } from "pdf-lib";
 import { formatProfileName, resolveUserDownloaderName } from "../src/lib/watermark.ts";
+import {
+  formatISTTimestamp,
+  formatDocumentDisplayTitle,
+  renderCreditsCoverPageJpeg,
+  buildProtectedPdfFromPdfBuffer,
+  buildProtectedPdfFromImageBuffer,
+  BRAND_DIAGONAL_WATERMARK_TEXT,
+  COVER_PAGE_WIDTH_PT,
+  COVER_PAGE_HEIGHT_PT,
+} from "../src/lib/securePdfEngine.ts";
 
 describe("Paperino — Download Watermark Personalization", () => {
 
@@ -224,24 +235,101 @@ describe("Paperino — Download Watermark Personalization", () => {
     });
   });
 
-  describe("4. Consistent Watermark Lines Formatting", () => {
-    test("constructs exact watermark lines preserving design & layout", () => {
-      const userName = "Sajid";
-      const shortUid = "USR-A1B2C3D4";
-      const formattedDate = "04 Nov 2026, 07:15";
-      const shortDownloadId = "DL-98765432";
+  describe("4. Secure PDF Engine — Cover Page, Brand Watermark & Flattening", () => {
+    test("formats timestamp explicitly in IST as DD MMM YYYY, HH:mm IST", () => {
+      // 2026-12-02T10:31:00.000Z === 02 Dec 2026, 16:01 IST (UTC+05:30)
+      const sampleDate = new Date("2026-12-02T10:31:00.000Z");
+      assert.equal(formatISTTimestamp(sampleDate), "02 Dec 2026, 16:01 IST");
+    });
 
-      const detailLines = [
-        `Downloaded by: ${userName}`,
-        `User ID: ${shortUid}`,
-        `Downloaded: ${formattedDate}`,
-        `Download ID: ${shortDownloadId}`
-      ];
+    test("cleans document display title from raw filename", () => {
+      assert.equal(
+        formatDocumentDisplayTitle("21CSC302J_Computer_Networks_Nov2025_PYQ.pdf"),
+        "21CSC302J Computer Networks Nov2025 PYQ"
+      );
+    });
 
-      assert.equal(detailLines[0], "Downloaded by: Sajid");
-      assert.equal(detailLines[1], "User ID: USR-A1B2C3D4");
-      assert.equal(detailLines[2], "Downloaded: 04 Nov 2026, 07:15");
-      assert.equal(detailLines[3], "Download ID: DL-98765432");
+    test("defines brand-only diagonal watermark without user PII", () => {
+      assert.equal(BRAND_DIAGONAL_WATERMARK_TEXT, "PAPERINO  •  paperino.site");
+      assert.ok(!BRAND_DIAGONAL_WATERMARK_TEXT.includes("Downloaded by"));
+      assert.ok(!BRAND_DIAGONAL_WATERMARK_TEXT.includes("User ID"));
+    });
+
+    test("renders Page 1 White & Black Credits Cover Page JPEG cleanly", async () => {
+      const jpg = await renderCreditsCoverPageJpeg({
+        documentTitle: "21CSC302J Computer Networks — End Semester Question Paper",
+        userName: "Mohamed Sajid",
+        userId: "USR-OF8X7K29",
+        downloadId: "DL-98765432",
+        downloadedAt: new Date("2026-12-02T10:31:00.000Z"),
+      });
+
+      assert.ok(Buffer.isBuffer(jpg));
+      assert.ok(jpg.length > 20000, "Cover JPEG should contain rendered graphics");
+      assert.equal(jpg[0], 0xff);
+      assert.equal(jpg[1], 0xd8);
+    });
+
+    test("prepends Cover Page (Page 1), flattens content pages (Page 2+), and locks PDF metadata", async () => {
+      const srcDoc = await PDFDocument.create();
+      const font = await srcDoc.embedFont(StandardFonts.HelveticaBold);
+      for (let i = 1; i <= 2; i++) {
+        const p = srcDoc.addPage([595.28, 841.89]);
+        p.drawText(`Sample Study Material Content Page ${i}`, { x: 72, y: 720, size: 18, font });
+      }
+      const srcBytes = Buffer.from(await srcDoc.save());
+
+      const protectedBytes = await buildProtectedPdfFromPdfBuffer(srcBytes, {
+        documentTitle: "Data Structures & Algorithms Notes",
+        userName: "Sajid",
+        userId: "USR-A1B2C3D4",
+        downloadId: "DL-1234ABCD",
+        downloadedAt: new Date("2026-12-02T10:31:00.000Z"),
+      });
+
+      assert.equal(protectedBytes.subarray(0, 4).toString("ascii"), "%PDF");
+
+      const outDoc = await PDFDocument.load(protectedBytes, { updateMetadata: false });
+      assert.equal(outDoc.getPageCount(), 3, "Should prepend Page 1 Cover + 2 content pages = 3 pages");
+
+      const coverSize = outDoc.getPage(0).getSize();
+      assert.ok(Math.abs(coverSize.width - COVER_PAGE_WIDTH_PT) < 0.1);
+      assert.ok(Math.abs(coverSize.height - COVER_PAGE_HEIGHT_PT) < 0.1);
+
+      // Verify locked metadata
+      assert.equal(outDoc.getTitle(), "Data Structures & Algorithms Notes");
+      assert.equal(outDoc.getAuthor(), "PAPERINO (paperino.site)");
+      assert.equal(outDoc.getCreator(), "PAPERINO Secure PDF Engine");
+      assert.equal(outDoc.getProducer(), "PAPERINO");
+      assert.ok((outDoc.getKeywords() || "").includes("paperino.site"));
+
+      // Verify Page 2 raw content stream has NO selectable user watermark text
+      const rawPdfAscii = protectedBytes.toString("latin1");
+      assert.ok(!rawPdfAscii.includes("Downloaded by:"), "Must NOT expose selectable/text user watermarks");
+      assert.ok(!rawPdfAscii.includes("Sample Study Material Content Page 1"), "Content must be rasterized (no text layer)");
+    });
+
+    test("wraps image downloads into 2-page flattened protected PDF", async () => {
+      const { createCanvas } = await import("@napi-rs/canvas");
+      const c = createCanvas(800, 1000);
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, 800, 1000);
+      ctx.fillStyle = "#111111";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText("Handwritten Notes Diagram", 60, 120);
+      const imgBuf = c.toBuffer("image/png");
+
+      const outPdf = await buildProtectedPdfFromImageBuffer(imgBuf, {
+        documentTitle: "Unit 3 Diagram",
+        userName: "Sajid",
+        userId: "USR-11223344",
+        downloadId: "DL-55667788",
+      });
+
+      const doc = await PDFDocument.load(outPdf, { updateMetadata: false });
+      assert.equal(doc.getPageCount(), 2);
+      assert.equal(doc.getAuthor(), "PAPERINO (paperino.site)");
     });
   });
 

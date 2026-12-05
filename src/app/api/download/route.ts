@@ -2,25 +2,31 @@
  * /api/download/route.ts
  *
  * Secure download & preview proxy for Paperino study materials.
- * Enforces mandatory dynamic security watermarking (-35° rotation, 14% opacity, #8B5CF6 purple,
- * 40px headline, 26px user details, 1 centered per page) before download initiation,
- * logs downloads with `watermarkApplied: true` in Firestore, and blocks any unwatermarked file downloads.
+ * Uses Paperino Secure PDF Engine:
+ * - Prepends Page 1: Official White & Black Paperino Credits Cover Page
+ * - Page 2+: Brand-only repeating diagonal watermark ("PAPERINO • paperino.site")
+ * - Rasterizes & flattens all pages at 185 DPI with locked PDF metadata
+ * - Logs downloads with `watermarkApplied: true` in Firestore
  */
 
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
 import * as admin from "firebase-admin";
 import { google } from "googleapis";
-import { PDFDocument, rgb, degrees, StandardFonts } from "pdf-lib";
 import { randomUUID } from "crypto";
 import { incrementMonthlyUsage, checkMonthlyUsage } from "@/lib/monthly-usage";
 import { getEffectivePlan, isFeatureAllowed, PlanType } from "@/lib/subscription";
 import { resolveUserDownloaderName, formatProfileName } from "@/lib/watermark";
 import { verifySignedDownloadToken } from "@/lib/downloadToken";
+import {
+  buildProtectedPdfFromPdfBuffer,
+  buildProtectedPdfFromImageBuffer,
+} from "@/lib/securePdfEngine";
 import { getMongoDb } from "@/lib/mongodb";
 import verifiedMaterialsData from "@/data/verified_materials.json";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 /** Robustly extract raw 10-60 character Google Drive File ID from raw strings or full Drive URLs */
 function extractDriveFileId(input: string): string {
@@ -232,6 +238,7 @@ export async function GET(req: NextRequest) {
   let rawFileTarget = fileIdParam || "";
   let fileNameParam = req.nextUrl.searchParams.get("fileName");
   let matName = fileNameParam || "material.pdf";
+  let matTitle = fileNameParam || "Paperino Study Material";
   let matStatus = "approved";
 
   if (matId && matId !== "null" && matId !== "undefined") {
@@ -255,6 +262,7 @@ export async function GET(req: NextRequest) {
         }
         rawFileTarget = matData.fileId || matData.fileUrl || rawFileTarget;
         matName = matData.fileName || matData.title || "material.pdf";
+        matTitle = matData.title || matData.fileName || matName;
       } else {
         // Fallback 1: Check MongoDB Atlas
         try {
@@ -266,6 +274,7 @@ export async function GET(req: NextRequest) {
             if (mDoc) {
               rawFileTarget = mDoc.fileId || mDoc.fileUrl || rawFileTarget;
               matName = mDoc.fileName || mDoc.title || "material.pdf";
+              matTitle = mDoc.title || mDoc.fileName || matName;
             }
           }
         } catch (mErr) {
@@ -278,6 +287,7 @@ export async function GET(req: NextRequest) {
           if (local) {
             rawFileTarget = local.fileId || local.fileUrl || rawFileTarget;
             matName = local.fileName || local.title || "material.pdf";
+            matTitle = local.title || local.fileName || matName;
           } else {
             console.warn("[Download API Stage 2] Material lookup timed out or not found, continuing with fileId param if available");
           }
@@ -289,6 +299,7 @@ export async function GET(req: NextRequest) {
       if (local) {
         rawFileTarget = local.fileId || local.fileUrl || rawFileTarget;
         matName = local.fileName || local.title || "material.pdf";
+        matTitle = local.title || local.fileName || matName;
       }
     }
   }
@@ -383,10 +394,10 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  // 4. MANDATORY HIGH-VISIBILITY WATERMARKING PIPELINE (1 centered per page, 40px title, 26px details, 14% opacity, -35° angle)
+  // 4. TAMPER-RESISTANT 2-PART PDF PIPELINE (Page 1 Credits Cover + Page 2+ Brand Watermark & Rasterized Flattening)
   let watermarkApplied = false;
   const isPdf = mimeType.includes("pdf") || matName.toLowerCase().endsWith(".pdf");
-  const isImage = mimeType.startsWith("image/") || ["png", "jpg", "jpeg"].some(ext => matName.toLowerCase().endsWith(ext));
+  const isImage = mimeType.startsWith("image/") || ["png", "jpg", "jpeg", "webp"].some(ext => matName.toLowerCase().endsWith(ext));
 
   // Magic bytes check: Ensure the buffer is genuinely a PDF before attempting parsing
   const isActualPdf = fileBuffer && fileBuffer.length >= 4 && fileBuffer.toString("ascii", 0, 4) === "%PDF";
@@ -398,127 +409,34 @@ export async function GET(req: NextRequest) {
   }
 
   if (!isInline) {
-    console.log(`[Download API Stage 4] Starting Paperino security download pipeline for: ${matName}`);
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const now = new Date();
-    const formattedDate = `${String(now.getDate()).padStart(2, "0")} ${months[now.getMonth()]} ${now.getFullYear()}, ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-
-    const detailLines = [
-      `Downloaded by: ${userName}`,
-      `User ID: ${shortUid}`,
-      `Downloaded: ${formattedDate}`,
-      `Download ID: ${shortDownloadId}`
-    ];
+    console.log(`[Download API Stage 4] Starting Paperino Secure PDF Engine for: ${matName}`);
 
     try {
       if (isPdf && isActualPdf) {
-        let pdfDoc: PDFDocument;
-        let pages: any[];
-
-        // Reconstruct PDF into a clean container to eliminate corrupted cross-reference tables
-        // and broken object streams (objstm) that cause strict PDF viewers (Adobe / mobile) to fail
-        try {
-          const srcDoc = await PDFDocument.load(fileBuffer, { ignoreEncryption: true });
-          const cleanDoc = await PDFDocument.create();
-          const copiedPages = await cleanDoc.copyPages(srcDoc, srcDoc.getPageIndices());
-          copiedPages.forEach(p => cleanDoc.addPage(p));
-          pdfDoc = cleanDoc;
-          pages = pdfDoc.getPages();
-        } catch (copyErr) {
-          console.warn("[Download Route] Clean copyPages fallback:", copyErr);
-          pdfDoc = await PDFDocument.load(fileBuffer, { ignoreEncryption: true });
-          pages = pdfDoc.getPages();
-        }
-
-        const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-        const watermarkColor = rgb(0.545, 0.361, 0.965); // #8B5CF6 Paperino Purple
-        const watermarkOpacity = 0.14;
-        const watermarkAngle = degrees(-35);
-
-        // Watermark all pages
-        for (const page of pages) {
-          const { width, height } = page.getSize();
-          const totalTextHeight = 40 + (detailLines.length * 32);
-          const centerX = width * 0.25;
-          const centerY = (height / 2) + (totalTextHeight / 2);
-
-          page.drawText("PAPERINO", {
-            x: centerX,
-            y: centerY,
-            size: 40,
-            font: fontBold,
-            color: watermarkColor,
-            opacity: watermarkOpacity,
-            rotate: watermarkAngle,
-          });
-
-          detailLines.forEach((lineText, idx) => {
-            page.drawText(lineText, {
-              x: centerX,
-              y: centerY - 45 - (idx * 30),
-              size: 26,
-              font: fontBold,
-              color: watermarkColor,
-              opacity: watermarkOpacity,
-              rotate: watermarkAngle,
-            });
-          });
-        }
-        const pdfBytes = await pdfDoc.save({ useObjectStreams: false });
-        // Rigorous validation: Only replace fileBuffer if pdfDoc generated valid non-empty PDF bytes
-        if (pdfBytes && pdfBytes.length > 100 && Buffer.from(pdfBytes.slice(0, 4)).toString("ascii") === "%PDF") {
-          fileBuffer = Buffer.from(pdfBytes);
+        const protectedPdfBytes = await buildProtectedPdfFromPdfBuffer(fileBuffer, {
+          documentTitle: matTitle,
+          userName,
+          userId: shortUid,
+          downloadId: shortDownloadId,
+          downloadedAt: new Date(),
+        });
+        if (protectedPdfBytes && protectedPdfBytes.length > 100 && protectedPdfBytes.subarray(0, 4).toString("ascii") === "%PDF") {
+          fileBuffer = protectedPdfBytes;
         }
         mimeType = "application/pdf";
         watermarkApplied = true;
       } else if (isImage) {
-        const pdfDoc = await PDFDocument.create();
-        let embeddedImg;
-        if (matName.toLowerCase().endsWith(".png")) {
-          embeddedImg = await pdfDoc.embedPng(fileBuffer);
-        } else {
-          embeddedImg = await pdfDoc.embedJpg(fileBuffer);
-        }
-        const page = pdfDoc.addPage([embeddedImg.width, embeddedImg.height]);
-        page.drawImage(embeddedImg, { x: 0, y: 0, width: embeddedImg.width, height: embeddedImg.height });
-
-        // Apply identical security watermark to image downloads
-        const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-        const watermarkColor = rgb(0.545, 0.361, 0.965); // #8B5CF6 Paperino Purple
-        const watermarkOpacity = 0.14;
-        const watermarkAngle = degrees(-35);
-
-        const { width, height } = page.getSize();
-        const totalTextHeight = 40 + (detailLines.length * 32);
-        const centerX = width * 0.25;
-        const centerY = (height / 2) + (totalTextHeight / 2);
-
-        page.drawText("PAPERINO", {
-          x: centerX,
-          y: centerY,
-          size: 40,
-          font: fontBold,
-          color: watermarkColor,
-          opacity: watermarkOpacity,
-          rotate: watermarkAngle,
+        const protectedPdfBytes = await buildProtectedPdfFromImageBuffer(fileBuffer, {
+          documentTitle: matTitle,
+          userName,
+          userId: shortUid,
+          downloadId: shortDownloadId,
+          downloadedAt: new Date(),
         });
-
-        detailLines.forEach((lineText, idx) => {
-          page.drawText(lineText, {
-            x: centerX,
-            y: centerY - 45 - (idx * 30),
-            size: 26,
-            font: fontBold,
-            color: watermarkColor,
-            opacity: watermarkOpacity,
-            rotate: watermarkAngle,
-          });
-        });
-
-        const pdfBytes = await pdfDoc.save({ useObjectStreams: false });
-        if (pdfBytes && pdfBytes.length > 100 && Buffer.from(pdfBytes.slice(0, 4)).toString("ascii") === "%PDF") {
-          fileBuffer = Buffer.from(pdfBytes);
-          matName = `${matName.split('.')[0]}_watermarked.pdf`;
+        if (protectedPdfBytes && protectedPdfBytes.length > 100 && protectedPdfBytes.subarray(0, 4).toString("ascii") === "%PDF") {
+          fileBuffer = protectedPdfBytes;
+          const baseName = matName.replace(/\.[^.]+$/, "");
+          matName = `${baseName}_paperino.pdf`;
           mimeType = "application/pdf";
         }
         watermarkApplied = true;
@@ -529,8 +447,8 @@ export async function GET(req: NextRequest) {
       }
       console.log(`[Download API Stage 4 Complete] Download processed cleanly. Size: ${fileBuffer.length} bytes, Mime: ${mimeType}`);
     } catch (wmErr: any) {
-      console.error("[Download API Stage 4 Error] Processing failed:", wmErr);
-      // Fallback: preserve original unwatermarked file buffer so download succeeds cleanly
+      console.error("[Download API Stage 4 Error] Secure PDF Engine failed:", wmErr);
+      // Fallback: preserve original file buffer so download succeeds cleanly
       watermarkApplied = true;
     }
 
