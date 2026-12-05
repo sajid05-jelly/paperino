@@ -223,8 +223,8 @@ export default function Navbar() {
           
             <div className="hidden xl:flex flex-1 items-center justify-center gap-1 xl:gap-2 font-medium min-w-0"
           >
-            <Link href="/courses" className={getLinkClass("/courses")}>Materials</Link>
-            <Link href="/gpa" className={getLinkClass("/gpa")}>GPA Calc</Link>
+            <Link href="/courses" className={getLinkClass("/courses")}>Materials ❄️</Link>
+            <Link href="/gpa" className={getLinkClass("/gpa")}>GPA Calc ✨</Link>
             
             {/* Gamified Premium Challenges Navbar Button */}
             {(() => {
@@ -235,7 +235,7 @@ export default function Navbar() {
                   className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-bold tracking-wide transition-all duration-300 group flex-shrink-0 cursor-pointer overflow-hidden ${
                     isActive 
                       ? 'bg-gradient-to-r from-purple-900/90 via-purple-950 to-black text-purple-200 border border-purple-400/50 shadow-[0_0_20px_rgba(168,85,247,0.45)] ring-1 ring-purple-400/30 -translate-y-0.5 scale-[1.02]' 
-                      : 'bg-gradient-to-r from-purple-950/60 via-purple-900/40 to-black/80 text-gray-200 border border-purple-500/25 hover:border-purple-400/60 hover:text-white shadow-[0_0_12px_rgba(147,51,234,0.2)] hover:shadow-[0_0_22px_rgba(168,85,247,0.5)] hover:-translate-y-0.5 hover:scale-[1.02] backdrop-blur-md'
+                      : 'bg-gradient-to-r from-purple-950/60 via-purple-900/40 to-black/80 text-gray-200 border border-purple-500/25 border-t-white/25 hover:border-purple-400/60 hover:text-white shadow-[0_0_12px_rgba(147,51,234,0.2)] hover:shadow-[0_0_22px_rgba(168,85,247,0.5)] hover:-translate-y-0.5 hover:scale-[1.02] backdrop-blur-md'
                   }`}
                 >
                   {/* Subtle glossy sheen highlight */}
@@ -251,7 +251,7 @@ export default function Navbar() {
                     }`} 
                   />
                   
-                  <span className="relative z-10 font-bold">Challenges</span>
+                  <span className="relative z-10 font-bold">Challenges 🎄</span>
 
                   {/* Active/Hover tiny accent pill */}
                   <span className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isActive ? 'bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,1)]' : 'bg-purple-500/40 group-hover:bg-purple-400'}`} />
@@ -262,9 +262,9 @@ export default function Navbar() {
             <div className="w-[1px] h-4 bg-white/10 mx-1 hidden xl:block flex-shrink-0"></div>
             
             <div className="relative inline-flex items-center">
-              <Link href="/pulse" className={getLinkClass("/pulse", true)}>Paperino Pulse</Link>
+              <Link href="/pulse" className={getLinkClass("/pulse", true)}>Paperino Pulse ✨</Link>
             </div>
-            <Link href="/blog" className={getLinkClass("/blog")}>Guides</Link>
+            <Link href="/blog" className={getLinkClass("/blog")}>Guides 🎄</Link>
             {user && !isAdmin && (
               <div className="relative inline-flex items-center">
                 <Link href="/contributor" className={getLinkClass("/contributor", true)}>Dashboard</Link>
@@ -288,7 +288,7 @@ export default function Navbar() {
                     size={14} 
                     className="text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.85)] animate-pulse group-hover:rotate-12 transition-transform duration-300"
                   />
-                  Paperino Labs
+                  Paperino Labs ❄️
                 </span>
 
                 <ChevronDown size={14} className={`transition-transform duration-300 relative z-10 text-cyan-400 ${isLabsOpen ? 'rotate-180' : ''}`} />
@@ -458,10 +458,10 @@ export default function Navbar() {
 
             <Link
               href="/pricing"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/15 hover:from-purple-500/25 hover:to-pink-500/25 border border-purple-500/30 text-purple-200 hover:text-white text-xs font-bold transition-all shadow-[0_0_15px_rgba(168,85,247,0.15)]"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/15 hover:from-purple-500/25 hover:to-pink-500/25 border border-purple-500/30 border-t-white/25 text-purple-200 hover:text-white text-xs font-bold transition-all shadow-[0_0_15px_rgba(168,85,247,0.15)]"
             >
               <Crown size={12} className="text-purple-400" />
-              <span>Plans</span>
+              <span>Plans 🎁</span>
             </Link>
 
             {user ? (
@@ -506,7 +506,7 @@ export default function Navbar() {
                 href="/login" 
                 className="rounded-full bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-black transition-all hover:bg-gray-200 active:scale-95 shadow-[0_0_12px_rgba(255,255,255,0.2)]"
               >
-                Log In
+                Log In ❄️
               </Link>
             )}
 

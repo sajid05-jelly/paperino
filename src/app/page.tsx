@@ -59,11 +59,12 @@ export default function Home() {
           return (
             <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8 w-full max-w-3xl mx-auto">
               {[
-                { label: "Semesters", value: semsDisplay, color: "text-purple-400" },
-                { label: "Study Materials", value: "500+", color: "text-fuchsia-400" },
-                { label: "AI Tools", value: "7+", color: "text-cyan-400" }
+                { label: "Semesters", value: semsDisplay, color: "text-purple-400", badge: "❄️" },
+                { label: "Study Materials", value: "500+", color: "text-fuchsia-400", badge: "🎄" },
+                { label: "AI Tools", value: "7+", color: "text-cyan-400", badge: "✨" }
               ].map((stat, i) => (
-                <div key={i} className="flex flex-col items-center justify-center p-5 md:p-6 rounded-[1.5rem] liquid-glass hover:-translate-y-1 transition-transform duration-300 flex-1 min-w-[120px]">
+                <div key={i} className="relative flex flex-col items-center justify-center p-5 md:p-6 rounded-[1.5rem] liquid-glass hover:-translate-y-1 transition-transform duration-300 flex-1 min-w-[120px] border-t border-white/25 overflow-hidden">
+                  <span aria-hidden="true" className="absolute top-2.5 right-3 text-[11px] opacity-65">{stat.badge}</span>
                   <span className={`text-4xl font-black ${stat.color} drop-shadow-[0_0_15px_rgba(currentcolor,0.4)] mb-1`}>{stat.value}</span>
                   <span className="text-xs text-gray-300 uppercase tracking-[0.2em] font-medium">{stat.label}</span>
                 </div>
@@ -94,13 +95,15 @@ export default function Home() {
         {/* SRM University College Card */}
         <div className="w-full max-w-3xl mx-auto mb-10">
           <Link href="/courses" className="block">
-            <div className="vision-glass p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] cursor-pointer relative overflow-hidden transition-all duration-500 border border-purple-500/30 bg-[#0f0a1a]/60 hover:border-purple-500/60 hover:bg-[#120924]/80 shadow-[0_0_30px_rgba(139,92,246,0.15)] hover:shadow-[0_0_50px_rgba(139,92,246,0.3)] group">
+            <div className="vision-glass p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] cursor-pointer relative overflow-hidden transition-all duration-500 border border-purple-500/30 border-t-white/25 bg-[#0f0a1a]/60 hover:border-purple-500/60 hover:bg-[#120924]/80 shadow-[0_0_30px_rgba(139,92,246,0.15)] hover:shadow-[0_0_50px_rgba(139,92,246,0.3)] group">
+              <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
               <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-full blur-[80px] opacity-20 pointer-events-none group-hover:opacity-30 transition-opacity"></div>
               
               <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
                   <div className="flex items-center gap-4 sm:block">
-                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-purple-600/30 to-indigo-600/30 border border-purple-500/40 flex items-center justify-center text-purple-300 shrink-0 shadow-[0_0_20px_rgba(139,92,246,0.2)] group-hover:scale-105 transition-transform">
+                    <div className="relative w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-purple-600/30 to-indigo-600/30 border border-purple-500/40 flex items-center justify-center text-purple-300 shrink-0 shadow-[0_0_20px_rgba(139,92,246,0.2)] group-hover:scale-105 transition-transform">
+                      <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 text-xs drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]">❄️</span>
                       <Building2 size={24} className="sm:hidden" />
                       <Building2 size={32} className="hidden sm:block" />
                     </div>
@@ -110,7 +113,7 @@ export default function Home() {
                           SRM IST
                         </span>
                         <span className="text-[9px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                          ● Active
+                          ● Active 🎄
                         </span>
                       </div>
                       <h3 className="text-xl font-extrabold text-white tracking-tight group-hover:text-purple-300 transition-colors">
@@ -125,7 +128,7 @@ export default function Home() {
                         SRM IST
                       </span>
                       <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                        ● Active Campus
+                        ● Active Campus 🎄
                       </span>
                     </div>
                     <h3 className="hidden sm:block text-2xl md:text-3xl font-extrabold text-white tracking-tight group-hover:text-purple-300 transition-colors">
@@ -138,10 +141,10 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-2 pt-3 sm:pt-0 border-t border-white/5 sm:border-t-0 shrink-0 w-full sm:w-auto">
-                  <span className="text-xs font-bold text-purple-300 uppercase tracking-wider group-hover:text-white transition-colors">
-                    Access Materials
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-purple-500/15 border border-purple-400/30 text-xs font-bold text-purple-200 uppercase tracking-wider group-hover:bg-purple-500/25 group-hover:text-white transition-all">
+                    <span>Access Materials ❄️</span>
+                    <ChevronRight size={16} className="text-purple-300 group-hover:translate-x-1 transition-transform duration-300" />
                   </span>
-                  <ChevronRight size={18} className="text-purple-400 group-hover:translate-x-1 transition-transform duration-300" />
                 </div>
               </div>
             </div>
@@ -154,7 +157,7 @@ export default function Home() {
         <div className="flex flex-col items-center justify-center text-center mb-12 w-full">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 shadow-[0_0_20px_rgba(var(--primary-rgb),0.15)]">
             <BrainCircuit size={14} className="text-violet-400" aria-hidden="true" />
-            <span>Smart Tools</span>
+            <span>Smart Tools • Holiday Edition ✨</span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
             Premium AI-powered <br className="hidden md:block" />
@@ -168,15 +171,19 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 w-full perspective-[1000px]">
           {/* PYQ Predictor Card */}
           <Link href="/pyq" className="w-full flex">
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+              <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 transition-all duration-500 shadow-sm md:shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)] hardware-accelerated">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 transition-all duration-500 shadow-sm md:shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)] hardware-accelerated">
+                  <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 text-xs">❄️</span>
                   <BrainCircuit size={26} aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3 tracking-tight group-hover:text-violet-300 transition-colors">PYQ Predictor</h3>
                 <p className="text-gray-400 flex-grow leading-relaxed font-light text-xs md:text-sm">Upload multiple Previous Year Question papers and let our AI cross-reference them to predict the most important concepts for your next exam.</p>
-                <div className="mt-8 flex items-center gap-2 text-violet-400 font-medium text-xs group-hover:text-violet-300 transition-colors uppercase tracking-wider">
-                  Try Predictor <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform duration-300 hardware-accelerated" aria-hidden="true" />
+                <div className="mt-8 inline-flex items-center gap-2 text-violet-300 font-semibold text-xs group-hover:text-white transition-colors uppercase tracking-wider">
+                  <span className="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 group-hover:bg-violet-500/20 inline-flex items-center gap-1.5 transition-all">
+                    Try Predictor ✨ <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300 hardware-accelerated" aria-hidden="true" />
+                  </span>
                 </div>
               </div>
             </div>
@@ -184,15 +191,19 @@ export default function Home() {
 
           {/* ATS Analyzer Card */}
           <Link href="/ats" className="w-full flex">
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+              <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                  <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 text-xs">🎄</span>
                   <FileSearch size={26} aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3 tracking-tight group-hover:text-violet-300 transition-colors">ATS Analyzer</h3>
                 <p className="text-gray-400 flex-grow leading-relaxed font-light text-xs md:text-sm">Ensure your resume beats the bots. Get a granular AI breakdown of your formatting, missing skills, and perfect keyword optimization.</p>
-                <div className="mt-8 flex items-center gap-2 text-violet-400 font-medium text-xs group-hover:text-violet-300 transition-colors uppercase tracking-wider">
-                  Analyze Resume <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true" />
+                <div className="mt-8 inline-flex items-center gap-2 text-violet-300 font-semibold text-xs group-hover:text-white transition-colors uppercase tracking-wider">
+                  <span className="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 group-hover:bg-violet-500/20 inline-flex items-center gap-1.5 transition-all">
+                    Analyze Resume ❄️ <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" />
+                  </span>
                 </div>
               </div>
             </div>
@@ -200,15 +211,19 @@ export default function Home() {
 
           {/* Internship DNA Card */}
           <Link href="/career-dna" className="w-full flex">
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+              <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                  <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 text-xs">✨</span>
                   <Bot size={26} aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3 tracking-tight group-hover:text-violet-300 transition-colors">Internship DNA</h3>
                 <p className="text-gray-400 flex-grow leading-relaxed font-light text-xs md:text-sm">Build your professional identity. Map your academic parameters to placement analytics and unlock custom internship and career pathways.</p>
-                <div className="mt-8 flex items-center gap-2 text-violet-400 font-medium text-xs group-hover:text-violet-300 transition-colors uppercase tracking-wider">
-                  Build Internship DNA <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true" />
+                <div className="mt-8 inline-flex items-center gap-2 text-violet-300 font-semibold text-xs group-hover:text-white transition-colors uppercase tracking-wider">
+                  <span className="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 group-hover:bg-violet-500/20 inline-flex items-center gap-1.5 transition-all">
+                    Build Internship DNA 🎄 <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" />
+                  </span>
                 </div>
               </div>
             </div>
@@ -216,15 +231,19 @@ export default function Home() {
 
           {/* Attendance Shield Card */}
           <Link href="/attendance-mafia" className="w-full flex">
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+              <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                  <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 text-xs">❄️</span>
                   <Calculator size={26} aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3 tracking-tight group-hover:text-violet-300 transition-colors">Attendance Shield</h3>
                 <p className="text-gray-400 flex-grow leading-relaxed font-light text-xs md:text-sm">Manage class targets seamlessly. Calculate how many classes you can skip or need to attend to stay safely above the 75% line.</p>
-                <div className="mt-8 flex items-center gap-2 text-violet-400 font-medium text-xs group-hover:text-violet-300 transition-colors uppercase tracking-wider">
-                  Configure Shield <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true" />
+                <div className="mt-8 inline-flex items-center gap-2 text-violet-300 font-semibold text-xs group-hover:text-white transition-colors uppercase tracking-wider">
+                  <span className="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 group-hover:bg-violet-500/20 inline-flex items-center gap-1.5 transition-all">
+                    Configure Shield ❄️ <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" />
+                  </span>
                 </div>
               </div>
             </div>
@@ -241,15 +260,19 @@ export default function Home() {
             }} 
             className="w-full flex"
           >
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+              <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                  <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 text-xs">🎁</span>
                   <GraduationCap size={26} aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3 tracking-tight group-hover:text-violet-300 transition-colors">Exam Emergency</h3>
                 <p className="text-gray-400 flex-grow leading-relaxed font-light text-xs md:text-sm">Panic mode activated? Get instant access to essential study packets, crash course notes, and last-minute preparation materials.</p>
-                <div className="mt-8 flex items-center gap-2 text-violet-400 font-medium text-xs group-hover:text-violet-300 transition-colors uppercase tracking-wider">
-                  Open Emergency <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true" />
+                <div className="mt-8 inline-flex items-center gap-2 text-violet-300 font-semibold text-xs group-hover:text-white transition-colors uppercase tracking-wider">
+                  <span className="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 group-hover:bg-violet-500/20 inline-flex items-center gap-1.5 transition-all">
+                    Open Emergency 🎁 <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" />
+                  </span>
                 </div>
               </div>
             </div>
