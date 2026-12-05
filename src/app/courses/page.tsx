@@ -114,13 +114,13 @@ export default function CoursesPage() {
           <div className="flex-1 w-full max-w-2xl xl:max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 shadow-[0_0_20px_rgba(168,85,247,0.15)]">
               <BookOpen size={14} className="text-purple-400" />
-              <span>Study Materials Library</span>
+              <span>STUDY MATERIALS LIBRARY • 2021 &amp; 2026 REGULATIONS</span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-100 to-purple-300 mb-4 tracking-tight text-glow">
               All Subjects & Materials
             </h1>
             <p className="text-gray-400 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
-              Directly access previous year question papers (PYQs), lecture notes, and exam guides. Search any subject name or code below.
+              Directly access previous year question papers (PYQs), lecture notes, and exam guides. We are actively uploading subjects and materials for both 2021 and the new 2026 Regulation.
             </p>
           </div>
 
