@@ -1115,4 +1115,106 @@ html, body {
   animation: crownFloat 2.2s ease-in-out infinite;
 }
 
+/* ── Festive Christmas Animations (GPU-only transforms & opacity) ───────── */
+@keyframes paperinoSnowfall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 14px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 105vh, 0);
+  }
+}
+
+.paperino-snowflake {
+  will-change: transform;
+  animation: paperinoSnowfall linear infinite;
+}
+
+@keyframes paperinoBulbGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.paperino-fairy-bulb {
+  animation: paperinoBulbGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes paperinoSantaBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1.5deg);
+  }
+}
+
+.paperino-santa-bob {
+  animation: paperinoSantaBob 2.6s ease-in-out infinite;
+}
+
+@keyframes paperinoGiftWiggle {
+  0%, 72%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  78% {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  84% {
+    transform: rotate(8deg) scale(1.08);
+  }
+  90% {
+    transform: rotate(-5deg) scale(1.05);
+  }
+}
+
+.paperino-gift-wiggle {
+  animation: paperinoGiftWiggle 3.2s ease-in-out infinite;
+}
+
+@keyframes paperinoSleighGlide {
+  0% {
+    transform: translate3d(-120px, 6px, 0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.85;
+  }
+  30% {
+    transform: translate3d(45vw, -6px, 0);
+    opacity: 0.85;
+  }
+  55% {
+    transform: translate3d(105vw, 4px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(105vw, 4px, 0);
+    opacity: 0;
+  }
+}
+
+.paperino-sleigh-glide {
+  will-change: transform, opacity;
+  animation: paperinoSleighGlide 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paperino-snowflake,
+  .paperino-fairy-bulb,
+  .paperino-santa-bob,
+  .paperino-gift-wiggle,
+  .paperino-sleigh-glide {
+    animation: none !important;
+  }
+}
+
 

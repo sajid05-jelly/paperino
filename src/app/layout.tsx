@@ -26,6 +26,7 @@ const ThemeSelector = dynamic(() => import("@/components/ThemeSelector"));
 const BackToTop = dynamic(() => import("@/components/BackToTop"));
 const PlanUpgradeModal = dynamic(() => import("@/components/PlanUpgradeModal"));
 const CookieConsent = dynamic(() => import("@/components/CookieConsent"));
+const ChristmasDecorations = dynamic(() => import("@/components/ChristmasDecorations"));
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -175,6 +176,7 @@ export default function RootLayout({
 
                       <BackToTop />
                       <CookieConsent />
+                      <ChristmasDecorations />
                     </MaintenanceGuard>
 
                     {/* Global Plan Upgrade Modal */}

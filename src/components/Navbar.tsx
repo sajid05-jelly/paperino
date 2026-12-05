@@ -197,11 +197,26 @@ export default function Navbar() {
       <nav className={`sticky top-0 z-50 w-full transition-all duration-300 ${isScrolled ? 'bg-black/20 backdrop-blur-[40px] saturate-150 border-b border-white/10 shadow-[0_10px_30px_rgba(var(--primary-rgb),0.1)]' : 'bg-transparent border-b border-transparent'}`}>
         <div className={`mx-auto flex max-w-[1600px] w-full items-center justify-between px-3 sm:px-4 lg:px-6 transition-all duration-300 gap-2 lg:gap-4 ${isScrolled ? 'py-2 lg:py-2.5 xl:py-3' : 'py-3 lg:py-4 xl:py-5'}`}>
           <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
-            <div className="h-9 w-9 sm:h-10 sm:w-10 relative overflow-hidden rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(167,139,250,0.5)] group-hover:shadow-[0_0_30px_rgba(167,139,250,0.8)] transition-all duration-500 bg-black border border-white/5">
-              <Logo className="w-full h-full object-cover scale-[1.3] group-hover:scale-[1.4] transition-transform duration-500" aria-hidden="true" />
+            <div className="relative flex-shrink-0">
+              <div className="h-9 w-9 sm:h-10 sm:w-10 relative overflow-hidden rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(167,139,250,0.5)] group-hover:shadow-[0_0_30px_rgba(167,139,250,0.8)] transition-all duration-500 bg-black border border-white/5">
+                <Logo className="w-full h-full object-cover scale-[1.3] group-hover:scale-[1.4] transition-transform duration-500" aria-hidden="true" />
+              </div>
+              {/* Festive Santa Cap perched subtly on logo */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 28 24"
+                className="w-5 h-4 absolute -top-2 -right-1.5 rotate-12 pointer-events-none drop-shadow-[0_2px_4px_rgba(220,38,38,0.6)]"
+              >
+                <path d="M4 17 C6 5 18 3 23 13 Z" fill="#DC2626" />
+                <circle cx="24" cy="11" r="2.8" fill="#FFFFFF" />
+                <rect x="2" y="15" width="18" height="4.5" rx="2.2" fill="#FFFFFF" />
+              </svg>
             </div>
             <div className="hidden sm:flex flex-col select-none items-start">
-              <span className="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-glow transition-all duration-300 leading-none">Paperino</span>
+              <span className="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-glow transition-all duration-300 leading-none flex items-center gap-1.5">
+                Paperino
+                <span aria-hidden="true" className="text-xs leading-none" title="Merry Christmas">🎄</span>
+              </span>
               <span suppressHydrationWarning className="text-[9px] text-gray-400 font-bold tracking-wider uppercase opacity-80 mt-0.5 max-w-[160px] truncate transition-opacity duration-500 hover:opacity-100" title={tagline}>{tagline}</span>
             </div>
           </Link>

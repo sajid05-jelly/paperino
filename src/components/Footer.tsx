@@ -19,9 +19,9 @@ export default function Footer() {
           </div>
           
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/5 border border-violet-500/10 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
-            <Heart className="w-3.5 h-3.5 text-violet-400 animate-pulse" aria-hidden="true" />
+            <Heart className="w-3.5 h-3.5 text-rose-400 animate-pulse" aria-hidden="true" />
             <span className="text-xs font-light text-violet-200 tracking-wider">
-              Built for SRM students with passion and innovation.
+              Built for SRM students with passion, innovation &amp; Christmas cheer 🎄✨
             </span>
           </div>
 

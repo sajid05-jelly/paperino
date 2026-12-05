@@ -37,8 +37,9 @@ export default function Home() {
         {/* Hero Section */}
       <section className="flex flex-col items-center text-center w-full max-w-4xl mx-auto mb-20">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-medium mb-8 shadow-[0_0_20px_rgba(168,85,247,0.2)] hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-shadow animate-float">
+          <span aria-hidden="true">🎄</span>
           <Zap size={16} className="text-purple-400" aria-hidden="true" />
-          <span className="tracking-wide">Prepare for exams at lightspeed</span>
+          <span className="tracking-wide">Season&apos;s Greetings • Prepare for exams at lightspeed ✨</span>
         </div>
         <h1 className="text-5xl md:text-7xl lg:text-[5rem] font-bold tracking-tight text-white mb-6 w-full text-center leading-tight">
           The Universe of <br className="hidden md:block" />
