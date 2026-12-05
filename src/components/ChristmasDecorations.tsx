@@ -75,6 +75,9 @@ const SANTA_GIFTS = [
   },
 ];
 
+// Set to true when ready to re-enable the interactive bottom-left Santa's Gift widget
+const SHOW_SANTA_GIFT_WIDGET = false;
+
 export default function ChristmasDecorations() {
   const [mounted, setMounted] = useState(false);
   const [santaHidden, setSantaHidden] = useState(false);
@@ -210,7 +213,7 @@ export default function ChristmasDecorations() {
       </div>
 
       {/* 4. Interactive Live "Christmas Thatha" (Santa Giving Gifts) Widget */}
-      {santaHidden ? (
+      {SHOW_SANTA_GIFT_WIDGET && (santaHidden ? (
         <button
           type="button"
           onClick={handleShowSanta}
@@ -338,7 +341,7 @@ export default function ChristmasDecorations() {
             </button>
           </div>
         </div>
-      )}
+      ))}
     </>
   );
 }
