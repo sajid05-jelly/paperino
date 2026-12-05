@@ -170,7 +170,7 @@ class NodeCanvasFactory {
     const safeW = Math.max(1, Math.ceil(width));
     const safeH = Math.max(1, Math.ceil(height));
     const canvas = createCanvas(safeW, safeH);
-    const context = canvas.getContext("2d");
+    const context = canvas.getContext("2d", { willReadFrequently: true } as any);
     return { canvas, context };
   }
 
@@ -665,13 +665,23 @@ export async function buildProtectedPdfFromPdfBuffer(
   const stdFontDir =
     resolvePaperinoAssetPath("public", "standard_fonts") ||
     resolvePaperinoAssetPath("node_modules", "pdfjs-dist", "standard_fonts");
+  const wasmDir = resolvePaperinoAssetPath("node_modules", "pdfjs-dist", "wasm");
+  const iccDir = resolvePaperinoAssetPath("node_modules", "pdfjs-dist", "iccs");
 
+  const toPdfJsDirPath = (dir: string | null): string | undefined =>
+    dir ? `${dir.replace(/\\/g, "/").replace(/\/+$/, "")}/` : undefined;
+
+  // NOTE: NodeBinaryDataFactory in pdfjs-dist v6 reads cmaps, standard_fonts, iccs, and wasm files
+  // via fs.readFile(), and getFactoryUrlProp requires a trailing forward slash "/".
+  // Using forward-slashed filesystem directory paths works cleanly on both Windows and Linux.
   const canvasFactory = new NodeCanvasFactory();
   const loadingTask = pdfjsLib.getDocument({
     data: new Uint8Array(sourcePdfBuffer),
-    cMapUrl: cMapDir ? pathToFileURL(cMapDir + path.sep).href : undefined,
+    cMapUrl: toPdfJsDirPath(cMapDir),
     cMapPacked: true,
-    standardFontDataUrl: stdFontDir ? pathToFileURL(stdFontDir + path.sep).href : undefined,
+    standardFontDataUrl: toPdfJsDirPath(stdFontDir),
+    wasmUrl: toPdfJsDirPath(wasmDir),
+    iccUrl: toPdfJsDirPath(iccDir),
     useWorkerFetch: false,
     isEvalSupported: false,
     disableFontFace: false,
