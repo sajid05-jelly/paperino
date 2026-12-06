@@ -235,9 +235,10 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
                 const matchesDept = isMatchingDepartment(deptId, data.departmentId);
 
                 if (isApproved && matchesDept) {
+                  const { uploaderEmail: _omitEmail, ...safePublicData } = data;
                   materials.push({
                     id: d.id,
-                    ...data,
+                    ...safePublicData,
                     createdAt: data.createdAt?.toDate ? data.createdAt.toDate().toISOString() : data.createdAt || null,
                     uploadedAt: data.uploadedAt?.toDate ? data.uploadedAt.toDate().toISOString() : data.uploadedAt || null,
                   });

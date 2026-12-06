@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyServerAuth } from "@/lib/auth-verify";
 import { adminDb } from "@/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
+import { getMongoDb } from "@/lib/mongodb";
+import { deleteDynamicSubjectFromMongo } from "@/lib/dynamicSubjectsStore";
 import { google } from "googleapis";
 
 export const dynamic = "force-dynamic";
@@ -89,10 +91,23 @@ export async function POST(req: NextRequest) {
           await adminDb.collection("dynamic_subjects").doc(materialId).delete();
         }
       } catch (e) {}
+      if (subjectId) {
+        await deleteDynamicSubjectFromMongo(String(subjectId), deptId, semId);
+      }
     }
 
-    // 3. Delete material from Firestore materials collection (0 reads, uses delete quota)
+    // 3. Delete material from Firestore & MongoDB materials collections
     await adminDb.collection("materials").doc(materialId).delete();
+    try {
+      const mongoDb = await getMongoDb("paperino");
+      if (mongoDb) {
+        await mongoDb.collection("materials").deleteMany({
+          $or: [{ id: materialId }, ...(fileId ? [{ fileId }] : [])],
+        });
+      }
+    } catch (mErr) {
+      console.warn("[Reject Material API] MongoDB cleanup warning:", mErr);
+    }
 
     // 4. Notify uploader if present
     if (uploaderId) {

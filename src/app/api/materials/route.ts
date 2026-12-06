@@ -6,6 +6,7 @@ import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, isMatchingDepartmen
 import { getStoredSections } from "@/lib/sections-store";
 import { getMongoDb } from "@/lib/mongodb";
 import { normalizeDynamicSubjectId, upsertDynamicSubject } from "@/lib/dynamicSubjectsStore";
+import { formatContributorDisplayName } from "@/lib/contributorAttribution";
 import verifiedMaterialsData from "@/data/verified_materials.json";
 
 export const dynamic = "force-dynamic";
@@ -55,7 +56,9 @@ async function getMongoMaterials(departmentId: string, semId: string, candidateS
       semesterId: String(m.semesterId),
       subjectId: m.subjectId,
       status: "approved",
-      creatorName: m.creatorName || "Contributor",
+      uploadedBy: m.uploadedBy || null,
+      uploaderName: m.uploaderName || m.creatorName || null,
+      creatorName: m.creatorName || m.uploaderName || "Contributor",
       createdAt: m.createdAt || Date.now(),
       isMongoStore: true
     }));
@@ -230,9 +233,10 @@ export async function GET(req: NextRequest) {
                 ? new Date(data.createdAt).getTime()
                 : 0;
 
+              const { uploaderEmail: _omitEmail, ...safePublicData } = data;
               materials.push({
                 id: doc.id,
-                ...data,
+                ...safePublicData,
                 createdAt: createdAtMillis,
               });
             }
@@ -447,6 +451,15 @@ export async function POST(req: NextRequest) {
       String(subjectId || "").toLowerCase().trim() ||
       (cleanSubName ? normalizeDynamicSubjectId(cleanSubName, cleanSubCode) : "");
 
+    const rawBodyName = typeof body.uploaderName === "string" ? body.uploaderName.trim() : "";
+    const rawTokenName = typeof (verifiedUser as any).name === "string" ? (verifiedUser as any).name.trim() : "";
+    const resolvedUploaderName =
+      formatContributorDisplayName(
+        rawBodyName && !["contributor", "student", "user"].includes(rawBodyName.toLowerCase())
+          ? rawBodyName
+          : rawTokenName || (verifiedUser.email ? verifiedUser.email.split("@")[0] : "")
+      ) || "Contributor";
+
     const newMaterial = {
       departmentId: cleanDeptId,
       semesterId: cleanSemId,
@@ -459,7 +472,8 @@ export async function POST(req: NextRequest) {
       status,
       uploadedBy,
       uploaderId: verifiedUser.uid,
-      uploaderName: verifiedUser.email ? verifiedUser.email.split("@")[0] : "Contributor",
+      uploaderName: resolvedUploaderName,
+      creatorName: resolvedUploaderName,
       uploaderEmail: verifiedUser.email ? verifiedUser.email.toLowerCase().trim() : null,
       createdAt: Date.now(),
       ...(isNewSubjectRequest ? { isNewSubjectRequest: true, newSubjectData, subjectName: cleanSubName, subjectCode: cleanSubCode } : {})

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { db } from "@/lib/firebase";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import Link from "next/link";
-import { FileText, Loader2, Download, Check, History, BookOpen, HelpCircle, Upload, Sparkles, Clock, Lock, Eye, X, ThumbsUp, ThumbsDown, Trash2, Plus, ArrowLeft } from "lucide-react";
+import { FileText, Loader2, Download, Check, History, BookOpen, HelpCircle, Upload, Sparkles, Clock, Lock, Eye, X, ThumbsUp, ThumbsDown, Trash2, Plus, ArrowLeft, Award } from "lucide-react";
 import { useSubjects } from "@/context/SubjectsContext";
 import { useAuth } from "@/context/AuthContext";
 import dynamic from "next/dynamic";
@@ -29,6 +29,7 @@ import { logFirestoreRead, logFirestoreCacheHit } from "@/lib/firestoreDiagnosti
 import { getSubjectSlug } from "@/lib/seoUtils";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, isMatchingDepartment } from "@/lib/subjects";
+import { resolveContributorCreditName } from "@/lib/contributorAttribution";
 import verifiedMaterialsData from "@/data/verified_materials.json";
 
 const contributorCache: Record<string, string> = {};
@@ -612,6 +613,67 @@ export default function SubjectClientComponent({
     return null;
   };
 
+  const renderMaterialRow = (mat: any) => {
+    const creditName = resolveContributorCreditName(mat);
+    return (
+      <div key={mat.id} className="p-3 bg-white/[0.02] border border-white/5 hover:border-white/10 rounded-xl flex items-center justify-between transition-all group">
+        <div className="min-w-0 pr-2">
+          <p className="text-sm text-white font-medium truncate" title={`${subjectName} ${mat.title}`} aria-label={`${subjectName} ${mat.title}`}>{mat.title}</p>
+          <div className="flex items-center gap-2 mt-1">
+            <span className="text-[10px] text-gray-500 font-semibold truncate">{mat.fileName}</span>
+            {getStatusBadge(mat.status)}
+          </div>
+          {creditName && (
+            <div className="mt-1.5 flex items-center">
+              <span
+                className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full max-w-full truncate"
+                title={`Contributed by ${creditName}`}
+              >
+                <Award size={10} className="shrink-0 text-emerald-400" />
+                <span className="truncate">Contributed by {creditName}</span>
+              </span>
+            </div>
+          )}
+        </div>
+        <div className="flex items-center justify-center gap-1.5 shrink-0">
+          <button 
+            onClick={() => handlePreviewClick(mat)} 
+            className="p-2.5 text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10 rounded-xl transition-all border border-white/5 cursor-pointer" 
+            title={`Preview ${subjectName} ${mat.title}`} 
+            aria-label={`Preview ${subjectName} ${mat.title}`}
+          >
+            <Eye size={14} />
+          </button>
+          <button 
+            disabled={downloadingId === mat.id}
+            onClick={() => handleDownloadMaterial(mat)} 
+            className={`p-2.5 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
+              downloadedId === mat.id
+                ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                : "text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10"
+            }`}
+            title={
+              downloadingId === mat.id
+                ? "Downloading..."
+                : downloadedId === mat.id
+                ? "Downloaded"
+                : `Download ${subjectName} ${mat.title}`
+            }
+            aria-label={`Download ${subjectName} ${mat.title}`}
+          >
+            {downloadingId === mat.id ? (
+              <Loader2 size={14} className="text-purple-400 animate-spin" />
+            ) : downloadedId === mat.id ? (
+              <Check size={14} className="text-emerald-400" />
+            ) : (
+              <Download size={14} />
+            )}
+          </button>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="w-full min-h-screen bg-gradient-to-b from-[rgba(var(--primary-rgb),0.12)] via-[var(--background)] to-[var(--background)] text-white py-12 relative overflow-hidden selection:bg-purple-500/20">
       {/* ── Background Ambient Glow Layers (Responsive GPU-optimized) ── */}
@@ -916,52 +978,7 @@ export default function SubjectClientComponent({
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      {pyqs.map(mat => (
-                        <div key={mat.id} className="p-3 bg-white/[0.02] border border-white/5 hover:border-white/10 rounded-xl flex items-center justify-between transition-all group">
-                          <div className="min-w-0 pr-2">
-                            <p className="text-sm text-white font-medium truncate" title={`${subjectName} ${mat.title}`} aria-label={`${subjectName} ${mat.title}`}>{mat.title}</p>
-                            <div className="flex items-center gap-2 mt-1">
-                              <span className="text-[10px] text-gray-500 font-semibold truncate">{mat.fileName}</span>
-                              {getStatusBadge(mat.status)}
-                            </div>
-                          </div>
-                          <div className="flex items-center justify-center gap-1.5 shrink-0">
-                            <button 
-                              onClick={() => handlePreviewClick(mat)} 
-                              className="p-2.5 text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10 rounded-xl transition-all border border-white/5 cursor-pointer" 
-                              title={`Preview ${subjectName} ${mat.title}`} 
-                              aria-label={`Preview ${subjectName} ${mat.title}`}
-                            >
-                              <Eye size={14} />
-                            </button>
-                            <button 
-                              disabled={downloadingId === mat.id}
-                              onClick={() => handleDownloadMaterial(mat)} 
-                              className={`p-2.5 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
-                                downloadedId === mat.id
-                                  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                                  : "text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10"
-                              }`}
-                              title={
-                                downloadingId === mat.id
-                                  ? "Downloading..."
-                                  : downloadedId === mat.id
-                                  ? "Downloaded"
-                                  : `Download ${subjectName} ${mat.title}`
-                              }
-                              aria-label={`Download ${subjectName} ${mat.title}`}
-                            >
-                              {downloadingId === mat.id ? (
-                                <Loader2 size={14} className="text-purple-400 animate-spin" />
-                              ) : downloadedId === mat.id ? (
-                                <Check size={14} className="text-emerald-400" />
-                              ) : (
-                                <Download size={14} />
-                              )}
-                            </button>
-                          </div>
-                        </div>
-                      ))}
+                      {pyqs.map(renderMaterialRow)}
                     </div>
                   )}
                 </div>
@@ -995,52 +1012,7 @@ export default function SubjectClientComponent({
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      {notes.map(mat => (
-                        <div key={mat.id} className="p-3 bg-white/[0.02] border border-white/5 hover:border-white/10 rounded-xl flex items-center justify-between transition-all group">
-                          <div className="min-w-0 pr-2">
-                            <p className="text-sm text-white font-medium truncate" title={`${subjectName} ${mat.title}`} aria-label={`${subjectName} ${mat.title}`}>{mat.title}</p>
-                            <div className="flex items-center gap-2 mt-1">
-                              <span className="text-[10px] text-gray-500 font-semibold truncate">{mat.fileName}</span>
-                              {getStatusBadge(mat.status)}
-                            </div>
-                          </div>
-                          <div className="flex items-center justify-center gap-1.5 shrink-0">
-                            <button 
-                              onClick={() => handlePreviewClick(mat)} 
-                              className="p-2.5 text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10 rounded-xl transition-all border border-white/5 cursor-pointer" 
-                              title={`Preview ${subjectName} ${mat.title}`} 
-                              aria-label={`Preview ${subjectName} ${mat.title}`}
-                            >
-                              <Eye size={14} />
-                            </button>
-                            <button 
-                              disabled={downloadingId === mat.id}
-                              onClick={() => handleDownloadMaterial(mat)} 
-                              className={`p-2.5 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
-                                downloadedId === mat.id
-                                  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                                  : "text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10"
-                              }`}
-                              title={
-                                downloadingId === mat.id
-                                  ? "Downloading..."
-                                  : downloadedId === mat.id
-                                  ? "Downloaded"
-                                  : `Download ${subjectName} ${mat.title}`
-                              }
-                              aria-label={`Download ${subjectName} ${mat.title}`}
-                            >
-                              {downloadingId === mat.id ? (
-                                <Loader2 size={14} className="text-purple-400 animate-spin" />
-                              ) : downloadedId === mat.id ? (
-                                <Check size={14} className="text-emerald-400" />
-                              ) : (
-                                <Download size={14} />
-                              )}
-                            </button>
-                          </div>
-                        </div>
-                      ))}
+                      {notes.map(renderMaterialRow)}
                     </div>
                   )}
                 </div>
@@ -1074,52 +1046,7 @@ export default function SubjectClientComponent({
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      {questions.map(mat => (
-                        <div key={mat.id} className="p-3 bg-white/[0.02] border border-white/5 hover:border-white/10 rounded-xl flex items-center justify-between transition-all group">
-                          <div className="min-w-0 pr-2">
-                            <p className="text-sm text-white font-medium truncate" title={`${subjectName} ${mat.title}`} aria-label={`${subjectName} ${mat.title}`}>{mat.title}</p>
-                            <div className="flex items-center gap-2 mt-1">
-                              <span className="text-[10px] text-gray-500 font-semibold truncate">{mat.fileName}</span>
-                              {getStatusBadge(mat.status)}
-                            </div>
-                          </div>
-                          <div className="flex items-center justify-center gap-1.5 shrink-0">
-                            <button 
-                              onClick={() => handlePreviewClick(mat)} 
-                              className="p-2.5 text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10 rounded-xl transition-all border border-white/5 cursor-pointer" 
-                              title={`Preview ${subjectName} ${mat.title}`} 
-                              aria-label={`Preview ${subjectName} ${mat.title}`}
-                            >
-                              <Eye size={14} />
-                            </button>
-                            <button 
-                              disabled={downloadingId === mat.id}
-                              onClick={() => handleDownloadMaterial(mat)} 
-                              className={`p-2.5 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
-                                downloadedId === mat.id
-                                  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                                  : "text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10"
-                              }`}
-                              title={
-                                downloadingId === mat.id
-                                  ? "Downloading..."
-                                  : downloadedId === mat.id
-                                  ? "Downloaded"
-                                  : `Download ${subjectName} ${mat.title}`
-                              }
-                              aria-label={`Download ${subjectName} ${mat.title}`}
-                            >
-                              {downloadingId === mat.id ? (
-                                <Loader2 size={14} className="text-purple-400 animate-spin" />
-                              ) : downloadedId === mat.id ? (
-                                <Check size={14} className="text-emerald-400" />
-                              ) : (
-                                <Download size={14} />
-                              )}
-                            </button>
-                          </div>
-                        </div>
-                      ))}
+                      {questions.map(renderMaterialRow)}
                     </div>
                   )}
                 </div>

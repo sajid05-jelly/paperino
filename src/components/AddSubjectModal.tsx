@@ -240,6 +240,7 @@ export default function AddSubjectModal({
         fileName: file.name,
         fileUrl: uploadResult.webViewLink || "",
         status: isAdmin ? "approved" : "pending",
+        uploadedBy: isAdmin ? "admin" : "contributor",
         uploaderId: user.uid,
         uploaderName: user.displayName || user.email || "Contributor",
         uploaderEmail: user.email ? user.email.toLowerCase().trim() : null,

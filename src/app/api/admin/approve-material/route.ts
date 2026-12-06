@@ -4,6 +4,7 @@ import { adminDb } from "@/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
 import { saveStoredSection } from "@/lib/sections-store";
 import { upsertDynamicSubject } from "@/lib/dynamicSubjectsStore";
+import { getMongoDb } from "@/lib/mongodb";
 import { google } from "googleapis";
 
 export const dynamic = "force-dynamic";
@@ -72,13 +73,48 @@ export async function POST(req: NextRequest) {
     const cleanSubCode = (subjectCode || newSubjectData?.code || "").trim();
     const creatorName = uploaderName || "Contributor";
     const creatorEmail = uploaderEmail || "";
+    const isUploaderAdmin = Boolean(
+      creatorEmail && ALLOWED_ADMINS.includes(creatorEmail.toLowerCase().trim())
+    );
+    const uploadedByRole = isUploaderAdmin ? "admin" : "contributor";
 
-    // 1. Immediately update material status to approved so status change is 100% guaranteed!
-    await adminDb.collection("materials").doc(materialId).set({
+    // 1. Update material status & attribution in both Firestore and MongoDB Atlas
+    const approvalPatch: Record<string, any> = {
       status: "approved",
       approvedAt: Date.now(),
-      approvedBy: verifiedUser.email || verifiedUser.uid
-    }, { merge: true });
+      approvedBy: verifiedUser.email || verifiedUser.uid,
+      uploadedBy: uploadedByRole,
+      ...(creatorName ? { uploaderName: creatorName, creatorName } : {}),
+    };
+
+    await adminDb.collection("materials").doc(materialId).set(approvalPatch, { merge: true });
+
+    try {
+      const mongoDb = await getMongoDb("paperino");
+      if (mongoDb) {
+        await mongoDb.collection("materials").updateOne(
+          { id: materialId },
+          {
+            $set: {
+              id: materialId,
+              departmentId: deptId,
+              semesterId: semId,
+              subjectId: subId,
+              category: sectionType,
+              ...(title ? { title } : {}),
+              ...(fileName ? { fileName } : {}),
+              ...(fileId ? { fileId } : {}),
+              ...(uploaderId ? { uploaderId } : {}),
+              ...approvalPatch,
+              updatedAt: new Date(),
+            },
+          },
+          { upsert: true }
+        );
+      }
+    } catch (mongoErr) {
+      console.warn("[Approve Material API] MongoDB sync warning:", mongoErr);
+    }
 
     // 2. Non-blocking Google Drive public view permission with strict timeout
     if (fileId) {
