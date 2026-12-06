@@ -185,9 +185,26 @@ export default function WeeklyChallengesPage() {
   }
 
   return (
-    <main className="min-h-screen w-full bg-[var(--background)] pt-24 pb-16 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto">
-        {/* Top Bar */}
+    <main
+      className="relative min-h-screen w-full overflow-hidden pt-24 pb-16 px-4 sm:px-6 bg-[#07070B]"
+      style={{
+        backgroundImage:
+          "radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)",
+        backgroundSize: "24px 24px",
+      }}
+    >
+      {/* Ambient Violet / Cyan Radial Stage Spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-28 left-1/2 -translate-x-1/2 w-[780px] h-[440px] rounded-full opacity-60 blur-[110px]"
+        style={{
+          background:
+            "radial-gradient(circle at 40% 45%, rgba(139,92,246,0.22), rgba(6,182,212,0.14) 52%, transparent 75%)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-3xl mx-auto">
+        {/* Compact Navigation & Telemetry Badges */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <Link
             href="/"
@@ -198,11 +215,11 @@ export default function WeeklyChallengesPage() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/12 border border-amber-400/30 border-t-white/15 text-amber-300 text-xs font-bold">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Admin Access</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 text-xs font-mono font-bold">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-violet-500/12 border border-violet-400/30 border-t-white/15 text-violet-200 text-xs font-mono font-bold tabular-nums">
               {weekId}
             </span>
           </div>
@@ -213,20 +230,20 @@ export default function WeeklyChallengesPage() {
           <PartnerSlot placement="weekly_challenges" />
         </div>
 
-        {/* Game Title Banner */}
-        <div className="text-center mb-6">
+        {/* Single Strong Display Headline & 1-Line Subtitle (Zero Duplication) */}
+        <header className="text-center mb-6">
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Santa&apos;s Sleigh Flight:{" "}
-            <span className="bg-gradient-to-r from-cyan-400 via-violet-400 to-amber-300 bg-clip-text text-transparent">
-              The 5-Gate Brain Sprint
+            <span className="bg-gradient-to-r from-violet-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
+              5-Gate Sprint
             </span>
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400 mt-2">
-            One continuous 5-gate holiday IQ sprint. Every run auto-randomizes puzzles fresh.
+          <p className="text-xs sm:text-sm text-gray-400 mt-2 max-w-xl mx-auto">
+            Single-tap visual speed, memory, balance, Stroop reflex, and wire deduction on one clock.
           </p>
-        </div>
+        </header>
 
-        {/* Single Continuous 5-Gate Brain Sprint Container */}
+        {/* Central Command Stage */}
         <SantaSleighSprint
           onStartOfficialSession={handleStartOfficialSession}
           onSubmitOfficialScore={handleSubmitOfficialScore}
@@ -239,7 +256,7 @@ export default function WeeklyChallengesPage() {
 
         {/* Compact Top-5 Leaderboard Preview */}
         {leaderboard.length > 0 && (
-          <div className="mt-6 max-w-3xl mx-auto rounded-2xl bg-[#10101a]/80 border border-white/10 p-4 sm:p-5">
+          <div className="mt-5 rounded-2xl bg-[#0C0C15]/85 backdrop-blur-xl border border-white/[0.08] border-t-white/15 p-4 sm:p-5">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Trophy className="w-4 h-4 text-amber-400" />

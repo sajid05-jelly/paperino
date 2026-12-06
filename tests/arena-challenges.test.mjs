@@ -119,6 +119,15 @@ describe("Santa's Sleigh Flight: The 5-Gate Brain Sprint Verification", () => {
     const submitSrc = fs.readFileSync(path.join(rootDir, "src/app/api/challenge-submit/route.ts"), "utf8");
     assert.ok(submitSrc.includes("if (!isAdminUser)"), "challenge-submit rejects non-admins");
 
+    const sprintSrc = fs.readFileSync(path.join(rootDir, "src/components/challenges/SantaSleighSprint.tsx"), "utf8");
+    assert.ok(sprintSrc.includes('from "framer-motion"'), "Uses framer-motion spring physics");
+    assert.ok(sprintSrc.includes("whileHover") && sprintSrc.includes("whileTap"), "Includes tactile hover/tap interactions");
+    assert.ok(sprintSrc.includes("tabular-nums"), "Uses tabular-nums monospace timer");
+    assert.equal(sprintSrc.includes("<Zap"), false, "No generic decorative Zap icon");
+    assert.equal(sprintSrc.includes("<Sparkles"), false, "No generic decorative Sparkles icon");
+    assert.equal(sprintSrc.includes("Santa&apos;s Sleigh Flight"), false, "Removes duplicate card title");
+    assert.ok(pageSrc.includes("#07070B"), "Uses deep obsidian background surface");
+
     const run = generateSantaSprintRun();
     assert.ok(run.gate1 && run.gate2 && run.gate3 && run.gate4 && run.gate5);
   });
