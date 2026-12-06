@@ -79,10 +79,17 @@ export default function ChristmasDecorations() {
   useEffect(() => {
     setMounted(true);
     try {
-      if (sessionStorage.getItem("paperino_xmas_santa_hidden") === "1") {
+      const hidden = sessionStorage.getItem("paperino_xmas_santa_hidden") === "1";
+      const closed = sessionStorage.getItem("paperino_xmas_santa_card_closed") === "1";
+      if (hidden) {
         setSantaHidden(true);
+      } else if (!closed) {
+        // Automatically open Santa's Gift card on first load so students see the 2026 announcement immediately
+        setGiftModalOpen(true);
       }
-    } catch {}
+    } catch {
+      setGiftModalOpen(true);
+    }
   }, []);
 
   if (!mounted) return null;
@@ -93,7 +100,17 @@ export default function ChristmasDecorations() {
     setBursting(true);
     setGiftIndex((prev) => (giftModalOpen ? prev + 1 : prev));
     setGiftModalOpen(true);
+    try {
+      sessionStorage.removeItem("paperino_xmas_santa_card_closed");
+    } catch {}
     setTimeout(() => setBursting(false), 900);
+  };
+
+  const handleCloseGiftCard = () => {
+    setGiftModalOpen(false);
+    try {
+      sessionStorage.setItem("paperino_xmas_santa_card_closed", "1");
+    } catch {}
   };
 
   const handleHideSanta = (e: React.MouseEvent) => {
@@ -228,7 +245,7 @@ export default function ChristmasDecorations() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setGiftModalOpen(false)}
+                  onClick={handleCloseGiftCard}
                   aria-label="Close gift message"
                   className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
@@ -246,7 +263,7 @@ export default function ChristmasDecorations() {
               <div className="flex items-center justify-between gap-2">
                 <Link
                   href={activeGift.ctaHref}
-                  onClick={() => setGiftModalOpen(false)}
+                  onClick={handleCloseGiftCard}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 hover:brightness-110 text-white text-xs font-bold shadow-md transition-all"
                 >
                   <span>{activeGift.ctaLabel}</span>
