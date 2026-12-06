@@ -39,7 +39,7 @@ export default function AddSubjectModal({
 }: AddSubjectModalProps) {
   const { user, isAdmin } = useAuth();
   const { showToast } = useToast();
-  const { allSubjectsList, departments, createSubject, refreshSubjects } = useSubjects();
+  const { allSubjectsList, departments, createSubject, registerSubjectLocally, refreshSubjects } = useSubjects();
 
   const [selectedDeptId, setSelectedDeptId] = useState("btech");
   const [selectedSemesterId, setSelectedSemesterId] = useState("1");
@@ -217,7 +217,7 @@ export default function AddSubjectModal({
         ? existingSubject.id
         : subjectCode.trim()
         ? subjectCode.toLowerCase().trim().replace(/[^a-z0-9]/g, "")
-        : subjectName.toLowerCase().trim().replace(/[^a-z0-9]/g, "-");
+        : subjectName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
       const targetSemId = existingSubject?.semesterId || selectedSemesterId || "1";
 
@@ -226,7 +226,7 @@ export default function AddSubjectModal({
 
       setUploadStatus(isAdmin ? "Publishing subject and material..." : "Submitting to admin review queue...");
 
-      // 3. Save new material record via resilient Server API (Firebase Admin SDK bypasses client rules/quota)
+      // 3. Save new material record via resilient Server API (MongoDB + Firebase Admin SDK)
       const newMaterialRecord = {
         departmentId: targetDeptId,
         departmentName: targetDeptName,
@@ -254,10 +254,12 @@ export default function AddSubjectModal({
       };
 
       let serverSaved = false;
-      try {
-        const token = await user.getIdToken(true);
-        if (token) {
-          const apiRes = await fetch("/api/materials", {
+      let serverCreatedSubject: any = null;
+      const token = await user.getIdToken(true);
+      if (token) {
+        let apiRes: Response;
+        try {
+          apiRes = await fetch("/api/materials", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -265,21 +267,16 @@ export default function AddSubjectModal({
             },
             body: JSON.stringify(newMaterialRecord)
           });
+        } catch (networkErr: any) {
+          throw new Error(networkErr?.message || "Network error while saving subject and study material.");
+        }
 
-          if (apiRes.ok) {
-            serverSaved = true;
-          } else {
-            const apiErr = await apiRes.json().catch(() => ({}));
-            if (apiErr.error) {
-              throw new Error(apiErr.error);
-            }
-          }
+        const apiPayload = await apiRes.json().catch(() => ({}));
+        if (!apiRes.ok || apiPayload?.success === false) {
+          throw new Error(apiPayload?.error || "Failed to save subject and study material on the server.");
         }
-      } catch (apiErr: any) {
-        if (apiErr.message && !apiErr.message.includes("Failed to fetch")) {
-          throw apiErr;
-        }
-        console.warn("[AddSubjectModal] Server API notice, falling back to client SDK:", apiErr);
+        serverSaved = true;
+        serverCreatedSubject = apiPayload?.subject || null;
       }
 
       if (!serverSaved) {
@@ -300,17 +297,30 @@ export default function AddSubjectModal({
         }
       }
 
-      // Always clear client cache and refresh live subjects directory
+      // Immediately register subject in React state & clear deleted tombstones so it appears right away
+      registerSubjectLocally(
+        serverCreatedSubject || {
+          id: generatedSubId,
+          name: subjectName.trim(),
+          code: subjectCode.trim(),
+          departmentId: targetDeptId,
+          semesterId: targetSemId,
+          sections: [selectedCategory],
+          status: isAdmin ? "approved" : "pending",
+          contributorId: user.uid,
+          contributorName: user.displayName || user.email || "Contributor",
+        }
+      );
+
+      // Always clear client cache across all versions and refresh live subjects directory
       try {
         if (typeof window !== "undefined") {
-          localStorage.removeItem("paperino_cached_dynamic_subs_v4");
-          localStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
-          localStorage.removeItem("paperino_cached_dynamic_subs_v5");
-          localStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
-          sessionStorage.removeItem("paperino_cached_dynamic_subs_v4");
-          sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v4");
-          sessionStorage.removeItem("paperino_cached_dynamic_subs_v5");
-          sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v5");
+          for (const ver of ["v4", "v5", "v6", "v7", "v8", "v9"]) {
+            localStorage.removeItem(`paperino_cached_dynamic_subs_${ver}`);
+            localStorage.removeItem(`paperino_cached_dynamic_subs_ts_${ver}`);
+            sessionStorage.removeItem(`paperino_cached_dynamic_subs_${ver}`);
+            sessionStorage.removeItem(`paperino_cached_dynamic_subs_ts_${ver}`);
+          }
           const toRemove: string[] = [];
           for (let i = 0; i < sessionStorage.length; i++) {
             const k = sessionStorage.key(i);

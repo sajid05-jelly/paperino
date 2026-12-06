@@ -27,6 +27,27 @@ function getLocalDeletedTombstones(): { deletedIds: string[]; deletedKeys: strin
   return { deletedIds: Array.from(idSet), deletedKeys: Array.from(keySet) };
 }
 
+function clearLocalDeletedTombstoneForSubject(subjectId: string, deptId: string, semId: string) {
+  if (typeof window === "undefined") return;
+  try {
+    const cleanId = String(subjectId || "").toLowerCase().trim();
+    const normDept = String(deptId || "btech").toLowerCase().trim();
+    const normSem = String(semId || "1").trim();
+    const compositeKey = `${normDept}_${normSem}_${cleanId}`;
+
+    const rawIds = localStorage.getItem(DELETED_IDS_CACHE_KEY);
+    if (rawIds) {
+      const filteredIds = (JSON.parse(rawIds) as string[]).filter((x) => String(x).toLowerCase().trim() !== cleanId);
+      localStorage.setItem(DELETED_IDS_CACHE_KEY, JSON.stringify(filteredIds));
+    }
+    const rawKeys = localStorage.getItem(DELETED_KEYS_CACHE_KEY);
+    if (rawKeys) {
+      const filteredKeys = (JSON.parse(rawKeys) as string[]).filter((x) => String(x).toLowerCase().trim() !== compositeKey);
+      localStorage.setItem(DELETED_KEYS_CACHE_KEY, JSON.stringify(filteredKeys));
+    }
+  } catch {}
+}
+
 export interface Department {
   id: string;
   name: string;
@@ -79,6 +100,7 @@ interface SubjectsContextType {
   ) => Promise<string>;
   deleteSubject: (subjectId: string, deptId?: string, semId?: string) => Promise<void>;
   editSubject: (subjectId: string, name: string, code: string, deptId?: string, semId?: string) => Promise<void>;
+  registerSubjectLocally: (subject: Subject) => void;
   refreshSubjects: (forceRefresh?: boolean) => Promise<void>;
   lazyLoadSubjects: (deptId: string, semId: string, force?: boolean) => Promise<void>;
   listenToDeptsWithMaterials: () => () => void;
@@ -139,6 +161,7 @@ const SubjectsContext = createContext<SubjectsContextType>({
   createSubject: async () => "",
   deleteSubject: async () => {},
   editSubject: async () => {},
+  registerSubjectLocally: () => {},
   refreshSubjects: async () => {},
   lazyLoadSubjects: async () => {},
   listenToDeptsWithMaterials: () => () => {}
@@ -165,6 +188,7 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
   const inFlightRequestsRef = useRef<Record<string, Promise<void> | undefined>>({});
   const initialFetchDone = useRef(false);
   const countsLoadedRef = useRef(false);
+  const locallyRegisteredSubjectsRef = useRef<Subject[]>([]);
 
   const listenToDeptsWithMaterials = useCallback(() => {
     const dummyUnsub = () => {};
@@ -328,7 +352,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
       const deletedIds = Array.from(deletedIdSet);
       const deletedKeys = Array.from(deletedKeySet);
 
-      // 3. Load dynamic subjects from Firestore & merge with comprehensive catalog
+      // 3. Load dynamic subjects via resilient dual-DB Server API (/api/subjects reads MongoDB + Firestore)
+      // and fall back to client Firestore only if API request itself fails.
       let dynamicSubs: Subject[] = [];
       const SUB_CACHE_TTL_MS = 5 * 60 * 1000; // 5 min TTL
       let cachedSubsFound = false;
@@ -347,43 +372,77 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
       }
 
       if (!cachedSubsFound) {
+        let fetchedViaApi = false;
         try {
-          const dynSnapshot = await getDocs(collection(db, "dynamic_subjects"));
-          dynSnapshot.forEach((docSnap) => {
-            const data = docSnap.data();
-            // Never hide subjects: allow approved and pending contributor submissions
-            if (data.status !== "rejected") {
-              const dDept = (data.departmentId || "btech").toLowerCase().trim();
-              const dSem = String(data.semesterId || "1").trim();
-              const cleanId = (data.subjectId || docSnap.id || "").toLowerCase().trim();
-              if (cleanId && data.name) {
-                dynamicSubs.push({
-                  id: cleanId,
-                  name: data.name,
-                  code: data.code || "",
-                  departmentId: dDept,
-                  semesterId: dSem,
-                  sections: Array.isArray(data.sections) ? data.sections : undefined,
-                  status: data.status || "approved",
-                  contributorId: data.contributorId || null,
-                  contributorName: data.contributorName || null,
-                  createdAt: data.createdAt,
-                  hideSemester: data.hideSemester || false
-                });
-              }
+          const apiUrl = forceRefresh ? "/api/subjects?refresh=true" : "/api/subjects";
+          const subRes = await fetch(apiUrl, { cache: "no-store" });
+          if (subRes.ok) {
+            const subData = await subRes.json();
+            if (Array.isArray(subData?.subjects)) {
+              dynamicSubs = subData.subjects;
+              fetchedViaApi = true;
             }
-          });
-
-          if (typeof window !== "undefined") {
-            try {
-              localStorage.setItem("paperino_cached_dynamic_subs_v9", JSON.stringify(dynamicSubs));
-              localStorage.setItem("paperino_cached_dynamic_subs_ts_v9", Date.now().toString());
-              sessionStorage.setItem("paperino_cached_dynamic_subs_v9", JSON.stringify(dynamicSubs));
-              sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v9", Date.now().toString());
-            } catch {}
+            if (Array.isArray(subData?.departments) && subData.departments.length > 0) {
+              const apiDeptMap = new Map<string, Department>();
+              finalDeptList.forEach((d) => apiDeptMap.set(d.id, d));
+              subData.departments.forEach((d: Department) => {
+                const cleanId = (d.id || "").toLowerCase().trim();
+                if (cleanId && d.status !== "rejected") {
+                  apiDeptMap.set(cleanId, {
+                    ...d,
+                    id: cleanId,
+                    totalSemesters: Number(d.totalSemesters) || 8,
+                    status: d.status || "approved",
+                  });
+                }
+              });
+              const mergedDepts = Array.from(apiDeptMap.values()).sort((a, b) => a.code.localeCompare(b.code));
+              setDepartments(mergedDepts);
+            }
           }
-        } catch (dynErr) {
-          console.warn("[SubjectsContext] Error fetching dynamic_subjects, using catalog fallback:", dynErr);
+        } catch (apiErr) {
+          console.warn("[SubjectsContext] /api/subjects fallback to client Firestore:", apiErr);
+        }
+
+        if (!fetchedViaApi) {
+          try {
+            const dynSnapshot = await getDocs(collection(db, "dynamic_subjects"));
+            dynSnapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              // Never hide subjects: allow approved and pending contributor submissions
+              if (data.status !== "rejected") {
+                const dDept = (data.departmentId || "btech").toLowerCase().trim();
+                const dSem = String(data.semesterId || "1").trim();
+                const cleanId = (data.subjectId || docSnap.id || "").toLowerCase().trim();
+                if (cleanId && data.name) {
+                  dynamicSubs.push({
+                    id: cleanId,
+                    name: data.name,
+                    code: data.code || "",
+                    departmentId: dDept,
+                    semesterId: dSem,
+                    sections: Array.isArray(data.sections) ? data.sections : undefined,
+                    status: data.status || "approved",
+                    contributorId: data.contributorId || null,
+                    contributorName: data.contributorName || null,
+                    createdAt: data.createdAt,
+                    hideSemester: data.hideSemester || false
+                  });
+                }
+              }
+            });
+          } catch (dynErr) {
+            console.warn("[SubjectsContext] Error fetching dynamic_subjects, using catalog fallback:", dynErr);
+          }
+        }
+
+        if (typeof window !== "undefined" && (fetchedViaApi || dynamicSubs.length > 0)) {
+          try {
+            localStorage.setItem("paperino_cached_dynamic_subs_v9", JSON.stringify(dynamicSubs));
+            localStorage.setItem("paperino_cached_dynamic_subs_ts_v9", Date.now().toString());
+            sessionStorage.setItem("paperino_cached_dynamic_subs_v9", JSON.stringify(dynamicSubs));
+            sessionStorage.setItem("paperino_cached_dynamic_subs_ts_v9", Date.now().toString());
+          } catch {}
         }
       }
 
@@ -397,7 +456,14 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
         combinedMap.set(key, s);
       });
 
-      // Overlay live Firestore dynamic subjects (excluding deleted tombstones)
+      // Overlay locally registered subjects (optimistic creations) + live dynamic subjects (excluding deleted tombstones)
+      for (const localSub of locallyRegisteredSubjectsRef.current) {
+        if (isSubjectDeleted(localSub, deletedIds, deletedKeys)) continue;
+        const key = `${localSub.departmentId}_${localSub.semesterId}_${localSub.id.toLowerCase().trim()}`;
+        const existing = combinedMap.get(key);
+        combinedMap.set(key, existing ? { ...existing, ...localSub } : localSub);
+      }
+
       dynamicSubs.forEach((s) => {
         if (isSubjectDeleted(s, deletedIds, deletedKeys)) return;
         const key = `${s.departmentId}_${s.semesterId}_${s.id.toLowerCase().trim()}`;
@@ -587,6 +653,70 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
     return generatedId;
   };
 
+  const registerSubjectLocally = useCallback((subject: Subject) => {
+    const cleanId = String(subject.id || "").toLowerCase().trim();
+    const deptId = String(subject.departmentId || "btech").toLowerCase().trim();
+    const semId = String(subject.semesterId || "1").trim();
+    if (!cleanId || !subject.name) return;
+
+    const normalized: Subject = {
+      ...subject,
+      id: cleanId,
+      departmentId: deptId,
+      semesterId: semId,
+      status: subject.status || "approved",
+    };
+
+    clearLocalDeletedTombstoneForSubject(cleanId, deptId, semId);
+    const localIdx = locallyRegisteredSubjectsRef.current.findIndex(
+      (s) => s.departmentId === deptId && String(s.semesterId) === semId && s.id.toLowerCase() === cleanId
+    );
+    if (localIdx !== -1) {
+      locallyRegisteredSubjectsRef.current[localIdx] = normalized;
+    } else {
+      locallyRegisteredSubjectsRef.current.push(normalized);
+    }
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.removeItem("paperino_cached_dynamic_subs_v9");
+        localStorage.removeItem("paperino_cached_dynamic_subs_ts_v9");
+        sessionStorage.removeItem("paperino_cached_dynamic_subs_v9");
+        sessionStorage.removeItem("paperino_cached_dynamic_subs_ts_v9");
+      } catch {}
+    }
+
+    setAllSubjectsList((prev) => {
+      const idx = prev.findIndex(
+        (s) =>
+          s.departmentId === deptId &&
+          String(s.semesterId) === semId &&
+          s.id.toLowerCase() === cleanId
+      );
+      const next = [...prev];
+      if (idx !== -1) {
+        next[idx] = { ...next[idx], ...normalized };
+      } else {
+        next.push(normalized);
+      }
+      next.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+      return next;
+    });
+
+    setSubjects((prev) => {
+      const copy = { ...prev };
+      copy[deptId] = { ...(copy[deptId] || {}) };
+      const semList = [...(copy[deptId][semId] || [])];
+      const idx = semList.findIndex((s) => s.id.toLowerCase() === cleanId);
+      if (idx !== -1) {
+        semList[idx] = { ...semList[idx], ...normalized };
+      } else {
+        semList.push(normalized);
+      }
+      copy[deptId][semId] = semList;
+      return copy;
+    });
+  }, []);
+
   const createSubject = async (
     deptId: string,
     semId: string,
@@ -599,7 +729,7 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
   ): Promise<string> => {
     const generatedId = code 
       ? code.toLowerCase().trim().replace(/[^a-z0-9]/g, "") 
-      : name.toLowerCase().trim().replace(/[^a-z0-9]/g, "-");
+      : name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     
     if (subjects[deptId]?.[semId]?.find(s => s.id === generatedId)) {
       throw new Error("A subject with this code or name already exists in this semester.");
@@ -610,37 +740,49 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
     const deptDisplayName = deptObj ? deptObj.name : deptId.toUpperCase();
 
     let apiSuccess = false;
+    let createdSubject: Subject | null = null;
     const currentUser = auth.currentUser;
     if (currentUser) {
+      let token = "";
       try {
-        const token = await currentUser.getIdToken();
-        const res = await fetch("/api/courses/create", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-          },
-          body: JSON.stringify({
-            departmentId: deptId,
-            departmentName: deptDisplayName,
-            semesterId: semId,
-            name: name.trim(),
-            code: code ? code.trim() : "",
-            sections: [],
-            isSuggestion: false, // Ensure subject is immediately approved & visible
-            creatorName: contributorName || currentUser.displayName || currentUser.email?.split("@")[0],
-            creatorEmail: currentUser.email
-          })
-        });
+        token = await currentUser.getIdToken();
+      } catch (tokenErr) {
+        console.warn("Token fetch warning before course creation:", tokenErr);
+      }
 
-        if (res.ok) {
-          apiSuccess = true;
-        } else {
-          const errRes = await res.json().catch(() => ({}));
-          console.warn("API course creation returned non-ok status:", errRes);
+      if (token) {
+        let res: Response;
+        try {
+          res = await fetch("/api/courses/create", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+              departmentId: deptId,
+              departmentName: deptDisplayName,
+              semesterId: semId,
+              name: name.trim(),
+              code: code ? code.trim() : "",
+              sections: Array.isArray(sections) ? sections : [],
+              isSuggestion: false,
+              creatorName: contributorName || currentUser.displayName || currentUser.email?.split("@")[0],
+              creatorEmail: currentUser.email
+            })
+          });
+        } catch (networkErr: any) {
+          throw new Error(networkErr?.message || "Network error while creating subject. Please try again.");
         }
-      } catch (apiErr) {
-        console.warn("API course creation request failed, falling back to direct Firestore:", apiErr);
+
+        const errRes = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(errRes?.error || "Failed to create subject on server.");
+        }
+        apiSuccess = true;
+        if (errRes?.subject) {
+          createdSubject = errRes.subject;
+        }
       }
     }
 
@@ -651,7 +793,7 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
         code: code ? code.trim() : "",
         departmentId: deptId,
         semesterId: semId,
-        sections: [],
+        sections: Array.isArray(sections) ? sections : [],
         createdBy: contributorId || "system",
         contributorId: contributorId || null,
         contributorName: contributorName || null,
@@ -659,6 +801,20 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
         createdAt: serverTimestamp()
       });
     }
+
+    registerSubjectLocally(
+      createdSubject || {
+        id: generatedId,
+        name: name.trim(),
+        code: code ? code.trim() : "",
+        departmentId: deptId,
+        semesterId: semId,
+        sections: Array.isArray(sections) ? sections : [],
+        status: "approved",
+        contributorId: contributorId || undefined,
+        contributorName: contributorName || undefined,
+      }
+    );
 
     const cacheKey = `${deptId}_${semId}`;
     delete loadedSemestersRef.current[cacheKey];
@@ -734,6 +890,9 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
     }
 
     // Optimistically strip deleted subject from live UI state immediately
+    locallyRegisteredSubjectsRef.current = locallyRegisteredSubjectsRef.current.filter(
+      (s) => !isSubjectDeleted(s, [], [compositeKey])
+    );
     setAllSubjectsList((prev) =>
       prev.filter((s) => !isSubjectDeleted(s, [], [compositeKey]))
     );
@@ -798,6 +957,7 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
         createSubject,
         deleteSubject,
         editSubject,
+        registerSubjectLocally,
         refreshSubjects,
         lazyLoadSubjects,
         listenToDeptsWithMaterials

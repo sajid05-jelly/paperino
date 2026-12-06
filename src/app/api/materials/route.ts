@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
 import { adminDb } from "@/lib/firebase-admin";
 import { verifyServerAuth } from "@/lib/auth-verify";
 import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, isMatchingDepartment } from "@/lib/subjects";
 import { getStoredSections } from "@/lib/sections-store";
 import { getMongoDb } from "@/lib/mongodb";
+import { normalizeDynamicSubjectId, upsertDynamicSubject } from "@/lib/dynamicSubjectsStore";
 import verifiedMaterialsData from "@/data/verified_materials.json";
 
 export const dynamic = "force-dynamic";
@@ -399,13 +401,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!adminDb) {
-      return NextResponse.json(
-        { error: "Database temporarily unavailable. Please try again." },
-        { status: 500 }
-      );
-    }
-
     const body = await req.json();
     const {
       departmentId = "btech",
@@ -443,12 +438,21 @@ export async function POST(req: NextRequest) {
     const status = isAdminUser ? "approved" : "pending";
     const uploadedBy = isAdminUser ? "admin" : "contributor";
 
+    const cleanSubName = String(newSubjectData?.name || subjectName || "").trim();
+    const cleanSubCode = String(newSubjectData?.code || subjectCode || "").trim();
+    const cleanDeptId = String(newSubjectData?.departmentId || departmentId || "btech").toLowerCase().trim() || "btech";
+    const cleanSemId = String(newSubjectData?.semesterId || semesterId || "1").replace(/^semester-/, "").trim() || "1";
+    const cleanCategory = String(category || "pyq").trim();
+    const resolvedSubjectId =
+      String(subjectId || "").toLowerCase().trim() ||
+      (cleanSubName ? normalizeDynamicSubjectId(cleanSubName, cleanSubCode) : "");
+
     const newMaterial = {
-      departmentId: String(departmentId || "btech").toLowerCase().trim(),
-      semesterId: String(semesterId || "1").trim(),
-      subjectId: String(subjectId || "").trim(),
+      departmentId: cleanDeptId,
+      semesterId: cleanSemId,
+      subjectId: resolvedSubjectId,
       title: String(title).trim(),
-      category: String(category || "pyq").trim(),
+      category: cleanCategory,
       fileId: fileId || null,
       fileName: fileName || null,
       fileUrl: fileUrl || "",
@@ -458,80 +462,85 @@ export async function POST(req: NextRequest) {
       uploaderName: verifiedUser.email ? verifiedUser.email.split("@")[0] : "Contributor",
       uploaderEmail: verifiedUser.email ? verifiedUser.email.toLowerCase().trim() : null,
       createdAt: Date.now(),
-      ...(isNewSubjectRequest ? { isNewSubjectRequest: true, newSubjectData, subjectName, subjectCode } : {})
+      ...(isNewSubjectRequest ? { isNewSubjectRequest: true, newSubjectData, subjectName: cleanSubName, subjectCode: cleanSubCode } : {})
     };
 
-    const docRef = await adminDb.collection("materials").add(newMaterial);
+    const recordId = adminDb ? adminDb.collection("materials").doc().id : randomUUID();
 
-    // Sync newly added material to MongoDB Atlas (Secondary Database)
-    try {
-      const mongoDb = await getMongoDb("paperino");
-      if (mongoDb) {
+    // Persist material to BOTH Firestore & MongoDB in parallel so Firestore quota exhaustion
+    // never drops uploads while MongoDB is healthy; fail closed if BOTH stores fail.
+    const [fsMatRes, mongoMatRes] = await Promise.allSettled([
+      (async () => {
+        if (!adminDb) throw new Error("Firestore unavailable");
+        await adminDb.collection("materials").doc(recordId).set(newMaterial);
+        return true;
+      })(),
+      (async () => {
+        const mongoDb = await getMongoDb("paperino");
+        if (!mongoDb) throw new Error("MongoDB unavailable");
         await mongoDb.collection("materials").updateOne(
-          { id: docRef.id },
-          { $set: { id: docRef.id, ...newMaterial, updatedAt: new Date() } },
+          { id: recordId },
+          { $set: { id: recordId, ...newMaterial, updatedAt: new Date() } },
           { upsert: true }
         );
-      }
-    } catch (mongoSyncErr) {
-      console.warn("[Materials API] MongoDB sync warning:", mongoSyncErr);
+        return true;
+      })(),
+    ]);
+
+    const matSavedToFirestore = fsMatRes.status === "fulfilled" && fsMatRes.value;
+    const matSavedToMongo = mongoMatRes.status === "fulfilled" && mongoMatRes.value;
+    if (!matSavedToFirestore && !matSavedToMongo) {
+      const fsErr = fsMatRes.status === "rejected" ? fsMatRes.reason?.message : "unknown";
+      const mErr = mongoMatRes.status === "rejected" ? mongoMatRes.reason?.message : "unknown";
+      return NextResponse.json(
+        { error: `Failed to persist study material. Firestore: ${fsErr} | MongoDB: ${mErr}` },
+        { status: 500 }
+      );
     }
 
-    // If this is a new subject request, automatically register/establish the subject in dynamic_subjects
-    if (isNewSubjectRequest && newSubjectData) {
+    // If this is a new subject request, register/establish the subject atomically across stores.
+    // Never swallow total persistence failure and return success!
+    let createdSubjectRecord = null;
+    if (isNewSubjectRequest && (newSubjectData || cleanSubName)) {
+      const persistedSubject = await upsertDynamicSubject({
+        subjectId: resolvedSubjectId,
+        name: cleanSubName || resolvedSubjectId,
+        code: cleanSubCode,
+        departmentId: cleanDeptId,
+        semesterId: cleanSemId,
+        sections: [cleanCategory],
+        status: isAdminUser ? "approved" : "pending",
+        createdBy: verifiedUser.uid,
+        contributorId: verifiedUser.uid,
+        contributorName: verifiedUser.email ? verifiedUser.email.split("@")[0] : "Contributor",
+        creatorEmail: verifiedUser.email || null,
+      });
+      createdSubjectRecord = persistedSubject.subject;
+    } else if (resolvedSubjectId) {
+      // Ensure the subject's dynamic record includes the uploaded category in sections when present
       try {
-        const cleanSubName = String(newSubjectData.name || subjectName || "").trim();
-        const cleanSubCode = String(newSubjectData.code || subjectCode || "").trim();
-        const targetDept = String(newSubjectData.departmentId || departmentId || "btech").toLowerCase().trim();
-        const targetSem = String(newSubjectData.semesterId || semesterId || "1").trim();
-        const cleanSubId = cleanSubCode
-          ? cleanSubCode.toLowerCase().replace(/[^a-z0-9]/g, "")
-          : cleanSubName.toLowerCase().replace(/[^a-z0-9]/g, "-");
-
-        if (cleanSubId) {
-          const subjectDocId = `${targetDept}_sem${targetSem}_${cleanSubId}`;
+        const mongoDb = await getMongoDb("paperino");
+        if (mongoDb) {
+          const subjectDocId = `${cleanDeptId}_sem${cleanSemId}_${resolvedSubjectId}`;
+          await mongoDb.collection("dynamic_subjects").updateOne(
+            { docId: subjectDocId },
+            { $addToSet: { sections: cleanCategory } }
+          );
+        }
+        if (adminDb) {
+          const subjectDocId = `${cleanDeptId}_sem${cleanSemId}_${resolvedSubjectId}`;
           const subjectDocRef = adminDb.collection("dynamic_subjects").doc(subjectDocId);
-          const existingSub = await subjectDocRef.get();
-          if (!existingSub.exists) {
-            await subjectDocRef.set({
-              subjectId: cleanSubId,
-              name: cleanSubName,
-              code: cleanSubCode,
-              departmentId: targetDept,
-              semesterId: targetSem,
-              sections: [String(category || "pyq").trim()],
-              createdBy: verifiedUser.uid,
-              contributorId: verifiedUser.uid,
-              contributorName: verifiedUser.email ? verifiedUser.email.split("@")[0] : "Contributor",
-              status: "approved", // Always approved so newly established subjects are immediately unhidden and visible
-              createdAt: new Date().toISOString()
-            }, { merge: true });
+          const subSnap = await subjectDocRef.get();
+          if (subSnap.exists) {
+            const currSections = Array.isArray(subSnap.data()?.sections) ? subSnap.data()?.sections : [];
+            if (!currSections.includes(cleanCategory)) {
+              await subjectDocRef.set({ sections: [...currSections, cleanCategory] }, { merge: true });
+            }
           }
         }
-      } catch (subErr) {
-        console.warn("[Materials API] Failed to auto-create dynamic subject record:", subErr);
+      } catch (e) {
+        console.warn("[Materials API] Failed to update dynamic_subjects sections:", e);
       }
-    }
-
-    // Ensure the subject's dynamic record includes the uploaded category in sections
-    try {
-      const targetDept = String(departmentId || "btech").toLowerCase().trim();
-      const targetSem = String(semesterId || "1").trim();
-      const cleanSubId = String(subjectId || "").toLowerCase().trim();
-      if (cleanSubId) {
-        const subjectDocId = `${targetDept}_sem${targetSem}_${cleanSubId}`;
-        const subjectDocRef = adminDb.collection("dynamic_subjects").doc(subjectDocId);
-        const subSnap = await subjectDocRef.get();
-        if (subSnap.exists) {
-          const cat = String(category || "pyq").trim();
-          const currSections = Array.isArray(subSnap.data()?.sections) ? subSnap.data()?.sections : [];
-          if (!currSections.includes(cat)) {
-            await subjectDocRef.set({ sections: [...currSections, cat] }, { merge: true });
-          }
-        }
-      }
-    } catch (e) {
-      console.warn("[Materials API] Failed to update dynamic_subjects sections:", e);
     }
 
     // Invalidate in-memory server cache so new materials appear immediately
@@ -539,8 +548,9 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      id: docRef.id,
-      material: { id: docRef.id, ...newMaterial }
+      id: recordId,
+      material: { id: recordId, ...newMaterial },
+      ...(createdSubjectRecord ? { subject: createdSubjectRecord } : {}),
     });
   } catch (error: unknown) {
     const errMessage = error instanceof Error ? error.message : "Failed to save material";

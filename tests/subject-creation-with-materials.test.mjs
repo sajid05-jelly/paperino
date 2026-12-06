@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { normalizeDynamicSubjectId, upsertDynamicSubjectWithStores } from "../src/lib/dynamicSubjectPersistence.ts";
 
 test("Subject Creation With Mandatory Study Material Flow", async (t) => {
   await t.test("1. User Subject Creation Modal validation", async (t) => {
@@ -233,5 +236,113 @@ test("Subject Creation With Mandatory Study Material Flow", async (t) => {
 
     // Completely deleted from Google Drive
     assert.equal(mockDrive.has("drive-file-trash"), false);
+  });
+
+  await t.test("4. Dual-DB Persistence & Fail-Closed Protection against Silent Subject Creation Loss", async (t) => {
+    await t.test("generates clean canonical IDs for subjects with commas/punctuation like Electromagnetism, Quantum Physics and Optics", () => {
+      assert.equal(
+        normalizeDynamicSubjectId("Electromagnetism, Quantum Physics and Optics"),
+        "electromagnetism-quantum-physics-and-optics"
+      );
+      assert.equal(
+        normalizeDynamicSubjectId("Electromagnetism, Quantum Physics and Optics", "21PYB102J"),
+        "21pyb102j"
+      );
+    });
+
+    await t.test("survives Firestore RESOURCE_EXHAUSTED quota failure by persisting to MongoDB without losing the subject", async () => {
+      const mongoRecords = new Map();
+      const mockMongo = {
+        collection: () => ({
+          updateOne: async (filter, update) => {
+            const docId = filter.docId;
+            const prev = mongoRecords.get(docId) || {};
+            mongoRecords.set(docId, {
+              ...prev,
+              ...update.$set,
+              ...(update.$addToSet?.sections?.$each
+                ? { sections: Array.from(new Set([...(prev.sections || []), ...update.$addToSet.sections.$each])) }
+                : {}),
+            });
+            return { acknowledged: true };
+          },
+        }),
+      };
+
+      const failingFirestore = {
+        collection: () => ({
+          doc: () => ({
+            set: async () => {
+              throw new Error("8 RESOURCE_EXHAUSTED: Quota exceeded.");
+            },
+          }),
+        }),
+      };
+
+      const result = await upsertDynamicSubjectWithStores(
+        {
+          name: "Electromagnetism, Quantum Physics and Optics",
+          departmentId: "btech",
+          semesterId: "1",
+          sections: ["notes"],
+          status: "approved",
+          createdBy: "admin-1",
+        },
+        { mongoDb: mockMongo, firestoreDb: failingFirestore }
+      );
+
+      assert.equal(result.persistedTo.mongodb, true);
+      assert.equal(result.persistedTo.firestore, false);
+      assert.equal(result.subject.name, "Electromagnetism, Quantum Physics and Optics");
+      assert.deepEqual(result.subject.sections, ["notes"]);
+
+      const stored = mongoRecords.get("btech_sem1_electromagnetism-quantum-physics-and-optics");
+      assert.ok(stored);
+      assert.equal(stored.name, "Electromagnetism, Quantum Physics and Optics");
+      assert.equal(stored.status, "approved");
+    });
+
+    await t.test("throws an explicit error (never falsely returns success) when BOTH MongoDB and Firestore fail", async () => {
+      const brokenFirestore = {
+        collection: () => ({
+          doc: () => ({
+            set: async () => {
+              throw new Error("Firestore quota exceeded");
+            },
+          }),
+        }),
+      };
+
+      await assert.rejects(
+        () =>
+          upsertDynamicSubjectWithStores(
+            {
+              name: "Electromagnetism, Quantum Physics and Optics",
+              departmentId: "btech",
+              semesterId: "1",
+              sections: ["notes"],
+            },
+            { mongoDb: null, firestoreDb: brokenFirestore }
+          ),
+        /Failed to save subject 'Electromagnetism, Quantum Physics and Optics'/
+      );
+    });
+
+    await t.test("ensures /api/materials no longer swallows new subject creation errors and SubjectsContext uses /api/subjects", () => {
+      const materialsRoute = fs.readFileSync(
+        path.resolve(process.cwd(), "src/app/api/materials/route.ts"),
+        "utf8"
+      );
+      const subjectsCtx = fs.readFileSync(
+        path.resolve(process.cwd(), "src/context/SubjectsContext.tsx"),
+        "utf8"
+      );
+      assert.ok(
+        !materialsRoute.includes("Failed to auto-create dynamic subject record"),
+        "POST /api/materials must not catch and swallow subject creation failures"
+      );
+      assert.ok(materialsRoute.includes("upsertDynamicSubject"));
+      assert.ok(subjectsCtx.includes('"/api/subjects"'));
+    });
   });
 });

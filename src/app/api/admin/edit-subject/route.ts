@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyServerAuth } from "@/lib/auth-verify";
 import { adminDb } from "@/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
+import { upsertDynamicSubject } from "@/lib/dynamicSubjectsStore";
 
 export const dynamic = "force-dynamic";
 
@@ -51,22 +52,18 @@ export async function POST(req: NextRequest) {
     const deptId = String(departmentId || "btech").toLowerCase().trim();
     const semId = String(semesterId || "1").trim();
 
-    const constructedDocId = `${deptId}_sem${semId}_${cleanSubjectId}`;
+    // Sync edit across MongoDB + Firestore and invalidate caches
+    await upsertDynamicSubject({
+      subjectId: cleanSubjectId,
+      name: cleanName,
+      code: cleanCode,
+      departmentId: deptId,
+      semesterId: semId,
+      status: "approved",
+      creatorEmail: verifiedUser.email || null,
+    });
 
-    // Update in dynamic_subjects
-    await adminDb.collection("dynamic_subjects").doc(constructedDocId).set(
-      {
-        subjectId: cleanSubjectId,
-        name: cleanName,
-        code: cleanCode,
-        departmentId: deptId,
-        semesterId: semId,
-        updatedAt: FieldValue.serverTimestamp()
-      },
-      { merge: true }
-    );
-
-    // Also update any docs matching subjectId in dynamic_subjects
+    // Also update any legacy docs matching subjectId in dynamic_subjects
     try {
       const dynSnap = await adminDb.collection("dynamic_subjects")
         .where("subjectId", "==", cleanSubjectId)

@@ -3,6 +3,7 @@ import { verifyServerAuth } from "@/lib/auth-verify";
 import { adminDb } from "@/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
 import { saveStoredSection } from "@/lib/sections-store";
+import { upsertDynamicSubject } from "@/lib/dynamicSubjectsStore";
 import { google } from "googleapis";
 
 export const dynamic = "force-dynamic";
@@ -161,6 +162,23 @@ export async function POST(req: NextRequest) {
       sections: FieldValue.arrayUnion(sectionType),
       updatedAt: FieldValue.serverTimestamp()
     }, { merge: true });
+
+    // Also sync approved subject & section across MongoDB and Firestore + invalidate caches
+    await upsertDynamicSubject({
+      subjectId: subId,
+      name: cleanSubName,
+      code: cleanSubCode,
+      departmentId: deptId,
+      semesterId: semId,
+      sections: [sectionType],
+      status: "approved",
+      createdBy: uploaderId || verifiedUser.uid,
+      contributorId: uploaderId || null,
+      contributorName: creatorName || null,
+      creatorEmail: creatorEmail || null,
+    }).catch((syncErr) => {
+      console.warn("[Approve Material API] Dual-store sync warning:", syncErr);
+    });
 
     // Local in-memory/file fallback cache
     saveStoredSection({

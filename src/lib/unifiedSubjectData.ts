@@ -1,6 +1,7 @@
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { adminDb } from "@/lib/firebase-admin";
+import { getMongoDb } from "@/lib/mongodb";
 import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, DEFAULT_DEPARTMENTS } from "@/lib/subjects";
 
 export interface UnifiedSubject {
@@ -269,20 +270,33 @@ export const getAllUnifiedData = cache(async (
     let deptDocs: any[] = [];
     let subjectDocs: any[] = [];
 
-    if (typeof window === "undefined" && adminDb) {
+    if (typeof window === "undefined") {
       const timeoutMs = 3000;
       const timeout = (ms: number) => new Promise((_, reject) => setTimeout(() => reject(new Error("Firestore fetch timeout")), ms));
 
-      const [deptResult, subResult] = await Promise.allSettled([
-        Promise.race([adminDb.collection("departments").get(), timeout(timeoutMs)]),
-        Promise.race([adminDb.collection("dynamic_subjects").get(), timeout(timeoutMs)]),
+      const [deptResult, subResult, mongoResult] = await Promise.allSettled([
+        adminDb ? Promise.race([adminDb.collection("departments").get(), timeout(timeoutMs)]) : Promise.resolve(null),
+        adminDb ? Promise.race([adminDb.collection("dynamic_subjects").get(), timeout(timeoutMs)]) : Promise.resolve(null),
+        (async () => {
+          const mdb = await getMongoDb("paperino");
+          if (!mdb) return { depts: [], subs: [] };
+          const [subs, depts] = await Promise.all([
+            mdb.collection("dynamic_subjects").find({}).toArray(),
+            mdb.collection("departments").find({}).toArray(),
+          ]);
+          return { depts, subs };
+        })(),
       ]);
 
       if (deptResult.status === "fulfilled" && deptResult.value) {
-        deptDocs = (deptResult.value as any).docs.map((d: any) => ({ id: d.id, ...d.data() }));
+        deptDocs.push(...(deptResult.value as any).docs.map((d: any) => ({ id: d.id, ...d.data() })));
       }
       if (subResult.status === "fulfilled" && subResult.value) {
-        subjectDocs = (subResult.value as any).docs.map((d: any) => ({ id: d.id, ...d.data() }));
+        subjectDocs.push(...(subResult.value as any).docs.map((d: any) => ({ id: d.id, ...d.data() })));
+      }
+      if (mongoResult.status === "fulfilled" && mongoResult.value) {
+        deptDocs.push(...mongoResult.value.depts);
+        subjectDocs.push(...mongoResult.value.subs);
       }
     } else if (db) {
       const deptSnap = await getDocs(collection(db, "departments"));

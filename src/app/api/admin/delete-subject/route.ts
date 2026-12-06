@@ -3,6 +3,7 @@ import { verifyServerAuth } from "@/lib/auth-verify";
 import { adminDb } from "@/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
 import { invalidateDeletedSubjectsCache } from "@/lib/deletedSubjectsStore";
+import { deleteDynamicSubjectFromMongo } from "@/lib/dynamicSubjectsStore";
 
 export const dynamic = "force-dynamic";
 
@@ -135,6 +136,9 @@ export async function POST(req: NextRequest) {
     } catch (setErr) {
       console.warn("Error marking deleted subject in platform_settings:", setErr);
     }
+
+    // Also remove from MongoDB Atlas and invalidate caches
+    await deleteDynamicSubjectFromMongo(cleanSubjectId, deptId, semId);
 
     // 5. Audit log
     try {

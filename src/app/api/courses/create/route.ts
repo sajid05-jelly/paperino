@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyServerAuth } from "@/lib/auth-verify";
-import { adminDb } from "@/lib/firebase-admin";
-import { FieldValue } from "firebase-admin/firestore";
+import { upsertDynamicSubject } from "@/lib/dynamicSubjectsStore";
 
 export const dynamic = "force-dynamic";
 
@@ -20,12 +19,10 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const {
       departmentId,
-      departmentName,
       semesterId,
       name,
       code,
       sections = [],
-      isSuggestion = false,
       creatorName,
       creatorEmail
     } = body;
@@ -36,22 +33,6 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-
-    if (!adminDb) {
-      return NextResponse.json(
-        { error: "Firebase Admin Database is not initialized on the server." },
-        { status: 500 }
-      );
-    }
-
-    const db = adminDb;
-    const cleanName = name.trim();
-    const cleanCode = code ? code.trim() : "";
-    const generatedId = cleanCode
-      ? cleanCode.toLowerCase().replace(/[^a-z0-9]/g, "")
-      : cleanName.toLowerCase().replace(/[^a-z0-9]/g, "-");
-
-    const docId = `${departmentId}_sem${semesterId}_${generatedId}`;
 
     const adminEmails = [
       "mohamedsajid.sa@gmail.com",
@@ -67,35 +48,27 @@ export async function POST(req: NextRequest) {
     const isAdmin = verifiedUser.role === "admin" || (verifiedUser.email && adminEmails.includes(verifiedUser.email.toLowerCase().trim()));
     const status = isAdmin ? "approved" : "pending";
 
-    // 1. Create or update dynamic_subjects document
-    await db.collection("dynamic_subjects").doc(docId).set(
-      {
-        subjectId: generatedId,
-        name: cleanName,
-        code: cleanCode,
-        departmentId,
-        semesterId: String(semesterId),
-        sections: [],
-        createdBy: verifiedUser.uid,
-        creatorName: creatorName || verifiedUser.email.split("@")[0] || "User",
-        creatorEmail: creatorEmail || verifiedUser.email,
-        contributorId: verifiedUser.uid,
-        contributorName: creatorName || verifiedUser.email.split("@")[0] || "User",
-        status,
-        createdAt: FieldValue.serverTimestamp()
-      },
-      { merge: true }
-    );
-
-    // 2. Section documents in subject_sections are NOT created here.
-    // They are only created when an admin approves the first uploaded material
-    // for that section category, ensuring empty sections never appear publicly.
+    // Dual-write to MongoDB + Firestore so Firestore quota exhaustion never drops course creation
+    const persisted = await upsertDynamicSubject({
+      name: name.trim(),
+      code: code ? code.trim() : "",
+      departmentId,
+      semesterId: String(semesterId),
+      sections: Array.isArray(sections) ? sections : [],
+      status,
+      createdBy: verifiedUser.uid,
+      contributorId: verifiedUser.uid,
+      contributorName: creatorName || verifiedUser.email?.split("@")[0] || "User",
+      creatorName: creatorName || verifiedUser.email?.split("@")[0] || "User",
+      creatorEmail: creatorEmail || verifiedUser.email || null,
+    });
 
     return NextResponse.json({
       success: true,
-      subjectId: generatedId,
-      docId,
-      status
+      subjectId: persisted.subjectId,
+      docId: persisted.docId,
+      status,
+      subject: persisted.subject,
     });
   } catch (error: any) {
     console.error("Error creating course via API:", error);
