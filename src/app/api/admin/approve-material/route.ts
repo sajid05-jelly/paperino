@@ -78,14 +78,23 @@ export async function POST(req: NextRequest) {
     );
     const uploadedByRole = isUploaderAdmin ? "admin" : "contributor";
 
-    // 1. Update material status & attribution in both Firestore and MongoDB Atlas
-    const approvalPatch: Record<string, any> = {
-      status: "approved",
-      approvedAt: Date.now(),
-      approvedBy: verifiedUser.email || verifiedUser.uid,
-      uploadedBy: uploadedByRole,
-      ...(creatorName ? { uploaderName: creatorName, creatorName } : {}),
-    };
+    // 1. Update material status & attribution in both Firestore and MongoDB Atlas (never credit admin uploads)
+    const approvalPatch: Record<string, any> = isUploaderAdmin
+      ? {
+          status: "approved",
+          approvedAt: Date.now(),
+          approvedBy: verifiedUser.email || verifiedUser.uid,
+          uploadedBy: "admin",
+          uploaderName: null,
+          creatorName: "Paperino Admin",
+        }
+      : {
+          status: "approved",
+          approvedAt: Date.now(),
+          approvedBy: verifiedUser.email || verifiedUser.uid,
+          uploadedBy: uploadedByRole,
+          ...(creatorName ? { uploaderName: creatorName, creatorName } : {}),
+        };
 
     await adminDb.collection("materials").doc(materialId).set(approvalPatch, { merge: true });
 

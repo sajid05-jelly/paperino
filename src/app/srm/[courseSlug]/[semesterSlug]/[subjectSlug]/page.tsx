@@ -7,6 +7,7 @@ import SubjectClientComponent from "@/components/SubjectClientComponent";
 import { adminDb } from "@/lib/firebase-admin";
 import { getMongoDb } from "@/lib/mongodb";
 import { isMatchingDepartment } from "@/lib/subjects";
+import { sanitizePublicMaterialAttribution } from "@/lib/contributorAttribution";
 import {
   resolveCandidateSubjectIds,
   filterVerifiedMaterials,
@@ -169,11 +170,13 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
           for (const m of docs) {
             if (deptId && deptId !== "all" && !isMatchingDepartment(deptId, m.departmentId)) continue;
             if (matchesSubjectCandidate(m.subjectId, candidateIds, false)) {
-              materials.push({
-                id: m.id || String(m._id),
-                ...m,
-                _id: undefined,
-              });
+              const { _id, ...rest } = m;
+              materials.push(
+                sanitizePublicMaterialAttribution({
+                  id: m.id || String(_id),
+                  ...rest,
+                })
+              );
             }
           }
         } catch {}
@@ -219,7 +222,7 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
                 const matchesDept = isMatchingDepartment(deptId, data.departmentId);
 
                 if (isApproved && matchesDept) {
-                  const { uploaderEmail: _omitEmail, ...safePublicData } = data;
+                  const safePublicData = sanitizePublicMaterialAttribution(data);
                   materials.push({
                     id: d.id,
                     ...safePublicData,

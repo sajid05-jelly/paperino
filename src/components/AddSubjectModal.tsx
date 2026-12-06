@@ -242,7 +242,8 @@ export default function AddSubjectModal({
         status: isAdmin ? "approved" : "pending",
         uploadedBy: isAdmin ? "admin" : "contributor",
         uploaderId: user.uid,
-        uploaderName: user.displayName || user.email || "Contributor",
+        uploaderName: isAdmin ? null : (user.displayName || user.email || "Contributor"),
+        creatorName: isAdmin ? "Paperino Admin" : (user.displayName || user.email || "Contributor"),
         uploaderEmail: user.email ? user.email.toLowerCase().trim() : null,
         isNewSubjectRequest: true,
         newSubjectData: {

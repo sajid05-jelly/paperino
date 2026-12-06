@@ -6,7 +6,7 @@ import { isMatchingDepartment } from "@/lib/subjects";
 import { getStoredSections } from "@/lib/sections-store";
 import { getMongoDb } from "@/lib/mongodb";
 import { normalizeDynamicSubjectId, upsertDynamicSubject } from "@/lib/dynamicSubjectsStore";
-import { formatContributorDisplayName } from "@/lib/contributorAttribution";
+import { formatContributorDisplayName, sanitizePublicMaterialAttribution } from "@/lib/contributorAttribution";
 import {
   resolveCandidateSubjectIds,
   filterVerifiedMaterials,
@@ -44,23 +44,26 @@ async function getMongoMaterials(departmentId: string, semId: string, candidateS
       const matchDept = !departmentId || departmentId === "all" || isMatchingDepartment(departmentId, m.departmentId);
       if (!matchDept) return false;
       return matchesSubjectCandidate(m.subjectId, candidateSubjectIds, false);
-    }).map((m: any) => ({
-      id: m.id || String(m._id),
-      title: m.title,
-      fileName: m.fileName,
-      fileId: m.fileId,
-      fileUrl: m.fileUrl,
-      category: m.category,
-      departmentId: m.departmentId,
-      semesterId: String(m.semesterId),
-      subjectId: m.subjectId,
-      status: "approved",
-      uploadedBy: m.uploadedBy || null,
-      uploaderName: m.uploaderName || m.creatorName || null,
-      creatorName: m.creatorName || m.uploaderName || "Contributor",
-      createdAt: m.createdAt || Date.now(),
-      isMongoStore: true
-    }));
+    }).map((m: any) =>
+      sanitizePublicMaterialAttribution({
+        id: m.id || String(m._id),
+        title: m.title,
+        fileName: m.fileName,
+        fileId: m.fileId,
+        fileUrl: m.fileUrl,
+        category: m.category,
+        departmentId: m.departmentId,
+        semesterId: String(m.semesterId),
+        subjectId: m.subjectId,
+        status: "approved",
+        uploadedBy: m.uploadedBy || null,
+        uploaderEmail: m.uploaderEmail || null,
+        uploaderName: m.uploaderName || m.creatorName || null,
+        creatorName: m.creatorName || m.uploaderName || "Contributor",
+        createdAt: m.createdAt || Date.now(),
+        isMongoStore: true
+      })
+    );
   } catch (err) {
     console.warn("[MongoDB Materials Query Warn]:", err);
     return [];
@@ -72,21 +75,25 @@ function getVerifiedFallbackMaterials(departmentId: string, semId: string, candi
     departmentId,
     semId,
     candidateSubjectIds,
-  }).map((m) => ({
-    id: m.id,
-    title: m.title,
-    fileName: m.fileName,
-    fileId: m.fileId,
-    fileUrl: m.fileUrl,
-    category: m.category,
-    departmentId: m.departmentId,
-    semesterId: String(m.semesterId),
-    subjectId: m.subjectId,
-    status: "approved",
-    creatorName: m.creatorName || "Contributor",
-    createdAt: m.createdAt || Date.now(),
-    isVerifiedStore: true,
-  }));
+  }).map((m) =>
+    sanitizePublicMaterialAttribution({
+      id: m.id,
+      title: m.title,
+      fileName: m.fileName,
+      fileId: m.fileId,
+      fileUrl: m.fileUrl,
+      category: m.category,
+      departmentId: m.departmentId,
+      semesterId: String(m.semesterId),
+      subjectId: m.subjectId,
+      status: "approved",
+      uploadedBy: m.uploadedBy || null,
+      uploaderEmail: m.uploaderEmail || null,
+      creatorName: m.creatorName || "Contributor",
+      createdAt: m.createdAt || Date.now(),
+      isVerifiedStore: true,
+    })
+  );
 }
 
 // Server-side in-memory cache for materials (60-second TTL)
@@ -210,7 +217,7 @@ export async function GET(req: NextRequest) {
                     ? new Date(data.createdAt).getTime()
                     : 0;
 
-                  const { uploaderEmail: _omitEmail, ...safePublicData } = data;
+                  const safePublicData = sanitizePublicMaterialAttribution(data);
                   materials.push({
                     id: doc.id,
                     ...safePublicData,
@@ -425,12 +432,13 @@ export async function POST(req: NextRequest) {
 
     const rawBodyName = typeof body.uploaderName === "string" ? body.uploaderName.trim() : "";
     const rawTokenName = typeof (verifiedUser as any).name === "string" ? (verifiedUser as any).name.trim() : "";
-    const resolvedUploaderName =
-      formatContributorDisplayName(
-        rawBodyName && !["contributor", "student", "user"].includes(rawBodyName.toLowerCase())
-          ? rawBodyName
-          : rawTokenName || (verifiedUser.email ? verifiedUser.email.split("@")[0] : "")
-      ) || "Contributor";
+    const resolvedUploaderName = isAdminUser
+      ? null
+      : formatContributorDisplayName(
+          rawBodyName && !["contributor", "student", "user"].includes(rawBodyName.toLowerCase())
+            ? rawBodyName
+            : rawTokenName || (verifiedUser.email ? verifiedUser.email.split("@")[0] : "")
+        ) || "Contributor";
 
     const newMaterial = {
       departmentId: cleanDeptId,
@@ -445,7 +453,7 @@ export async function POST(req: NextRequest) {
       uploadedBy,
       uploaderId: verifiedUser.uid,
       uploaderName: resolvedUploaderName,
-      creatorName: resolvedUploaderName,
+      creatorName: isAdminUser ? "Paperino Admin" : resolvedUploaderName,
       uploaderEmail: verifiedUser.email ? verifiedUser.email.toLowerCase().trim() : null,
       createdAt: Date.now(),
       ...(isNewSubjectRequest ? { isNewSubjectRequest: true, newSubjectData, subjectName: cleanSubName, subjectCode: cleanSubCode } : {})
@@ -498,7 +506,7 @@ export async function POST(req: NextRequest) {
         status: isAdminUser ? "approved" : "pending",
         createdBy: verifiedUser.uid,
         contributorId: verifiedUser.uid,
-        contributorName: verifiedUser.email ? verifiedUser.email.split("@")[0] : "Contributor",
+        contributorName: isAdminUser ? "Paperino Admin" : (resolvedUploaderName || "Contributor"),
         creatorEmail: verifiedUser.email || null,
       });
       createdSubjectRecord = persistedSubject.subject;

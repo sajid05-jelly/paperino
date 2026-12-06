@@ -29,7 +29,7 @@ import { useToast } from "@/components/Toast";
 type MaterialCategory = "pyq" | "notes" | "questions";
 
 export default function ContributorUploadPage() {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const { showToast } = useToast();
   const { departments, allSubjectsList, loading: contextLoading, refreshSubjects } = useSubjects();
 
@@ -204,10 +204,12 @@ export default function ContributorUploadPage() {
         fileId: uploadResult.fileId,
         fileName: file.name,
         fileUrl: uploadResult.webViewLink || "",
-        status: "pending",
-        isContributor: true,
+        status: isAdmin ? "approved" : "pending",
+        isContributor: !isAdmin,
+        uploadedBy: isAdmin ? "admin" : "contributor",
         uploaderId: user.uid,
-        uploaderName: user.displayName || user.email || "Contributor",
+        uploaderName: isAdmin ? null : (user.displayName || user.email || "Contributor"),
+        creatorName: isAdmin ? "Paperino Admin" : (user.displayName || user.email || "Contributor"),
         uploaderEmail: user.email ? user.email.toLowerCase().trim() : null,
         isNewSubjectRequest: !existingSubject,
         newSubjectData: !existingSubject ? {

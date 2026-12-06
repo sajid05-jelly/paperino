@@ -168,7 +168,8 @@ if (!isOpen) return null;
         fileUrl: result.webViewLink || "",
         status: isAdmin ? "approved" : "pending",
         uploaderId: user?.uid || null,
-        uploaderName: user?.displayName || user?.email || "Contributor",
+        uploaderName: isAdmin ? null : (user?.displayName || user?.email || "Contributor"),
+        creatorName: isAdmin ? "Paperino Admin" : (user?.displayName || user?.email || "Contributor"),
         uploaderEmail: user?.email ? user.email.toLowerCase().trim() : null,
         uploadedBy: isAdmin ? "admin" : "contributor",
         createdAt: Date.now()

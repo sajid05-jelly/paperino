@@ -113,6 +113,8 @@ export default function AdminUploadPage() {
           fileId: result.fileId,
           fileName: entry.file.name,
           status: "approved",
+          uploadedBy: "admin",
+          creatorName: "Paperino Admin",
           createdAt: Date.now(),
         });
 
