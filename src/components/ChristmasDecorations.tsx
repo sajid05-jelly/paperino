@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Gift, Sparkles, X, ArrowRight } from "lucide-react";
 
 interface SnowflakeSpec {
@@ -46,39 +47,29 @@ const FAIRY_BULBS = [
 
 const SANTA_GIFTS = [
   {
-    title: "Exam Topper Blessing!",
-    message: "Christmas Thatha wishes you clean 9.5+ SGPA, easy PYQ questions, and stress-free semester revision!",
-    ctaLabel: "Browse PYQs & Notes",
+    title: "2026 Regulation Materials Live!",
+    message:
+      "We've uploaded 2026 Regulation materials — go check them out! Students, if you have 2026 notes or PYQs, please upload them on Paperino. We'll mention your name in Credits and give you Plus & Pro plans for FREE! Think of Paperino as your own website — thank you guys! ❤️🎄",
+    ctaLabel: "Check 2026 Materials",
     ctaHref: "/courses",
-    tag: "Study Gift #1",
+    tag: "2026 Regulation Gift",
   },
   {
-    title: "GPA Boost Wish!",
-    message: "Ho Ho Ho! Plan your target grades before finals — every extra internal & external mark counts!",
-    ctaLabel: "Open GPA Calculator",
-    ctaHref: "/gpa",
-    tag: "Study Gift #2",
-  },
-  {
-    title: "Festive Coding Spark!",
-    message: "Santa dropped a bonus coding streak wish — sharpen your speed in Weekly Challenges and climb the Top 5!",
-    ctaLabel: "Enter Weekly Arena",
-    ctaHref: "/weekly-challenges",
-    tag: "Study Gift #3",
-  },
-  {
-    title: "Placement & Internship Luck!",
-    message: "May your resume clear every ATS filter this season and unlock top tech internships & offers!",
-    ctaLabel: "Scan Your Resume",
-    ctaHref: "/ats",
-    tag: "Study Gift #4",
+    title: "Free Plus & Pro Plans for You!",
+    message:
+      "Upload your 2026 Regulation notes, question papers, or guides on Paperino. Your name gets credited on the study materials, and active contributors unlock Plus & Pro plans completely FREE! Build Paperino together like your own site — thank you!",
+    ctaLabel: "View Free Plans & Perks",
+    ctaHref: "/pricing",
+    tag: "Contributor Reward",
   },
 ];
 
-// Set to true when ready to re-enable the interactive bottom-left Santa's Gift widget
-const SHOW_SANTA_GIFT_WIDGET = false;
+// Interactive bottom-left Santa's Gift widget (shown on Home page)
+const SHOW_SANTA_GIFT_WIDGET = true;
 
 export default function ChristmasDecorations() {
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
   const [mounted, setMounted] = useState(false);
   const [santaHidden, setSantaHidden] = useState(false);
   const [giftModalOpen, setGiftModalOpen] = useState(false);
@@ -212,8 +203,8 @@ export default function ChristmasDecorations() {
         </div>
       </div>
 
-      {/* 4. Interactive Live "Christmas Thatha" (Santa Giving Gifts) Widget */}
-      {SHOW_SANTA_GIFT_WIDGET && (santaHidden ? (
+      {/* 4. Interactive Live "Christmas Thatha" (Santa Giving Gifts) Widget — Home Page Only */}
+      {SHOW_SANTA_GIFT_WIDGET && isHomePage && (santaHidden ? (
         <button
           type="button"
           onClick={handleShowSanta}
@@ -228,7 +219,7 @@ export default function ChristmasDecorations() {
         <div className="fixed bottom-5 left-4 md:bottom-8 md:left-6 z-[9700] flex flex-col items-start gap-2.5">
           {/* Interactive Gift Popover Card */}
           {giftModalOpen && (
-            <div className="w-[290px] sm:w-[320px] rounded-2xl bg-[#0e081c]/95 border border-rose-400/35 backdrop-blur-2xl p-4 shadow-[0_12px_45px_rgba(0,0,0,0.65),0_0_28px_rgba(239,68,68,0.22)] animate-in fade-in slide-in-from-bottom-4 duration-300 relative overflow-hidden">
+            <div className="w-[300px] sm:w-[355px] rounded-2xl bg-[#0e081c]/95 border border-rose-400/35 backdrop-blur-2xl p-4 shadow-[0_12px_45px_rgba(0,0,0,0.65),0_0_28px_rgba(239,68,68,0.22)] animate-in fade-in slide-in-from-bottom-4 duration-300 relative overflow-hidden">
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400" />
               <div className="flex items-center justify-between gap-2 mb-2 pt-1">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-[10px] font-bold uppercase tracking-wider text-rose-200">
@@ -324,7 +315,7 @@ export default function ChristmasDecorations() {
                   <span>Santa&apos;s Gift</span>
                 </span>
                 <span className="text-[9px] text-rose-200/80 font-medium hidden sm:inline">
-                  Merry Christmas! Tap 🎁
+                  2026 Notes &amp; Free Plans! Tap 🎁
                 </span>
               </div>
             </button>
