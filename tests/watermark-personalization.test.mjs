@@ -1,7 +1,9 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
-import { PDFDocument, StandardFonts } from "pdf-lib";
+import fs from "node:fs";
+import path from "node:path";
+import { PDFDocument, PDFName, StandardFonts } from "pdf-lib";
 import { formatProfileName, resolveUserDownloaderName } from "../src/lib/watermark.ts";
 import {
   formatISTTimestamp,
@@ -330,6 +332,64 @@ describe("Paperino — Download Watermark Personalization", () => {
       const doc = await PDFDocument.load(outPdf, { updateMetadata: false });
       assert.equal(doc.getPageCount(), 2);
       assert.equal(doc.getAuthor(), "PAPERINO (paperino.site)");
+    });
+
+    test("renders Page 2+ glyphs cleanly with disableFontFace=true and registers sans-serif fallback", async () => {
+      const { GlobalFonts, createCanvas, loadImage } = await import("@napi-rs/canvas");
+      const engineSource = fs.readFileSync(
+        path.resolve(process.cwd(), "src/lib/securePdfEngine.ts"),
+        "utf8"
+      );
+      assert.ok(
+        engineSource.includes("disableFontFace: true"),
+        "Node PDF rasterizer must enable disableFontFace=true so pdfjs draws glyphs via vector paths instead of missing browser @font-face rules"
+      );
+      assert.ok(
+        engineSource.includes("useSystemFonts: false"),
+        "Node PDF rasterizer must keep useSystemFonts=false alongside bundled standard fonts"
+      );
+
+      // Build a high-contrast text-only PDF page and verify dark ink pixels exist on Page 2
+      const srcDoc = await PDFDocument.create();
+      const font = await srcDoc.embedFont(StandardFonts.HelveticaBold);
+      const p = srcDoc.addPage([400, 200]);
+      p.drawText("PAPERINO VECTOR GLYPH TEST", { x: 24, y: 100, size: 22, font });
+      const srcBytes = Buffer.from(await srcDoc.save());
+
+      const protectedBytes = await buildProtectedPdfFromPdfBuffer(srcBytes, {
+        documentTitle: "Vector Glyph Check",
+        userName: "Sajid",
+        userId: "USR-TEST0001",
+        downloadId: "DL-TEST0001",
+      });
+
+      assert.ok(
+        GlobalFonts.families.some((f) => f.family === "sans-serif"),
+        "GlobalFonts must register a bundled sans-serif fallback for serverless Linux"
+      );
+
+      const outDoc = await PDFDocument.load(protectedBytes, { updateMetadata: false });
+      assert.equal(outDoc.getPageCount(), 2);
+
+      // Extract the rasterized Page 2 JPEG XObject and verify dark text ink (>500 near-black pixels)
+      const page2 = outDoc.getPage(1);
+      const xObjects = page2.node.Resources().lookup(PDFName.of("XObject"));
+      const [firstKey] = xObjects.keys();
+      const imgStream = xObjects.lookup(firstKey);
+      const jpgBytes = Buffer.from(imgStream.contents);
+      const renderedImg = await loadImage(jpgBytes);
+      const c = createCanvas(renderedImg.width, renderedImg.height);
+      const ctx = c.getContext("2d");
+      ctx.drawImage(renderedImg, 0, 0);
+      const px = ctx.getImageData(0, 0, c.width, c.height).data;
+      let darkTextPixels = 0;
+      for (let i = 0; i < px.length; i += 4) {
+        if (px[i] < 80 && px[i + 1] < 80 && px[i + 2] < 80) darkTextPixels++;
+      }
+      assert.ok(
+        darkTextPixels > 500,
+        `Expected >500 dark text ink pixels on Page 2, got ${darkTextPixels}`
+      );
     });
   });
 

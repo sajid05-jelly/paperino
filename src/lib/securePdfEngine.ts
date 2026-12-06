@@ -93,6 +93,9 @@ function ensureFontsAndGlobalsRegistered(): void {
   const italicPath =
     resolvePaperinoAssetPath("public", "standard_fonts", "LiberationSans-Italic.ttf") ||
     resolvePaperinoAssetPath("node_modules", "pdfjs-dist", "standard_fonts", "LiberationSans-Italic.ttf");
+  const boldItalicPath =
+    resolvePaperinoAssetPath("public", "standard_fonts", "LiberationSans-BoldItalic.ttf") ||
+    resolvePaperinoAssetPath("node_modules", "pdfjs-dist", "standard_fonts", "LiberationSans-BoldItalic.ttf");
 
   try {
     if (regPath) {
@@ -110,6 +113,17 @@ function ensureFontsAndGlobalsRegistered(): void {
       fontFamilyItalic = '"PaperinoSansItalic", "PaperinoSans", sans-serif';
     } else {
       fontFamilyItalic = fontFamilyRegular;
+    }
+
+    // Ensure serverless Linux environments (e.g. Vercel without /usr/share/fonts) still resolve
+    // generic sans-serif / Helvetica / Arial names if any unembedded PDF font falls back to fillText.
+    const fallbackAliases = ["sans-serif", "Helvetica", "Arial", "Liberation Sans"];
+    for (const alias of fallbackAliases) {
+      for (const fontFile of [regPath, boldPath, italicPath, boldItalicPath]) {
+        if (fontFile) {
+          GlobalFonts.registerFromPath(fontFile, alias);
+        }
+      }
     }
   } catch (err) {
     console.warn("[SecurePdfEngine] Font registration notice:", err);
@@ -684,7 +698,11 @@ export async function buildProtectedPdfFromPdfBuffer(
     iccUrl: toPdfJsDirPath(iccDir),
     useWorkerFetch: false,
     isEvalSupported: false,
-    disableFontFace: false,
+    // Crucial in Node.js (@napi-rs/canvas): there is no browser CSS @font-face loader, so
+    // disableFontFace=false emits private-use glyphs to fillText() with synthetic family names
+    // (rendering tofu boxes). disableFontFace=true forces vector Path2D glyph rendering.
+    disableFontFace: true,
+    useSystemFonts: false,
     CanvasFactory: NodeCanvasFactory,
     verbosity: 0,
   });
