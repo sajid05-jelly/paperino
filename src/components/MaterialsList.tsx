@@ -38,15 +38,34 @@ export default function MaterialsList({ departmentId, semesterId, subjectId }: {
 
       setLoading(true);
       try {
-        const q = query(
-          collection(db, "materials"),
-          where("departmentId", "==", departmentId),
-          where("semesterId", "==", semesterId),
-          where("subjectId", "==", subjectId),
-          where("status", "==", "approved") // Added explicit approval filter to narrow down scans
-        );
-        const snapshot = await getDocs(q);
-        const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Material));
+        let data: Material[] | null = null;
+        try {
+          const params = new URLSearchParams({
+            departmentId,
+            semesterId,
+            subjectId,
+          });
+          const res = await fetch(`/api/materials?${params.toString()}`);
+          if (res.ok) {
+            const json = await res.json();
+            if (Array.isArray(json?.materials)) {
+              data = json.materials;
+            }
+          }
+        } catch {}
+
+        if (data === null) {
+          const q = query(
+            collection(db, "materials"),
+            where("departmentId", "==", departmentId),
+            where("semesterId", "==", semesterId),
+            where("subjectId", "==", subjectId),
+            where("status", "==", "approved") // Added explicit approval filter to narrow down scans
+          );
+          const snapshot = await getDocs(q);
+          data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Material));
+        }
+
         materialsCache.set(cacheKey, data);
         setMaterials(data);
       } catch (error) {

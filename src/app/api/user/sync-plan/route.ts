@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyServerAuth } from "@/lib/auth-verify";
 import { adminAuth, adminDb } from "@/lib/firebase-admin";
+import { getMongoDb } from "@/lib/mongodb";
+import { hasSyncProfileChanges } from "@/lib/syncPlanUtils";
 import Razorpay from "razorpay";
 import fs from "fs";
 import path from "path";
@@ -52,15 +54,71 @@ export async function POST(req: NextRequest) {
     let totalMaterialsCount = 0;
 
     // ──────────────────────────────────────────────────────────────────────────
-    // 1. Scan Materials for Uploads Linked to UID or Email
+    // 1. Check MongoDB First for Approved Uploads (0 Firestore reads), then
+    //    check user doc BEFORE scanning Firestore materials so healthy cached users
+    //    do not trigger hundreds of redundant Firestore document reads.
     // ──────────────────────────────────────────────────────────────────────────
+    let existingUserData: Record<string, any> | null = null;
     if (adminDb) {
       try {
+        const userDocRef = adminDb.collection("users").doc(uid);
+        const currentDocSnap = await userDocRef.get();
+        if (currentDocSnap.exists) {
+          existingUserData = currentDocSnap.data() || {};
+          const d = existingUserData;
+          recoveredData.paperinoAvatar = d.paperinoAvatar || null;
+          recoveredData.avatarFrame = d.avatarFrame || null;
+          recoveredData.avatarCompanion = d.avatarCompanion || null;
+          recoveredData.theme = d.theme || null;
+          recoveredData.points = d.points || 0;
+          recoveredData.contributionPoints = d.contributionPoints || 0;
+          recoveredData.uploads = d.uploads || 0;
+          recoveredData.approvedUploads = d.approvedUploads || 0;
+          if (d.plan && d.plan !== "free") {
+            recoveredData.plan = d.plan;
+          }
+        }
+      } catch (userErr: any) {
+        console.warn("[Sync-Plan] User profile doc read notice:", userErr?.message);
+      }
+    }
+
+    // Priority 1: MongoDB materials count (zero Firestore reads)
+    let countedFromMongo = false;
+    try {
+      const mongoDb = await getMongoDb("paperino");
+      if (mongoDb) {
+        const mongoFilter: Record<string, any> = {
+          $or: [
+            { uploaderId: uid },
+            ...(cleanEmail ? [{ uploaderEmail: cleanEmail }] : []),
+          ],
+          status: { $ne: "rejected" },
+        };
+        const approvedCount = await mongoDb.collection("materials").countDocuments({
+          ...mongoFilter,
+          $or: [{ status: "approved" }, { status: { $exists: false } }, { status: null }],
+        });
+        totalApprovedUploads = approvedCount;
+        totalMaterialsCount = approvedCount;
+        countedFromMongo = true;
+      }
+    } catch (mongoErr: any) {
+      console.warn("[Sync-Plan] MongoDB count fallback notice:", mongoErr?.message);
+    }
+
+    // Priority 2: Only scan Firestore materials when MongoDB was unavailable or returned 0
+    // AND the user doc doesn't already record uploads (avoids 200-500 reads per sync call).
+    const existingUploadsOnDoc = Math.max(recoveredData.uploads || 0, recoveredData.approvedUploads || 0);
+    if (adminDb && (!countedFromMongo || (totalApprovedUploads === 0 && existingUploadsOnDoc === 0))) {
+      try {
         const materialBatches: Promise<any>[] = [
-          adminDb.collection("materials").where("uploaderId", "==", uid).get(),
+          adminDb.collection("materials").where("uploaderId", "==", uid).select("status").limit(200).get(),
         ];
         if (cleanEmail) {
-          materialBatches.push(adminDb.collection("materials").where("uploaderEmail", "==", cleanEmail).get());
+          materialBatches.push(
+            adminDb.collection("materials").where("uploaderEmail", "==", cleanEmail).select("status").limit(200).get()
+          );
         }
 
         const [uidSnap, emailSnap] = await Promise.allSettled(materialBatches);
@@ -95,65 +153,48 @@ export async function POST(req: NextRequest) {
     }
 
     // ──────────────────────────────────────────────────────────────────────────
-    // 2. Scan Users Collection for Existing Profile (by UID or Email)
+    // 2. Scan Older Users Collection Record Only When Missing Avatar or Uploads
     // ──────────────────────────────────────────────────────────────────────────
-    if (adminDb) {
+    if (adminDb && cleanEmail && (!recoveredData.paperinoAvatar || (recoveredData.uploads || 0) === 0)) {
       try {
-        const userDocRef = adminDb.collection("users").doc(uid);
-        const currentDocSnap = await userDocRef.get();
-        if (currentDocSnap.exists) {
-          const d = currentDocSnap.data() || {};
-          recoveredData.paperinoAvatar = d.paperinoAvatar || null;
-          recoveredData.avatarFrame = d.avatarFrame || null;
-          recoveredData.avatarCompanion = d.avatarCompanion || null;
-          recoveredData.theme = d.theme || null;
-          recoveredData.points = d.points || 0;
-          recoveredData.contributionPoints = d.contributionPoints || 0;
-          recoveredData.uploads = Math.max(d.uploads || 0, totalApprovedUploads);
-          recoveredData.approvedUploads = Math.max(d.approvedUploads || 0, totalApprovedUploads);
-          if (d.plan && d.plan !== "free") {
-            recoveredData.plan = d.plan;
+        const oldUserQuery = await adminDb.collection("users").where("email", "==", cleanEmail).limit(5).get();
+        oldUserQuery.docs.forEach((doc) => {
+          const od = doc.data();
+          if (!recoveredData.paperinoAvatar && od.paperinoAvatar) {
+            recoveredData.paperinoAvatar = od.paperinoAvatar;
           }
-        }
-
-        // Check if an older profile document existed under this email (e.g. earlier UID)
-        if (cleanEmail && (!recoveredData.paperinoAvatar || (recoveredData.uploads || 0) === 0)) {
-          const oldUserQuery = await adminDb.collection("users").where("email", "==", cleanEmail).limit(5).get();
-          oldUserQuery.docs.forEach((doc) => {
-            const od = doc.data();
-            if (!recoveredData.paperinoAvatar && od.paperinoAvatar) {
-              recoveredData.paperinoAvatar = od.paperinoAvatar;
-            }
-            if (!recoveredData.avatarFrame && od.avatarFrame) {
-              recoveredData.avatarFrame = od.avatarFrame;
-            }
-            if (!recoveredData.avatarCompanion && od.avatarCompanion) {
-              recoveredData.avatarCompanion = od.avatarCompanion;
-            }
-            if (!recoveredData.theme && od.theme) {
-              recoveredData.theme = od.theme;
-            }
-            if (typeof od.points === "number" && od.points > (recoveredData.points || 0)) {
-              recoveredData.points = od.points;
-            }
-            if (typeof od.contributionPoints === "number" && od.contributionPoints > (recoveredData.contributionPoints || 0)) {
-              recoveredData.contributionPoints = od.contributionPoints;
-            }
-            if (typeof od.uploads === "number" && od.uploads > (recoveredData.uploads || 0)) {
-              recoveredData.uploads = od.uploads;
-            }
-            if (typeof od.approvedUploads === "number" && od.approvedUploads > (recoveredData.approvedUploads || 0)) {
-              recoveredData.approvedUploads = od.approvedUploads;
-            }
-            if (!recoveredData.plan && od.plan && od.plan !== "free") {
-              recoveredData.plan = od.plan;
-            }
-          });
-        }
+          if (!recoveredData.avatarFrame && od.avatarFrame) {
+            recoveredData.avatarFrame = od.avatarFrame;
+          }
+          if (!recoveredData.avatarCompanion && od.avatarCompanion) {
+            recoveredData.avatarCompanion = od.avatarCompanion;
+          }
+          if (!recoveredData.theme && od.theme) {
+            recoveredData.theme = od.theme;
+          }
+          if (typeof od.points === "number" && od.points > (recoveredData.points || 0)) {
+            recoveredData.points = od.points;
+          }
+          if (typeof od.contributionPoints === "number" && od.contributionPoints > (recoveredData.contributionPoints || 0)) {
+            recoveredData.contributionPoints = od.contributionPoints;
+          }
+          if (typeof od.uploads === "number" && od.uploads > (recoveredData.uploads || 0)) {
+            recoveredData.uploads = od.uploads;
+          }
+          if (typeof od.approvedUploads === "number" && od.approvedUploads > (recoveredData.approvedUploads || 0)) {
+            recoveredData.approvedUploads = od.approvedUploads;
+          }
+          if (!recoveredData.plan && od.plan && od.plan !== "free") {
+            recoveredData.plan = od.plan;
+          }
+        });
       } catch (userErr: any) {
-        console.warn("[Sync-Plan] User profile scan notice:", userErr?.message);
+        console.warn("[Sync-Plan] Legacy email profile scan notice:", userErr?.message);
       }
     }
+
+    recoveredData.uploads = Math.max(recoveredData.uploads || 0, totalApprovedUploads);
+    recoveredData.approvedUploads = Math.max(recoveredData.approvedUploads || 0, totalApprovedUploads);
 
     // Update calculated upload counts
     recoveredData.uploads = Math.max(recoveredData.uploads || 0, totalApprovedUploads);
@@ -227,46 +268,67 @@ export async function POST(req: NextRequest) {
     }
 
     // ──────────────────────────────────────────────────────────────────────────
-    // 5. Apply Restored Claims & Synchronize User Document
+    // 5. Apply Restored Claims & Synchronize User Document ONLY When Changed
     // ──────────────────────────────────────────────────────────────────────────
     const activePlan = isAdminUser ? "admin" : (recoveredData.plan || (isFreePlusEligible ? "plus" : "free"));
+    let claimsUpdated = false;
+    let profileUpdated = false;
 
     if (adminAuth) {
       try {
         const userRecord = await adminAuth.getUser(uid);
         const currentClaims = userRecord.customClaims || {};
-        await adminAuth.setCustomUserClaims(uid, {
-          ...currentClaims,
-          ...(isAdminUser ? { role: "admin" } : {}),
-          plan: activePlan,
-          isContributorPlus: Boolean(recoveredData.isContributorPlus),
-          uploads: recoveredData.approvedUploads || 0,
-          autoHealedAt: Date.now(),
-        });
+        const desiredRole = isAdminUser ? "admin" : currentClaims.role;
+        const nextUploads = recoveredData.approvedUploads || 0;
+        const nextContribPlus = Boolean(recoveredData.isContributorPlus);
+
+        const claimsDiffer =
+          currentClaims.plan !== activePlan ||
+          currentClaims.isContributorPlus !== nextContribPlus ||
+          currentClaims.uploads !== nextUploads ||
+          (isAdminUser && currentClaims.role !== "admin");
+
+        if (claimsDiffer) {
+          await adminAuth.setCustomUserClaims(uid, {
+            ...currentClaims,
+            ...(desiredRole ? { role: desiredRole } : {}),
+            plan: activePlan,
+            isContributorPlus: nextContribPlus,
+            uploads: nextUploads,
+            autoHealedAt: Date.now(),
+          });
+          claimsUpdated = true;
+        }
       } catch (authErr: any) {
         console.warn("[Sync-Plan] AdminAuth custom claims update skipped:", authErr?.message);
       }
     }
 
-    if (adminDb) {
+    const syncPayload: Record<string, any> = {
+      email: cleanEmail,
+      plan: activePlan,
+      ...(isAdminUser ? { role: "admin" } : {}),
+      isContributorPlus: Boolean(recoveredData.isContributorPlus),
+      uploads: recoveredData.uploads || 0,
+      approvedUploads: recoveredData.approvedUploads || 0,
+      contributionPoints: recoveredData.contributionPoints || 0,
+    };
+
+    if (recoveredData.paperinoAvatar) syncPayload.paperinoAvatar = recoveredData.paperinoAvatar;
+    if (recoveredData.avatarFrame) syncPayload.avatarFrame = recoveredData.avatarFrame;
+    if (recoveredData.avatarCompanion) syncPayload.avatarCompanion = recoveredData.avatarCompanion;
+    if (recoveredData.theme) syncPayload.theme = recoveredData.theme;
+
+    if (adminDb && hasSyncProfileChanges(existingUserData, syncPayload)) {
       try {
-        const syncPayload: Record<string, any> = {
-          email: cleanEmail,
-          plan: activePlan,
-          ...(isAdminUser ? { role: "admin" } : {}),
-          isContributorPlus: Boolean(recoveredData.isContributorPlus),
-          uploads: recoveredData.uploads || 0,
-          approvedUploads: recoveredData.approvedUploads || 0,
-          contributionPoints: recoveredData.contributionPoints || 0,
-          updatedAt: Date.now(),
-        };
-
-        if (recoveredData.paperinoAvatar) syncPayload.paperinoAvatar = recoveredData.paperinoAvatar;
-        if (recoveredData.avatarFrame) syncPayload.avatarFrame = recoveredData.avatarFrame;
-        if (recoveredData.avatarCompanion) syncPayload.avatarCompanion = recoveredData.avatarCompanion;
-        if (recoveredData.theme) syncPayload.theme = recoveredData.theme;
-
-        await adminDb.collection("users").doc(uid).set(syncPayload, { merge: true });
+        await adminDb.collection("users").doc(uid).set(
+          {
+            ...syncPayload,
+            updatedAt: Date.now(),
+          },
+          { merge: true }
+        );
+        profileUpdated = true;
       } catch (dbErr: any) {
         console.warn("[Sync-Plan] Firestore profile consolidation notice:", dbErr?.message);
       }
@@ -274,7 +336,9 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      status: "auto_healed",
+      status: (claimsUpdated || profileUpdated) ? "auto_healed" : "up_to_date",
+      claimsUpdated,
+      profileUpdated,
       plan: activePlan,
       isContributorPlus: Boolean(recoveredData.isContributorPlus),
       uploads: recoveredData.uploads || 0,

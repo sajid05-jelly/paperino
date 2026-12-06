@@ -6,6 +6,7 @@ import { doc, getDoc, setDoc, serverTimestamp, onSnapshot } from "firebase/fires
 import { auth, db, googleProvider } from "@/lib/firebase";
 import { PlanType, FeatureKey, getEffectivePlan, isFeatureAllowed, getCurrentMonthKey } from "@/lib/subscription";
 import { getISTDateKey } from "@/lib/analyticsUtils";
+import { shouldRunClientPlanSync } from "@/lib/syncPlanUtils";
 
 
 interface UserCredits {
@@ -445,64 +446,76 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 setRazorpaySubscriptionId(tokenResult.claims.razorpaySubscriptionId as string || "");
                 setRazorpaySubscriptionStatus(tokenResult.claims.razorpaySubscriptionStatus as string || "");
               }
-              // Self-healing & Profile Recovery: verify server for captured payments, contributor milestones, avatar & theme recovery
-              currentUser.getIdToken().then(token => {
-                fetch("/api/user/sync-plan", {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
-                  }
-                })
-                  .then(r => r.json())
-                  .then(syncData => {
-                    if (syncData.success && syncData.status === "auto_healed") {
-                      if (syncData.plan && syncData.plan !== "free") {
-                        setPlan(syncData.plan as PlanType);
-                        setIsPremiumActive(true);
-                      }
-                      if (syncData.isContributorPlus) {
-                        setIsContributorPlus(true);
-                        setIsContributor(true);
-                      }
-                      if (typeof syncData.uploads === "number" && syncData.uploads > 0) {
-                        setUploads(syncData.uploads);
-                        setIsContributor(true);
-                        const count = syncData.uploads;
-                        setContributorLevel(count >= 20 ? "elite" : count >= 5 ? "active" : "contributor");
-                      }
-                      if (typeof syncData.contributionPoints === "number" && syncData.contributionPoints > 0) {
-                        setContributionPoints(syncData.contributionPoints);
-                      }
-                      if (syncData.paperinoAvatar) {
-                        setPaperinoAvatarState(syncData.paperinoAvatar);
-                        if (typeof window !== "undefined") {
-                          try {
-                            localStorage.setItem(`paperino_avatar_${currentUser.uid}`, syncData.paperinoAvatar);
-                          } catch {}
-                        }
-                      }
-                      if (syncData.avatarFrame) {
-                        setAvatarFrame(syncData.avatarFrame);
-                      }
-                      if (syncData.avatarCompanion) {
-                        setAvatarCompanion(syncData.avatarCompanion);
-                      }
-                      if (syncData.theme && typeof window !== "undefined") {
-                        try {
-                          localStorage.setItem("paperino-theme", syncData.theme);
-                          if (syncData.theme === "cosmic-violet") {
-                            document.documentElement.removeAttribute("data-theme");
-                          } else {
-                            document.documentElement.setAttribute("data-theme", syncData.theme);
-                          }
-                        } catch {}
-                      }
-                      currentUser.getIdToken(true).catch(() => {});
+              // Self-healing & Profile Recovery: throttled to once per 30 mins per session
+              // so page navigations and refreshes do not burn Firestore quota.
+              const syncSessionKey = `paperino_sync_plan_ts_${currentUser.uid}`;
+              const lastSyncTs =
+                typeof window !== "undefined" ? sessionStorage.getItem(syncSessionKey) : null;
+
+              if (shouldRunClientPlanSync(lastSyncTs)) {
+                currentUser.getIdToken().then(token => {
+                  fetch("/api/user/sync-plan", {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                      "Authorization": `Bearer ${token}`
                     }
                   })
-                  .catch(() => {});
-              }).catch(() => {});
+                    .then(r => r.json())
+                    .then(syncData => {
+                      if (typeof window !== "undefined") {
+                        try { sessionStorage.setItem(syncSessionKey, Date.now().toString()); } catch {}
+                      }
+                      if (syncData.success && syncData.status === "auto_healed") {
+                        if (syncData.plan && syncData.plan !== "free") {
+                          setPlan(syncData.plan as PlanType);
+                          setIsPremiumActive(true);
+                        }
+                        if (syncData.isContributorPlus) {
+                          setIsContributorPlus(true);
+                          setIsContributor(true);
+                        }
+                        if (typeof syncData.uploads === "number" && syncData.uploads > 0) {
+                          setUploads(syncData.uploads);
+                          setIsContributor(true);
+                          const count = syncData.uploads;
+                          setContributorLevel(count >= 20 ? "elite" : count >= 5 ? "active" : "contributor");
+                        }
+                        if (typeof syncData.contributionPoints === "number" && syncData.contributionPoints > 0) {
+                          setContributionPoints(syncData.contributionPoints);
+                        }
+                        if (syncData.paperinoAvatar) {
+                          setPaperinoAvatarState(syncData.paperinoAvatar);
+                          if (typeof window !== "undefined") {
+                            try {
+                              localStorage.setItem(`paperino_avatar_${currentUser.uid}`, syncData.paperinoAvatar);
+                            } catch {}
+                          }
+                        }
+                        if (syncData.avatarFrame) {
+                          setAvatarFrame(syncData.avatarFrame);
+                        }
+                        if (syncData.avatarCompanion) {
+                          setAvatarCompanion(syncData.avatarCompanion);
+                        }
+                        if (syncData.theme && typeof window !== "undefined") {
+                          try {
+                            localStorage.setItem("paperino-theme", syncData.theme);
+                            if (syncData.theme === "cosmic-violet") {
+                              document.documentElement.removeAttribute("data-theme");
+                            } else {
+                              document.documentElement.setAttribute("data-theme", syncData.theme);
+                            }
+                          } catch {}
+                        }
+                        if (syncData.claimsUpdated) {
+                          currentUser.getIdToken(true).catch(() => {});
+                        }
+                      }
+                    })
+                    .catch(() => {});
+                }).catch(() => {});
+              }
             } catch (e) {}
 
           }

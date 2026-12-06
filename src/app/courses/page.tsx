@@ -25,9 +25,9 @@ export default function CoursesPage() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const { allSubjectsList, departments, loading, refreshSubjects } = useSubjects();
 
-  // Ensure subjects catalog is always synchronized on mount
+  // Load subjects catalog cleanly reusing client/CDN cache (mutations force-refresh via refreshSubjects(true))
   useEffect(() => {
-    refreshSubjects(true);
+    refreshSubjects(false);
   }, [refreshSubjects]);
 
   // Fast department name lookup map

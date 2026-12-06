@@ -504,7 +504,7 @@ export async function syncHackathonsToFirestore(): Promise<HackathonSyncResult> 
     const existingSnap = await adminDb
       .collection("pulse_updates")
       .where("category", "==", "Hackathons")
-      .select("title", "link", "sourceUrl", "sourceName", "source", "sources")
+      .select("title", "link", "sourceUrl", "sourceName", "source", "sources", "location", "mode")
       .limit(100)
       .get();
 
@@ -532,25 +532,34 @@ export async function syncHackathonsToFirestore(): Promise<HackathonSyncResult> 
       });
 
       if (existingMatch) {
-        // Record exists: update sync timestamp and active source metadata
+        // Record exists: skip Firestore write completely if sources/location/mode are unchanged
         const existingSources: string[] = Array.isArray(existingMatch.sources)
           ? existingMatch.sources
           : [existingMatch.sourceName || existingMatch.source || h.source];
 
-        if (!existingSources.includes(h.source)) {
+        const sourceAdded = !existingSources.includes(h.source);
+        if (sourceAdded) {
           existingSources.push(h.source);
         }
 
-        await adminDb.collection("pulse_updates").doc(existingMatch.docId).update({
-          sources: existingSources,
-          lastSynced: now,
-          updatedAt: now,
-          deadline: h.deadline ? admin.firestore.Timestamp.fromDate(h.deadline) : (existingMatch.deadline || null),
-          location: h.location || existingMatch.location || null,
-          mode: h.mode || existingMatch.mode || "Offline",
-        });
-        updated++;
-        skippedDuplicates++;
+        const nextLocation = h.location || existingMatch.location || null;
+        const nextMode = h.mode || existingMatch.mode || "Offline";
+        const locationChanged = nextLocation !== (existingMatch.location || null);
+        const modeChanged = nextMode !== (existingMatch.mode || null);
+
+        if (sourceAdded || locationChanged || modeChanged) {
+          await adminDb.collection("pulse_updates").doc(existingMatch.docId).update({
+            sources: existingSources,
+            lastSynced: now,
+            updatedAt: now,
+            deadline: h.deadline ? admin.firestore.Timestamp.fromDate(h.deadline) : (existingMatch.deadline || null),
+            location: nextLocation,
+            mode: nextMode,
+          });
+          updated++;
+        } else {
+          skippedDuplicates++;
+        }
       } else {
         // Insert new hackathon record
         const newRecord: any = {

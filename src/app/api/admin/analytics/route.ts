@@ -10,6 +10,9 @@ import {
 
 export const dynamic = "force-dynamic";
 
+let cachedAnalyticsPayload: { payload: any; timestamp: number; istDay: string } | null = null;
+const ANALYTICS_CACHE_TTL_MS = 30 * 1000; // 30s cache avoids burst reads on dashboard reloads
+
 const ALLOWED_ADMINS = [
   "mohamedsajid.sa@gmail.com",
   "mohamedsajid.sa@gmail.com",
@@ -56,14 +59,21 @@ export async function GET(req: NextRequest) {
     // Strict IST calendar day boundary: 12:00:00 AM IST to 11:59:59 PM IST (resets at 12:00 AM IST)
     const now = new Date();
     const startOfTodayIST = getStartOfTodayIST(now);
-    const fifteenMinutesAgo = new Date(now.getTime() - 15 * 60 * 1000);
+    const istDayKey = startOfTodayIST.toISOString();
+    const forceRefresh = new URL(req.url).searchParams.get("refresh") === "true";
 
-    // Keep the requesting admin marked active in the database
-    if (verifiedUser.uid) {
-      adminDb.collection("users").doc(verifiedUser.uid).set({
-        lastLogin: now
-      }, { merge: true }).catch(() => {});
+    if (
+      !forceRefresh &&
+      cachedAnalyticsPayload &&
+      cachedAnalyticsPayload.istDay === istDayKey &&
+      Date.now() - cachedAnalyticsPayload.timestamp < ANALYTICS_CACHE_TTL_MS
+    ) {
+      return NextResponse.json(cachedAnalyticsPayload.payload, {
+        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+      });
     }
+
+    const fifteenMinutesAgo = new Date(now.getTime() - 15 * 60 * 1000);
 
     // Fetch authoritative registered accounts and today's Auth activity (sign-in + token refresh + new signups)
     const fetchAuthSummary = async () => {
@@ -237,34 +247,42 @@ export async function GET(req: NextRequest) {
       highestDownloadedFile = doc.data().name || doc.id;
     }
 
-    return NextResponse.json(
-      {
-        success: true,
-        stats: {
-          totalUsers,
-          dailyActive,
-          liveActiveNow,
-          newUsersToday: authSummary.newUsersToday,
-          totalMaterials,
-          atsUsage: globalData.atsUsage || 0,
-          aiUsage: globalData.aiUsage || 0,
-          mostVisited,
-          topDepartment: "B.Tech",
-          highestDownloadedFile,
-          totalDepts,
-          pendingDepts,
-          approvedDepts,
-          totalSubjects
-        },
-        materialCounts: {
-          pyqs,
-          notes,
-          manuals: 0,
-          syllabus: 0,
-          questions,
-          other
-        }
+    const responsePayload = {
+      success: true,
+      stats: {
+        totalUsers,
+        dailyActive,
+        liveActiveNow,
+        newUsersToday: authSummary.newUsersToday,
+        totalMaterials,
+        atsUsage: globalData.atsUsage || 0,
+        aiUsage: globalData.aiUsage || 0,
+        mostVisited,
+        topDepartment: "B.Tech",
+        highestDownloadedFile,
+        totalDepts,
+        pendingDepts,
+        approvedDepts,
+        totalSubjects
       },
+      materialCounts: {
+        pyqs,
+        notes,
+        manuals: 0,
+        syllabus: 0,
+        questions,
+        other
+      }
+    };
+
+    cachedAnalyticsPayload = {
+      payload: responsePayload,
+      timestamp: Date.now(),
+      istDay: istDayKey,
+    };
+
+    return NextResponse.json(
+      responsePayload,
       {
         headers: {
           "Cache-Control": "no-store, no-cache, must-revalidate",

@@ -115,7 +115,7 @@ export async function GET(req: NextRequest) {
     if (
       isNaN(lastLoginDate.getTime()) ||
       getISTDateKey(lastLoginDate) !== getISTDateKey(now) ||
-      now.getTime() - lastLoginDate.getTime() > 5 * 60 * 1000
+      now.getTime() - lastLoginDate.getTime() > 15 * 60 * 1000
     ) {
       updates.lastLogin = now;
     }
