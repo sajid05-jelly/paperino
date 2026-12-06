@@ -47,20 +47,20 @@ const FAIRY_BULBS = [
 
 const SANTA_GIFTS = [
   {
-    title: "2026 Regulation Materials Live!",
+    title: "2026 Regulation Materials Are Live!",
     message:
-      "We've uploaded 2026 Regulation materials — go check them out! Students, if you have 2026 notes or PYQs, please upload them on Paperino. We'll mention your name in Credits and give you Plus & Pro plans for FREE! Think of Paperino as your own website — thank you guys! ❤️🎄",
+      "We have uploaded 2026 Regulation materials — check them out! If you have any 2026 notes or question papers, please upload them on Paperino. We will mention your name in Credits and give you Plus & Pro plans for FREE. Think of Paperino as your own website. Thank you, guys!",
     ctaLabel: "Check 2026 Materials",
     ctaHref: "/courses",
     tag: "2026 Regulation Gift",
   },
   {
-    title: "Free Plus & Pro Plans for You!",
+    title: "Get Free Plus & Pro Plans!",
     message:
-      "Upload your 2026 Regulation notes, question papers, or guides on Paperino. Your name gets credited on the study materials, and active contributors unlock Plus & Pro plans completely FREE! Build Paperino together like your own site — thank you!",
-    ctaLabel: "View Free Plans & Perks",
+      "Share your 2026 Regulation notes and PYQs with other students on Paperino. Your name will be mentioned in the Credits, and contributors get Plus & Pro plans completely FREE. Treat Paperino like your own site — thank you!",
+    ctaLabel: "View Free Plans",
     ctaHref: "/pricing",
-    tag: "Contributor Reward",
+    tag: "Free Plans & Credits",
   },
 ];
 
