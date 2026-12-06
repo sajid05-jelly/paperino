@@ -6,7 +6,14 @@ import { SITE_CONFIG } from "@/lib/siteConfig";
 import SubjectClientComponent from "@/components/SubjectClientComponent";
 import { adminDb } from "@/lib/firebase-admin";
 import { getMongoDb } from "@/lib/mongodb";
-import { SUBJECTS as STATIC_SUBJECTS, isMatchingDepartment } from "@/lib/subjects";
+import { isMatchingDepartment } from "@/lib/subjects";
+import {
+  resolveCandidateSubjectIds,
+  filterVerifiedMaterials,
+  mergeMaterialRecords,
+  matchesSubjectCandidate,
+  withTimeout,
+} from "@/lib/materialMatcher";
 import verifiedMaterialsData from "@/data/verified_materials.json";
 
 export const dynamicParams = true;
@@ -113,36 +120,21 @@ const SERVER_MATS_CACHE_TTL = 60 * 1000; // 1-minute server cache TTL
 
 async function fetchServerMaterials(deptId: string, semId: string, subjectId: string, subjectSlug?: string, isCrawler: boolean = false) {
   const cleanSemId = String(semId).replace(/^semester-/, "").trim();
-  const candidateIds = new Set<string>();
-  if (subjectId) candidateIds.add(subjectId);
-  if (subjectSlug) candidateIds.add(subjectSlug);
+  const candidateIds = resolveCandidateSubjectIds({
+    departmentId: deptId,
+    semId: cleanSemId,
+    subjectId,
+    slug: subjectSlug,
+  });
 
-  const semSubs = STATIC_SUBJECTS[cleanSemId] || [];
-  for (const sub of semSubs) {
-    const sSlug = sub.name.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
-    if (candidateIds.has(sub.id.toLowerCase()) || candidateIds.has(sSlug)) {
-      candidateIds.add(sub.id);
-      candidateIds.add(sub.id.toLowerCase());
-      candidateIds.add(sSlug);
-    }
-  }
-
-  const getStaticVerified = () => {
-    const cands = Array.from(candidateIds).map(c => c.toLowerCase());
-    return (verifiedMaterialsData as any[]).filter(m => {
-      const matchSem = String(m.semesterId).replace(/^semester-/, "") === cleanSemId;
-      const matchDept = !deptId || deptId === "all" || isMatchingDepartment(deptId, m.departmentId);
-      const mSub = String(m.subjectId || "").toLowerCase();
-      const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
-      const matchSub = cands.some(cand => {
-        const candClean = cand.replace(/[^a-z0-9]/g, "");
-        return mSub === cand || mSubClean === candClean || (mSubClean.length >= 3 && candClean.includes(mSubClean)) || (candClean.length >= 3 && mSubClean.includes(candClean));
-      });
-      return matchSem && matchDept && matchSub;
+  const getStaticVerified = () =>
+    filterVerifiedMaterials(verifiedMaterialsData as any[], {
+      departmentId: deptId,
+      semId: cleanSemId,
+      candidateSubjectIds: candidateIds,
     });
-  };
 
-  // During SSG build, serve static verified_materials.json directly (Zero DB reads)
+  // During SSG build or crawler bots, serve static verified_materials.json directly (Zero DB reads)
   if (isCrawler || process.env.NEXT_PHASE === "phase-production-build" || process.env.IS_NEXT_BUILD === "true") {
     return getStaticVerified();
   }
@@ -153,50 +145,44 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
     return cached.data;
   }
 
+  const verified = getStaticVerified();
+
   try {
     const materials: any[] = [];
 
-    // Priority 1: MongoDB Atlas (0 Firestore reads)
-    try {
-      const mongoDb = await getMongoDb("paperino");
-      if (mongoDb) {
-        const cands = Array.from(candidateIds).map((c) => c.toLowerCase());
-        const numSem = parseInt(cleanSemId, 10);
-        const docs = await mongoDb.collection("materials").find({
-          $or: [
-            { semesterId: cleanSemId },
-            { semesterId: `semester-${cleanSemId}` },
-            ...(!isNaN(numSem) ? [{ semesterId: numSem }] : []),
-          ],
-          status: "approved",
-        }).toArray();
+    // Priority 1: MongoDB Atlas with bounded timeout (0 Firestore reads)
+    await withTimeout(
+      (async () => {
+        try {
+          const mongoDb = await getMongoDb("paperino", 1800);
+          if (!mongoDb) return;
+          const numSem = parseInt(cleanSemId, 10);
+          const docs = await mongoDb.collection("materials").find({
+            $or: [
+              { semesterId: cleanSemId },
+              { semesterId: `semester-${cleanSemId}` },
+              ...(!isNaN(numSem) ? [{ semesterId: numSem }] : []),
+            ],
+            status: "approved",
+          }).toArray();
 
-        for (const m of docs) {
-          if (deptId && deptId !== "all" && !isMatchingDepartment(deptId, m.departmentId)) continue;
-          const mSub = String(m.subjectId || "").toLowerCase();
-          const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
-          const matchSub = cands.some((cand) => {
-            const candClean = cand.replace(/[^a-z0-9]/g, "");
-            return (
-              mSub === cand ||
-              mSubClean === candClean ||
-              (mSubClean.length >= 3 && candClean.includes(mSubClean)) ||
-              (candClean.length >= 3 && mSubClean.includes(candClean))
-            );
-          });
-          if (matchSub) {
-            materials.push({
-              id: m.id || String(m._id),
-              ...m,
-              _id: undefined,
-            });
+          for (const m of docs) {
+            if (deptId && deptId !== "all" && !isMatchingDepartment(deptId, m.departmentId)) continue;
+            if (matchesSubjectCandidate(m.subjectId, candidateIds, false)) {
+              materials.push({
+                id: m.id || String(m._id),
+                ...m,
+                _id: undefined,
+              });
+            }
           }
-        }
-      }
-    } catch {}
+        } catch {}
+      })(),
+      2000,
+      undefined
+    );
 
-    // Priority 2: Fallback to Firestore only when MongoDB returned 0 docs and static store is empty
-    const verified = getStaticVerified();
+    // Priority 2: Fallback to Firestore only when MongoDB returned 0 docs and static store is empty (tight 1800ms race)
     if (materials.length === 0 && verified.length === 0 && adminDb) {
       const numericSemId = parseInt(cleanSemId, 10);
       const queries: Promise<any>[] = [];
@@ -219,9 +205,7 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
         }
       });
 
-      const fetchPromise = Promise.all(queries);
-      const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(null), 6000));
-      const snaps: any = await Promise.race([fetchPromise, timeoutPromise]);
+      const snaps = await withTimeout<any[] | null>(Promise.all(queries), 1800, null);
 
       if (snaps && Array.isArray(snaps)) {
         const seenIds = new Set<string>();
@@ -250,17 +234,7 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
       }
     }
 
-    const combinedMap = new Map<string, any>();
-    verified.forEach((m: any) => {
-      const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
-      combinedMap.set(key, m);
-    });
-    materials.forEach((m: any) => {
-      const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
-      combinedMap.set(key, m);
-    });
-
-    const combined = Array.from(combinedMap.values());
+    const combined = mergeMaterialRecords(verified, materials);
     serverMaterialsCache.set(cacheKey, { data: combined, timestamp: now });
     return combined;
   } catch (e) {

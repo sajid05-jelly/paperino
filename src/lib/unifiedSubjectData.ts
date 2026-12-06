@@ -277,15 +277,20 @@ export const getAllUnifiedData = cache(async (
       const [deptResult, subResult, mongoResult] = await Promise.allSettled([
         adminDb ? Promise.race([adminDb.collection("departments").get(), timeout(timeoutMs)]) : Promise.resolve(null),
         adminDb ? Promise.race([adminDb.collection("dynamic_subjects").get(), timeout(timeoutMs)]) : Promise.resolve(null),
-        (async () => {
-          const mdb = await getMongoDb("paperino");
-          if (!mdb) return { depts: [], subs: [] };
-          const [subs, depts] = await Promise.all([
-            mdb.collection("dynamic_subjects").find({}).toArray(),
-            mdb.collection("departments").find({}).toArray(),
-          ]);
-          return { depts, subs };
-        })(),
+        Promise.race([
+          (async () => {
+            const mdb = await getMongoDb("paperino", 1800);
+            if (!mdb) return { depts: [], subs: [] };
+            const [subs, depts] = await Promise.all([
+              mdb.collection("dynamic_subjects").find({}).toArray(),
+              mdb.collection("departments").find({}).toArray(),
+            ]);
+            return { depts, subs };
+          })(),
+          new Promise<{ depts: any[]; subs: any[] }>((resolve) =>
+            setTimeout(() => resolve({ depts: [], subs: [] }), 2200)
+          ),
+        ]),
       ]);
 
       if (deptResult.status === "fulfilled" && deptResult.value) {

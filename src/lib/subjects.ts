@@ -48,6 +48,18 @@ export function isMatchingDepartment(reqDept?: string | null, docDept?: string |
   const d2 = String(docDept).toLowerCase().replace(/[^a-z0-9]/g, "");
   if (d1 === d2) return true;
 
+  const isMe = (d: string) =>
+    d === "me" ||
+    d.startsWith("mecse") ||
+    d.startsWith("mese") ||
+    d.startsWith("mecomputer") ||
+    d.startsWith("mestructural") ||
+    d.startsWith("masterofengineering");
+  const isMe1 = isMe(d1);
+  const isMe2 = isMe(d2);
+  if (isMe1 && isMe2) return true;
+  if (isMe1 !== isMe2) return false;
+
   const isBtechOrEngg1 = d1.includes("btech") || d1.includes("bachelor") || d1.includes("technology") || d1.includes("be") || d1.includes("engineering");
   const isBtechOrEngg2 = d2.includes("btech") || d2.includes("bachelor") || d2.includes("technology") || d2.includes("be") || d2.includes("engineering") || d2.includes("mtech");
   if (isBtechOrEngg1 && isBtechOrEngg2) return true;

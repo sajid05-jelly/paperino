@@ -30,6 +30,12 @@ import { getSubjectSlug } from "@/lib/seoUtils";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, isMatchingDepartment } from "@/lib/subjects";
 import { resolveContributorCreditName } from "@/lib/contributorAttribution";
+import {
+  resolveCandidateSubjectIds,
+  filterVerifiedMaterials,
+  mergeMaterialRecords,
+  withTimeout,
+} from "@/lib/materialMatcher";
 import verifiedMaterialsData from "@/data/verified_materials.json";
 
 const contributorCache: Record<string, string> = {};
@@ -256,14 +262,13 @@ export default function SubjectClientComponent({
       return;
     }
 
-    // Only set loading true if we do not already have materials rendered
-    if (!materialsRef.current || materialsRef.current.length === 0) {
-      setLoading(true);
-    }
-    setFetchError(null);
-
-    // Resolve all possible candidate IDs/slugs for this subject
-    const allCandidateIds = new Set<string>([realSubjectId, subjectId].filter(Boolean));
+    // Resolve all possible candidate IDs/slugs for this subject across static + comprehensive catalogs
+    const allCandidateIds = resolveCandidateSubjectIds({
+      departmentId: deptId,
+      semId: cleanSemKey,
+      subjectId: realSubjectId,
+      slug: subjectId,
+    });
     allKnownSubjects.forEach(s => {
       const sSlug = getSubjectSlug(s).toLowerCase();
       if (allCandidateIds.has(s.id.toLowerCase()) || allCandidateIds.has(sSlug) || allCandidateIds.has(s.name.toLowerCase())) {
@@ -274,11 +279,34 @@ export default function SubjectClientComponent({
     });
     const candidateList = Array.from(allCandidateIds);
 
+    // Pre-compute static verified baseline immediately so network/quota errors can NEVER wipe materials
+    const verifiedList = filterVerifiedMaterials(verifiedMaterialsData as any[], {
+      departmentId: deptId,
+      semId: cleanSemKey,
+      candidateSubjectIds: allCandidateIds,
+    });
+
+    if ((!materialsRef.current || materialsRef.current.length === 0) && verifiedList.length > 0) {
+      const baselineCats = Array.from(
+        new Set(
+          verifiedList
+            .filter((m: any) => m.status === "approved" || (!m.status && !m.rejectedAt))
+            .map((m: any) => m.category)
+            .filter((c: any) => ["pyq", "notes", "questions"].includes(c))
+        )
+      );
+      setMaterials(verifiedList);
+      setSubjectSections(baselineCats);
+      setLoading(false);
+    } else if (!materialsRef.current || materialsRef.current.length === 0) {
+      setLoading(true);
+    }
+    setFetchError(null);
+
     try {
       let matList: any[] | null = null;
 
-      // Strategy 1: First try resilient first-party server API (/api/materials)
-      // This bypasses client-side Firestore connection failures, ad blockers, and persistence locks
+      // Strategy 1: First try resilient first-party server API (/api/materials) with bounded mobile timeout
       try {
         const queryParams = new URLSearchParams({
           deptId,
@@ -288,91 +316,79 @@ export default function SubjectClientComponent({
           aliases: candidateList.join(","),
           ...(forceRefetch ? { refresh: "true" } : {})
         });
-        const res = await fetch(`/api/materials?${queryParams.toString()}`);
-        if (res.ok) {
-          const apiJson = await res.json();
-          if (apiJson && apiJson.success && Array.isArray(apiJson.materials)) {
-            matList = apiJson.materials;
-            if (Array.isArray(apiJson.sections) && apiJson.sections.length > 0) {
-              setSubjectSections(apiJson.sections);
+        const controller = new AbortController();
+        const abortTimer = setTimeout(() => controller.abort(), 7000);
+        try {
+          const res = await fetch(`/api/materials?${queryParams.toString()}`, {
+            signal: controller.signal,
+          });
+          if (res.ok) {
+            const apiJson = await res.json();
+            if (apiJson && Array.isArray(apiJson.materials)) {
+              matList = apiJson.materials;
+              if (Array.isArray(apiJson.sections) && apiJson.sections.length > 0) {
+                setSubjectSections(apiJson.sections);
+              }
             }
-          } else if (apiJson && Array.isArray(apiJson.materials)) {
-            matList = apiJson.materials;
           }
+        } finally {
+          clearTimeout(abortTimer);
         }
       } catch (apiErr) {
         console.warn("Direct API materials fetch failed, falling back to client SDK:", apiErr);
       }
 
-      // Strategy 2: Fallback to Firebase Client SDK if API was unavailable
-      if (matList === null) {
-        if (!db) {
-          throw new Error("Database client not available");
-        }
-        logFirestoreRead(`materials (${cacheKey})`, "Fetching subject materials from Firestore SDK");
+      // Strategy 2: Bounded fallback to Firebase Client SDK if API was unavailable (never skip verifiedList on throw)
+      if (matList === null && db) {
+        try {
+          logFirestoreRead(`materials (${cacheKey})`, "Fetching subject materials from Firestore SDK");
 
-        const cleanSem = String(semId).replace(/^semester-/, "").trim();
-        const numSem = parseInt(cleanSem, 10);
+          const cleanSem = String(semId).replace(/^semester-/, "").trim();
+          const numSem = parseInt(cleanSem, 10);
 
-        const clientQueries: any[] = [];
-        candidateList.forEach(sId => {
-          clientQueries.push(
-            getDocs(query(
-              collection(db, "materials"),
-              where("semesterId", "==", cleanSem),
-              where("subjectId", "==", sId)
-            ))
-          );
-          if (!isNaN(numSem)) {
+          const clientQueries: any[] = [];
+          candidateList.forEach(sId => {
             clientQueries.push(
               getDocs(query(
                 collection(db, "materials"),
-                where("semesterId", "==", numSem),
+                where("semesterId", "==", cleanSem),
                 where("subjectId", "==", sId)
               ))
             );
-          }
-        });
-
-        const snapshots = await Promise.all(clientQueries);
-        const seenDocIds = new Set<string>();
-        const collected: any[] = [];
-        snapshots.forEach(snap => {
-          snap.docs.forEach((d: any) => {
-            if (!seenDocIds.has(d.id)) {
-              seenDocIds.add(d.id);
-              collected.push({ id: d.id, ...d.data() });
+            if (!isNaN(numSem)) {
+              clientQueries.push(
+                getDocs(query(
+                  collection(db, "materials"),
+                  where("semesterId", "==", numSem),
+                  where("subjectId", "==", sId)
+                ))
+              );
             }
           });
-        });
-        matList = collected;
+
+          const snapshots = await withTimeout<any[] | null>(Promise.all(clientQueries), 3000, null);
+          if (snapshots && Array.isArray(snapshots)) {
+            const seenDocIds = new Set<string>();
+            const collected: any[] = [];
+            snapshots.forEach(snap => {
+              if (snap && snap.docs) {
+                snap.docs.forEach((d: any) => {
+                  if (!seenDocIds.has(d.id)) {
+                    seenDocIds.add(d.id);
+                    collected.push({ id: d.id, ...d.data() });
+                  }
+                });
+              }
+            });
+            matList = collected;
+          }
+        } catch (sdkErr) {
+          console.warn("Client SDK materials fallback failed (serving verified baseline):", sdkErr);
+        }
       }
 
       // Seamlessly combine static verified materials + live API/Firestore materials
-      const cleanSem = String(semId).replace(/^semester-/, "").trim();
-      const verifiedList = (verifiedMaterialsData as any[]).filter(m => {
-        const matchSem = String(m.semesterId).replace(/^semester-/, "") === cleanSem;
-        const matchDept = !deptId || deptId === "all" || isMatchingDepartment(deptId, m.departmentId);
-        const mSub = String(m.subjectId || "").toLowerCase();
-        const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
-        return matchSem && matchDept && candidateList.some(cand => {
-          const candClean = cand.toLowerCase().replace(/[^a-z0-9]/g, "");
-          return mSub === cand.toLowerCase() || mSubClean === candClean || (mSubClean.length >= 3 && candClean.includes(mSubClean)) || (candClean.length >= 3 && mSubClean.includes(candClean));
-        });
-      });
-
-      const mergedMap = new Map<string, any>();
-      // 1. Add static verified materials baseline
-      verifiedList.forEach((m: any) => {
-        const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
-        mergedMap.set(key, m);
-      });
-      // 2. Overlay live Firestore/API materials (higher priority, live timestamps)
-      (matList || []).forEach((m: any) => {
-        const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
-        mergedMap.set(key, m);
-      });
-      const combinedMaterials = Array.from(mergedMap.values());
+      const combinedMaterials = mergeMaterialRecords(verifiedList, matList || []);
 
       // Only include categories that actually have approved materials uploaded!
       const categoriesWithApprovedMaterials = Array.from(
@@ -411,8 +427,19 @@ export default function SubjectClientComponent({
       setFetchError(null);
     } catch (error: any) {
       console.error("Error fetching subject data:", error);
-      // If we already have materials in state or initialMaterials, preserve them
-      if ((materialsRef.current && materialsRef.current.length > 0) || (initialMaterials && initialMaterials.length > 0)) {
+      if (verifiedList.length > 0) {
+        const baselineCats = Array.from(
+          new Set(
+            verifiedList
+              .filter((m: any) => m.status === "approved" || (!m.status && !m.rejectedAt))
+              .map((m: any) => m.category)
+              .filter((c: any) => ["pyq", "notes", "questions"].includes(c))
+          )
+        );
+        setMaterials(verifiedList);
+        setSubjectSections(baselineCats);
+        setFetchError(null);
+      } else if ((materialsRef.current && materialsRef.current.length > 0) || (initialMaterials && initialMaterials.length > 0)) {
         setFetchError(null);
       } else {
         // Check if persistent storage has cached materials before giving up

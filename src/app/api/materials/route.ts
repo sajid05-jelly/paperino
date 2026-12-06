@@ -2,14 +2,22 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { adminDb } from "@/lib/firebase-admin";
 import { verifyServerAuth } from "@/lib/auth-verify";
-import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, isMatchingDepartment } from "@/lib/subjects";
+import { isMatchingDepartment } from "@/lib/subjects";
 import { getStoredSections } from "@/lib/sections-store";
 import { getMongoDb } from "@/lib/mongodb";
 import { normalizeDynamicSubjectId, upsertDynamicSubject } from "@/lib/dynamicSubjectsStore";
 import { formatContributorDisplayName } from "@/lib/contributorAttribution";
+import {
+  resolveCandidateSubjectIds,
+  filterVerifiedMaterials,
+  mergeMaterialRecords,
+  matchesSubjectCandidate,
+  withTimeout,
+} from "@/lib/materialMatcher";
 import verifiedMaterialsData from "@/data/verified_materials.json";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 interface MaterialRecord {
   id: string;
@@ -18,11 +26,10 @@ interface MaterialRecord {
 
 async function getMongoMaterials(departmentId: string, semId: string, candidateSubjectIds: Set<string>): Promise<MaterialRecord[]> {
   try {
-    const mongoDb = await getMongoDb("paperino");
+    const mongoDb = await getMongoDb("paperino", 1800);
     if (!mongoDb) return [];
     const col = mongoDb.collection("materials");
     const cleanSem = String(semId).replace(/^semester-/, "");
-    const cands = Array.from(candidateSubjectIds).map(c => c.toLowerCase());
 
     const docs = await col.find({
       $or: [
@@ -36,15 +43,7 @@ async function getMongoMaterials(departmentId: string, semId: string, candidateS
     return docs.filter((m: any) => {
       const matchDept = !departmentId || departmentId === "all" || isMatchingDepartment(departmentId, m.departmentId);
       if (!matchDept) return false;
-      const mSub = String(m.subjectId || "").toLowerCase();
-      const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
-      return cands.some(cand => {
-        const candClean = cand.replace(/[^a-z0-9]/g, "");
-        return mSub === cand || 
-               mSubClean === candClean || 
-               (mSubClean.length >= 3 && candClean.includes(mSubClean)) || 
-               (candClean.length >= 3 && mSubClean.includes(candClean));
-      });
+      return matchesSubjectCandidate(m.subjectId, candidateSubjectIds, false);
     }).map((m: any) => ({
       id: m.id || String(m._id),
       title: m.title,
@@ -69,27 +68,11 @@ async function getMongoMaterials(departmentId: string, semId: string, candidateS
 }
 
 function getVerifiedFallbackMaterials(departmentId: string, semId: string, candidateSubjectIds: Set<string>): MaterialRecord[] {
-  const normDept = (departmentId || "").toLowerCase();
-  const cleanSem = String(semId).replace(/^semester-/, "").trim();
-  const cands = Array.from(candidateSubjectIds).map(c => c.toLowerCase());
-
-  return (verifiedMaterialsData as any[]).filter(m => {
-    const matchSem = String(m.semesterId).replace(/^semester-/, "") === cleanSem;
-    if (!matchSem) return false;
-    const matchDept = !normDept || normDept === "all" || isMatchingDepartment(normDept, m.departmentId);
-    if (!matchDept) return false;
-
-    const mSub = String(m.subjectId || "").toLowerCase();
-    const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
-
-    return cands.some(cand => {
-      const candClean = cand.replace(/[^a-z0-9]/g, "");
-      return mSub === cand || 
-             mSubClean === candClean || 
-             (mSubClean.length >= 3 && candClean.includes(mSubClean)) ||
-             (candClean.length >= 3 && mSubClean.includes(candClean));
-    });
-  }).map(m => ({
+  return filterVerifiedMaterials(verifiedMaterialsData as any[], {
+    departmentId,
+    semId,
+    candidateSubjectIds,
+  }).map((m) => ({
     id: m.id,
     title: m.title,
     fileName: m.fileName,
@@ -102,7 +85,7 @@ function getVerifiedFallbackMaterials(departmentId: string, semId: string, candi
     status: "approved",
     creatorName: m.creatorName || "Contributor",
     createdAt: m.createdAt || Date.now(),
-    isVerifiedStore: true
+    isVerifiedStore: true,
   }));
 }
 
@@ -127,27 +110,18 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  // Resolve all candidate subject IDs (e.g. "calc" <-> "calculus-and-linear-algebra")
-  const candidateSubjectIds = new Set<string>();
-  if (subjectId) candidateSubjectIds.add(subjectId);
-  if (slug) candidateSubjectIds.add(slug);
-  aliases.forEach(a => candidateSubjectIds.add(a));
-
-  const semSubs = STATIC_SUBJECTS[semId] || [];
-  const catalogSubs = (COMPREHENSIVE_CATALOG || []).filter(
-    (s) => String(s.semesterId) === semId
-  );
-  const allSubs = [...semSubs, ...catalogSubs];
-  for (const sub of allSubs) {
-    const sSlug = sub.name.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
-    if (candidateSubjectIds.has(sub.id.toLowerCase()) || candidateSubjectIds.has(sSlug)) {
-      candidateSubjectIds.add(sub.id.toLowerCase());
-      candidateSubjectIds.add(sSlug);
-    }
-  }
+  // Resolve all candidate subject IDs (e.g. "calc" <-> "calculus-and-linear-algebra", "dld" <-> "digital-logic-design")
+  const candidateSubjectIds = resolveCandidateSubjectIds({
+    departmentId,
+    semId,
+    subjectId,
+    slug,
+    aliases,
+  });
 
   const cacheKey = `${departmentId || "all"}_${semId}_${subjectId || slug}`;
   const now = Date.now();
+  const verifiedList = getVerifiedFallbackMaterials(departmentId, semId, candidateSubjectIds);
 
   try {
     if (!forceRefresh) {
@@ -166,83 +140,90 @@ export async function GET(req: NextRequest) {
 
     const materials: MaterialRecord[] = [];
 
-    // PRIORITY 1: Check MongoDB Atlas (Zero Firestore reads, unlimited daily queries)
-    const mongoMaterials = await getMongoMaterials(departmentId, semId, candidateSubjectIds);
+    // PRIORITY 1: Check MongoDB Atlas with bounded timeout (never stall 30s on TLS/network issues)
+    const mongoMaterials = await withTimeout(
+      getMongoMaterials(departmentId, semId, candidateSubjectIds),
+      2200,
+      []
+    );
     if (mongoMaterials.length > 0) {
       materials.push(...mongoMaterials);
     }
 
-    // PRIORITY 2: If MongoDB returned no materials, query Firestore
+    // PRIORITY 2: If MongoDB returned no materials, query Firestore with strict timeout so quota exhaustion never 504s
     if (materials.length === 0 && adminDb) {
-      const materialsRef = adminDb.collection("materials");
-      const numericSemId = parseInt(semId, 10);
-      const queries: Promise<any>[] = [];
+      try {
+        const materialsRef = adminDb.collection("materials");
+        const numericSemId = parseInt(semId, 10);
+        const queries: Promise<any>[] = [];
 
-      const idList = Array.from(candidateSubjectIds);
-      if (idList.length === 0) {
-        // Query by semester only
-        queries.push(materialsRef.where("semesterId", "==", semId).get());
-        if (!isNaN(numericSemId)) {
-          queries.push(materialsRef.where("semesterId", "==", numericSemId).get());
-        }
-      } else {
-        idList.forEach((sId) => {
-          queries.push(
-            materialsRef
-              .where("semesterId", "==", semId)
-              .where("subjectId", "==", sId)
-              .get()
-          );
+        const idList = Array.from(candidateSubjectIds);
+        if (idList.length === 0) {
+          queries.push(materialsRef.where("semesterId", "==", semId).get());
           if (!isNaN(numericSemId)) {
+            queries.push(materialsRef.where("semesterId", "==", numericSemId).get());
+          }
+        } else {
+          idList.forEach((sId) => {
             queries.push(
               materialsRef
-                .where("semesterId", "==", numericSemId)
+                .where("semesterId", "==", semId)
                 .where("subjectId", "==", sId)
                 .get()
             );
-          }
-        });
-      }
+            if (!isNaN(numericSemId)) {
+              queries.push(
+                materialsRef
+                  .where("semesterId", "==", numericSemId)
+                  .where("subjectId", "==", sId)
+                  .get()
+              );
+            }
+          });
+        }
 
-      const snapshots = await Promise.all(queries);
-      const seenIds = new Set<string>();
+        const snapshots = await withTimeout<any[] | null>(Promise.all(queries), 1800, null);
+        const seenIds = new Set<string>();
 
-      snapshots.forEach((snap: any) => {
-        if (snap && snap.docs) {
-          snap.docs.forEach((doc: any) => {
-            if (!seenIds.has(doc.id)) {
-              seenIds.add(doc.id);
-              const data = doc.data();
+        if (snapshots && Array.isArray(snapshots)) {
+          snapshots.forEach((snap: any) => {
+            if (snap && snap.docs) {
+              snap.docs.forEach((doc: any) => {
+                if (!seenIds.has(doc.id)) {
+                  seenIds.add(doc.id);
+                  const data = doc.data();
 
-              // Only return approved materials for public route
-              const isApproved = data.status === "approved" || (!data.status && !data.rejectedAt);
-              if (!isApproved) return;
+                  const isApproved = data.status === "approved" || (!data.status && !data.rejectedAt);
+                  if (!isApproved) return;
 
-              // Resilient department filter
-              if (departmentId && departmentId !== "all" && data.departmentId) {
-                if (!isMatchingDepartment(departmentId, data.departmentId)) {
-                  return;
+                  if (departmentId && departmentId !== "all" && data.departmentId) {
+                    if (!isMatchingDepartment(departmentId, data.departmentId)) {
+                      return;
+                    }
+                  }
+
+                  const createdAtMillis = data.createdAt?.toMillis
+                    ? data.createdAt.toMillis()
+                    : typeof data.createdAt === "number"
+                    ? data.createdAt
+                    : data.createdAt
+                    ? new Date(data.createdAt).getTime()
+                    : 0;
+
+                  const { uploaderEmail: _omitEmail, ...safePublicData } = data;
+                  materials.push({
+                    id: doc.id,
+                    ...safePublicData,
+                    createdAt: createdAtMillis,
+                  });
                 }
-              }
-
-              const createdAtMillis = data.createdAt?.toMillis
-                ? data.createdAt.toMillis()
-                : typeof data.createdAt === "number"
-                ? data.createdAt
-                : data.createdAt
-                ? new Date(data.createdAt).getTime()
-                : 0;
-
-              const { uploaderEmail: _omitEmail, ...safePublicData } = data;
-              materials.push({
-                id: doc.id,
-                ...safePublicData,
-                createdAt: createdAtMillis,
               });
             }
           });
         }
-      });
+      } catch (firestoreErr) {
+        console.warn("[Materials API Firestore Fallback Warn]:", firestoreErr);
+      }
     }
 
     // Check configured sections store to supplement sections or provide fallback
@@ -256,18 +237,9 @@ export async function GET(req: NextRequest) {
     });
 
     // Always merge baseline verified materials with live database records
-    const verifiedList = getVerifiedFallbackMaterials(departmentId, semId, candidateSubjectIds);
-    const combinedMap = new Map<string, MaterialRecord>();
-    verifiedList.forEach((m) => {
-      const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
-      combinedMap.set(key, m);
-    });
-    materials.forEach((m) => {
-      const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
-      combinedMap.set(key, m);
-    });
+    const merged = mergeMaterialRecords(verifiedList, materials);
     materials.length = 0;
-    materials.push(...Array.from(combinedMap.values()));
+    materials.push(...merged);
 
     if (materials.length === 0 && matchingSections.length > 0) {
       matchingSections.forEach((sec: any) => {
