@@ -1501,7 +1501,8 @@
     "departmentId": "btech",
     "semesterId": "3",
     "sections": [
-      "pyq"
+      "pyq",
+      "notes"
     ],
     "status": "approved",
     "contributorId": "dhivya darsine",
@@ -1510,12 +1511,17 @@
   {
     "id": "eti",
     "name": "Electromagnetic Theory And Interference",
-    "code": "",
+    "code": "21ECC205T",
     "departmentId": "btech",
     "semesterId": "3",
     "status": "approved",
     "contributorId": "system",
-    "contributorName": "System"
+    "contributorName": "System",
+    "sections": [
+      "pyq",
+      "notes",
+      "questions"
+    ]
   },
   {
     "id": "fds",
@@ -5952,7 +5958,8 @@
     "departmentId": "btech",
     "semesterId": "7",
     "sections": [
-      "pyq"
+      "pyq",
+      "notes"
     ],
     "status": "approved",
     "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
@@ -7554,5 +7561,5261 @@
     "contributorId": "EzEITZCSUKfGUWUkwgRGYtpS85Y2",
     "contributorName": "mohamedsajid.sa",
     "hideSemester": true
+  },
+  {
+    "id": "21css104j",
+    "name": "Principles of Web Development",
+    "code": "21CSS104J",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mab103t",
+    "name": "Calculus-I",
+    "code": "21MAB103T",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21css103t",
+    "name": "Principles of AI",
+    "code": "21CSS103T",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21pyb101j",
+    "name": "Physics: Electromagnetic Theory, Quantum Mechanics, Waves and Optics",
+    "code": "21PYB101J",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21css105j",
+    "name": "Foundations of Programming and Data Structures",
+    "code": "21CSS105J",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mgh102t",
+    "name": "FUNDAMENTALS OF MANAGEMENT",
+    "code": "21MGH102T",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc101t",
+    "name": "Nanoscience and Nanotechnology",
+    "code": "21NTC101T",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ais101j",
+    "name": "Foundation of Data Analysis",
+    "code": "21AIS101J",
+    "departmentId": "btech",
+    "semesterId": "1",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc112j",
+    "name": "Systems Programming",
+    "code": "21ECC112J",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec101j",
+    "name": "Electric Circuits",
+    "code": "21EEC101J",
+    "departmentId": "btech",
+    "semesterId": "2",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ass101t",
+    "name": "Applied Engineering Mechanics",
+    "code": "21ASS101T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic201j",
+    "name": "Digital Principles and System Design",
+    "code": "21EIC201J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc204j",
+    "name": "Chemical Engineering Fluid Mechanics",
+    "code": "21CHC204J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc202t",
+    "name": "Chemical Process Calculations",
+    "code": "21CHC202T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc203t",
+    "name": "Applied Fluid Mechanics",
+    "code": "21ASC203T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21evc204t",
+    "name": "Automotive Engineering Systems",
+    "code": "21EVC204T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic202t",
+    "name": "Electrical and Electronic Measurements and Instrumentation",
+    "code": "21EIC202T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc201t",
+    "name": "Electrical Actuators and Drives",
+    "code": "21MHC201T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc201t",
+    "name": "Applied Thermal Engineering",
+    "code": "21AUC201T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21evc201j",
+    "name": "Electromechanical Energy Conversion",
+    "code": "21EVC201J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc203j",
+    "name": "Fluid Power System and Automation",
+    "code": "21MHC203J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec203t",
+    "name": "Engineering Materials and Metallurgy",
+    "code": "21MEC203T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec203j",
+    "name": "Electrical Machines - I",
+    "code": "21EEC203J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec202t",
+    "name": "Engineering Surveying",
+    "code": "21CEC202T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc213j",
+    "name": "Analog Devices and Circuits",
+    "code": "21ECC213J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc201j",
+    "name": "Elements of Aerospace Engineering",
+    "code": "21ASC201J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic212j",
+    "name": "Fundamentals of Industrial Robotics",
+    "code": "21EIC212J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic203j",
+    "name": "Electronics for Analog Signal Processing",
+    "code": "21EIC203J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ais201j",
+    "name": "Foundation of AI",
+    "code": "21AIS201J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21css203t",
+    "name": "Fundamentals of Medical Engineering",
+    "code": "21CSS203T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic211j",
+    "name": "Hydraulics and Pneumatics",
+    "code": "21EIC211J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec201t",
+    "name": "Engineering Thermodynamics",
+    "code": "21MEC201T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chs201t",
+    "name": "Introduction to Chemical Engineering",
+    "code": "21CHS201T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec204t",
+    "name": "Manufacturing Processes and Metrology",
+    "code": "21MEC204T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec201t",
+    "name": "Hydro Mechanics and Hydraulic Engineering",
+    "code": "21CEC201T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc203j",
+    "name": "Manufacturing Technology for Automotive Engineers",
+    "code": "21AUC203J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc203j",
+    "name": "Mechanical Operations",
+    "code": "21CHC203J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eis204t",
+    "name": "Industrial Data Communication",
+    "code": "21EIS204T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ces201t",
+    "name": "Mechanics of Structures",
+    "code": "21CES201T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21nts201t",
+    "name": "Materials Science",
+    "code": "21NTS201T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec202t",
+    "name": "Mechanics of Solids",
+    "code": "21MEC202T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc201j",
+    "name": "Nanoscale Materials Chemistry",
+    "code": "21NTC201J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc205t",
+    "name": "Aero Engineering Thermodynamics",
+    "code": "21ASC205T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc202t",
+    "name": "Quantum Mechanics for Nanotechnologists",
+    "code": "21NTC202T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mab210t",
+    "name": "Statistical Modelling",
+    "code": "21MAB210T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhs201t",
+    "name": "Thermodynamics and Heat Transfer",
+    "code": "21MHS201T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec203t",
+    "name": "Environmental Engineering and Design",
+    "code": "21CEC203T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mab209t",
+    "name": "Transforms and Computational Techniques",
+    "code": "21MAB209T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc203t",
+    "name": "Thermodynamics and Statistical Mechanics",
+    "code": "21NTC203T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec201j",
+    "name": "Analog Electronics",
+    "code": "21EEC201J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21lem202t",
+    "name": "Universal Human Values- II (UHV)",
+    "code": "21LEM202T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aic202j",
+    "name": "Neural Networks and Machine Learning",
+    "code": "21AIC202J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic205j",
+    "name": "Analog Integrated Circuits",
+    "code": "21EIC205J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc202j",
+    "name": "Analog and Digital Electronics",
+    "code": "21MHC202J",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc207t",
+    "name": "Aircraft Materials and Production Techniques",
+    "code": "21ASC207T",
+    "departmentId": "btech",
+    "semesterId": "3",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc206t",
+    "name": "Air Breathing Propulsion",
+    "code": "21ASC206T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc204j",
+    "name": "Advanced Characterization of Nanomaterials",
+    "code": "21NTC204J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ceb201j",
+    "name": "Applied Geology",
+    "code": "21CEB201J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc202t",
+    "name": "Applied Solid Mechanics",
+    "code": "21ASC202T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc202t",
+    "name": "Analog and Linear Electronic Circuits",
+    "code": "21ECC202T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme264t",
+    "name": "Artificial Organs and Tissue Engineering",
+    "code": "21BME264T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc202j",
+    "name": "Automotive Engines",
+    "code": "21AUC202J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bmc207j",
+    "name": "Biomaterials and Tissue Interaction",
+    "code": "21BMC207J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse262t",
+    "name": "Communication Systems Engineering",
+    "code": "21CSE262T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse229j",
+    "name": "Check Point System Administration",
+    "code": "21CSE229J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec207t",
+    "name": "Concrete Technology and Special Concrete",
+    "code": "21CEC207T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic206j",
+    "name": "Control Systems Design and Analysis",
+    "code": "21EIC206J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhe437j",
+    "name": "Computational Techniques for Autonomous Vehicles",
+    "code": "21MHE437J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec206j",
+    "name": "Control Systems",
+    "code": "21EEC206J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc206t",
+    "name": "Chemical Process Technology",
+    "code": "21CHC206T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc205t",
+    "name": "Design and Synthesis of Nanomaterials",
+    "code": "21NTC205T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse281t",
+    "name": "Cryptography and Network Security",
+    "code": "21CSE281T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece361t",
+    "name": "Consumer Electronics and Troubleshooting",
+    "code": "21ECE361T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece212t",
+    "name": "Control Systems: Theory and Applications",
+    "code": "21ECE212T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee204t",
+    "name": "Design for Manufacturing and Assembly",
+    "code": "21MEE204T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec204j",
+    "name": "Digital System Design",
+    "code": "21EEC204J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme265t",
+    "name": "Biomedical Nano Technology",
+    "code": "21BME265T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse263t",
+    "name": "Digital Communication Systems",
+    "code": "21CSE263T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte205t",
+    "name": "Environmental Biotechnology",
+    "code": "21BTE205T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse224t",
+    "name": "Computer Architecture",
+    "code": "21CSE224T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte407t",
+    "name": "Food Science and Nutrition",
+    "code": "21BTE407T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec205j",
+    "name": "Electrical Machines - II",
+    "code": "21EEC205J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec205t",
+    "name": "Fluid Mechanics and Machinery",
+    "code": "21MEC205T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse231t",
+    "name": "Fundamentals of Blockchain",
+    "code": "21CSE231T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece205t",
+    "name": "Flexible Electronics",
+    "code": "21ECE205T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse261t",
+    "name": "Fundamentals of Cloud Computing",
+    "code": "21CSE261T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eie203t",
+    "name": "Fundamental of MEMS",
+    "code": "21EIE203T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse235t",
+    "name": "Game Design, Prototyping and Development",
+    "code": "21CSE235T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse236t",
+    "name": "GPU Programming",
+    "code": "21CSE236T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc205j",
+    "name": "Heat Transfer",
+    "code": "21CHC205J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec205t",
+    "name": "Geomechanics",
+    "code": "21CEC205T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee363t",
+    "name": "Industrial Internet of Things",
+    "code": "21MEE363T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte207t",
+    "name": "Human Genetics",
+    "code": "21BTE207T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece260t",
+    "name": "Industrial Electronics",
+    "code": "21ECE260T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "introduction-to-embedded-programming-and-embedded-os",
+    "name": "Introduction to Embedded Programming and Embedded OS",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse269t",
+    "name": "Java Programming",
+    "code": "21CSE269T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "introduction-to-iot-sensors-actuators-and-microcontrollers",
+    "name": "Introduction to IoT - Sensors, Actuators and Microcontrollers",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhe465t",
+    "name": "Introduction to IoT and IIoT",
+    "code": "21MHE465T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc307p",
+    "name": "Machine Learning for Data Analytics",
+    "code": "21CSC307P",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21evc207t",
+    "name": "Embedded System and Communication Protocols",
+    "code": "21EVC207T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec206t",
+    "name": "Kinematics and Dynamics of Machines",
+    "code": "21MEC206T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse273t",
+    "name": "Distributed Operating Systems",
+    "code": "21CSE273T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mgh203j",
+    "name": "Market Research",
+    "code": "21MGH203J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece261t",
+    "name": "Measurements and Instrumentation",
+    "code": "21ECE261T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec206t",
+    "name": "Irrigation and Water Resources Engineering",
+    "code": "21CEC206T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc205t",
+    "name": "Microcontroller and Embedded Systems",
+    "code": "21MHC205T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece263t",
+    "name": "Micro, Nano Electromechanical Devices",
+    "code": "21ECE263T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse291t",
+    "name": "Introduction to Cognitive Neuroscience",
+    "code": "21CSE291T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aic202j",
+    "name": "Neural Networks and Machine Learning(2nd year)",
+    "code": "21AIC202J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc206t",
+    "name": "Mechanics of Solids and Fluids",
+    "code": "21MHC206T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte203t",
+    "name": "Plant Hormones and Signaling",
+    "code": "21BTE203T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhe451j",
+    "name": "Manipulator Robotics",
+    "code": "21MHE451J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte202t",
+    "name": "Pharmaceutical Biotechnology",
+    "code": "21BTE202T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "genetic-algorithm-and-its-applications",
+    "name": "Genetic Algorithm and its Applications",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mab203t",
+    "name": "Probability and Stochastic Processes",
+    "code": "21MAB203T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece201j",
+    "name": "Python and Scientific Python",
+    "code": "21ECE201J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece231t",
+    "name": "Principles of Cloud Computing",
+    "code": "21ECE231T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee209t",
+    "name": "Process Planning and Cost Estimation",
+    "code": "21MEE209T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc204t",
+    "name": "Incompressible Aerodynamics",
+    "code": "21ASC204T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece273t",
+    "name": "Python for Data Sciences",
+    "code": "21ECE273T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic213j",
+    "name": "PLC and HMI Programming",
+    "code": "21EIC213J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec207j",
+    "name": "Sensors and Instruments",
+    "code": "21EEC207J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece270t",
+    "name": "Statistics for Data Science",
+    "code": "21ECE270T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse234t",
+    "name": "Principles of Cryptography",
+    "code": "21CSE234T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eie202t",
+    "name": "Renewable Energy",
+    "code": "21EIE202T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21evc208j",
+    "name": "Electric Vehicle Design",
+    "code": "21EVC208J",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec204t",
+    "name": "Structural Engineering Design-I",
+    "code": "21CEC204T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc209t",
+    "name": "Project Management and Industrial Practices",
+    "code": "21MHC209T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte208t",
+    "name": "Sequence Analysis and Molecular Phylogeny",
+    "code": "21BTE208T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc206t",
+    "name": "Solid State Engineering",
+    "code": "21NTC206T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse276t",
+    "name": "Software Quality Management",
+    "code": "21CSE276T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse221t",
+    "name": "Python Programming for Data Analytics",
+    "code": "21CSE221T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21che351t",
+    "name": "Renewable Energy Engineering",
+    "code": "21CHE351T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc307t",
+    "name": "Aircraft Performance",
+    "code": "21ASC307T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc301t",
+    "name": "Aircraft Structures",
+    "code": "21ASC301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue211j",
+    "name": "Analog and Digital Circuits for Automotive Applications",
+    "code": "21AUE211J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse326t",
+    "name": "Artificial Neural Networks",
+    "code": "21CSE326T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse237t",
+    "name": "Art Creation for Games",
+    "code": "21CSE237T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme271t",
+    "name": "AI and Machine Learning for Health Care",
+    "code": "21BME271T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eve306t",
+    "name": "Battery Management Systems",
+    "code": "21EVE306T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte320t",
+    "name": "Algorithms in Computational Biology",
+    "code": "21BTE320T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme363t",
+    "name": "Biomedical Device Design Fundamentals",
+    "code": "21BME363T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mab303t",
+    "name": "Biostatistics for Biotechnologists",
+    "code": "21MAB303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eie303t",
+    "name": "Automotive Sensors and Smart Systems",
+    "code": "21EIE303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bmc301j",
+    "name": "Biomedical Signal Processing",
+    "code": "21BMC301J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue317j",
+    "name": "Automotive Control Engineering",
+    "code": "21AUE317J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece370t",
+    "name": "Block Chain in Data Analytics",
+    "code": "21ECE370T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc305t",
+    "name": "Blockchain Using Cryptography",
+    "code": "21CSC305T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee359t",
+    "name": "Artificial Intelligence Applications in Mechanical Engineering",
+    "code": "21MEE359T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eve305t",
+    "name": "Automotive Materials and Manufacturing Processes",
+    "code": "21EVE305T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc301t",
+    "name": "CAD Analysis for Automotive Engineers",
+    "code": "21AUC301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mgh302t",
+    "name": "Business Strategy",
+    "code": "21MGH302T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc304j",
+    "name": "Chemical Reaction Engineering",
+    "code": "21CHC304J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "applications-of-nanotechnology",
+    "name": "Applications of Nanotechnology",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee102t",
+    "name": "Composite Materials and Characterization",
+    "code": "21MEE102T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc303t",
+    "name": "Compressible Aerodynamics",
+    "code": "21ASC303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc313j",
+    "name": "Cloud Computing for IoT",
+    "code": "21CSC313J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte304t",
+    "name": "Computer Aided Drug Designing",
+    "code": "21BTE304T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse314t",
+    "name": "Computational Statistics",
+    "code": "21CSE314T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc301t",
+    "name": "Chemical Engineering Thermodynamics",
+    "code": "21CHC301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cee314j",
+    "name": "Computer Application in Geotechnical Engineering",
+    "code": "21CEE314J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aic303t",
+    "name": "Computer Networks and Communications",
+    "code": "21AIC303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue342t",
+    "name": "Concepts of Engineering Design",
+    "code": "21AUE342T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ase303t",
+    "name": "Applied Structural Mechanics",
+    "code": "21ASE303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse331t",
+    "name": "Cryptocurrencies and Blockchain Technology",
+    "code": "21CSE331T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse321t",
+    "name": "Data Warehousing and Data Mining",
+    "code": "21CSE321T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece252j",
+    "name": "Cyber Physical Control System",
+    "code": "21ECE252J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece322t",
+    "name": "Data Analytics Using R",
+    "code": "21ECE322T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc317t",
+    "name": "Data Communication and PLC",
+    "code": "21ECC317T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee101t",
+    "name": "Computer Aided Design - Computer Aided Manufacturing",
+    "code": "21MEE101T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chs303j",
+    "name": "Computational Methods in Chemical Engineering",
+    "code": "21CHS303J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue334t",
+    "name": "Design of Automotive Thermal System",
+    "code": "21AUE334T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc302j",
+    "name": "Design and Analysis of Machine Elements",
+    "code": "21MHC302J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece371t",
+    "name": "Database Design and Management",
+    "code": "21ECE371T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse315t",
+    "name": "Conversational Systems",
+    "code": "21CSE315T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21evc303t",
+    "name": "Electric Vehicle Charging Technology",
+    "code": "21EVC303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eeo301t",
+    "name": "E-Mobility",
+    "code": "21EEO301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eco107j",
+    "name": "Embedded System Design Using Raspberry Pi",
+    "code": "21ECO107J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec302t",
+    "name": "Digital Signal Processing",
+    "code": "21EEC302T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc307t",
+    "name": "Deep Learning in Gaming and Application",
+    "code": "21CSC307T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic303t",
+    "name": "Discrete Time Signal Processing",
+    "code": "21EIC303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eco102j",
+    "name": "Electronic Circuits and Systems",
+    "code": "21ECO102J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eco106j",
+    "name": "Embedded System Design Using Arduino",
+    "code": "21ECO106J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte204t",
+    "name": "Enzyme Engineering and Technology",
+    "code": "21BTE204T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21evc302j",
+    "name": "Electrical Drives and Control",
+    "code": "21EVC302J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse320t",
+    "name": "Evolutionary Computing",
+    "code": "21CSE320T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte303t",
+    "name": "Computational Molecular Biology",
+    "code": "21BTE303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cee301t",
+    "name": "Foundation Engineering and Design",
+    "code": "21CEE301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee357t",
+    "name": "Digital Signal and Image Processing",
+    "code": "21MEE357T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhe438t",
+    "name": "Foundations of Autonomous Vehicles",
+    "code": "21MHE438T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eee307t",
+    "name": "Electric Vehicle Technology",
+    "code": "21EEE307T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse399j",
+    "name": "Comprehensive Linux for All",
+    "code": "21CSE399J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhe474t",
+    "name": "Foundations of Systems Engineering",
+    "code": "21MHE474T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eee321t",
+    "name": "Fundamentals of Internet of Things",
+    "code": "21EEE321T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cee303t",
+    "name": "Ground Improvement Techniques",
+    "code": "21CEE303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece411t",
+    "name": "Embedded Linux",
+    "code": "21ECE411T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21btc302j",
+    "name": "Immunology",
+    "code": "21BTC302J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte316t",
+    "name": "Genetic Engineering for Crop Improvement",
+    "code": "21BTE316T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse332t",
+    "name": "Fundamentals of Ethereum",
+    "code": "21CSE332T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhe454j",
+    "name": "Ground Mobile Robotics",
+    "code": "21MHE454J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme365t",
+    "name": "Hospital Management System",
+    "code": "21BME365T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse377t",
+    "name": "Information Retrieval",
+    "code": "21CSE377T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee201t",
+    "name": "Foundation Skills in Integrated Product Development",
+    "code": "21MEE201T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic304t",
+    "name": "Industrial Instrumentation",
+    "code": "21EIC304T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhe423t",
+    "name": "Foundations of Immersive Technologies",
+    "code": "21MHE423T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte309t",
+    "name": "Industrial Waste Management",
+    "code": "21BTE309T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece420t",
+    "name": "Information Theory and Coding",
+    "code": "21ECE420T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eee325t",
+    "name": "Fundamentals of Robotics",
+    "code": "21EEE325T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aie221t",
+    "name": "Internet of Things Architecture and Protocols",
+    "code": "21AIE221T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse339t",
+    "name": "Game Artificial Intelligence",
+    "code": "21CSE339T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mgh301t",
+    "name": "Introduction to Innovation, Intellectual Property Management and Entrepreneurship",
+    "code": "21MGH301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee356t",
+    "name": "Machine Diagnostics and Condition Monitoring",
+    "code": "21MEE356T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece363t",
+    "name": "Electronic Packaging",
+    "code": "21ECE363T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece305j",
+    "name": "Machine Learning Algorithms",
+    "code": "21ECE305J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21evc301j",
+    "name": "Kinematics and Dynamics of Automobile",
+    "code": "21EVC301J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee358t",
+    "name": "Machine Learning Theory and Applications",
+    "code": "21MEE358T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse374t",
+    "name": "Machine Learning for Enterprise",
+    "code": "21CSE374T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee353t",
+    "name": "Mathematics for Machine Learning",
+    "code": "21MEE353T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee104t",
+    "name": "Energy Engineering and Management",
+    "code": "21MEE104T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc303j",
+    "name": "Measurement, Sensors and Interfaces",
+    "code": "21MHC303J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte302t",
+    "name": "Metabolic Disorders",
+    "code": "21BTE302T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc307p",
+    "name": "Machine Learning for Data Analytics",
+    "code": "21CSC307P",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse365t",
+    "name": "Machine Learning for IoT",
+    "code": "21CSE365T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee217j",
+    "name": "Microelectronics Thermal Management",
+    "code": "21MEE217J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc302j",
+    "name": "Mass Transfer Applications",
+    "code": "21CHC302J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cso353t",
+    "name": "Mobile Application Development",
+    "code": "21CSO353T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc302j",
+    "name": "Nanoelectronics",
+    "code": "21NTC302J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21geo102t",
+    "name": "Microbes and Society",
+    "code": "21GEO102T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc301j",
+    "name": "Micro and Nanofabrication",
+    "code": "21NTC301J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eee301t",
+    "name": "Modelling and Control of Sustainable Energy Systems",
+    "code": "21EEE301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte315t",
+    "name": "Metabolic Engineering of Microbes",
+    "code": "21BTE315T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21che358t",
+    "name": "Petroleum Technology",
+    "code": "21CHE358T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bmc302j",
+    "name": "Microcontrollers and its Application in Medicine",
+    "code": "21BMC302J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eco104j",
+    "name": "PCB Design and Manufacturing",
+    "code": "21ECO104J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec301j",
+    "name": "Power Electronics",
+    "code": "21EEC301J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece204t",
+    "name": "Optoelectronics",
+    "code": "21ECE204T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bmc303t",
+    "name": "Principles of Medical Imaging",
+    "code": "21BMC303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc303t",
+    "name": "Nanobiotechnology",
+    "code": "21NTC303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ase301t",
+    "name": "Industrial Aerodynamics",
+    "code": "21ASE301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cho105t",
+    "name": "Pollution Abatement",
+    "code": "21CHO105T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece350t",
+    "name": "Real Time Cyber Physical System",
+    "code": "21ECE350T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic302j",
+    "name": "Process Control",
+    "code": "21EIC302J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21meo109t",
+    "name": "Resource Management Techniques",
+    "code": "21MEO109T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic311t",
+    "name": "Power Electronics and Drives",
+    "code": "21EIC311T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc305t",
+    "name": "Rocket Propulsion",
+    "code": "21ASC305T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21btc303t",
+    "name": "Protein Engineering",
+    "code": "21BTC303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec302t",
+    "name": "Sensors and Control Systems",
+    "code": "21MEC302T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse383t",
+    "name": "Security Governance, Risk and Compliance",
+    "code": "21CSE383T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse382t",
+    "name": "Security Management",
+    "code": "21CSE382T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21btc301j",
+    "name": "Gene Manipulation and Genomics",
+    "code": "21BTC301J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc308t",
+    "name": "Security Risk Management Principles",
+    "code": "21CSC308T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece402t",
+    "name": "Semiconductor Device Modeling",
+    "code": "21ECE402T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21nte301t",
+    "name": "Spectroscopy Tools for Nanoscale Analysis",
+    "code": "21NTE301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "renewable-energy-sources-and-application",
+    "name": "Renewable Energy Sources and Application",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eee306t",
+    "name": "Special Electrical Machines",
+    "code": "21EEE306T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec302t",
+    "name": "Structural Engineering Design-II",
+    "code": "21CEC302T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse322t",
+    "name": "Multivariate Techniques for Data Analytics",
+    "code": "21CSE322T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aie337t",
+    "name": "Speech Recognition and Understanding",
+    "code": "21AIE337T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee307t",
+    "name": "Sustainable and Renewable Energy Systems",
+    "code": "21MEE307T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec301t",
+    "name": "Structural Analysis",
+    "code": "21CEC301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "software-defined-networks",
+    "name": "Software Defined Networks",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic313t",
+    "name": "Robot Kinematics and Dynamics",
+    "code": "21EIC313T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc311j",
+    "name": "Wireless Networks",
+    "code": "21CSC311J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eeo305t",
+    "name": "Surveillance Technology",
+    "code": "21EEO305T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec303t",
+    "name": "Power System - I",
+    "code": "21EEC303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec301t",
+    "name": "Thermal Systems Engineering",
+    "code": "21MEC301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc302j",
+    "name": "Vehicular Structures and Driveline Systems",
+    "code": "21AUC302J",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aie321t",
+    "name": "Stochastic Decision Making",
+    "code": "21AIE321T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc301t",
+    "name": "System Dynamics and Control",
+    "code": "21MHC301T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cso351t",
+    "name": "Web Programming",
+    "code": "21CSO351T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue222t",
+    "name": "Welding and Joining Techniques",
+    "code": "21AUE222T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eeo302t",
+    "name": "Wearable Technology",
+    "code": "21EEO302T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte312t",
+    "name": "Stem Cell Technology",
+    "code": "21BTE312T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cec303t",
+    "name": "Transportation Engineering",
+    "code": "21CEC303T",
+    "departmentId": "btech",
+    "semesterId": "5",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse371t",
+    "name": "Advanced Algorithms",
+    "code": "21CSE371T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse344t",
+    "name": "3D Game Development with Unity",
+    "code": "21CSE344T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece401t",
+    "name": "Advanced Digital System Design",
+    "code": "21ECE401T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc302t",
+    "name": "Analog and Digital Communication",
+    "code": "21ECC302T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse327t",
+    "name": "Cloud Computing for Data Analytics",
+    "code": "21CSE327T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc316j",
+    "name": "Cloud Architecture and Protocols",
+    "code": "21CSC316J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse363t",
+    "name": "Cloud Services Solution Architect",
+    "code": "21CSE363T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bmc305t",
+    "name": "Biocontrol Systems",
+    "code": "21BMC305T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee355t",
+    "name": "Artificial Neural Network",
+    "code": "21MEE355T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21che364t",
+    "name": "Chemical Process Optimization",
+    "code": "21CHE364T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cee306t",
+    "name": "Air and Noise Pollution Control",
+    "code": "21CEE306T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cee317j",
+    "name": "Computer Application in Pavement Design",
+    "code": "21CEE317J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cee315j",
+    "name": "Computer Application in Environmental Engineering",
+    "code": "21CEE315J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece232t",
+    "name": "Data Analysis and Visualization",
+    "code": "21ECE232T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece340j",
+    "name": "Digital Image and Video Processing",
+    "code": "21ECE340J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auo108t",
+    "name": "Advanced Engine Technology",
+    "code": "21AUO108T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue325t",
+    "name": "Computer Integrated Manufacturing",
+    "code": "21AUE325T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece304t",
+    "name": "Cyber Physical System Framework",
+    "code": "21ECE304T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse370j",
+    "name": "Data Visualization for IoT",
+    "code": "21CSE370J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece375t",
+    "name": "Data Science for Communication Networks",
+    "code": "21ECE375T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ase402t",
+    "name": "Computational Heat Transfer and Fluid Dynamics",
+    "code": "21ASE402T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc303j",
+    "name": "Automotive Electrical and Electronic Systems",
+    "code": "21AUC303J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue324t",
+    "name": "Advanced Manufacturing Process",
+    "code": "21AUE324T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc302t",
+    "name": "Aircraft Systems and Instruments",
+    "code": "21ASC302T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eeo304t",
+    "name": "Energy Efficient Practices",
+    "code": "21EEO304T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc304j",
+    "name": "Finite Element Analysis",
+    "code": "21AUC304J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc306t",
+    "name": "CMOS Analog and Mixed Signal IC Design",
+    "code": "21ECC306T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec302j",
+    "name": "Finite Element Methods",
+    "code": "21MEC302J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc314j",
+    "name": "Embedded Hardware and Operating Systems",
+    "code": "21ECC314J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse325t",
+    "name": "Applied Social Network Analysis",
+    "code": "21CSE325T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme373t",
+    "name": "Health Care Data Analytics",
+    "code": "21BME373T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec301j",
+    "name": "Heat and Mass Transfer",
+    "code": "21MEC301J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece366t",
+    "name": "Digital Integrated Circuits and Synthesis",
+    "code": "21ECE366T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc305t",
+    "name": "Digital Logic Synthesis Using HDL",
+    "code": "21ECC305T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21che369t",
+    "name": "Electrochemical Engineering",
+    "code": "21CHE369T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc317j",
+    "name": "Information Retrieval Techniques",
+    "code": "21CSC317J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aie332t",
+    "name": "Image and Video Processing",
+    "code": "21AIE332T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc312t",
+    "name": "Hardware Interfacing and Networking",
+    "code": "21ECC312T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee203t",
+    "name": "Industrial Tribology",
+    "code": "21MEE203T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse387j",
+    "name": "Hacker Techniques, Tools, and Incident Handling",
+    "code": "21CSE387J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eie310t",
+    "name": "Intelligent Systems and Control",
+    "code": "21EIE310T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "genetic-algorithm-and-its-applications",
+    "name": "Genetic Algorithm and its Applications",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece341j",
+    "name": "DSP System Design",
+    "code": "21ECE341J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auo104t",
+    "name": "Fuel Cells and Applications",
+    "code": "21AUO104T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece324t",
+    "name": "Advanced Mobile Communication Systems",
+    "code": "21ECE324T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme369t",
+    "name": "IoT and Telehealth Technology",
+    "code": "21BME369T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse342t",
+    "name": "Gaming Studio for Business",
+    "code": "21CSE342T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic306j",
+    "name": "Instrumentation System Design",
+    "code": "21EIC306J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse282t",
+    "name": "Information Security",
+    "code": "21CSE282T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "introduction-to-embedded-programming-and-embedded-os",
+    "name": "Introduction to Embedded Programming and Embedded OS",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte404t",
+    "name": "Marine Biotechnology",
+    "code": "21BTE404T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mec303t",
+    "name": "Industry 4.0",
+    "code": "21MEC303T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc306t",
+    "name": "Kinematic Analysis and Dynamics of Mechanisms",
+    "code": "21MHC306T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc310j",
+    "name": "Malware Analysis",
+    "code": "21CSC310J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece303t",
+    "name": "MEMS Technologies",
+    "code": "21ECE303T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eio133t",
+    "name": "Industrial Automation Systems",
+    "code": "21EIO133T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhc305j",
+    "name": "Manufacturing Processes",
+    "code": "21MHC305J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee351j",
+    "name": "IoT Systems Design",
+    "code": "21MEE351J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse323t",
+    "name": "Marketing Analytics",
+    "code": "21CSE323T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc304t",
+    "name": "Microwave and Optical Communication",
+    "code": "21ECC304T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bte317t",
+    "name": "Molecular Biology of Infectious Diseases",
+    "code": "21BTE317T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21nte312t",
+    "name": "Microelectronics and VLSI",
+    "code": "21NTE312T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece242j",
+    "name": "Pattern Recognition and Neural Networks",
+    "code": "21ECE242J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee207t",
+    "name": "Operations Research",
+    "code": "21MEE207T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bmc304j",
+    "name": "Medical Image Processing",
+    "code": "21BMC304J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eee302t",
+    "name": "Power Quality",
+    "code": "21EEE302T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc305j",
+    "name": "Process Dynamics, Control and Instrumentation",
+    "code": "21CHC305J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21chc307j",
+    "name": "Process Modeling and Simulation",
+    "code": "21CHC307J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse384j",
+    "name": "Security Audit and Risk Assessment",
+    "code": "21CSE384J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eec304j",
+    "name": "Power System - II",
+    "code": "21EEC304J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "notes",
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21nte305t",
+    "name": "Nanomagnetism and Spintronics",
+    "code": "21NTE305T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auo102t",
+    "name": "Renewable Sources of Energy",
+    "code": "21AUO102T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cee309t",
+    "name": "Railway, Airport and Harbour Engineering",
+    "code": "21CEE309T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic305j",
+    "name": "Industrial Process Automation Systems",
+    "code": "21EIC305J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme366t",
+    "name": "Troubleshooting of Medical Devices",
+    "code": "21BME366T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cee305t",
+    "name": "Solid and Hazardous Waste Management",
+    "code": "21CEE305T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "introduction-to-iot-sensors-actuators-and-microcontrollers",
+    "name": "Introduction to IoT - Sensors, Actuators and Microcontrollers",
+    "code": "",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ase306t",
+    "name": "Theory of Elasticity",
+    "code": "21ASE306T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse368j",
+    "name": "Network Programming for IoT",
+    "code": "21CSE368J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme367t",
+    "name": "Quality Assurance and Regulatory Aspects for Medical Devices",
+    "code": "21BME367T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse386j",
+    "name": "Penetration Testing and Vulnerability Assessment",
+    "code": "21CSE386J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aic302j",
+    "name": "Reinforcement Learning Techniques",
+    "code": "21AIC302J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse376t",
+    "name": "Nature Inspired Computing Techniques",
+    "code": "21CSE376T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21asc304t",
+    "name": "Space Mechanics",
+    "code": "21ASC304T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mee105t",
+    "name": "Solar Energy Systems",
+    "code": "21MEE105T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue351t",
+    "name": "Vehicle Performance and Testing",
+    "code": "21AUE351T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue362t",
+    "name": "Vehicle Crashworthiness and Occupants Safety",
+    "code": "21AUE362T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse373t",
+    "name": "Streaming Analytics",
+    "code": "21CSE373T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21nte311t",
+    "name": "Nanomedicine",
+    "code": "21NTE311T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eeo306t",
+    "name": "Sustainable Development Practices",
+    "code": "21EEO306T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21bme372t",
+    "name": "Virtual Instrumentation for Biomedical Engineers",
+    "code": "21BME372T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic312j",
+    "name": "VFD and Servo Programming",
+    "code": "21EIC312J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21mhe456j",
+    "name": "Vision Guided Robots",
+    "code": "21MHE456J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21che354t",
+    "name": "Polymer Technology",
+    "code": "21CHE354T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc309j",
+    "name": "Software Architecture and Design",
+    "code": "21CSC309J",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "bp7",
+    "name": "Behavioural Psychology",
+    "code": "21GNH401T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic411t",
+    "name": "Autonomous Mobile Robotics",
+    "code": "21EIC411T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc405j",
+    "name": "Deep Learning for Cognitive Computing",
+    "code": "21CSC405J",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aic401t",
+    "name": "Inferential Statistics and Predictive Analysis",
+    "code": "21AIC401T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic401j",
+    "name": "Image Processing",
+    "code": "21EIC401J",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc401j",
+    "name": "Polymer and Nanocomposites",
+    "code": "21NTC401J",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse479t",
+    "name": "Fault Tolerant Systems",
+    "code": "21CSE479T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse424t",
+    "name": "Deep Learning for Data Analytics",
+    "code": "21CSE424T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ntc402t",
+    "name": "Modeling and Computational Tools",
+    "code": "21NTC402T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aic302j",
+    "name": "Reinforcement Learning Techniques",
+    "code": "21AIC302J",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc403t",
+    "name": "RF Integrated Circuits and Systems",
+    "code": "21ECC403T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc404t",
+    "name": "Software Verification and Validation",
+    "code": "21CSC404T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse476t",
+    "name": "Logical Deduction and Non verbal Reasoning",
+    "code": "21CSE476T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21nto401t",
+    "name": "Scientific Research Principles",
+    "code": "21NTO401T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc401j",
+    "name": "Vehicle Dynamics",
+    "code": "21AUC401J",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic402j",
+    "name": "Power Electronics and its Applications",
+    "code": "21EIC402J",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc401t",
+    "name": "Wireless Communication and Antenna Systems",
+    "code": "21ECC401T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq",
+      "notes"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21eic412j",
+    "name": "Robotics for Industrial Automation",
+    "code": "21EIC412J",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc402j",
+    "name": "Vehicle Maintenance",
+    "code": "21AUC402J",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21che360t",
+    "name": "Safety and Hazard Analysis in Process Industries",
+    "code": "21CHE360T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ece223t",
+    "name": "Satellite Communication and Broadcasting",
+    "code": "21ECE223T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aic501t",
+    "name": "Ambient Intelligence",
+    "code": "21AIC501T",
+    "departmentId": "btech",
+    "semesterId": "8",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21csc504j",
+    "name": "Android Malware Analysis",
+    "code": "21CSC504J",
+    "departmentId": "btech",
+    "semesterId": "8",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21aue221t",
+    "name": "Automotive Components Manufacturing",
+    "code": "21AUE221T",
+    "departmentId": "btech",
+    "semesterId": "4",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21cse364t",
+    "name": "Data Centric Networking and System Design",
+    "code": "21CSE364T",
+    "departmentId": "btech",
+    "semesterId": "6",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21auc403j",
+    "name": "Automotive Fault Diagnosis",
+    "code": "21AUC403J",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
+  },
+  {
+    "id": "21ecc404t",
+    "name": "Physical Design and Automation",
+    "code": "21ECC404T",
+    "departmentId": "btech",
+    "semesterId": "7",
+    "sections": [
+      "pyq"
+    ],
+    "status": "approved",
+    "contributorId": "system",
+    "contributorName": "System"
   }
 ]

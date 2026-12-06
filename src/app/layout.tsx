@@ -16,6 +16,7 @@ import { ToastProvider } from "@/components/Toast";
 import MaintenanceBanner from "@/components/MaintenanceBanner";
 import ErrorSniffer from "@/components/ErrorSniffer";
 import MaintenanceGuard from "@/components/MaintenanceGuard";
+import BlaRuntimeDefense from "@/components/BlaRuntimeDefense";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import Script from "next/script";
@@ -145,6 +146,7 @@ export default function RootLayout({
         {/* GA4 — loads after hydration, never blocks render */}
         <GoogleAnalytics />
         <ErrorSniffer />
+        <BlaRuntimeDefense />
 
         <ToastProvider>
           <ThemeProvider>
