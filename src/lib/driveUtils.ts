@@ -119,6 +119,7 @@ export async function triggerSecureDownload(
     const { auth } = await import("./firebase");
     const user = auth.currentUser;
     if (!user) {
+      onLoadingChange?.(false);
       showToast?.("Please sign in to download this material.", "error");
       return false;
     }
@@ -160,38 +161,70 @@ export async function triggerSecureDownload(
       clientDisplayName = user.email.split("@")[0].replace(/[._-]/g, " ").trim();
     }
 
-    // 1. Fetch secure temporary download token with user profile info
-    const tokenRes = await fetch("/api/download/token", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${token}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        displayName: clientDisplayName || user.displayName || "",
-        email: user.email || "",
-        uid: user.uid
-      })
-    });
+    // 1. Fetch secure temporary download token with retry & direct Firebase ID token fallback
+    let downloadToken = "";
+    const tokenEndpoint =
+      typeof window !== "undefined" && window.location?.origin
+        ? `${window.location.origin}/api/download/token`
+        : "/api/download/token";
 
-    if (!tokenRes.ok) {
-      const tokenErr = await tokenRes.json().catch(() => ({}));
-      
-      if (tokenRes.status === 403 && tokenErr.limit !== undefined && tokenErr.plan) {
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(
-            new CustomEvent("LIMIT_REACHED", {
-              detail: { featureName: "Downloads", plan: tokenErr.plan, limit: tokenErr.limit }
-            })
-          );
+    let lastTokenFetchErr: any = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const tokenRes = await fetch(tokenEndpoint, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            displayName: clientDisplayName || user.displayName || "",
+            email: user.email || "",
+            uid: user.uid
+          })
+        });
+
+        if (!tokenRes.ok) {
+          const tokenErr = await tokenRes.json().catch(() => ({}));
+
+          if (tokenRes.status === 403 && tokenErr.limit !== undefined && tokenErr.plan) {
+            if (typeof window !== "undefined") {
+              window.dispatchEvent(
+                new CustomEvent("LIMIT_REACHED", {
+                  detail: { featureName: "Downloads", plan: tokenErr.plan, limit: tokenErr.limit }
+                })
+              );
+            }
+            throw new Error("LIMIT_REACHED");
+          }
+
+          throw new Error(tokenErr.message || "Failed to establish a secure download session.");
         }
-        throw new Error("LIMIT_REACHED");
-      }
 
-      throw new Error(tokenErr.message || "Failed to establish a secure download session.");
+        const tokenJson = await tokenRes.json();
+        if (tokenJson?.token) {
+          downloadToken = tokenJson.token;
+          break;
+        }
+      } catch (fetchErr: any) {
+        if (fetchErr?.message === "LIMIT_REACHED") throw fetchErr;
+        lastTokenFetchErr = fetchErr;
+        if (attempt === 0) {
+          await new Promise((r) => setTimeout(r, 350));
+        }
+      }
     }
 
-    const { token: downloadToken } = await tokenRes.json();
+    // If /api/download/token failed with a transient network error ("Failed to fetch"),
+    // fall back directly to the verified Firebase ID token, which /api/download natively accepts.
+    if (!downloadToken) {
+      if (token) {
+        downloadToken = token;
+      } else {
+        throw lastTokenFetchErr || new Error("Failed to establish a secure download session.");
+      }
+    }
 
     // 2. Direct browser download trigger via token URL
     const resolvedFileId = mat.fileId || extractDriveFileId(mat.fileUrl || "");

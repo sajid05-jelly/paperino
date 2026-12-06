@@ -6,6 +6,7 @@ import { resolveUserDownloaderName } from "@/lib/watermark";
 import { createSignedDownloadToken } from "@/lib/downloadToken";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 export async function POST(req: NextRequest) {
   // 1. Verify Authentication via Bearer Header

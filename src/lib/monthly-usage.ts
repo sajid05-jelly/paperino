@@ -3,6 +3,15 @@ import { getCurrentMonthKey, getEffectivePlan, getMonthlyLimit, PlanType } from 
 
 export type MonthlyFeature = "downloads" | "pyqAnalyzer" | "ats" | "examEmergency" | "githubIntelligence";
 
+async function withReadTimeout<T>(promise: Promise<T>, ms: number = 1500): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) =>
+      setTimeout(() => reject(new Error(`Firestore read timeout after ${ms}ms`)), ms)
+    ),
+  ]);
+}
+
 export interface MonthlyUsageCheck {
   allowed: boolean;
   plan: PlanType;
@@ -36,7 +45,7 @@ export async function checkMonthlyUsage(uid: string, feature: MonthlyFeature, re
 
     if (!resolvedPlan) {
       try {
-        const userDoc = await adminDb.collection("users").doc(uid).get();
+        const userDoc = await withReadTimeout(adminDb.collection("users").doc(uid).get(), 1500);
         const userData = userDoc.exists ? userDoc.data() : null;
         plan = getEffectivePlan(userData).plan;
       } catch (fErr) {
@@ -82,7 +91,7 @@ export async function checkMonthlyUsage(uid: string, feature: MonthlyFeature, re
     let used = 0;
     try {
       const usageDocId = `${uid}_${month}`;
-      const usageDoc = await adminDb.collection("user_monthly_usage").doc(usageDocId).get();
+      const usageDoc = await withReadTimeout(adminDb.collection("user_monthly_usage").doc(usageDocId).get(), 1500);
       const usageData = usageDoc.exists ? usageDoc.data() : {};
       used = usageData?.[feature] || 0;
     } catch (uErr) {
@@ -193,7 +202,7 @@ export async function checkAndConsumeMonthlyUsage(uid: string, feature: MonthlyF
     let plan: PlanType = resolvedPlan || "free";
     if (!resolvedPlan) {
       try {
-        const userDoc = await adminDb.collection("users").doc(uid).get();
+        const userDoc = await withReadTimeout(adminDb.collection("users").doc(uid).get(), 1500);
         const userData = userDoc.exists ? userDoc.data() : null;
         plan = getEffectivePlan(userData).plan;
       } catch (fErr) {

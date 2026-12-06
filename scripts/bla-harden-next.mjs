@@ -10,7 +10,7 @@ const blaEntryPath = path.join(ROOT, "node_modules", "bla-agents", "dist", "inde
 const bla = await import(pathToFileURL(blaEntryPath).href);
 
 const CORE_LOGIC_RE =
-  /BlaRuntimeDefense|__paperinoRuntimeContext|api\/download|api\/user\/sync-plan|api\/razorpay|api\/ats|api\/career-dna|triggerSecureDownload|PlanGateContext|canAccess|weekly-challenges|challenge-submit/;
+  /BlaRuntimeDefense|__paperinoRuntimeContext|api\/user\/sync-plan|api\/razorpay|api\/ats|api\/career-dna|PlanGateContext|canAccess|weekly-challenges|challenge-submit/;
 const MAX_FULL_AST_CHUNKS = 14;
 
 function walkFiles(dir, filterFn) {

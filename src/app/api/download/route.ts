@@ -214,8 +214,11 @@ export async function GET(req: NextRequest) {
     let effectivePlan: PlanType = (tokenPlan as PlanType) || "free";
     if (uid && uid !== "GUEST") {
       try {
-        const uSnap = await adminDb.collection("users").doc(uid).get();
-        if (uSnap.exists) {
+        const uSnap: any = await Promise.race([
+          adminDb.collection("users").doc(uid).get(),
+          new Promise((resolve) => setTimeout(() => resolve(null), 1500)),
+        ]);
+        if (uSnap && uSnap.exists) {
           const dbPlan = getEffectivePlan(uSnap.data()).plan;
           if (dbPlan !== "free") effectivePlan = dbPlan;
         }
@@ -242,6 +245,15 @@ export async function GET(req: NextRequest) {
   let matStatus = "approved";
 
   if (matId && matId !== "null" && matId !== "undefined") {
+    // Fast zero-read resolution from verified_materials.json first
+    const verifiedHit = (verifiedMaterialsData as any[]).find(
+      (m) => m.id === matId || m.fileId === matId || (fileIdParam && m.fileId === fileIdParam)
+    );
+    if (verifiedHit) {
+      rawFileTarget = verifiedHit.fileId || verifiedHit.fileUrl || rawFileTarget;
+      matName = verifiedHit.fileName || verifiedHit.title || "material.pdf";
+      matTitle = verifiedHit.title || verifiedHit.fileName || matName;
+    } else {
     try {
       // 2s timeout to prevent hanging when Firestore quota is exhausted
       const matLookupTimeout = new Promise((resolve) => setTimeout(() => resolve(null), 2000));
@@ -301,6 +313,7 @@ export async function GET(req: NextRequest) {
         matName = local.fileName || local.title || "material.pdf";
         matTitle = local.title || local.fileName || matName;
       }
+    }
     }
   }
 
