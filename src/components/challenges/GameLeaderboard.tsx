@@ -66,7 +66,7 @@ export default function GameLeaderboard({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="glass-panel vision-glass w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl border border-white/10 overflow-hidden shadow-2xl relative"
+        className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl bg-[#0F1014]/95 backdrop-blur-2xl border border-[#262830] border-t-white/15 overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.88)] relative"
       >
         {/* Header */}
         <div className="p-6 border-b border-white/10 flex items-center justify-between bg-black/20">
