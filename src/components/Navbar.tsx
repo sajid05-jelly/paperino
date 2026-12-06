@@ -225,8 +225,8 @@ export default function Navbar() {
             <Link href="/courses" className={getLinkClass("/courses")}>Materials ❄️</Link>
             <Link href="/gpa" className={getLinkClass("/gpa")}>GPA Calc ✨</Link>
             
-            {/* Gamified Premium Challenges Navbar Button */}
-            {(() => {
+            {/* Gamified Premium Challenges Navbar Button (Admin-Only) */}
+            {isAdmin && (() => {
               const isActive = pathname === '/weekly-challenges' || pathname?.startsWith('/weekly-challenges/');
               return (
                 <Link 
@@ -250,7 +250,7 @@ export default function Navbar() {
                     }`} 
                   />
                   
-                  <span className="relative z-10 font-bold">Challenges 🎄</span>
+                  <span className="relative z-10 font-bold">Challenges</span>
 
                   {/* Active/Hover tiny accent pill */}
                   <span className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isActive ? 'bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,1)]' : 'bg-purple-500/40 group-hover:bg-purple-400'}`} />
@@ -607,8 +607,8 @@ export default function Navbar() {
                     )}
                   </Link>
 
-                  {/* Weekly Challenges */}
-                  {(() => {
+                  {/* Weekly Challenges (Admin-Only) */}
+                  {isAdmin && (() => {
                     const isActive = pathname === '/weekly-challenges' || pathname?.startsWith('/weekly-challenges/');
                     return (
                       <Link 

@@ -18,20 +18,7 @@ function getIsoWeek() {
 }
 
 const ALL_GAMES = [
-  { id: 'bug-hunter', name: '🐛 Bug Hunter (Find & fix bugs)', isArena: true },
-  { id: 'memory-rush', name: '✨ Memory Rush (Match concept pairs)', isArena: true },
-  { id: 'typing-blitz', name: '⌨️ Typing Blitz (Speed & accuracy)', isArena: true },
-  { id: 'number-detective', name: '🔍 Number Detective (Math sequences)', isArena: true },
-  { id: 'logic-master', name: '🧠 Logic Master (Visual reasoning)', isArena: true },
-  { id: 'code-breaker', name: '💻 Code Breaker (Binary & crypto)', isArena: true },
-  { id: 'circuit-master', name: '⚡ Circuit Master (Interactive logic gates)', isArena: true },
-  { id: 'memory-matrix', name: 'Memory Matrix (Legacy)', isArena: false },
-  { id: 'impossible-room', name: 'The Impossible Room (Legacy)', isArena: false },
-  { id: 'word-forge', name: 'Word Forge (Legacy)', isArena: false },
-  { id: 'target-number', name: '🎯 Target Number (Legacy)', isArena: false },
-  { id: 'memory-heist', name: '🧠 Memory Heist (Legacy)', isArena: false },
-  { id: 'the-impostor', name: '🕵️ The Impostor (Legacy)', isArena: false },
-  { id: 'paradox', name: '🌀 Paradox (Legacy)', isArena: false },
+  { id: 'santas-sleigh-flight', name: "Santa's Sleigh Flight (The 5-Gate Brain Sprint)", isArena: true },
 ];
 
 const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -47,7 +34,7 @@ export default function ChallengesControlPage() {
   const [wcOfficialAttempts, setWcOfficialAttempts] = useState(1);
   const [wcAvailableDays, setWcAvailableDays] = useState<number[]>([0, 1, 2, 3, 4, 5, 6]);
   const [wcActiveGames, setWcActiveGames] = useState<string[]>([
-    "bug-hunter", "memory-rush", "typing-blitz", "number-detective", "logic-master", "code-breaker", "circuit-master"
+    "santas-sleigh-flight",
   ]);
 
   const [loading, setLoading] = useState(true);
@@ -371,21 +358,14 @@ export default function ChallengesControlPage() {
                   onClick={() => setWcActiveGames(ALL_GAMES.map(g => g.id))}
                   className="px-2.5 py-1 rounded-lg bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 text-[11px] font-semibold border border-violet-500/30 transition-colors cursor-pointer"
                 >
-                  ⚡ Select All 14 Games
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setWcActiveGames(ALL_GAMES.filter(g => g.isArena).map(g => g.id))}
-                  className="px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 text-[11px] font-semibold border border-purple-500/30 transition-colors cursor-pointer"
-                >
-                  🎮 7 Arena Games Only
+                  Enable Santa&apos;s Sleigh Flight
                 </button>
                 <button
                   type="button"
                   onClick={() => setWcActiveGames([])}
                   className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-rose-300 text-[11px] font-semibold border border-white/10 transition-colors cursor-pointer"
                 >
-                  🧹 Deselect All
+                  Disable All
                 </button>
               </div>
 

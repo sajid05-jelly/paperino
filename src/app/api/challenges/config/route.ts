@@ -29,17 +29,10 @@ export async function GET() {
           closeTime: "23:59",
           officialAttempts: 1,
           availableDays: [0, 1, 2, 3, 4, 5, 6],
-          activeGames: [
-            "bug-hunter",
-            "memory-rush",
-            "typing-blitz",
-            "number-detective",
-            "logic-master",
-            "code-breaker",
-            "circuit-master",
-          ],
+          activeGames: ["santas-sleigh-flight"],
           currentWeek: getIsoWeek(),
           adminTestMode: false,
+          adminOnly: true,
         },
       }, { headers: NO_CACHE_HEADERS });
     }
@@ -59,19 +52,10 @@ export async function GET() {
             closeTime: data.closeTime || "23:59",
             officialAttempts: data.officialAttempts ?? 1,
             availableDays: Array.isArray(data.availableDays) ? data.availableDays : [0, 1, 2, 3, 4, 5, 6],
-            activeGames: Array.isArray(data.activeGames)
-              ? data.activeGames
-              : [
-                  "bug-hunter",
-                  "memory-rush",
-                  "typing-blitz",
-                  "number-detective",
-                  "logic-master",
-                  "code-breaker",
-                  "circuit-master",
-                ],
+            activeGames: ["santas-sleigh-flight"],
             currentWeek: data.currentWeek || getIsoWeek(),
             adminTestMode: Boolean(data.adminTestMode),
+            adminOnly: true,
           },
         },
         {
@@ -90,17 +74,10 @@ export async function GET() {
         closeTime: "23:59",
         officialAttempts: 1,
         availableDays: [0, 1, 2, 3, 4, 5, 6],
-        activeGames: [
-          "bug-hunter",
-          "memory-rush",
-          "typing-blitz",
-          "number-detective",
-          "logic-master",
-          "code-breaker",
-          "circuit-master",
-        ],
+        activeGames: ["santas-sleigh-flight"],
         currentWeek: getIsoWeek(),
         adminTestMode: false,
+        adminOnly: true,
       },
     }, { headers: NO_CACHE_HEADERS });
   } catch (err: any) {
@@ -115,17 +92,10 @@ export async function GET() {
         closeTime: "23:59",
         officialAttempts: 1,
         availableDays: [0, 1, 2, 3, 4, 5, 6],
-        activeGames: [
-          "bug-hunter",
-          "memory-rush",
-          "typing-blitz",
-          "number-detective",
-          "logic-master",
-          "code-breaker",
-          "circuit-master",
-        ],
+        activeGames: ["santas-sleigh-flight"],
         currentWeek: getIsoWeek(),
         adminTestMode: false,
+        adminOnly: true,
       },
     }, { headers: NO_CACHE_HEADERS });
   }

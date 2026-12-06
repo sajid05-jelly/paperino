@@ -1,152 +1,69 @@
-export const ARENA_GAME_IDS = [
-  'bug-hunter',
-  'memory-rush',
-  'typing-blitz',
-  'number-detective',
-  'logic-master',
-  'code-breaker',
-  'circuit-master',
-] as const;
+export const SANTA_SPRINT_GAME_ID = "santas-sleigh-flight" as const;
 
-export const LEGACY_GAME_IDS = [
-  'memory-matrix',
-  'impossible-room',
-  'word-forge',
-  'target-number',
-  'memory-heist',
-  'the-impostor',
-  'paradox',
-] as const;
+export const ARENA_GAME_IDS = [SANTA_SPRINT_GAME_ID] as const;
 
-export const GAME_IDS = [
-  ...ARENA_GAME_IDS,
-  ...LEGACY_GAME_IDS,
-] as const;
+export const LEGACY_GAME_IDS = [] as const;
 
-export type GameId = typeof GAME_IDS[number];
+export const GAME_IDS = [SANTA_SPRINT_GAME_ID] as const;
 
-export const GAME_INFO: Record<GameId, { name: string; description: string; icon: string; color: string; badge?: string }> = {
-  'bug-hunter': {
-    name: 'Bug Hunter',
-    description: 'Find and fix syntax, logic, and runtime code bugs',
-    icon: 'Bug',
-    color: 'text-rose-400',
-    badge: 'Code Debugging',
-  },
-  'memory-rush': {
-    name: 'Memory Rush',
-    description: 'Match hidden tech stack and concept card pairs against the clock',
-    icon: 'Sparkles',
-    color: 'text-amber-400',
-    badge: 'Visual Memory',
-  },
-  'typing-blitz': {
-    name: 'Typing Blitz',
-    description: 'Test your programming typing speed, rhythm, and accuracy',
-    icon: 'Keyboard',
-    color: 'text-cyan-400',
-    badge: 'Speed & Accuracy',
-  },
-  'number-detective': {
-    name: 'Number Detective',
-    description: 'Crack algorithmic number sequences, patterns, and series',
-    icon: 'Search',
-    color: 'text-indigo-400',
-    badge: 'Pattern Recognition',
-  },
-  'logic-master': {
-    name: 'Logic Master',
-    description: 'Solve visual reasoning, deduction, and algorithmic puzzles',
-    icon: 'Brain',
-    color: 'text-purple-400',
-    badge: 'Spatial & Logic',
-  },
-  'code-breaker': {
-    name: 'Code Breaker',
-    description: 'Decode binary, hexadecimal, and programming logic puzzles',
-    icon: 'Terminal',
-    color: 'text-emerald-400',
-    badge: 'Binary & Cryptography',
-  },
-  'circuit-master': {
-    name: 'Circuit Master',
-    description: 'Toggle logic gate inputs (AND, OR, NOT, XOR) to reach target outputs',
-    icon: 'Cpu',
-    color: 'text-fuchsia-400',
-    badge: 'Digital Logic',
-  },
-  'memory-matrix': {
-    name: 'Memory Matrix',
-    description: 'Memorize flashing cell tiles and reconstruct the pattern without errors',
-    icon: 'Grid',
-    color: 'text-blue-400',
-    badge: 'Spatial Memory',
-  },
-  'impossible-room': {
-    name: 'Impossible Room',
-    description: 'Decode cryptic room clues and riddle constraints before time expires',
-    icon: 'DoorOpen',
-    color: 'text-purple-400',
-    badge: 'Escape Reasoning',
-  },
-  'word-forge': {
-    name: 'Word Forge',
-    description: 'Forge technical words and vocabulary from anagram letter combinations',
-    icon: 'Type',
-    color: 'text-orange-400',
-    badge: 'Lexical Speed',
-  },
-  'target-number': {
-    name: 'Target Number',
-    description: 'Combine arithmetic operations to hit the exact target number',
-    icon: 'Target',
-    color: 'text-red-400',
-    badge: 'Mental Arithmetic',
-  },
-  'memory-heist': {
-    name: 'Memory Heist',
-    description: 'Memorize the security keypad sequence and bypass the high-tech vault',
-    icon: 'Brain',
-    color: 'text-cyan-400',
-    badge: 'Memory Sequence',
-  },
-  'the-impostor': {
-    name: 'The Impostor',
-    description: 'Examine suspicious code anomalies and isolate the impostor data item',
-    icon: 'Search',
-    color: 'text-yellow-400',
-    badge: 'Deductive Logic',
-  },
-  'paradox': {
-    name: 'Paradox',
-    description: 'Adapt instantly to contradictory rule shifts and rapid-fire visual logic',
-    icon: 'Zap',
-    color: 'text-pink-400',
-    badge: 'Cognitive Agility',
+export type GameId = (typeof GAME_IDS)[number];
+
+export const GAME_INFO: Record<
+  GameId,
+  { name: string; description: string; icon: string; color: string; badge?: string }
+> = {
+  "santas-sleigh-flight": {
+    name: "Santa's Sleigh Flight",
+    description: "Clear 5 rapid-fire festive IQ gates against the clock: Odd Elf Out, Chimney Lights, Sleigh Balance, Foggy Path, and Gift Defuse.",
+    icon: "Zap",
+    color: "text-cyan-400",
+    badge: "5-Gate Brain Sprint",
   },
 };
 
+/**
+ * Exact time-and-accuracy scoring formula for Santa's Sleigh Flight:
+ * finalScore = Math.max(150, Math.round(1200 - (totalTimeInSeconds * 20) - (wrongTaps * 40)))
+ */
+export function calculateSantaSprintScore(totalTimeSeconds: number, wrongTaps: number): number {
+  const safeSeconds = Math.max(0, Number(totalTimeSeconds) || 0);
+  const safeMistakes = Math.max(0, Math.floor(Number(wrongTaps) || 0));
+  return Math.max(150, Math.round(1200 - safeSeconds * 20 - safeMistakes * 40));
+}
+
+/**
+ * Formats millisecond duration into high-precision MM:SS.CC HUD display.
+ */
+export function formatSprintClock(ms: number): string {
+  const safeMs = Math.max(0, Math.floor(ms));
+  const minutes = Math.floor(safeMs / 60000);
+  const seconds = Math.floor((safeMs % 60000) / 1000);
+  const centiseconds = Math.floor((safeMs % 1000) / 10);
+  return `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}.${centiseconds
+    .toString()
+    .padStart(2, "0")}`;
+}
 
 export const DAY_NAMES = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
 ];
 
 export function getKolkataDateParts(date: Date = new Date()) {
-  const formatter = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Kolkata',
-    weekday: 'short',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    weekday: "short",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
     hour12: false,
   });
   const parts = formatter.formatToParts(date);
@@ -166,9 +83,9 @@ export function getKolkataDateParts(date: Date = new Date()) {
   const day = dayIndexMap[partMap.weekday] ?? 0;
   const hour = parseInt(partMap.hour, 10) || 0;
   const minute = parseInt(partMap.minute, 10) || 0;
-  const year = partMap.year || '2026';
-  const month = partMap.month || '01';
-  const dayOfMonth = partMap.day || '01';
+  const year = partMap.year || "2026";
+  const month = partMap.month || "01";
+  const dayOfMonth = partMap.day || "01";
   return {
     day,
     hour,
@@ -185,7 +102,7 @@ export function getCurrentChallengeWeek(): string {
   d.setUTCDate(d.getUTCDate() + 4 - dayNum);
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
   const weekNo = Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
-  return `${d.getUTCFullYear()}-W${weekNo.toString().padStart(2, '0')}`;
+  return `${d.getUTCFullYear()}-W${weekNo.toString().padStart(2, "0")}`;
 }
 
 export function getChallengeDate(date: Date = new Date()): string {
@@ -203,15 +120,14 @@ export function isChallengeDay(availableDays: number[], date: Date = new Date())
 export function isChallengeHour(openTime?: string, closeTime?: string, date: Date = new Date()): boolean {
   if (!openTime || !closeTime) return true;
   const { minutesSinceMidnight } = getKolkataDateParts(date);
-  const [oh, om] = openTime.split(':').map(Number);
-  const [ch, cm] = closeTime.split(':').map(Number);
+  const [oh, om] = openTime.split(":").map(Number);
+  const [ch, cm] = closeTime.split(":").map(Number);
   const openMins = (isNaN(oh) ? 0 : oh) * 60 + (isNaN(om) ? 0 : om);
   const closeMins = (isNaN(ch) ? 23 : ch) * 60 + (isNaN(cm) ? 59 : cm);
 
   if (openMins <= closeMins) {
     return minutesSinceMidnight >= openMins && minutesSinceMidnight <= closeMins;
   }
-  // Overnight schedule (e.g. 20:00 to 02:00)
   return minutesSinceMidnight >= openMins || minutesSinceMidnight <= closeMins;
 }
 
@@ -225,22 +141,16 @@ export function isChallengeScheduleActive(
 
   const { day, minutesSinceMidnight } = getKolkataDateParts(date);
 
-  const [oh, om] = (openTime || '00:00').split(':').map(Number);
-  const [ch, cm] = (closeTime || '23:59').split(':').map(Number);
+  const [oh, om] = (openTime || "00:00").split(":").map(Number);
+  const [ch, cm] = (closeTime || "23:59").split(":").map(Number);
   const openMins = (isNaN(oh) ? 0 : oh) * 60 + (isNaN(om) ? 0 : om);
   const closeMins = (isNaN(ch) ? 23 : ch) * 60 + (isNaN(cm) ? 59 : cm);
 
   if (openMins <= closeMins) {
-    // Normal same-day schedule
     const dayMatches = availableDays.includes(day);
     const hourMatches = minutesSinceMidnight >= openMins && minutesSinceMidnight <= closeMins;
     return dayMatches && hourMatches;
   } else {
-    // Overnight window (e.g. 20:00 to 04:00)
-    // Active if:
-    // 1) Today is in availableDays AND minutes >= openMins
-    // OR
-    // 2) Yesterday was in availableDays AND minutes <= closeMins
     const yesterday = (day + 6) % 7;
     const isStartedTonight = availableDays.includes(day) && minutesSinceMidnight >= openMins;
     const isOvernightSpill = availableDays.includes(yesterday) && minutesSinceMidnight <= closeMins;
@@ -287,7 +197,7 @@ export function seededRandom(seed: number): () => number {
 export function formatDuration(ms: number): string {
   const totalSeconds = ms / 1000;
   const minutes = Math.floor(totalSeconds / 60);
-  const seconds = (totalSeconds % 60).toFixed(1);
+  const seconds = (totalSeconds % 60).toFixed(2);
 
   if (minutes > 0) {
     return `${minutes}m ${seconds}s`;

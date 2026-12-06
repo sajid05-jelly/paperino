@@ -16,10 +16,10 @@ import {
 
 test('Weekly Challenges Admin Controls & Timezone Verification Suite', async (t) => {
 
-  await t.test('1. All 14 games exist and have complete metadata', () => {
-    assert.equal(ARENA_GAME_IDS.length, 7, 'Should have exactly 7 arena games');
-    assert.equal(LEGACY_GAME_IDS.length, 7, 'Should have exactly 7 legacy games');
-    assert.equal(GAME_IDS.length, 14, 'Should have exactly 14 total games');
+  await t.test('1. Active challenge game exists and has complete metadata', () => {
+    assert.equal(ARENA_GAME_IDS.length, 1, 'Should have the single 5-Gate Sprint game');
+    assert.equal(LEGACY_GAME_IDS.length, 0, 'Legacy 14 games should be removed');
+    assert.equal(GAME_IDS.length, 1, 'Should have exactly 1 active challenge game');
 
     for (const id of GAME_IDS) {
       assert.ok(GAME_INFO[id], `Game info must exist for ${id}`);

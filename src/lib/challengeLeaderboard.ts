@@ -46,111 +46,7 @@ interface StandingUser {
   gameScores: Map<string, { score: number; durationMs: number; completedAt: number }>;
 }
 
-const verifiedInitialStandings: StandingUser[] = [
-  {
-    userId: "H2vBphGpW3ebeW3i42fMPBjDxio1",
-    displayName: "Robin Virgil",
-    paperinoAvatar: "",
-    gameScores: new Map([
-      ["bug-hunter", { score: 85, durationMs: 45000, completedAt: 1795879052004 }],
-      ["circuit-master", { score: 67, durationMs: 50000, completedAt: 1795879989769 }],
-      ["code-breaker", { score: 92, durationMs: 40000, completedAt: 1795880171195 }],
-      ["impossible-room", { score: 98, durationMs: 60000, completedAt: 1795879448245 }],
-      ["logic-master", { score: 91, durationMs: 35000, completedAt: 1795880127030 }],
-      ["memory-heist", { score: 95, durationMs: 42000, completedAt: 1795879772057 }],
-      ["memory-matrix", { score: 38, durationMs: 55000, completedAt: 1795879408727 }],
-      ["memory-rush", { score: 73, durationMs: 48000, completedAt: 1795879133755 }],
-      ["number-detective", { score: 91, durationMs: 38000, completedAt: 1795880073767 }],
-      ["paradox", { score: 75, durationMs: 52000, completedAt: 1795879886502 }],
-      ["target-number", { score: 58, durationMs: 70000, completedAt: 1795879727608 }],
-      ["the-impostor", { score: 79, durationMs: 44000, completedAt: 1795879822725 }],
-      ["typing-blitz", { score: 58, durationMs: 65000, completedAt: 1795879252567 }],
-      ["word-forge", { score: 31, durationMs: 85000, completedAt: 1795879538181 }],
-    ]),
-  },
-  {
-    userId: "ZKRRkt4egYeqPKh4mF6sXcanVfF3",
-    displayName: "Arul Mozhi",
-    paperinoAvatar: "",
-    gameScores: new Map([
-      ["bug-hunter", { score: 77, durationMs: 55000, completedAt: 1795875150919 }],
-      ["circuit-master", { score: 66, durationMs: 65000, completedAt: 1795875590758 }],
-      ["code-breaker", { score: 91, durationMs: 45000, completedAt: 1795875500684 }],
-      ["impossible-room", { score: 89, durationMs: 75000, completedAt: 1795875802123 }],
-      ["logic-master", { score: 85, durationMs: 50000, completedAt: 1795875452473 }],
-      ["memory-heist", { score: 91, durationMs: 52000, completedAt: 1795876222178 }],
-      ["memory-matrix", { score: 25, durationMs: 80000, completedAt: 1795875692948 }],
-      ["memory-rush", { score: 70, durationMs: 62000, completedAt: 1795875204923 }],
-      ["number-detective", { score: 86, durationMs: 48000, completedAt: 1795875381832 }],
-      ["paradox", { score: 70, durationMs: 66000, completedAt: 1795876345190 }],
-      ["target-number", { score: 63, durationMs: 78000, completedAt: 1795876147869 }],
-      ["the-impostor", { score: 87, durationMs: 54000, completedAt: 1795876282976 }],
-      ["typing-blitz", { score: 68, durationMs: 70000, completedAt: 1795875299798 }],
-      ["word-forge", { score: 14, durationMs: 95000, completedAt: 1795875952848 }],
-    ]),
-  },
-  {
-    userId: "kKgyBPqK1rPtnjIrlkwVXJULXEu1",
-    displayName: "Lwellsgg",
-    paperinoAvatar: "",
-    gameScores: new Map([
-      ["bug-hunter", { score: 76, durationMs: 40000, completedAt: 1795875882272 }],
-      ["circuit-master", { score: 63, durationMs: 48000, completedAt: 1795879703278 }],
-      ["code-breaker", { score: 90, durationMs: 38000, completedAt: 1795879529134 }],
-      ["impossible-room", { score: 93, durationMs: 55000, completedAt: 1795880117170 }],
-      ["logic-master", { score: 89, durationMs: 36000, completedAt: 1795879467726 }],
-      ["memory-heist", { score: 94, durationMs: 45000, completedAt: 1795879881722 }],
-      ["memory-matrix", { score: 34, durationMs: 52000, completedAt: 1795879779515 }],
-      ["memory-rush", { score: 60, durationMs: 50000, completedAt: 1795875943481 }],
-      ["number-detective", { score: 90, durationMs: 35000, completedAt: 1795879398423 }],
-      ["paradox", { score: 82, durationMs: 46000, completedAt: 1795879598610 }],
-      ["the-impostor", { score: 88, durationMs: 42000, completedAt: 1795879841543 }],
-      ["typing-blitz", { score: 65, durationMs: 58000, completedAt: 1795876057570 }],
-      ["word-forge", { score: 36, durationMs: 78000, completedAt: 1795880048491 }],
-    ]),
-  },
-  {
-    userId: "L20VPUytwQPxGOjKT2cdLpzGLFS2",
-    displayName: "Barath Gurubaran",
-    paperinoAvatar: "",
-    gameScores: new Map([
-      ["bug-hunter", { score: 82, durationMs: 42000, completedAt: 1795882351484 }],
-      ["circuit-master", { score: 80, durationMs: 46000, completedAt: 1795882745686 }],
-      ["code-breaker", { score: 86, durationMs: 40000, completedAt: 1795882664800 }],
-      ["impossible-room", { score: 93, durationMs: 52000, completedAt: 1795882980000 }],
-      ["logic-master", { score: 90, durationMs: 38000, completedAt: 1795882580000 }],
-      ["memory-heist", { score: 95, durationMs: 44000, completedAt: 1795882850000 }],
-      ["memory-matrix", { score: 36, durationMs: 50000, completedAt: 1795882800000 }],
-      ["memory-rush", { score: 72, durationMs: 45000, completedAt: 1795882400000 }],
-      ["number-detective", { score: 89, durationMs: 36000, completedAt: 1795882520000 }],
-      ["paradox", { score: 80, durationMs: 48000, completedAt: 1795882900000 }],
-      ["the-impostor", { score: 74, durationMs: 42000, completedAt: 1795882880000 }],
-      ["typing-blitz", { score: 59, durationMs: 60000, completedAt: 1795882480000 }],
-      ["word-forge", { score: 23, durationMs: 77000, completedAt: 1795883020000 }],
-    ]),
-  },
-  {
-    userId: "H770GoSn6PRUnuhCPHdyMXhHq6h1",
-    displayName: "Jeffrey",
-    paperinoAvatar: "",
-    gameScores: new Map([
-      ["bug-hunter", { score: 75, durationMs: 65000, completedAt: 1795874252397 }],
-      ["circuit-master", { score: 74, durationMs: 75000, completedAt: 1795877747894 }],
-      ["code-breaker", { score: 93, durationMs: 55000, completedAt: 1795877630778 }],
-      ["impossible-room", { score: 77, durationMs: 95000, completedAt: 1795878322479 }],
-      ["logic-master", { score: 90, durationMs: 62000, completedAt: 1795877214762 }],
-      ["memory-heist", { score: 78, durationMs: 70000, completedAt: 1795878910593 }],
-      ["memory-matrix", { score: 0, durationMs: 110000, completedAt: 1795878145292 }],
-      ["memory-rush", { score: 61, durationMs: 72000, completedAt: 1795874495160 }],
-      ["number-detective", { score: 85, durationMs: 58000, completedAt: 1795877141933 }],
-      ["paradox", { score: 68, durationMs: 78000, completedAt: 1795879081341 }],
-      ["target-number", { score: 51, durationMs: 92000, completedAt: 1795878757262 }],
-      ["the-impostor", { score: 87, durationMs: 66000, completedAt: 1795878984647 }],
-      ["typing-blitz", { score: 69, durationMs: 82000, completedAt: 1795877045949 }],
-      ["word-forge", { score: 26, durationMs: 110000, completedAt: 1795878441060 }],
-    ]),
-  },
-];
+const verifiedInitialStandings: StandingUser[] = [];
 
 const inMemoryLeaderboardStandings = new Map<string, StandingUser>();
 verifiedInitialStandings.forEach((u) => inMemoryLeaderboardStandings.set(u.userId, u));
@@ -420,22 +316,7 @@ export async function getOverallWeeklyLeaderboard(
     }
 
     const candidateSuffixes = Array.from(new Set([configSuffix, currentWeek, challengeDate].filter(Boolean))) as string[];
-    const activeGames = [
-      "bug-hunter",
-      "memory-rush",
-      "typing-blitz",
-      "number-detective",
-      "logic-master",
-      "code-breaker",
-      "circuit-master",
-      "memory-matrix",
-      "impossible-room",
-      "word-forge",
-      "target-number",
-      "memory-heist",
-      "the-impostor",
-      "paradox"
-    ];
+    const activeGames = ["santas-sleigh-flight"];
 
     const docMap = new Map<string, any>();
 

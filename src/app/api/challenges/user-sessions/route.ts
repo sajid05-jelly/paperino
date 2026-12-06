@@ -8,7 +8,8 @@ export async function GET(req: NextRequest) {
   try {
     const authHeader = req.headers.get("Authorization");
     const user = await verifyServerAuth(authHeader);
-    if (!user || !user.uid) {
+    const isAdmin = Boolean(user && (user.role === "admin" || user.role === "lead_admin"));
+    if (!user || !user.uid || !isAdmin) {
       return NextResponse.json({ success: true, results: [] });
     }
 

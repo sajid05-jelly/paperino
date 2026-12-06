@@ -49,7 +49,7 @@ export async function GET() {
         closeTime: "23:59",
         officialAttempts: 1,
         availableDays: [0, 1, 2, 3, 4, 5, 6],
-        activeGames: ["bug-hunter", "memory-rush", "typing-blitz", "number-detective", "logic-master", "code-breaker", "circuit-master"],
+        activeGames: ["santas-sleigh-flight"],
         currentWeek: getIsoWeek(),
         adminTestMode: false
       }
@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
       closeTime: body.closeTime || "23:59",
       officialAttempts: body.officialAttempts ?? 1,
       availableDays: Array.isArray(body.availableDays) ? body.availableDays : [0, 1, 2, 3, 4, 5, 6],
-      activeGames: Array.isArray(body.activeGames) ? body.activeGames : ["bug-hunter", "memory-rush", "typing-blitz", "number-detective", "logic-master", "code-breaker", "circuit-master"],
+      activeGames: Array.isArray(body.activeGames) ? body.activeGames : ["santas-sleigh-flight"],
       currentWeek: getIsoWeek(),
       adminTestMode: false,
       updatedAt: new Date()
