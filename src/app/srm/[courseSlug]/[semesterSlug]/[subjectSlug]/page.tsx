@@ -1,11 +1,11 @@
 import { Metadata } from "next";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { getStaticUnifiedData, isCrawlerUserAgent } from "@/lib/unifiedSubjectData";
+import { getStaticUnifiedData } from "@/lib/unifiedSubjectData";
 import { getSubjectSlug, matchSubjectBySlug, getSubjectCanonicalUrl, generateSubjectJsonLd } from "@/lib/seoUtils";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import SubjectClientComponent from "@/components/SubjectClientComponent";
 import { adminDb } from "@/lib/firebase-admin";
+import { getMongoDb } from "@/lib/mongodb";
 import { SUBJECTS as STATIC_SUBJECTS, isMatchingDepartment } from "@/lib/subjects";
 import verifiedMaterialsData from "@/data/verified_materials.json";
 
@@ -142,11 +142,10 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
     });
   };
 
-  // During SSG build or crawler visits, serve static verified_materials.json directly (Zero Firestore reads!)
+  // During SSG build, serve static verified_materials.json directly (Zero DB reads)
   if (isCrawler || process.env.NEXT_PHASE === "phase-production-build" || process.env.IS_NEXT_BUILD === "true") {
     return getStaticVerified();
   }
-  if (!adminDb) return getStaticVerified();
   const cacheKey = `${deptId.toLowerCase()}_${cleanSemId}_${subjectId.toLowerCase()}`;
   const now = Date.now();
   const cached = serverMaterialsCache.get(cacheKey);
@@ -155,80 +154,106 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
   }
 
   try {
-    const numericSemId = parseInt(cleanSemId, 10);
-    const queries: Promise<any>[] = [];
-    candidateIds.forEach((sId) => {
-      queries.push(
-        adminDb!
-          .collection("materials")
-          .where("semesterId", "==", cleanSemId)
-          .where("subjectId", "==", sId)
-          .get()
-      );
-      if (!isNaN(numericSemId)) {
+    const materials: any[] = [];
+
+    // Priority 1: MongoDB Atlas (0 Firestore reads)
+    try {
+      const mongoDb = await getMongoDb("paperino");
+      if (mongoDb) {
+        const cands = Array.from(candidateIds).map((c) => c.toLowerCase());
+        const numSem = parseInt(cleanSemId, 10);
+        const docs = await mongoDb.collection("materials").find({
+          $or: [
+            { semesterId: cleanSemId },
+            { semesterId: `semester-${cleanSemId}` },
+            ...(!isNaN(numSem) ? [{ semesterId: numSem }] : []),
+          ],
+          status: "approved",
+        }).toArray();
+
+        for (const m of docs) {
+          if (deptId && deptId !== "all" && !isMatchingDepartment(deptId, m.departmentId)) continue;
+          const mSub = String(m.subjectId || "").toLowerCase();
+          const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
+          const matchSub = cands.some((cand) => {
+            const candClean = cand.replace(/[^a-z0-9]/g, "");
+            return (
+              mSub === cand ||
+              mSubClean === candClean ||
+              (mSubClean.length >= 3 && candClean.includes(mSubClean)) ||
+              (candClean.length >= 3 && mSubClean.includes(candClean))
+            );
+          });
+          if (matchSub) {
+            materials.push({
+              id: m.id || String(m._id),
+              ...m,
+              _id: undefined,
+            });
+          }
+        }
+      }
+    } catch {}
+
+    // Priority 2: Fallback to Firestore only when MongoDB returned 0 docs and static store is empty
+    const verified = getStaticVerified();
+    if (materials.length === 0 && verified.length === 0 && adminDb) {
+      const numericSemId = parseInt(cleanSemId, 10);
+      const queries: Promise<any>[] = [];
+      candidateIds.forEach((sId) => {
         queries.push(
           adminDb!
             .collection("materials")
-            .where("semesterId", "==", numericSemId)
+            .where("semesterId", "==", cleanSemId)
             .where("subjectId", "==", sId)
             .get()
         );
-      }
-    });
+        if (!isNaN(numericSemId)) {
+          queries.push(
+            adminDb!
+              .collection("materials")
+              .where("semesterId", "==", numericSemId)
+              .where("subjectId", "==", sId)
+              .get()
+          );
+        }
+      });
 
-    const fetchPromise = Promise.all(queries);
-    const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(null), 6000));
-    const snaps: any = await Promise.race([fetchPromise, timeoutPromise]);
+      const fetchPromise = Promise.all(queries);
+      const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(null), 6000));
+      const snaps: any = await Promise.race([fetchPromise, timeoutPromise]);
 
-    if (!snaps || !Array.isArray(snaps)) return cached ? cached.data : [];
+      if (snaps && Array.isArray(snaps)) {
+        const seenIds = new Set<string>();
+        snaps.forEach((snap: any) => {
+          if (snap && snap.docs) {
+            snap.docs.forEach((d: any) => {
+              if (!seenIds.has(d.id)) {
+                seenIds.add(d.id);
+                const data = d.data();
+                const isApproved = data.status === "approved" || (!data.status && !data.rejectedAt);
+                const matchesDept = isMatchingDepartment(deptId, data.departmentId);
 
-    const seenIds = new Set<string>();
-    const materials: any[] = [];
-    const normReqDept = deptId.toLowerCase().replace(/[^a-z0-9]/g, "");
-
-    snaps.forEach((snap: any) => {
-      if (snap && snap.docs) {
-        snap.docs.forEach((d: any) => {
-          if (!seenIds.has(d.id)) {
-            seenIds.add(d.id);
-            const data = d.data();
-            const isApproved = data.status === "approved" || (!data.status && !data.rejectedAt);
-            const matchesDept = isMatchingDepartment(deptId, data.departmentId);
-
-            if (isApproved && matchesDept) {
-              materials.push({
-                id: d.id,
-                ...data,
-                createdAt: data.createdAt?.toDate ? data.createdAt.toDate().toISOString() : data.createdAt || null,
-                uploadedAt: data.uploadedAt?.toDate ? data.uploadedAt.toDate().toISOString() : data.uploadedAt || null,
-              });
-            }
+                if (isApproved && matchesDept) {
+                  materials.push({
+                    id: d.id,
+                    ...data,
+                    createdAt: data.createdAt?.toDate ? data.createdAt.toDate().toISOString() : data.createdAt || null,
+                    uploadedAt: data.uploadedAt?.toDate ? data.uploadedAt.toDate().toISOString() : data.uploadedAt || null,
+                  });
+                }
+              }
+            });
           }
         });
       }
-    });
-
-    // Seamlessly combine baseline verified materials + live Firestore materials
-    const cands = Array.from(candidateIds).map(c => c.toLowerCase());
-    const verified = (verifiedMaterialsData as any[]).filter(m => {
-      const matchSem = String(m.semesterId).replace(/^semester-/, "") === cleanSemId;
-      const matchDept = !deptId || deptId === "all" || isMatchingDepartment(deptId, m.departmentId);
-      const mSub = String(m.subjectId || "").toLowerCase();
-      const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
-      const matchSub = cands.some(cand => {
-        const candClean = cand.replace(/[^a-z0-9]/g, "");
-        return mSub === cand || mSubClean === candClean || (mSubClean.length >= 3 && candClean.includes(mSubClean)) || (candClean.length >= 3 && mSubClean.includes(candClean));
-      });
-      return matchSem && matchDept && matchSub;
-    });
+    }
 
     const combinedMap = new Map<string, any>();
-    // 1. Add static verified materials baseline
     verified.forEach((m: any) => {
       const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
       combinedMap.set(key, m);
     });
-    // 2. Overlay live Firestore materials (ensures newly uploaded PYQs & notes always show)
     materials.forEach((m: any) => {
       const key = m.fileId ? `fid_${m.fileId}` : `title_${String(m.title).toLowerCase().trim()}`;
       combinedMap.set(key, m);
@@ -238,18 +263,7 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
     serverMaterialsCache.set(cacheKey, { data: combined, timestamp: now });
     return combined;
   } catch (e) {
-    const cands = Array.from(candidateIds).map(c => c.toLowerCase());
-    const verified = (verifiedMaterialsData as any[]).filter(m => {
-      const matchSem = String(m.semesterId).replace(/^semester-/, "") === cleanSemId;
-      const matchDept = !deptId || deptId === "all" || isMatchingDepartment(deptId, m.departmentId);
-      const mSub = String(m.subjectId || "").toLowerCase();
-      const mSubClean = mSub.replace(/[^a-z0-9]/g, "");
-      const matchSub = cands.some(cand => {
-        const candClean = cand.replace(/[^a-z0-9]/g, "");
-        return mSub === cand || mSubClean === candClean || (mSubClean.length >= 3 && candClean.includes(mSubClean)) || (candClean.length >= 3 && mSubClean.includes(candClean));
-      });
-      return matchSem && matchDept && matchSub;
-    });
+    const verified = getStaticVerified();
     if (verified.length > 0) return verified;
     return cached ? cached.data : [];
   }
@@ -262,11 +276,8 @@ export default async function SubjectSeoPage({
 }) {
   const resolvedParams = await params;
   const { courseSlug, semesterSlug, subjectSlug } = resolvedParams;
-  let isCrawler = false;
-  try {
-    const reqHeaders = await headers();
-    isCrawler = isCrawlerUserAgent(reqHeaders.get("user-agent"));
-  } catch {}
+  // Intentionally avoid reading headers() so Vercel Edge ISR (revalidate = 86400) stays active
+  const isCrawler = false;
 
   const rawSemId = semesterSlug || "";
   const semId = rawSemId.replace(/^semester-/, "");

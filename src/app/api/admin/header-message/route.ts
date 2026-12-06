@@ -4,28 +4,52 @@ import { verifyServerAuth } from "@/lib/auth-verify";
 
 export const dynamic = "force-dynamic";
 
-// GET: Fetch current header message
+let cachedHeaderMessage: { text: string; timestamp: number } | null = null;
+const HEADER_CACHE_TTL_MS = 5 * 60 * 1000;
+
+// GET: Fetch current header message (5m memory + CDN cache)
 export async function GET(req: NextRequest) {
   try {
+    const now = Date.now();
+    if (cachedHeaderMessage && now - cachedHeaderMessage.timestamp < HEADER_CACHE_TTL_MS) {
+      return NextResponse.json(
+        { text: cachedHeaderMessage.text },
+        {
+          headers: {
+            "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+          },
+        }
+      );
+    }
+
     if (!adminDb) {
-      return NextResponse.json({ error: "Server not initialized" }, { status: 500 });
+      return NextResponse.json({ text: "The Universe of Study Materials" });
     }
 
     const docRef = adminDb.collection("system_settings").doc("header_message");
     const snap = await docRef.get();
 
+    let resolvedText = "The Universe of Study Materials";
     if (snap.exists && snap.data()?.text) {
-      return NextResponse.json({ text: snap.data()?.text || "" });
+      resolvedText = snap.data()?.text || resolvedText;
+    } else {
+      const clientSnap = await adminDb.collection("settings").doc("headerMessage").get();
+      if (clientSnap.exists && clientSnap.data()?.message) {
+        resolvedText = clientSnap.data()?.message || resolvedText;
+      }
     }
 
-    const clientSnap = await adminDb.collection("settings").doc("headerMessage").get();
-    if (clientSnap.exists && clientSnap.data()?.message) {
-      return NextResponse.json({ text: clientSnap.data()?.message || "" });
-    }
-
-    return NextResponse.json({ text: "The Universe of Study Materials" });
+    cachedHeaderMessage = { text: resolvedText, timestamp: now };
+    return NextResponse.json(
+      { text: resolvedText },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        },
+      }
+    );
   } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ text: cachedHeaderMessage?.text || "The Universe of Study Materials" });
   }
 }
 
@@ -55,6 +79,7 @@ export async function POST(req: NextRequest) {
     // Also update settings/headerMessage for client-side Firestore listener (Navbar)
     const clientDocRef = adminDb.collection("settings").doc("headerMessage");
     await clientDocRef.set({ message: text.trim(), updatedAt: new Date() }, { merge: true });
+    cachedHeaderMessage = { text: text.trim(), timestamp: Date.now() };
 
     return NextResponse.json({ success: true, message: "Header message updated" });
   } catch (err: any) {

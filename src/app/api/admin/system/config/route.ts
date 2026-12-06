@@ -4,6 +4,9 @@ import { verifyServerAuth } from "@/lib/auth-verify";
 
 export const dynamic = "force-dynamic";
 
+let cachedSiteConfig: { config: Record<string, any>; timestamp: number } | null = null;
+const CONFIG_CACHE_TTL_MS = 60 * 1000;
+
 const ALLOWED_ADMINS = [
   "mohamedsajid.sa@gmail.com",
   "sudharajsekar2005@gmail.com",
@@ -18,6 +21,18 @@ const ALLOWED_ADMINS = [
 
 export async function GET() {
   try {
+    const now = Date.now();
+    if (cachedSiteConfig && now - cachedSiteConfig.timestamp < CONFIG_CACHE_TTL_MS) {
+      return NextResponse.json(
+        { success: true, config: cachedSiteConfig.config },
+        {
+          headers: {
+            "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+          },
+        }
+      );
+    }
+
     if (!adminDb) {
       return NextResponse.json({
         success: true,
@@ -35,19 +50,29 @@ export async function GET() {
 
     const snap = await adminDb.collection("settings").doc("siteConfig").get();
     const data = snap.exists ? snap.data() || {} : {};
+    const configPayload = {
+      maintenance: data.maintenance || false,
+      title: data.title || "System Maintenance Mode",
+      message: data.message || "We are currently performing critical system upgrades. Please check back soon!",
+      estimatedReturn: data.estimatedReturn || "A few hours",
+      showProgress: data.showProgress ?? true,
+      game: data.game || "paperCatch",
+      youtubeStudy: data.youtubeStudy !== false,
+    };
 
-    return NextResponse.json({
-      success: true,
-      config: {
-        maintenance: data.maintenance || false,
-        title: data.title || "System Maintenance Mode",
-        message: data.message || "We are currently performing critical system upgrades. Please check back soon!",
-        estimatedReturn: data.estimatedReturn || "A few hours",
-        showProgress: data.showProgress ?? true,
-        game: data.game || "paperCatch",
-        youtubeStudy: data.youtubeStudy !== false,
+    cachedSiteConfig = { config: configPayload, timestamp: now };
+
+    return NextResponse.json(
+      {
+        success: true,
+        config: configPayload,
       },
-    });
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (error: any) {
     console.warn("[API: admin/system/config GET] Warning:", error?.message);
     return NextResponse.json({
@@ -112,6 +137,18 @@ export async function POST(req: NextRequest) {
     };
 
     await adminDb.collection("settings").doc("siteConfig").set(payload, { merge: true });
+    cachedSiteConfig = {
+      config: {
+        maintenance: payload.maintenance,
+        title: payload.title,
+        message: payload.message,
+        estimatedReturn: payload.estimatedReturn,
+        showProgress: payload.showProgress,
+        game: payload.game,
+        youtubeStudy: payload.youtubeStudy,
+      },
+      timestamp: Date.now(),
+    };
 
     return NextResponse.json({
       success: true,
