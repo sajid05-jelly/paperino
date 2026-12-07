@@ -308,35 +308,41 @@ export default function SantaSleighSprint({
       setIsStarting(true);
       clearFlashTimers();
 
-      let resolvedSessionId: string | null = null;
-      let resolvedPractice = practice || hasCompletedOfficialToday;
+      try {
+        let resolvedSessionId: string | null = null;
+        let resolvedPractice = practice || hasCompletedOfficialToday;
 
-      if (!resolvedPractice && onStartOfficialSession) {
-        const sessionRes = await onStartOfficialSession();
-        if (sessionRes) {
-          resolvedSessionId = sessionRes.sessionId;
-          resolvedPractice = !sessionRes.isOfficial;
-        } else {
-          resolvedPractice = true;
+        if (!resolvedPractice && onStartOfficialSession) {
+          const sessionRes = await Promise.race([
+            onStartOfficialSession().catch(() => null),
+            new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 3200)),
+          ]);
+          if (sessionRes) {
+            resolvedSessionId = sessionRes.sessionId;
+            resolvedPractice = !sessionRes.isOfficial;
+          } else {
+            resolvedPractice = true;
+          }
         }
+
+        const freshRun = generateSantaSprintRun();
+        setRunData(freshRun);
+        setSessionId(resolvedSessionId);
+        setIsPracticeMode(resolvedPractice);
+        setCurrentGate(1);
+        setWrongTaps(0);
+        setShakeCount(0);
+        setBulbInputIdx(0);
+        setGate4RoundIdx(0);
+        setSubmittedResult(null);
+        setElapsedMs(0);
+
+        startPerfRef.current = performance.now();
+        setPhase("playing");
+        playSfx("start");
+      } finally {
+        setIsStarting(false);
       }
-
-      const freshRun = generateSantaSprintRun();
-      setRunData(freshRun);
-      setSessionId(resolvedSessionId);
-      setIsPracticeMode(resolvedPractice);
-      setCurrentGate(1);
-      setWrongTaps(0);
-      setShakeCount(0);
-      setBulbInputIdx(0);
-      setGate4RoundIdx(0);
-      setSubmittedResult(null);
-      setElapsedMs(0);
-
-      startPerfRef.current = performance.now();
-      setPhase("playing");
-      playSfx("start");
-      setIsStarting(false);
     },
     [isStarting, clearFlashTimers, hasCompletedOfficialToday, onStartOfficialSession, playSfx]
   );

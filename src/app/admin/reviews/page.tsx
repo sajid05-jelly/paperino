@@ -166,7 +166,6 @@ export default function AdminReviewsPage() {
                 });
               }
               await deleteDoc(doc(db, "materials", matId));
-              console.log(`[Auto-Delete] Deleted expired material ${matId}`);
             } catch (err) {
               console.error(`[Auto-Delete] Failed to delete ${matId}:`, err);
             }
@@ -318,11 +317,11 @@ export default function AdminReviewsPage() {
       }
 
       setMaterials(prev => prev.filter(m => m.id !== id));
-      showToast("Material approved and section published successfully! 🎉", "success");
+      showToast("Material approved and section published successfully!", "success");
     } catch (err: any) {
       console.error("Approve error:", err);
       setMaterials(prev => prev.filter(m => m.id !== id));
-      showToast("Material approved! 🎉", "success");
+      showToast("Material approved!", "success");
     }
     setActionLoading(null);
   };
@@ -564,7 +563,7 @@ export default function AdminReviewsPage() {
 
     setMaterials(prev => prev.filter(m => m.status === "rejected"));
     setApprovingAll(false);
-    showToast(`✅ Successfully approved all ${count} materials!`, "success");
+    showToast(`Successfully approved all ${count} materials!`, "success");
   };
 
   const [repairingPermissions, setRepairingPermissions] = useState(false);
@@ -597,7 +596,7 @@ export default function AdminReviewsPage() {
         }
       }
 
-      showToast(`✅ Successfully repaired Google Drive permissions for ${repairedCount} materials!`, "success");
+      showToast(`Successfully repaired Google Drive permissions for ${repairedCount} materials!`, "success");
     } catch (err: any) {
       console.error("Permission repair failed:", err);
       showToast("Permission repair failed: " + err.message, "error");

@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Upload, FileText, Activity, CheckCircle2, XCircle, AlertTriangle, ArrowRight, Loader2, Sparkles, AlertCircle, Info, Bot } from "lucide-react";
+import { Upload, FileText, Activity, CheckCircle2, XCircle, AlertTriangle, ArrowRight, Loader2, AlertCircle, Info, Bot } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
 import { getIdToken } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import AICreditsDisplay from "@/components/AICreditsDisplay";
 import { usePlanGate } from "@/context/PlanGateContext";
+import { TextWith3DIcons } from "@/components/Icon3D";
 
 export default function ATSAnalyzerPage() {
   const { showLimitGate } = usePlanGate();
@@ -239,8 +240,8 @@ export default function ATSAnalyzerPage() {
           <div className="w-24 h-24 mx-auto bg-amber-500/10 rounded-full flex items-center justify-center mb-8 border border-amber-500/20 shadow-[inset_0_0_20px_rgba(245,158,11,0.2)]">
              <Bot className="text-amber-400 w-12 h-12" />
           </div>
-          <h2 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400 mb-6 tracking-tight">
-            {maintenanceTitle || "🚧 ATS Analyzer Building in Progress"}
+          <h2 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400 mb-6 tracking-tight flex items-center justify-center">
+            <TextWith3DIcons text={maintenanceTitle || "🚧 ATS Analyzer Building in Progress"} iconSize={32} className="justify-center gap-2.5" />
           </h2>
           <p className="text-gray-300 text-lg leading-relaxed max-w-xl mx-auto mb-10">
             {maintenanceMessage || "We are currently improving our ATS Engine to provide more accurate recruiter insights, keyword matching, and resume recommendations. Please check back later."}
@@ -319,7 +320,7 @@ export default function ATSAnalyzerPage() {
             {/* Animated AI Energy Rings */}
             <div className="relative inline-flex items-center justify-center p-6 bg-[rgba(var(--primary-rgb),0.1)] rounded-full mb-6 border border-[rgba(var(--primary-rgb),0.2)] shadow-[0_0_50px_rgba(var(--primary-rgb),0.2)] group overflow-hidden">
               <div className="absolute inset-0 border border-t-[rgb(var(--primary-rgb))] border-r-[rgb(var(--secondary-rgb))] border-b-[rgb(var(--accent-rgb))] border-l-transparent rounded-full animate-spin duration-3000 pointer-events-none"></div>
-              <Sparkles size={40} className="text-[rgb(var(--primary-rgb))] relative z-10 animate-pulse" />
+              <Activity size={40} className="text-[rgb(var(--primary-rgb))] relative z-10 animate-pulse" />
             </div>
             
             <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-100 to-gray-400 tracking-tight mb-4">
@@ -408,10 +409,7 @@ export default function ATSAnalyzerPage() {
                   <span className="relative z-10 tracking-wide font-semibold">{loadingSteps[loadingStep] || "Processing..."}</span>
                 </>
               ) : (
-                <>
-                  <Sparkles size={20} className="relative z-10" />
-                  <span className="relative z-10 tracking-wide font-semibold">Run AI Analysis</span>
-                </>
+                <span className="relative z-10 tracking-wide font-semibold">Run AI Analysis</span>
               )}
             </button>
           </div>
@@ -548,7 +546,7 @@ export default function ATSAnalyzerPage() {
               <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.2)]">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="font-bold text-white flex items-center gap-2">
-                    <Sparkles className="text-[rgb(var(--accent-rgb))]" size={18}/> Keyword Match
+                    Keyword Match
                   </h3>
                   <span className={`font-bold ${getScoreColor(result.keywordMatch?.score || 0)}`}>{result.keywordMatch?.score || 0}%</span>
                 </div>

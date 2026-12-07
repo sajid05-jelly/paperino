@@ -5,6 +5,7 @@ import { BrainCircuit, Save, Activity, Power, ShieldCheck, RefreshCw, Briefcase,
 import { collection, query, where, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/context/AuthContext";
+import Icon3D from "@/components/Icon3D";
 
 export default function CareerDnaManagement() {
   const { user } = useAuth();
@@ -222,7 +223,13 @@ export default function CareerDnaManagement() {
               <div>
                 <h3 className="text-lg font-medium text-white mb-1 flex flex-wrap items-center gap-2">
                   <span>Internship DNA Platform Status:</span>
-                  <span className="whitespace-nowrap">{careerDnaEnabled ? "🟢 Enabled" : "🔴 Under Development"}</span>
+                  <span className="whitespace-nowrap inline-flex items-center gap-1.5">
+                    {careerDnaEnabled ? (
+                      <><Icon3D name="status-green" size={14} /> <span>Enabled</span></>
+                    ) : (
+                      <><Icon3D name="status-red" size={14} /> <span>Under Development</span></>
+                    )}
+                  </span>
                 </h3>
                 <p className="text-sm text-gray-400">
                   {careerDnaEnabled 

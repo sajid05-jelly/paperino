@@ -286,28 +286,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
         } catch {}
       }
 
-      if (deptList.length === 0) {
-        try {
-          const deptSnapshot = await getDocs(collection(db, "departments"));
-          deptSnapshot.forEach((docSnap) => {
-            const data = docSnap.data();
-            if (data.status !== "rejected") {
-              deptList.push({ id: docSnap.id, ...data } as Department);
-            }
-          });
-
-          if (deptList.length > 0 && typeof window !== "undefined") {
-            try {
-              localStorage.setItem("paperino_cached_depts_v3", JSON.stringify(deptList));
-              localStorage.setItem("paperino_cached_depts_ts_v3", Date.now().toString());
-              sessionStorage.setItem("paperino_cached_depts_v3", JSON.stringify(deptList));
-              sessionStorage.setItem("paperino_cached_depts_ts_v3", Date.now().toString());
-            } catch {}
-          }
-        } catch (deptErr) {
-          console.warn("[SubjectsContext] Firestore departments fetch fallback to defaults:", deptErr);
-        }
-      }
+      // Defer client Firestore departments scan unless /api/subjects fails below (prevents redundant unauthenticated full-collection reads)
+      const hadCachedDepts = deptList.length > 0;
 
       // Merge with default canonical departments so no department is ever hidden or lost
       const deptMap = new Map<string, Department>();
@@ -331,7 +311,8 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
       const deletedIdSet = new Set<string>(localTombstones.deletedIds);
       const deletedKeySet = new Set<string>(localTombstones.deletedKeys);
       try {
-        const delRes = await fetch("/api/subjects/deleted", { cache: "no-store" });
+        const delUrl = forceRefresh ? "/api/subjects/deleted?refresh=true" : "/api/subjects/deleted";
+        const delRes = await fetch(delUrl, forceRefresh ? { cache: "no-store" } : undefined);
         if (delRes.ok) {
           const delData = await delRes.json();
           const serverIds: string[] = Array.isArray(delData.deletedIds) ? delData.deletedIds : [];
@@ -355,7 +336,7 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
       // 3. Load dynamic subjects via resilient dual-DB Server API (/api/subjects reads MongoDB + Firestore)
       // and fall back to client Firestore only if API request itself fails.
       let dynamicSubs: Subject[] = [];
-      const SUB_CACHE_TTL_MS = 5 * 60 * 1000; // 5 min TTL
+      const SUB_CACHE_TTL_MS = 15 * 60 * 1000; // 15 min TTL (invalidated immediately on mutations)
       let cachedSubsFound = false;
 
       if (!forceRefresh && typeof window !== "undefined") {
@@ -375,7 +356,7 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
         let fetchedViaApi = false;
         try {
           const apiUrl = forceRefresh ? "/api/subjects?refresh=true" : "/api/subjects";
-          const subRes = await fetch(apiUrl, { cache: "no-store" });
+          const subRes = await fetch(apiUrl, forceRefresh ? { cache: "no-store" } : undefined);
           if (subRes.ok) {
             const subData = await subRes.json();
             if (Array.isArray(subData?.subjects)) {
@@ -398,10 +379,55 @@ export const SubjectsProvider = ({ children }: { children: React.ReactNode }) =>
               });
               const mergedDepts = Array.from(apiDeptMap.values()).sort((a, b) => a.code.localeCompare(b.code));
               setDepartments(mergedDepts);
+              if (typeof window !== "undefined") {
+                try {
+                  localStorage.setItem("paperino_cached_depts_v3", JSON.stringify(subData.departments));
+                  localStorage.setItem("paperino_cached_depts_ts_v3", Date.now().toString());
+                  sessionStorage.setItem("paperino_cached_depts_v3", JSON.stringify(subData.departments));
+                  sessionStorage.setItem("paperino_cached_depts_ts_v3", Date.now().toString());
+                } catch {}
+              }
             }
           }
         } catch (apiErr) {
           console.warn("[SubjectsContext] /api/subjects fallback to client Firestore:", apiErr);
+        }
+
+        if (!fetchedViaApi && !hadCachedDepts) {
+          try {
+            const deptSnapshot = await getDocs(collection(db, "departments"));
+            const fallbackDepts: Department[] = [];
+            deptSnapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data.status !== "rejected") {
+                fallbackDepts.push({ id: docSnap.id, ...data } as Department);
+              }
+            });
+            if (fallbackDepts.length > 0) {
+              const fallbackDeptMap = new Map<string, Department>();
+              finalDeptList.forEach((d) => fallbackDeptMap.set(d.id, d));
+              fallbackDepts.forEach((d) => {
+                const cleanId = (d.id || "").toLowerCase().trim();
+                if (cleanId) {
+                  fallbackDeptMap.set(cleanId, {
+                    ...d,
+                    id: cleanId,
+                    totalSemesters: Number(d.totalSemesters) || 8,
+                    status: d.status || "approved",
+                  });
+                }
+              });
+              setDepartments(Array.from(fallbackDeptMap.values()).sort((a, b) => a.code.localeCompare(b.code)));
+              if (typeof window !== "undefined") {
+                try {
+                  localStorage.setItem("paperino_cached_depts_v3", JSON.stringify(fallbackDepts));
+                  localStorage.setItem("paperino_cached_depts_ts_v3", Date.now().toString());
+                } catch {}
+              }
+            }
+          } catch (deptErr) {
+            console.warn("[SubjectsContext] Firestore departments fallback notice:", deptErr);
+          }
         }
 
         if (!fetchedViaApi) {

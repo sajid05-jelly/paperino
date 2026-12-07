@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import {
   Play, Search, MonitorPlay, Globe, Loader2, ChevronDown,
-  BookOpen, Sparkles, X, ExternalLink, Clock, Award,
+  BookOpen, X, ExternalLink, Clock, Award,
   CheckCircle2, Info, ArrowLeft
 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -11,6 +11,7 @@ import { SUBJECTS } from "@/lib/subjects";
 import { useToast } from "@/components/Toast";
 import { useAuth } from "@/context/AuthContext";
 import { usePlanGate } from "@/context/PlanGateContext";
+import Icon3D from "@/components/Icon3D";
 
 const AmbientOrbs = dynamic(() => import("@/components/AmbientOrbs"), { ssr: false });
 
@@ -213,8 +214,8 @@ export default function YouTubeStudyPage() {
   };
 
   const getRankIcon = (label: string) => {
-    if (label === "Best Match") return "🥇";
-    if (label === "Highly Relevant") return "🥈";
+    if (label === "Best Match") return <Icon3D name="medal-gold" size={14} />;
+    if (label === "Highly Relevant") return <Icon3D name="medal-silver" size={14} />;
     return "✓";
   };
 
@@ -412,7 +413,6 @@ export default function YouTubeStudyPage() {
                       }}
                       className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-violet-300 hover:bg-violet-500/10 transition-colors"
                     >
-                      <Sparkles size={12} />
                       <span>Type a custom subject...</span>
                     </button>
                     {filteredSubjects.map((s) => (

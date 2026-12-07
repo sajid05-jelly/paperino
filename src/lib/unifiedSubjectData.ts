@@ -279,7 +279,7 @@ export const getAllUnifiedData = cache(async (
         adminDb ? Promise.race([adminDb.collection("dynamic_subjects").get(), timeout(timeoutMs)]) : Promise.resolve(null),
         Promise.race([
           (async () => {
-            const mdb = await getMongoDb("paperino", 1800);
+            const mdb = await getMongoDb("paperino", 4500);
             if (!mdb) return { depts: [], subs: [] };
             const [subs, depts] = await Promise.all([
               mdb.collection("dynamic_subjects").find({}).toArray(),
@@ -288,7 +288,7 @@ export const getAllUnifiedData = cache(async (
             return { depts, subs };
           })(),
           new Promise<{ depts: any[]; subs: any[] }>((resolve) =>
-            setTimeout(() => resolve({ depts: [], subs: [] }), 2200)
+            setTimeout(() => resolve({ depts: [], subs: [] }), 4800)
           ),
         ]),
       ]);

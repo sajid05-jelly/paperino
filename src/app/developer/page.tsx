@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Code2, Cpu, Globe, Library, BookOpen, Megaphone, Sparkles } from "lucide-react";
+import { Mail, Code2, Cpu, Globe, Library, BookOpen, Megaphone } from "lucide-react";
 import Image from "next/image";
 
 // Inline Brand SVGs
@@ -50,7 +50,6 @@ export default function DeveloperPage() {
           
           {/* Reduced Lead Developer Badge */}
           <div className="inline-flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-violet-500/[0.05] border border-violet-500/[0.15] backdrop-blur-3xl mb-6 shadow-[0_0_20px_rgba(var(--primary-rgb),0.15)] transition-all duration-500 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.25)]">
-            <Sparkles className="w-3 h-3 text-violet-400" />
             <span className="text-[10px] font-light text-violet-100 uppercase tracking-[0.3em] pt-0.5">
               The Lead Developer
             </span>

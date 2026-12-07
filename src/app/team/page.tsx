@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { 
-  BookOpen, Trophy, Star, Award, Upload, ArrowRight, Sparkles, 
+  BookOpen, Trophy, Star, Award, Upload, ArrowRight, 
   FileText, CheckCircle2, ChevronRight, GraduationCap 
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -39,7 +39,7 @@ export default function BecomeContributorPage() {
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-5 duration-700">
           <div className="inline-flex items-center justify-center p-3.5 bg-violet-500/10 border border-violet-500/20 rounded-full shadow-[0_0_30px_rgba(168,85,247,0.2)]">
-            <Sparkles size={28} className="text-violet-400 animate-pulse" />
+            <Award size={28} className="text-violet-400" />
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight leading-tight">
             Become a <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">Contributor</span>

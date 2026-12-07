@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Power, Save, AlertCircle, Wrench, ShieldAlert, Loader2, CheckCircle2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import Icon3D from "@/components/Icon3D";
 
 export default function SystemControlPage() {
   const { user } = useAuth();
@@ -153,7 +154,12 @@ export default function SystemControlPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-black/40 border border-white/5">
               <div>
                 <h3 className="text-lg font-medium text-white mb-1 flex items-center gap-2">
-                  Maintenance Mode: {maintenance ? "🟢 ACTIVE" : "🔴 INACTIVE"}
+                  <span>Maintenance Mode:</span>
+                  {maintenance ? (
+                    <span className="inline-flex items-center gap-1.5 text-emerald-400"><Icon3D name="status-green" size={14} /> ACTIVE</span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 text-rose-400"><Icon3D name="status-red" size={14} /> INACTIVE</span>
+                  )}
                 </h3>
                 <p className="text-sm text-gray-400 leading-relaxed">
                   {maintenance 

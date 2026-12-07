@@ -43,8 +43,8 @@ test("Materials Alias Resolution, Department Matching & Hang Protection", async 
 
   await t.test("3. MongoDB client and API routes enforce tight timeouts and static fallback", () => {
     const mongoSrc = fs.readFileSync(path.join(rootDir, "src/lib/mongodb.ts"), "utf8");
-    assert.ok(mongoSrc.includes("serverSelectionTimeoutMS: 2000"), "MongoClient configures fast serverSelectionTimeoutMS");
-    assert.ok(mongoSrc.includes("connectTimeoutMS: 2000"), "MongoClient configures fast connectTimeoutMS");
+    assert.ok(mongoSrc.includes("serverSelectionTimeoutMS: 4500"), "MongoClient configures bounded serverSelectionTimeoutMS");
+    assert.ok(mongoSrc.includes("connectTimeoutMS: 4500"), "MongoClient configures bounded connectTimeoutMS");
 
     const apiSrc = fs.readFileSync(path.join(rootDir, "src/app/api/materials/route.ts"), "utf8");
     assert.ok(apiSrc.includes("export const maxDuration = 30"), "Materials API sets maxDuration");

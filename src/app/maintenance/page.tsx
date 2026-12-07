@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { db } from "@/lib/firebase";
 import { doc, onSnapshot } from "firebase/firestore";
 import Logo from "@/components/Logo";
+import Icon3D from "@/components/Icon3D";
 
 /* ── QUOTES ─────────────────────────────────────────────────────────────────── */
 const QUOTES = [
@@ -461,7 +462,7 @@ export default function VisitorMaintenancePage() {
                 <div className="relative">
                   <div className="pulse-ring absolute inset-0 rounded-full"
                     style={{ border: "1.5px solid rgba(139,92,246,0.5)" }} />
-                  <span className="text-xl">🚀</span>
+                  <Icon3D name="rocket" size={22} />
                 </div>
                 <div>
                   <p className="text-[9px] uppercase tracking-widest font-semibold" style={{ color: "rgba(148,163,184,0.5)" }}>Estimated Return</p>

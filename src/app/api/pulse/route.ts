@@ -34,7 +34,8 @@ interface CacheEntry {
   data: any[];
 }
 const cache = new Map<string, CacheEntry>();
-const CACHE_TTL_MS = 60 * 1000;
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const PULSE_EDGE_CACHE = "public, s-maxage=180, stale-while-revalidate=600";
 
 export async function GET(req: NextRequest) {
   try {
@@ -50,7 +51,10 @@ export async function GET(req: NextRequest) {
     const now = Date.now();
     const cached = cache.get(cacheKey);
     if (cached && now - cached.timestamp < CACHE_TTL_MS) {
-      return NextResponse.json({ success: true, updates: cached.data, cached: true });
+      return NextResponse.json(
+        { success: true, updates: cached.data, cached: true },
+        { headers: { "Cache-Control": PULSE_EDGE_CACHE } }
+      );
     }
 
     let docs: any[] = [];
@@ -105,11 +109,14 @@ export async function GET(req: NextRequest) {
     const finalResult = docs.slice(0, limitNum);
     cache.set(cacheKey, { timestamp: now, data: finalResult });
 
-    return NextResponse.json({
-      success: true,
-      updates: finalResult,
-      total: finalResult.length,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        updates: finalResult,
+        total: finalResult.length,
+      },
+      { headers: { "Cache-Control": PULSE_EDGE_CACHE } }
+    );
   } catch (error: any) {
     console.error("[Pulse API Error]:", error);
     return NextResponse.json(

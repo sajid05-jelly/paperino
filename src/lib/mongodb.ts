@@ -2,13 +2,15 @@ import { MongoClient, Db } from "mongodb";
 
 const uri = process.env.MONGODB_URI;
 const options = {
-  serverSelectionTimeoutMS: 2000,
-  connectTimeoutMS: 2000,
-  socketTimeoutMS: 4000,
+  serverSelectionTimeoutMS: 4500,
+  connectTimeoutMS: 4500,
+  socketTimeoutMS: 6000,
 };
 
 let client: MongoClient | null = null;
 let clientPromise: Promise<MongoClient> | null = null;
+let lastFailureAt = 0;
+const FAILURE_COOLDOWN_MS = 30_000;
 
 declare global {
   // Allow global `var` declarations in TypeScript
@@ -19,6 +21,9 @@ export function getMongoClientPromise(): Promise<MongoClient> | null {
   if (!uri) {
     return null;
   }
+  if (lastFailureAt && Date.now() - lastFailureAt < FAILURE_COOLDOWN_MS) {
+    return null;
+  }
 
   if (process.env.NODE_ENV === "development") {
     // In development mode, use a global variable so that the value
@@ -27,6 +32,7 @@ export function getMongoClientPromise(): Promise<MongoClient> | null {
       client = new MongoClient(uri, options);
       global._mongoClientPromise = client.connect().catch((err) => {
         global._mongoClientPromise = undefined;
+        lastFailureAt = Date.now();
         throw err;
       });
     }
@@ -37,6 +43,7 @@ export function getMongoClientPromise(): Promise<MongoClient> | null {
       client = new MongoClient(uri, options);
       clientPromise = client.connect().catch((err) => {
         clientPromise = null;
+        lastFailureAt = Date.now();
         throw err;
       });
     }
@@ -44,7 +51,7 @@ export function getMongoClientPromise(): Promise<MongoClient> | null {
   }
 }
 
-export async function getMongoDb(dbName: string = "paperino", timeoutMs: number = 2200): Promise<Db | null> {
+export async function getMongoDb(dbName: string = "paperino", timeoutMs: number = 4600): Promise<Db | null> {
   const promise = getMongoClientPromise();
   if (!promise) return null;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -55,8 +62,10 @@ export async function getMongoDb(dbName: string = "paperino", timeoutMs: number 
         timer = setTimeout(() => reject(new Error(`MongoDB connect timeout (${timeoutMs}ms)`)), timeoutMs);
       }),
     ]);
+    lastFailureAt = 0;
     return mongoClient.db(dbName);
   } catch (err) {
+    lastFailureAt = Date.now();
     console.warn("[MongoDB] Connection failed:", err);
     return null;
   } finally {

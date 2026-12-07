@@ -114,7 +114,6 @@ export default function AdminDashboard() {
     }
 
     try {
-      console.log("[Analytics] Starting statistics fetch...");
       setError(null);
 
       // 1. Try server Admin SDK API first (100% bypasses client firestore rules, permissions and quota restrictions)
@@ -182,7 +181,6 @@ export default function AdminDashboard() {
       // Helper to extract data or log error
       const getResult = (res: any, name: string, defaultValue: any) => {
         if (res.status === "fulfilled") {
-          console.log(`[Analytics] Successfully fetched ${name}`);
           return res.value;
         } else {
           const isQuota = String(res.reason?.message || res.reason).toLowerCase().includes("quota");
@@ -272,8 +270,6 @@ export default function AdminDashboard() {
         cachedStatsTimestamp = Date.now();
         cachedQuotaExceeded = false;
       }
-
-      console.log("[Analytics] Fetch complete.", { totalUsers, dailyActive, totalMaterials, atsUsage, mostVisited });
     } catch (error: any) {
       const errorStr = String(error?.message || error);
       if (errorStr.toLowerCase().includes("quota") || errorStr.toLowerCase().includes("exhausted")) {

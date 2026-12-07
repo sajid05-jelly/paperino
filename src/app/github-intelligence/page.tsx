@@ -5,7 +5,6 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
   FolderGit2,
-  Sparkles,
   RefreshCw,
   Search,
   Zap,
@@ -31,6 +30,7 @@ import {
   HelpCircle,
   X,
 } from "lucide-react";
+import Icon3D, { Emoji3D, TextWith3DIcons } from "@/components/Icon3D";
 import { GitHubAnalysisResult } from "@/app/api/github-intelligence/route";
 import { usePlanGate } from "@/context/PlanGateContext";
 import { useAuth } from "@/context/AuthContext";
@@ -643,8 +643,9 @@ export default function GitHubIntelligencePage() {
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-[11px] text-gray-400 leading-relaxed">
-                    ℹ️ <strong>Audit Policy:</strong> {(analysis.developerMetrics as any)?.transparencyAudit?.disclaimer || "Assessment is based on publicly accessible GitHub evidence. Repositories outside deep audit budget are marked 'Not Deep Audited' rather than excluded."}
+                  <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-[11px] text-gray-400 leading-relaxed flex items-start gap-2">
+                    <Icon3D name="info" size={14} className="mt-0.5" />
+                    <span><strong>Audit Policy:</strong> {(analysis.developerMetrics as any)?.transparencyAudit?.disclaimer || "Assessment is based on publicly accessible GitHub evidence. Repositories outside deep audit budget are marked 'Not Deep Audited' rather than excluded."}</span>
                   </div>
                 </div>
               </div>
@@ -788,11 +789,11 @@ export default function GitHubIntelligencePage() {
                   >
                     {/* Badge Icon */}
                     <div
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl transition-transform duration-300 ${
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-transform duration-300 ${
                         badge.unlocked ? "animate-bounce-subtle bg-white/10" : "grayscale opacity-60 bg-white/5"
                       }`}
                     >
-                      {badge.icon}
+                      <Emoji3D value={badge.icon} size={26} />
                     </div>
 
                     {/* Title & Short Description */}
@@ -835,20 +836,20 @@ export default function GitHubIntelligencePage() {
                     </button>
 
                     <div className="flex items-center gap-4">
-                      <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-4xl border border-white/10 shrink-0">
-                        {selectedBadge.icon}
+                      <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center border border-white/10 shrink-0">
+                        <Emoji3D value={selectedBadge.icon} size={34} />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
                           <h4 className="text-lg font-black text-white">{selectedBadge.name}</h4>
                           <span
-                            className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
+                            className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 ${
                               selectedBadge.unlocked
                                 ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
                                 : "bg-gray-500/20 text-gray-400 border border-gray-500/30"
                             }`}
                           >
-                            {selectedBadge.unlocked ? "✓ UNLOCKED" : "🔒 LOCKED"}
+                            {selectedBadge.unlocked ? "✓ UNLOCKED" : <><Icon3D name="lock" size={12} /> LOCKED</>}
                           </span>
                         </div>
                         <p className="text-xs text-gray-400 mt-1">{selectedBadge.description}</p>
@@ -915,7 +916,6 @@ export default function GitHubIntelligencePage() {
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-white/10">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-fuchsia-400">
-                    <Sparkles size={16} className="animate-spin-slow" />
                     <span>AI Developer Personality & Career Archetype</span>
                   </div>
                   <h3 className="text-xl md:text-2xl font-black text-white">
@@ -924,8 +924,9 @@ export default function GitHubIntelligencePage() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-purple-500/20 to-fuchsia-500/20 text-purple-200 border border-purple-500/30">
-                    💼 {analysis.developerPersonality?.bestCareerPath || "Full Stack Product Engineer"}
+                  <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-purple-500/20 to-fuchsia-500/20 text-purple-200 border border-purple-500/30 inline-flex items-center gap-1.5">
+                    <Icon3D name="briefcase" size={14} />
+                    <span>{analysis.developerPersonality?.bestCareerPath || "Full Stack Product Engineer"}</span>
                   </span>
                 </div>
               </div>
@@ -1019,8 +1020,8 @@ export default function GitHubIntelligencePage() {
                   {(analysis.developerJourney?.timeline || []).map((m: any, idx: number) => (
                     <div key={idx} className="relative group flex items-start gap-4">
                       {/* Node Bullet */}
-                      <div className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-[#07050e] border-2 border-purple-400 flex items-center justify-center text-xs shadow-[0_0_12px_rgba(168,85,247,0.5)] group-hover:scale-110 transition-transform">
-                        {m.icon}
+                      <div className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-[#07050e] border-2 border-purple-400 flex items-center justify-center shadow-[0_0_12px_rgba(168,85,247,0.5)] group-hover:scale-110 transition-transform">
+                        <Emoji3D value={m.icon} size={13} />
                       </div>
 
                       <div className="p-4 rounded-2xl bg-white/5 border border-white/5 group-hover:border-purple-500/30 group-hover:bg-white/[0.07] transition-all flex-1 space-y-1">
@@ -1054,7 +1055,7 @@ export default function GitHubIntelligencePage() {
                     <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 space-y-1">
                       <span className="text-gray-400 font-medium block">Activity Trend</span>
                       <span className="font-bold text-sm text-emerald-400">
-                        {analysis.developerJourney?.growth?.activityTrend || "Consistent Project Growth"}
+                        <TextWith3DIcons text={analysis.developerJourney?.growth?.activityTrend || "Consistent Project Growth"} iconSize={15} />
                       </span>
                     </div>
 
@@ -1171,7 +1172,6 @@ export default function GitHubIntelligencePage() {
               {/* Overall Impression Quote Card */}
               <div className="p-5 md:p-6 rounded-3xl bg-white/[0.03] border border-white/10 space-y-2 relative overflow-hidden">
                 <div className="flex items-center gap-2 text-xs font-bold text-cyan-300 uppercase tracking-wider">
-                  <Sparkles size={14} className="text-cyan-400" />
                   <span>Overall Recruiter Impression</span>
                 </div>
                 <blockquote className="text-sm text-gray-200 font-medium italic leading-relaxed pt-1">
@@ -1203,7 +1203,6 @@ export default function GitHubIntelligencePage() {
               {/* Technology Distribution */}
               <div className="p-6 md:p-8 rounded-[2.5rem] bg-white/[0.025] border border-white/10 space-y-4">
                 <div className="flex items-center gap-2 text-cyan-300 font-bold text-sm uppercase tracking-wider">
-                  <Sparkles size={16} className="text-cyan-400" />
                   <span>Most Used Languages & Distribution</span>
                 </div>
                 <div className="space-y-3 pt-2">
@@ -1376,7 +1375,6 @@ export default function GitHubIntelligencePage() {
             {/* SECTION 8 & 9: Best Developer Insights & AI Recommendations */}
             <section className="p-6 md:p-8 rounded-[2.5rem] bg-gradient-to-br from-purple-950/30 via-black/40 to-cyan-950/30 border border-purple-500/30 space-y-5">
               <div className="flex items-center gap-2 text-amber-300 font-bold text-sm uppercase tracking-wider">
-                <Sparkles size={18} />
                 <span>AI Developer Insights & Growth Recommendations</span>
               </div>
 

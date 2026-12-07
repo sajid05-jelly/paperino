@@ -7,12 +7,13 @@ import { useAuth } from "@/context/AuthContext";
 import Link from "next/link";
 import { 
   Trophy, FileText, Edit2, Download, Copy, CheckCircle2, 
-  Loader2, BookOpen, Award, Target, Star, Calendar, Sparkles, 
+  Loader2, BookOpen, Award, Target, Star, Calendar, 
   Bell, Trash2, Info, Plus, Upload, Gift, Zap 
 } from "lucide-react";
 import { useSubjects } from "@/context/SubjectsContext";
 import { getDownloadHref, triggerSecureDownload } from "@/lib/driveUtils";
 import { useToast } from "@/components/Toast";
+import Icon3D from "@/components/Icon3D";
 import { useBadges } from "@/context/BadgeContext";
 
 interface Material {
@@ -209,7 +210,7 @@ export default function ContributorDashboardPage() {
         <div className="w-full md:w-auto bg-black/40 border border-white/5 rounded-2xl p-4 flex items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${plan !== "free" ? "bg-amber-500/20 text-amber-400" : "bg-white/5 text-gray-500"}`}>
-              <Sparkles size={20} className={plan !== "free" ? "animate-pulse" : ""} />
+              <Award size={20} />
             </div>
             <div>
               <p className="text-xs text-gray-500 font-medium">Subscription Plan</p>
@@ -315,8 +316,15 @@ export default function ContributorDashboardPage() {
         </div>
         <div className="glass-panel p-5 rounded-2xl border border-purple-500/20 col-span-2 md:col-span-1 bg-purple-500/5 hover:border-purple-500/40 transition-colors">
           <p className="text-xs text-purple-300 font-medium uppercase tracking-wider mb-1">Plus Unlock</p>
-          <p className="text-lg font-bold text-purple-200 truncate">
-            {approvedCount >= 10 ? "Unlocked 🎁" : `${approvedCount} / 10`}
+          <p className="text-lg font-bold text-purple-200 truncate flex items-center gap-1.5">
+            {approvedCount >= 10 ? (
+              <>
+                <span>Unlocked</span>
+                <Icon3D name="gift" size={16} />
+              </>
+            ) : (
+              `${approvedCount} / 10`
+            )}
           </p>
           <span className="text-[10px] text-gray-400">
             {approvedCount >= 10 ? "Free Plus Active" : `${uploadsRemaining} more needed`}
@@ -402,7 +410,7 @@ export default function ContributorDashboardPage() {
               {/* What You Get with Free Plus */}
               <div className="space-y-6">
                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                  <Sparkles className="text-yellow-400" size={20} /> Free Plus Plan Benefits
+                  Free Plus Plan Benefits
                 </h3>
                 
                 <div className="rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-500/10 via-fuchsia-500/5 to-transparent p-5 space-y-3.5">

@@ -1,11 +1,40 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
+import { verifyServerAuth } from "@/lib/auth-verify";
 import verifiedMaterialsData from "@/data/verified_materials.json";
 
 export const dynamic = "force-dynamic";
 
+const COUNTS_CACHE_TTL_MS = 5 * 60 * 1000;
+let cachedCountsPayload: { counts: Record<string, number>; totalSubjectsWithMaterials: number } | null = null;
+let cachedCountsAt = 0;
+
 export async function GET(req: NextRequest) {
   try {
+    const authHeader = req.headers.get("authorization");
+    const verifiedUser = await verifyServerAuth(authHeader).catch(() => null);
+    if (!verifiedUser || (verifiedUser.role !== "admin" && verifiedUser.role !== "lead_admin")) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 403 });
+    }
+
+    const { searchParams } = new URL(req.url);
+    const forceRefresh = searchParams.get("refresh") === "true";
+    const now = Date.now();
+    if (!forceRefresh && cachedCountsPayload && now - cachedCountsAt < COUNTS_CACHE_TTL_MS) {
+      return NextResponse.json(
+        {
+          success: true,
+          ...cachedCountsPayload,
+          cached: true,
+        },
+        {
+          headers: {
+            "Cache-Control": "private, max-age=60",
+          },
+        }
+      );
+    }
+
     const counts: Record<string, number> = {};
 
     // 1. Calculate counts from verified_materials.json baseline (972 verified files)
@@ -21,10 +50,19 @@ export async function GET(req: NextRequest) {
       }
     });
 
-    // 2. Supplement with live Firestore materials (bypasses client permissions & limits)
+    // 2. Supplement with live Firestore materials using field projection & bounded timeout
     if (adminDb) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
       try {
-        const snap = await adminDb.collection("materials").get();
+        const snap = await Promise.race([
+          adminDb
+            .collection("materials")
+            .select("subjectId", "status", "fileId", "title")
+            .get(),
+          new Promise<never>((_, reject) => {
+            timer = setTimeout(() => reject(new Error("Firestore subject-material-counts timeout (3000ms)")), 3000);
+          }),
+        ]);
         snap.docs.forEach((doc) => {
           const data = doc.data();
           if (data.status === "rejected") return;
@@ -45,18 +83,26 @@ export async function GET(req: NextRequest) {
         });
       } catch (dbErr) {
         console.warn("[subject-material-counts] Firestore fetch notice:", dbErr);
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
+
+    const payload = {
+      counts,
+      totalSubjectsWithMaterials: Object.keys(counts).length,
+    };
+    cachedCountsPayload = payload;
+    cachedCountsAt = now;
 
     return NextResponse.json(
       {
         success: true,
-        counts,
-        totalSubjectsWithMaterials: Object.keys(counts).length,
+        ...payload,
       },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
+          "Cache-Control": "private, max-age=60",
         },
       }
     );

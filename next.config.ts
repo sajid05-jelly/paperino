@@ -33,27 +33,27 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/btech',
-        destination: '/srm/btech',
+        destination: '/courses',
         permanent: true,
       },
       {
         source: '/btech/semesters/:semId',
-        destination: '/srm/btech/semester-:semId',
+        destination: '/courses',
         permanent: true,
       },
       {
         source: '/btech/semesters/:semId/subjects/:subjectId',
-        destination: '/srm/btech/semester-:semId',
+        destination: '/courses',
         permanent: true,
       },
       {
         source: '/courses/btech',
-        destination: '/srm/btech',
+        destination: '/courses',
         permanent: true,
       },
       {
         source: '/courses/btech/semesters/:semId',
-        destination: '/srm/btech/semester-:semId',
+        destination: '/courses',
         permanent: true,
       },
       {

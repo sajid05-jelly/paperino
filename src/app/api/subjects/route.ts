@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
         headers: {
           "Cache-Control": forceRefresh
             ? "no-store, no-cache, must-revalidate"
-            : "public, s-maxage=30, stale-while-revalidate=120",
+            : "public, s-maxage=300, stale-while-revalidate=900",
         },
       }
     );

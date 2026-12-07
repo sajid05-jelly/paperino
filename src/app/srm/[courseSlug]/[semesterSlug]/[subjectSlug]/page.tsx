@@ -155,7 +155,7 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
     await withTimeout(
       (async () => {
         try {
-          const mongoDb = await getMongoDb("paperino", 1800);
+          const mongoDb = await getMongoDb("paperino", 4500);
           if (!mongoDb) return;
           const numSem = parseInt(cleanSemId, 10);
           const docs = await mongoDb.collection("materials").find({
@@ -181,7 +181,7 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
           }
         } catch {}
       })(),
-      2000,
+      4800,
       undefined
     );
 

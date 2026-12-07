@@ -2,11 +2,18 @@ import { NextResponse } from "next/server";
 import { verifyServerAuth } from "@/lib/auth-verify";
 import { adminDb } from "@/lib/firebase-admin";
 import * as admin from "firebase-admin";
-import { getCanonicalChallengeId } from "@/lib/challengeResolver";
+import { getCanonicalChallengeId, getWeeklyChallengesConfigFast } from "@/lib/challengeResolver";
 import { getCurrentChallengeWeek, isChallengeScheduleActive, SANTA_SPRINT_GAME_ID } from "@/lib/challengeUtils";
 import { getLeaderboard as buildLeaderboard } from "@/lib/challengeLeaderboard";
 
 const VALID_GAMES = [SANTA_SPRINT_GAME_ID];
+
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([
+    promise.catch(() => fallback),
+    new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
+  ]);
+}
 
 function getTodayDateString(date: Date = new Date()): string {
   return date.toISOString().split("T")[0];
@@ -35,11 +42,9 @@ export async function POST(request: Request) {
     const challengeDate = getTodayDateString(now);
     const weekId = getCurrentChallengeWeek();
 
-    const [authUser, configSnap] = await Promise.all([
+    const [authUser, cfg] = await Promise.all([
       verifyServerAuth(authHeader).catch(() => null),
-      adminDb
-        ? adminDb.collection("settings").doc("weeklyChallenges").get().catch(() => null)
-        : Promise.resolve(null),
+      getWeeklyChallengesConfigFast(1800),
     ]);
 
     if (!authUser || !authUser.uid) {
@@ -56,10 +61,9 @@ export async function POST(request: Request) {
     }
 
     const { uid } = authUser;
-    const challengeId = await getCanonicalChallengeId(gameId, authUser);
-    const cfg = configSnap && configSnap.exists ? configSnap.data() || {} : {};
+    const challengeId = await getCanonicalChallengeId(gameId, authUser, cfg);
 
-    if (configSnap && configSnap.exists) {
+    if (cfg) {
       if (cfg.enabled === false) {
         return NextResponse.json({ error: "Weekly challenges are currently disabled" }, { status: 403 });
       }
@@ -76,20 +80,23 @@ export async function POST(request: Request) {
     let existingResultData: any = null;
 
     if (adminDb) {
-      try {
-        const resSnap = await adminDb.collection("challenge_results").doc(resultDocId).get();
-        if (resSnap.exists) {
-          hasAttempted = true;
-          existingResultData = resSnap.data();
-        }
-      } catch (err) {
-        console.warn("[challenge-start] Attempt check warning:", err);
+      const resSnap = await withTimeout(
+        adminDb.collection("challenge_results").doc(resultDocId).get(),
+        1800,
+        null
+      );
+      if (resSnap && resSnap.exists) {
+        hasAttempted = true;
+        existingResultData = resSnap.data();
       }
     }
 
     if (checkOnly) {
       if (hasAttempted && existingResultData) {
-        const lbData = await buildLeaderboard(challengeId, uid);
+        const lbData = await withTimeout(buildLeaderboard(challengeId, uid), 2000, {
+          leaderboard: [],
+          userRank: null,
+        });
         return NextResponse.json({
           alreadyPlayed: true,
           isOfficial: false,
@@ -107,8 +114,8 @@ export async function POST(request: Request) {
       : `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
     if (adminDb) {
-      try {
-        await adminDb.collection("challenge_sessions").doc(sessionId).set({
+      await withTimeout(
+        adminDb.collection("challenge_sessions").doc(sessionId).set({
           userId: uid,
           gameId,
           challengeDate,
@@ -118,10 +125,10 @@ export async function POST(request: Request) {
           isOfficial,
           completed: false,
           seed: Math.floor(Math.random() * 1e9),
-        });
-      } catch (dbErr: any) {
-        console.warn("[challenge-start] session write warning:", dbErr?.message);
-      }
+        }),
+        1800,
+        null
+      );
     }
 
     return NextResponse.json({

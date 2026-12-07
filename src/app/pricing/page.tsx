@@ -6,7 +6,6 @@ import { useAuth } from "@/context/AuthContext";
 import { 
   Check, 
   X, 
-  Sparkles, 
   Heart, 
   ShieldCheck, 
   Crown, 
@@ -179,7 +178,6 @@ export default function PricingPage() {
 
   const handlePlanClick = async (selectedPlan: PlanItem) => {
     if (isLoadingPlan !== null) {
-      console.log("Already loading a plan");
       return;
     }
     if (selectedPlan.id === plan) {
@@ -290,7 +288,6 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen bg-[#06030e] text-white pt-24 pb-20 px-4 sm:px-6 relative overflow-hidden selection:bg-purple-500/30">
-      {/* Background Ambient Streaks */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-[-15%] left-[20%] w-[800px] h-[800px] bg-purple-600/10 rounded-full blur-[140px]" />
         <div className="absolute bottom-[-10%] right-[10%] w-[700px] h-[700px] bg-pink-600/10 rounded-full blur-[140px]" />
@@ -298,15 +295,13 @@ export default function PricingPage() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto space-y-16">
-        {/* Hero Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-300 text-xs font-bold shadow-md">
-            <Sparkles size={14} className="text-purple-400" />
             <span>Transparent, Student-Friendly Plans</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-purple-300 tracking-tight">
-            Supercharge Your Academic Journey
+            Student Plans Built for Semester Exams &amp; Placements
           </h1>
 
           <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
@@ -342,7 +337,6 @@ export default function PricingPage() {
           </div>
         )}
 
-        {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {plans.map((p) => {
             const isCurrent = plan === p.id;
@@ -360,7 +354,6 @@ export default function PricingPage() {
                     : "bg-[#0c0817]/90 border border-white/10 hover:border-white/20 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]"
                 }`}
               >
-                {/* Plan Badge */}
                 {p.badge && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-max max-w-[95%]">
                     <span
@@ -375,10 +368,7 @@ export default function PricingPage() {
                       }`}
                     >
                       {isSpecialOffer ? (
-                        <>
-                          <Sparkles size={11} className="text-yellow-200 shrink-0" />
-                          <span>SPECIAL OFFER – 48 HOURS ONLY</span>
-                        </>
+                        <span>SPECIAL OFFER – 48 HOURS ONLY</span>
                       ) : (
                         <span>{p.badge}</span>
                       )}
@@ -438,7 +428,6 @@ export default function PricingPage() {
                     </div>
                   )}
 
-                  {/* Feature Checklist */}
                   <ul className="space-y-3 mb-8 text-xs">
                     {p.features.map((feat, idx) => (
                       <li

@@ -14,6 +14,7 @@ import { Menu, X, LogOut, Palette, Check, ChevronDown, FlaskConical, BrainCircui
 import { useTheme } from "@/context/ThemeContext";
 import { usePulseNotifications } from "@/context/NotificationContext";
 import { useBadges } from "@/context/BadgeContext";
+import Icon3D from "@/components/Icon3D";
 
 const THEMES = [
   { id: "cosmic-violet", name: "Cosmic Violet", primary: "bg-violet-500", accent: "bg-fuchsia-500", shadow: "shadow-[0_0_15px_rgba(139,92,246,0.5)]" },
@@ -201,7 +202,6 @@ export default function Navbar() {
               <div className="h-9 w-9 sm:h-10 sm:w-10 relative overflow-hidden rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(167,139,250,0.5)] group-hover:shadow-[0_0_30px_rgba(167,139,250,0.8)] transition-all duration-500 bg-black border border-white/5">
                 <Logo className="w-full h-full object-cover scale-[1.3] group-hover:scale-[1.4] transition-transform duration-500" aria-hidden="true" />
               </div>
-              {/* Festive Santa Cap perched subtly on logo */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 28 24"
@@ -222,10 +222,13 @@ export default function Navbar() {
           
             <div className="hidden xl:flex items-center justify-center gap-0.5 2xl:gap-1.5 font-medium flex-shrink-0"
           >
-            <Link href="/courses" className={getLinkClass("/courses")}>Materials ❄️</Link>
-            <Link href="/gpa" className={getLinkClass("/gpa")}>GPA Calc ✨</Link>
+            <Link href="/courses" className={getLinkClass("/courses")}>
+              <span className="inline-flex items-center gap-1.5">Materials <Icon3D name="snowflake" size={14} /></span>
+            </Link>
+            <Link href="/gpa" className={getLinkClass("/gpa")}>
+              <span className="inline-flex items-center gap-1.5">GPA Calc <Icon3D name="sparkle" size={14} /></span>
+            </Link>
             
-            {/* Gamified Premium Challenges Navbar Button (Admin-Only) */}
             {isAdmin && (() => {
               const isActive = pathname === '/weekly-challenges' || pathname?.startsWith('/weekly-challenges/');
               return (
@@ -237,10 +240,8 @@ export default function Navbar() {
                       : 'bg-gradient-to-r from-purple-950/60 via-purple-900/40 to-black/80 text-gray-200 border border-purple-500/25 border-t-white/25 hover:border-purple-400/60 hover:text-white shadow-[0_0_12px_rgba(147,51,234,0.2)] hover:shadow-[0_0_22px_rgba(168,85,247,0.5)] hover:-translate-y-0.5 hover:scale-[1.02] backdrop-blur-md'
                   }`}
                 >
-                  {/* Subtle glossy sheen highlight */}
                   <span className="absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-transparent pointer-events-none rounded-full" />
                   
-                  {/* Game Icon */}
                   <Gamepad2 
                     size={14} 
                     className={`transition-all duration-300 flex-shrink-0 ${
@@ -252,7 +253,6 @@ export default function Navbar() {
                   
                   <span className="relative z-10 font-bold">Challenges</span>
 
-                  {/* Active/Hover tiny accent pill */}
                   <span className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isActive ? 'bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,1)]' : 'bg-purple-500/40 group-hover:bg-purple-400'}`} />
                 </Link>
               );
@@ -261,9 +261,13 @@ export default function Navbar() {
             <div className="w-[1px] h-4 bg-white/10 mx-1 hidden 2xl:block flex-shrink-0"></div>
             
             <div className="relative inline-flex items-center flex-shrink-0">
-              <Link href="/pulse" className={getLinkClass("/pulse", true)}>Paperino Pulse ✨</Link>
+              <Link href="/pulse" className={getLinkClass("/pulse", true)}>
+                <span className="inline-flex items-center gap-1.5">Paperino Pulse <Icon3D name="sparkle" size={14} /></span>
+              </Link>
             </div>
-            <Link href="/blog" className={getLinkClass("/blog")}>Guides 🎄</Link>
+            <Link href="/blog" className={getLinkClass("/blog")}>
+              <span className="inline-flex items-center gap-1.5">Guides <Icon3D name="tree" size={14} /></span>
+            </Link>
             {user && !isAdmin && (
               <div className="relative inline-flex items-center flex-shrink-0">
                 <Link href="/contributor" className={getLinkClass("/contributor", true)}>Dashboard</Link>
@@ -275,7 +279,6 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* 🧪 Paperino Labs Dropdown with WhatsApp-style Badge */}
             <div ref={labsRef} className="relative flex-shrink-0">
               <button
                 type="button"
@@ -287,7 +290,8 @@ export default function Navbar() {
                     size={14} 
                     className="text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.85)] animate-pulse group-hover:rotate-12 transition-transform duration-300 flex-shrink-0"
                   />
-                  Paperino Labs ❄️
+                  <span>Paperino Labs</span>
+                  <Icon3D name="snowflake" size={14} />
                 </span>
 
                 <ChevronDown size={14} className={`transition-transform duration-300 relative z-10 text-cyan-400 flex-shrink-0 ${isLabsOpen ? 'rotate-180' : ''}`} />
@@ -460,7 +464,7 @@ export default function Navbar() {
               className="flex flex-shrink-0 whitespace-nowrap items-center gap-1.5 px-2.5 py-1.5 2xl:px-3 rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/15 hover:from-purple-500/25 hover:to-pink-500/25 border border-purple-500/30 border-t-white/25 text-purple-200 hover:text-white text-xs font-bold transition-all shadow-[0_0_15px_rgba(168,85,247,0.15)]"
             >
               <Crown size={12} className="text-purple-400 flex-shrink-0" />
-              <span>Plans 🎁</span>
+              <span className="inline-flex items-center gap-1">Plans <Icon3D name="gift" size={13} /></span>
             </Link>
 
             {user ? (
@@ -503,13 +507,13 @@ export default function Navbar() {
             ) : (
               <Link 
                 href="/login" 
-                className="flex-shrink-0 whitespace-nowrap rounded-full bg-white px-3 2xl:px-3.5 py-1.5 text-xs 2xl:text-sm font-semibold text-black transition-all hover:bg-gray-200 active:scale-95 shadow-[0_0_12px_rgba(255,255,255,0.2)]"
+                className="flex-shrink-0 whitespace-nowrap rounded-full bg-white px-3 2xl:px-3.5 py-1.5 text-xs 2xl:text-sm font-semibold text-black transition-all hover:bg-gray-200 active:scale-95 shadow-[0_0_12px_rgba(255,255,255,0.2)] inline-flex items-center gap-1.5"
               >
-                Log In ❄️
+                <span>Log In</span>
+                <Icon3D name="snowflake" size={14} />
               </Link>
             )}
 
-            {/* Hamburger Button */}
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
@@ -530,10 +534,8 @@ export default function Navbar() {
             onClick={() => setIsMobileMenuOpen(false)}
           />
 
-          {/* Drawer Panel */}
           <div className="fixed top-0 right-0 bottom-0 z-[10000] w-[82vw] max-w-[340px] xl:hidden flex flex-col bg-[#07050e]/95 backdrop-blur-3xl border-l border-white/10 shadow-[-20px_0_60px_rgba(0,0,0,0.6)] animate-in slide-in-from-right duration-300">
 
-            {/* Drawer Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08]">
               <div className="flex items-center gap-2.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-violet-500 shadow-[0_0_10px_rgba(139,92,246,0.9)] animate-pulse" />
@@ -562,10 +564,8 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* Scrollable Nav Links */}
             <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-4">
 
-              {/* Section 1: TOOLS */}
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400/80 px-2.5 pb-2">Tools</p>
                 <div className="space-y-1.5">
@@ -631,10 +631,8 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* Divider */}
               <div className="h-px bg-white/[0.06] mx-1" />
 
-              {/* Section 2: DISCOVER */}
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400/80 px-2.5 pb-2">Discover</p>
                 <div className="space-y-1.5">
@@ -820,7 +818,6 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* Section 3: ADMIN (if admin) */}
               {isAdmin && (
                 <>
                   <div className="h-px bg-white/[0.06] mx-1" />
@@ -913,13 +910,11 @@ export default function Navbar() {
         isFirstLogin={false} 
       />
 
-      {/* Theme Selection Modal for Mobile Header */}
       {isThemeOpen && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsThemeOpen(false)}></div>
           
           <div className="relative w-full max-w-2xl bg-black/80 backdrop-blur-3xl border border-white/10 rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
-            {/* Modal Header */}
             <div className="p-6 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
               <div>
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -932,7 +927,6 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Themes Grid */}
             <div className="p-6 grid grid-cols-2 md:grid-cols-3 gap-4">
               {THEMES.map((t) => (
                 <button
@@ -952,7 +946,6 @@ export default function Navbar() {
                     {t.name}
                   </span>
                   
-                  {/* Subtle hover background glow */}
                   <div className={`absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none bg-gradient-to-br from-transparent to-white`}></div>
                 </button>
               ))}

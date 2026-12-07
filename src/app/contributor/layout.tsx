@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Upload, Plus, BookOpen } from "lucide-react";
 import CreateCourseModal from "@/components/CreateCourseModal";
+import Icon3D from "@/components/Icon3D";
 
 export default function ContributorLayout({ children }: { children: React.ReactNode }) {
   const { user, isContributor, isAdmin, loading } = useAuth();
@@ -64,7 +65,8 @@ export default function ContributorLayout({ children }: { children: React.ReactN
           {/* Mini Perk Highlight */}
           <div className="rounded-xl bg-gradient-to-br from-purple-500/10 to-fuchsia-500/10 border border-purple-500/20 p-3.5 space-y-1.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-purple-300">
-              <span>🎁 Free Plus Offer</span>
+              <Icon3D name="gift" size={14} />
+              <span>Free Plus Offer</span>
             </div>
             <p className="text-[11px] text-gray-300 leading-snug">
               Upload <strong className="text-white">10+ approved materials</strong> to unlock Paperino Plus Plan 100% free!

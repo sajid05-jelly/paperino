@@ -175,7 +175,7 @@ export default function BlogArticleClient() {
           </div>
 
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-5 tracking-tight">
-            Paperino: Your All-in-One SRM Study Hub for Notes, PYQs, AI Tools and Smarter Learning
+            Paperino: SRM Study Hub &amp; Academic Platform for Notes, PYQs, AI Tools and Smarter Learning
           </h1>
 
           <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-3xl">

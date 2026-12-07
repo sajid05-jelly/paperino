@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Gift, Sparkles, X, ArrowRight } from "lucide-react";
+import { Gift, X, ArrowRight } from "lucide-react";
+import Icon3D from "@/components/Icon3D";
 
 interface SnowflakeSpec {
   id: number;
@@ -188,8 +189,8 @@ export default function ChristmasDecorations() {
       >
         <div className="paperino-sleigh-glide inline-flex items-center gap-1.5 opacity-80">
           {/* Tiny glowing gift trail */}
-          <span className="text-[11px] drop-shadow-[0_0_6px_rgba(251,191,36,0.9)]">✨</span>
-          <span className="text-xs drop-shadow-[0_0_6px_rgba(239,68,68,0.85)]">🎁</span>
+          <span className="inline-flex items-center"><Icon3D name="sparkle" size={13} /></span>
+          <span className="inline-flex items-center"><Icon3D name="gift" size={14} /></span>
           {/* Sleigh & Santa SVG */}
           <svg
             width="64"
@@ -229,7 +230,7 @@ export default function ChristmasDecorations() {
           title="Open Christmas Thatha Gift"
           className="fixed bottom-5 left-4 md:bottom-8 md:left-6 z-[9700] flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#130922]/90 border border-rose-400/40 text-xs font-bold text-rose-100 shadow-[0_0_20px_rgba(239,68,68,0.3)] hover:scale-105 transition-all cursor-pointer backdrop-blur-xl"
         >
-          <span>🎅</span>
+          <Icon3D name="santa" size={16} />
           <span className="hidden sm:inline">Gift</span>
         </button>
       ) : (
@@ -240,7 +241,6 @@ export default function ChristmasDecorations() {
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400" />
               <div className="flex items-center justify-between gap-2 mb-2 pt-1">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-[10px] font-bold uppercase tracking-wider text-rose-200">
-                  <Sparkles size={11} className="text-amber-300" />
                   {activeGift.tag}
                 </span>
                 <button
@@ -254,7 +254,7 @@ export default function ChristmasDecorations() {
               </div>
 
               <h4 className="text-sm font-extrabold text-white mb-1 flex items-center gap-1.5">
-                <span>🎁</span> {activeGift.title}
+                <Icon3D name="gift" size={16} /> {activeGift.title}
               </h4>
               <p className="text-xs text-violet-100/80 leading-relaxed mb-3.5">
                 {activeGift.message}
@@ -272,9 +272,10 @@ export default function ChristmasDecorations() {
                 <button
                   type="button"
                   onClick={handleOpenGift}
-                  className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-amber-200 transition-colors cursor-pointer"
+                  className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-amber-200 transition-colors cursor-pointer inline-flex items-center gap-1.5"
                 >
-                  Next Wish 🎄
+                  <span>Next Wish</span>
+                  <Icon3D name="tree" size={14} />
                 </button>
               </div>
             </div>
@@ -284,10 +285,10 @@ export default function ChristmasDecorations() {
           <div className="relative group flex items-center gap-2">
             {/* Confetti burst particles when gift opened */}
             {bursting && (
-              <div aria-hidden="true" className="absolute -top-6 left-4 pointer-events-none flex gap-2 text-sm animate-bounce">
-                <span>🎁</span>
-                <span>✨</span>
-                <span>❄️</span>
+              <div aria-hidden="true" className="absolute -top-6 left-4 pointer-events-none flex gap-2 animate-bounce">
+                <Icon3D name="gift" size={15} />
+                <Icon3D name="sparkle" size={15} />
+                <Icon3D name="snowflake" size={15} />
               </div>
             )}
 
@@ -331,8 +332,8 @@ export default function ChristmasDecorations() {
                   <Gift size={12} className="text-amber-300" />
                   <span>Santa&apos;s Gift</span>
                 </span>
-                <span className="text-[9px] text-rose-200/80 font-medium hidden sm:inline">
-                  2026 Notes &amp; Free Plans! Tap 🎁
+                <span className="text-[9px] text-rose-200/80 font-medium hidden sm:inline-flex items-center gap-1">
+                  2026 Notes &amp; Free Plans! Tap <Icon3D name="gift" size={12} />
                 </span>
               </div>
             </button>

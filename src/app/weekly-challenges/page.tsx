@@ -72,6 +72,8 @@ export default function WeeklyChallengesPage() {
 
   const handleStartOfficialSession = async () => {
     if (!user || !isAdmin) return null;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 3000);
     try {
       const token = await user.getIdToken();
       const res = await fetch("/api/challenge-start", {
@@ -81,6 +83,7 @@ export default function WeeklyChallengesPage() {
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ gameId: SANTA_SPRINT_GAME_ID }),
+        signal: controller.signal,
       });
       if (!res.ok) return null;
       const data = await res.json();
@@ -90,6 +93,8 @@ export default function WeeklyChallengesPage() {
       };
     } catch {
       return null;
+    } finally {
+      window.clearTimeout(timer);
     }
   };
 

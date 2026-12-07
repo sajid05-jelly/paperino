@@ -19,6 +19,7 @@ import AmbientOrbs from "@/components/AmbientOrbs";
 import AddSubjectModal from "@/components/AddSubjectModal";
 import { getSubjectSeoPath } from "@/lib/seoUtils";
 import PartnerSlot from "@/components/ads/PartnerSlot";
+import Icon3D from "@/components/Icon3D";
 
 export default function CoursesPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -170,7 +171,8 @@ export default function CoursesPage() {
             className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:via-fuchsia-500 hover:to-pink-500 text-white font-bold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(168,85,247,0.35)] hover:shadow-[0_0_35px_rgba(168,85,247,0.55)] cursor-pointer active:scale-95 whitespace-nowrap"
           >
             <Plus size={18} className="stroke-[2.5]" />
-            <span>Add Subject ❄️</span>
+            <span>Add Subject</span>
+            <Icon3D name="snowflake" size={15} />
           </button>
         </div>
 

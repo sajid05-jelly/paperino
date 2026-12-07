@@ -160,24 +160,12 @@ export function generateSubjectJsonLd(params: {
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "SRM University",
-            "item": `${SITE_CONFIG.baseUrl}/srm`
+            "name": "Study Materials",
+            "item": `${SITE_CONFIG.baseUrl}/courses`
           },
           {
             "@type": "ListItem",
             "position": 3,
-            "name": deptName,
-            "item": `${SITE_CONFIG.baseUrl}/srm/${params.deptName.toLowerCase().includes("tech") ? "btech" : "courses"}`
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": `Semester ${semId}`,
-            "item": `${SITE_CONFIG.baseUrl}/srm/btech/semester-${semId}`
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
             "name": `${subjectName}${codeDisplay}`,
             "item": canonicalUrl
           }

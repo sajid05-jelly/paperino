@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@/context/AuthContext";
-import { Sparkles, Zap, Lock } from "lucide-react";
+import { Zap, Lock } from "lucide-react";
 import Link from "next/link";
 import { getMonthlyLimit, getCurrentMonthKey } from "@/lib/subscription";
 
@@ -73,7 +73,6 @@ export default function AICreditsDisplay({ tool }: AICreditsDisplayProps) {
             : "bg-cyan-500/10 border-cyan-500/25 text-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.15)]"
         }`}
       >
-        <Sparkles size={14} className={isOutOfCredits ? "text-red-400" : "text-cyan-400"} />
         <span>
           {remaining} of {limit} monthly uses remaining ({plan.toUpperCase()})
         </span>

@@ -1668,7 +1668,7 @@ export async function GET(req: NextRequest) {
       id: "frontend-developer",
       name: "Frontend Developer",
       description: "Build & publish valid frontend web applications",
-      icon: "⚛️",
+      icon: "atom",
       unlocked: skillsConfidence.frontend.confidence !== "INSUFFICIENT EVIDENCE" && feEvidenceRepos.length > 0,
       glowColor: "rgba(56,189,248,0.6)",
       evidenceList: feEvidenceRepos.length > 0
@@ -1687,7 +1687,7 @@ export async function GET(req: NextRequest) {
       id: "backend-engineer",
       name: "Backend Engineer",
       description: "Create robust backend API servers and application logic",
-      icon: "⚙️",
+      icon: "gear",
       unlocked: skillsConfidence.backend.confidence !== "INSUFFICIENT EVIDENCE" && beEvidenceRepos.length > 0,
       glowColor: "rgba(34,197,94,0.6)",
       evidenceList: beEvidenceRepos.length > 0
@@ -1707,7 +1707,7 @@ export async function GET(req: NextRequest) {
       id: "full-stack-builder",
       name: "Full-Stack Builder",
       description: "Build complete end-to-end applications connecting frontend & backend",
-      icon: "🚀",
+      icon: "rocket",
       unlocked: skillsConfidence.frontend.confidence !== "INSUFFICIENT EVIDENCE" && skillsConfidence.backend.confidence !== "INSUFFICIENT EVIDENCE" && (fullStackProjects.length > 0 || (feEvidenceRepos.length > 0 && beEvidenceRepos.length > 0)),
       glowColor: "rgba(168,85,247,0.7)",
       evidenceList: feEvidenceRepos.length > 0 && beEvidenceRepos.length > 0
@@ -1726,7 +1726,7 @@ export async function GET(req: NextRequest) {
       id: "database-architect",
       name: "Database Architect",
       description: "Integrate database schemas and data persistence layers",
-      icon: "🗄️",
+      icon: "database",
       unlocked: skillsConfidence.database.confidence !== "INSUFFICIENT EVIDENCE" && dbEvidenceRepos.length > 0,
       glowColor: "rgba(20,184,166,0.6)",
       evidenceList: dbEvidenceRepos.length > 0
@@ -1745,7 +1745,7 @@ export async function GET(req: NextRequest) {
       id: "ai-ml-builder",
       name: "AI/ML Builder",
       description: "Develop machine learning models or AI application integrations",
-      icon: "🤖",
+      icon: "bot",
       unlocked: skillsConfidence.aiMl.confidence !== "INSUFFICIENT EVIDENCE" && aiMlEvidenceRepos.length > 0,
       glowColor: "rgba(236,72,153,0.6)",
       evidenceList: aiMlEvidenceRepos.length > 0
@@ -1764,7 +1764,7 @@ export async function GET(req: NextRequest) {
       id: "api-architect",
       name: "API Architect",
       description: "Design structured backend API endpoints and microservices",
-      icon: "🔗",
+      icon: "link",
       unlocked: skillsConfidence.backend.confidence !== "INSUFFICIENT EVIDENCE" && beEvidenceRepos.length > 0,
       glowColor: "rgba(99,102,241,0.6)",
       evidenceList: beEvidenceRepos.length > 0
@@ -1783,7 +1783,7 @@ export async function GET(req: NextRequest) {
       id: "deployment-ready",
       name: "Deployment Ready",
       description: "Deploy live applications or configure cloud deployment pipelines",
-      icon: "☁️",
+      icon: "cloud",
       unlocked: (skillsConfidence.devOps.confidence !== "INSUFFICIENT EVIDENCE" || skillsConfidence.cloud.confidence !== "INSUFFICIENT EVIDENCE") && (devOpsEvidenceRepos.length > 0 || cloudEvidenceRepos.length > 0),
       glowColor: "rgba(14,165,233,0.6)",
       evidenceList: cloudEvidenceRepos.length > 0 || devOpsEvidenceRepos.length > 0
@@ -1802,7 +1802,7 @@ export async function GET(req: NextRequest) {
       id: "documentation-pro",
       name: "Documentation Pro",
       description: "Maintain comprehensive README documentation across repositories",
-      icon: "📚",
+      icon: "book",
       unlocked: skillsConfidence.documentation.confidence !== "INSUFFICIENT EVIDENCE" && docEvidenceRepos.length >= 1,
       glowColor: "rgba(16,185,129,0.6)",
       evidenceList: docEvidenceRepos.length > 0
@@ -1822,7 +1822,7 @@ export async function GET(req: NextRequest) {
       id: "open-source-contributor",
       name: "Open Source Contributor",
       description: "Publish open source repositories with verified community recognition",
-      icon: "🌐",
+      icon: "globe",
       unlocked: (totalStars >= 10 || allRepos.length >= 5) && (deepAuditedRepos.length >= 2),
       glowColor: "rgba(245,158,11,0.6)",
       evidenceList: [
@@ -1841,7 +1841,7 @@ export async function GET(req: NextRequest) {
       id: "elite-builder",
       name: "Elite Builder",
       description: "Master level developer profile demonstrating top-tier software engineering",
-      icon: "👑",
+      icon: "crown",
       unlocked: finalDevScore >= 85 && bestRQS >= 75 && preUnlocked >= 3,
       glowColor: "rgba(250,204,21,0.8)",
       evidenceList: finalDevScore >= 85
@@ -2033,14 +2033,14 @@ export async function GET(req: NextRequest) {
             title: "Joined GitHub",
             subtitle: `Created @${userData.login} account`,
             date: userData.created_at ? new Date(userData.created_at).toLocaleDateString("en-IN", { month: "short", year: "numeric" }) : "Start",
-            icon: "🎉",
+            icon: "party",
             badgeText: "Account Created",
           },
           {
             title: `Current Band: ${devLevel}`,
             subtitle: `Analyzed ${verifiedProjects.length} verified project(s)`,
             date: "Present",
-            icon: "🏆",
+            icon: "trophy",
             badgeText: "Current Band",
           },
         ],

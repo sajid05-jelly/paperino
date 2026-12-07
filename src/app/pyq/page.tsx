@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Upload, FileText, Activity, AlertTriangle, Loader2, Sparkles, BrainCircuit, Target, Repeat, Flame, X, Zap, Lock } from "lucide-react";
+import { Upload, FileText, Activity, AlertTriangle, Loader2, BrainCircuit, Target, Repeat, Flame, X, Zap, Lock } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { auth } from "@/lib/firebase";
 import { getIdToken } from "firebase/auth";
@@ -415,7 +415,7 @@ export default function PYQPredictorPage() {
                     </>
                   ) : (
                     <>
-                      <Sparkles size={20} className="relative z-10" />
+
                       <span className="relative z-10">Predict Exam Questions</span>
                     </>
                   )}
@@ -567,7 +567,7 @@ export default function PYQPredictorPage() {
                   <div className="relative z-10 p-8">
                     <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
                       <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center shadow-[0_0_12px_rgba(16,185,129,0.15)]">
-                        <Sparkles size={18} className="text-emerald-400" />
+                        <Target size={18} className="text-emerald-400" />
                       </div>
                       <span>Predicted for Next Exam</span>
                     </h3>

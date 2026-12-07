@@ -1,6 +1,5 @@
 import { Metadata } from "next";
-import { headers } from "next/headers";
-import { getStaticUnifiedData, getSubjectDetails, isCrawlerUserAgent } from "@/lib/unifiedSubjectData";
+import { getStaticUnifiedData, getSubjectDetails } from "@/lib/unifiedSubjectData";
 import { getSubjectCanonicalUrl, generateSubjectJsonLd, getSubjectSeoPath } from "@/lib/seoUtils";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import SubjectClientComponent from "@/components/SubjectClientComponent";
@@ -166,11 +165,8 @@ function docData(d: any) {
 
 export default async function SubjectPage({ params }: { params: Promise<{ deptId: string, semId: string, subjectId: string }> }) {
   const { deptId, semId, subjectId } = await params;
-  let isCrawler = false;
-  try {
-    const reqHeaders = await headers();
-    isCrawler = isCrawlerUserAgent(reqHeaders.get("user-agent"));
-  } catch {}
+  // Avoid reading headers() so Vercel Edge ISR (revalidate = 86400) remains active
+  const isCrawler = false;
 
   const { subjects, departments } = getStaticUnifiedData(deptId, semId);
   

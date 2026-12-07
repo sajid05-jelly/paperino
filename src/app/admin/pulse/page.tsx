@@ -7,6 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Radio, Plus, Edit, Trash2, Pin, PinOff, Link as LinkIcon, AlertCircle, RefreshCw, CheckCircle2, Clock, MapPin } from "lucide-react";
 import { getIdToken } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import Icon3D from "@/components/Icon3D";
 
 interface PulseUpdate {
   id: string;
@@ -304,7 +305,7 @@ export default function AdminPulsePage() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-sm">📍</span>
+              <Icon3D name="pin" size={16} />
               <h3 className="text-base font-bold text-white tracking-wide">Knowafest Auto-Sync Engine</h3>
               <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40">
                 Active (Every 6h)
@@ -396,7 +397,7 @@ export default function AdminPulsePage() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-sm">⚡</span>
+              <Icon3D name="bolt" size={16} />
               <h3 className="text-base font-bold text-white tracking-wide">Multi-Source Hackathon Engine</h3>
               <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
                 Active • Devfolio • Devpost • MLH • HackerEarth

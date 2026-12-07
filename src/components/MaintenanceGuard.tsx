@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 // Client Firestore imports removed in favor of Server Admin API
-import { X, CheckCircle2, Sparkles } from "lucide-react";
+import { X, CheckCircle2 } from "lucide-react";
 import PaperinoLoader from "@/components/PaperinoLoader";
 
 export default function MaintenanceGuard({ children }: { children: React.ReactNode }) {

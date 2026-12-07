@@ -6,7 +6,6 @@ import {
   FileText, 
   CheckCircle2, 
   Loader2, 
-  Sparkles, 
   BookOpen, 
   Info, 
   Zap, 
@@ -25,6 +24,7 @@ import { uploadToDriveDirect } from "@/lib/driveUpload";
 import { notifyAdmins } from "@/lib/notifications";
 import { sendEmailVerification } from "firebase/auth";
 import { useToast } from "@/components/Toast";
+import Icon3D from "@/components/Icon3D";
 
 type MaterialCategory = "pyq" | "notes" | "questions";
 
@@ -669,7 +669,7 @@ export default function ContributorUploadPage() {
               </div>
               <div className="flex items-center gap-2.5 text-xs font-semibold text-amber-300">
                 <div className="w-5 h-5 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                  <Sparkles size={12} />
+                  <Gift size={12} />
                 </div>
                 Unlock Free Plus Plan
               </div>
@@ -690,7 +690,8 @@ export default function ContributorUploadPage() {
             
             <div className="rounded-2xl bg-purple-500/15 border border-purple-500/30 p-3.5 space-y-2">
               <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                <span>🎁 Upload 10+ Materials = Plus Plan FREE!</span>
+                <Icon3D name="gift" size={14} />
+                <span>Upload 10+ Materials = Plus Plan FREE!</span>
               </p>
               <p className="text-[11px] text-purple-200/80 leading-relaxed">
                 When 10 of your uploaded semester materials or PYQs are verified and approved by admin, your account automatically unlocks Paperino Plus Plan (Worth ₹29/mo) completely free!

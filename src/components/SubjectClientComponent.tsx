@@ -808,62 +808,6 @@ export default function SubjectClientComponent({
             </div>
           )}
 
-          {/* JSON-LD Structured Data */}
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": `${subjectName} Notes, PYQs & Study Materials | SRM | Paperino`,
-                "description": `Access ${subjectName} notes, syllabus, previous year question papers (PYQs), important questions and study materials for SRM Institute of Science and Technology students on Paperino.`,
-                "url": `${SITE_CONFIG.baseUrl}/srm/${deptId.toLowerCase()}/semester-${semId}`,
-                "provider": {
-                  "@type": "Organization",
-                  "name": "Paperino",
-                  "url": SITE_CONFIG.baseUrl
-                },
-                "about": {
-                  "@type": "EducationalOccupationalProgram",
-                  "name": `${subjectName}`,
-                  "educationalProgramMode": "B.Tech",
-                  "provider": {
-                    "@type": "CollegeOrUniversity",
-                    "name": "SRM Institute of Science and Technology"
-                  }
-                },
-                "breadcrumb": {
-                  "@type": "BreadcrumbList",
-                  "itemListElement": [
-                    {
-                      "@type": "ListItem",
-                      "position": 1,
-                      "name": "Home",
-                      "item": SITE_CONFIG.baseUrl
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": 2,
-                      "name": "SRM Courses",
-                      "item": `${SITE_CONFIG.baseUrl}/srm`
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": 3,
-                      "name": `Semester ${semId}`,
-                      "item": `${SITE_CONFIG.baseUrl}/srm/${deptId.toLowerCase()}/semester-${semId}`
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": 4,
-                      "name": subjectName,
-                      "item": `${SITE_CONFIG.baseUrl}/srm/${deptId.toLowerCase()}/semester-${semId}`
-                    }
-                  ]
-                }
-              })
-            }}
-          />
         </div>
 
         {/* ── Material Categories / Section Options ── */}

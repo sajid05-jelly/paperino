@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calculator, Plus, Trash2, RotateCcw, Activity, Award, ChevronRight, Percent, ArrowRight, Lock, Sparkles } from "lucide-react";
+import { Calculator, Plus, Trash2, RotateCcw, Activity, Award, ChevronRight, Percent, ArrowRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 
@@ -432,7 +432,7 @@ export default function GPACalculatorPage() {
                 href="/pricing"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-lg transition-all"
               >
-                <Sparkles size={15} /> Unlock with Plus (₹29/mo)
+                Unlock with Plus (₹29/mo)
               </Link>
             </div>
             <p className="text-[11px] text-gray-500 pt-1">

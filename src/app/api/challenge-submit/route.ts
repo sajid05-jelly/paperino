@@ -7,13 +7,20 @@ import {
   getCurrentChallengeWeek,
   SANTA_SPRINT_GAME_ID,
 } from "@/lib/challengeUtils";
-import { getCanonicalChallengeId } from "@/lib/challengeResolver";
+import { getCanonicalChallengeId, getWeeklyChallengesConfigFast } from "@/lib/challengeResolver";
 import {
   getLeaderboard as buildLeaderboard,
   invalidateLeaderboardCache,
   invalidateWeeklyLeaderboardCache,
   recordLiveOfficialAttempt,
 } from "@/lib/challengeLeaderboard";
+
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([
+    promise.catch(() => fallback),
+    new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
+  ]);
+}
 
 export async function POST(request: Request) {
   try {
@@ -54,28 +61,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Server database connection failed" }, { status: 500 });
     }
 
-    try {
-      const configSnap = await adminDb.collection("settings").doc("weeklyChallenges").get();
-      if (configSnap.exists) {
-        const cfg = configSnap.data() || {};
-        if (cfg.enabled === false) {
-          return NextResponse.json({ error: "Weekly challenges are currently disabled" }, { status: 403 });
-        }
-        if (cfg.maintenanceMode === true) {
-          return NextResponse.json({ error: "Weekly challenges are currently under maintenance" }, { status: 403 });
-        }
+    const cfg = await getWeeklyChallengesConfigFast(1800);
+    if (cfg) {
+      if (cfg.enabled === false) {
+        return NextResponse.json({ error: "Weekly challenges are currently disabled" }, { status: 403 });
       }
-    } catch (cfgErr) {
-      console.warn("[challenge-submit] config check warning:", cfgErr);
+      if (cfg.maintenanceMode === true) {
+        return NextResponse.json({ error: "Weekly challenges are currently under maintenance" }, { status: 403 });
+      }
     }
 
     const sessionDocRef = adminDb.collection("challenge_sessions").doc(sessionId);
-    const sessionSnap = await sessionDocRef.get().catch(() => null);
+    const sessionSnap = await withTimeout(sessionDocRef.get(), 1800, null);
 
     let gameId: string = gameData.gameId || SANTA_SPRINT_GAME_ID;
     let challengeDate = new Date().toISOString().split("T")[0];
     let weekId = getCurrentChallengeWeek();
-    let challengeId = await getCanonicalChallengeId(gameId, authUser);
+    let challengeId = await getCanonicalChallengeId(gameId, authUser, cfg);
     let isOfficial = true;
 
     if (sessionSnap && sessionSnap.exists) {
@@ -104,33 +106,41 @@ export async function POST(request: Request) {
     // Server-authoritative score calculation
     const finalScore = calculateSantaSprintScore(timeMs / 1000, wrongTaps);
 
-    const userDocSnap = await adminDb.collection("users").doc(uid).get().catch(() => null);
+    const userDocSnap = await withTimeout(adminDb.collection("users").doc(uid).get(), 1800, null);
     const userData = userDocSnap && userDocSnap.exists ? userDocSnap.data() || {} : {};
     const displayName = userData.displayName || authUser.email?.split("@")[0] || "Admin";
     const paperinoAvatar = userData.paperinoAvatar || "";
 
     if (isOfficial) {
       const resultDocId = `${uid}_${challengeId}`;
-      const existingSnap = await adminDb.collection("challenge_results").doc(resultDocId).get().catch(() => null);
+      const existingSnap = await withTimeout(
+        adminDb.collection("challenge_results").doc(resultDocId).get(),
+        1800,
+        null
+      );
       if (existingSnap && existingSnap.exists) {
         isOfficial = false;
       } else {
-        await adminDb.collection("challenge_results").doc(resultDocId).set({
-          userId: uid,
-          displayName,
-          email: authUser.email || "",
-          paperinoAvatar,
-          gameId,
-          challengeId,
-          challengeDate,
-          weekId,
-          score: finalScore,
-          durationMs: timeMs,
-          wrongTaps,
-          gatesCleared,
-          isOfficial: true,
-          completedAt: admin.firestore.FieldValue.serverTimestamp(),
-        });
+        await withTimeout(
+          adminDb.collection("challenge_results").doc(resultDocId).set({
+            userId: uid,
+            displayName,
+            email: authUser.email || "",
+            paperinoAvatar,
+            gameId,
+            challengeId,
+            challengeDate,
+            weekId,
+            score: finalScore,
+            durationMs: timeMs,
+            wrongTaps,
+            gatesCleared,
+            isOfficial: true,
+            completedAt: admin.firestore.FieldValue.serverTimestamp(),
+          }),
+          1800,
+          null
+        );
 
         recordLiveOfficialAttempt(
           uid,
@@ -147,18 +157,23 @@ export async function POST(request: Request) {
     }
 
     if (sessionSnap && sessionSnap.exists) {
-      await sessionDocRef
-        .update({
+      await withTimeout(
+        sessionDocRef.update({
           completed: true,
           submittedScore: finalScore,
           submittedDurationMs: timeMs,
           wrongTaps,
           completedAt: admin.firestore.FieldValue.serverTimestamp(),
-        })
-        .catch(() => null);
+        }),
+        1500,
+        null
+      );
     }
 
-    const { leaderboard, userRank } = await buildLeaderboard(challengeId, uid);
+    const { leaderboard, userRank } = await withTimeout(buildLeaderboard(challengeId, uid), 2000, {
+      leaderboard: [],
+      userRank: null,
+    });
 
     return NextResponse.json({
       success: true,

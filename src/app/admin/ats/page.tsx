@@ -8,7 +8,7 @@ export default function ATSManagement() {
   const { user } = useAuth();
   const [atsEnabled, setAtsEnabled] = useState(true);
   const [atsAdminTestMode, setAtsAdminTestMode] = useState(false);
-  const [maintenanceTitle, setMaintenanceTitle] = useState("🚧 ATS Analyzer Building in Progress");
+  const [maintenanceTitle, setMaintenanceTitle] = useState("ATS Analyzer Building in Progress");
   const [maintenanceMessage, setMaintenanceMessage] = useState("We are currently improving our ATS Engine to provide more accurate recruiter insights, keyword matching, and resume recommendations. Please check back later.");
   
   const [atsUsage, setAtsUsage] = useState(0);
@@ -176,7 +176,7 @@ export default function ATSManagement() {
                   value={maintenanceTitle}
                   onChange={(e) => setMaintenanceTitle(e.target.value)}
                   className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500/50"
-                  placeholder="e.g. 🚧 ATS Analyzer Building in Progress"
+                  placeholder="e.g. ATS Analyzer Building in Progress"
                 />
               </div>
 

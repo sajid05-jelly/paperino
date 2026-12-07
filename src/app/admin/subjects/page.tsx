@@ -23,6 +23,7 @@ import dynamic from "next/dynamic";
 import { collection, query, getDocs, limit } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import verifiedMaterialsData from "@/data/verified_materials.json";
+import { getSubjectSeoPath } from "@/lib/seoUtils";
 
 const AddSubjectModal = dynamic(() => import("@/components/AddSubjectModal"), { ssr: false });
 
@@ -64,7 +65,10 @@ export default function AdminSubjectsPage() {
     setIsRefreshing(true);
     try {
       await refreshSubjects(true);
-      const res = await fetch("/api/admin/subject-material-counts");
+      const token = user ? await user.getIdToken() : null;
+      const res = await fetch("/api/admin/subject-material-counts?refresh=true", {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
       if (res.ok) {
         const data = await res.json();
         if (data.counts) setMaterialsCountMap(prev => ({ ...prev, ...data.counts }));
@@ -84,10 +88,14 @@ export default function AdminSubjectsPage() {
 
   // Fetch materials to calculate counts per subject via resilient Server API
   useEffect(() => {
+    if (!user) return;
     let isMounted = true;
     const fetchMaterialCounts = async () => {
       try {
-        const res = await fetch("/api/admin/subject-material-counts");
+        const token = await user.getIdToken();
+        const res = await fetch("/api/admin/subject-material-counts", {
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        });
         if (res.ok) {
           const data = await res.json();
           if (data.success && data.counts && isMounted) {
@@ -123,7 +131,7 @@ export default function AdminSubjectsPage() {
 
     fetchMaterialCounts();
     return () => { isMounted = false; };
-  }, []);
+  }, [user]);
 
   // Filter subjects in real time
   const filteredSubjects = useMemo(() => {
@@ -284,7 +292,7 @@ export default function AdminSubjectsPage() {
               const cleanId = String(sub.id).toLowerCase().trim();
               const cleanCode = String(sub.code || "").toLowerCase().trim();
               const matCount = materialsCountMap[cleanId] ?? (cleanCode ? materialsCountMap[cleanCode] : 0) ?? 0;
-              const subjectPageUrl = `/courses/${sub.departmentId || "btech"}/${sub.semesterId || "1"}/${sub.id}`;
+              const subjectPageUrl = getSubjectSeoPath(sub);
 
               return (
                 <div

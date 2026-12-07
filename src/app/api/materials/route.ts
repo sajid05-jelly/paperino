@@ -26,7 +26,7 @@ interface MaterialRecord {
 
 async function getMongoMaterials(departmentId: string, semId: string, candidateSubjectIds: Set<string>): Promise<MaterialRecord[]> {
   try {
-    const mongoDb = await getMongoDb("paperino", 1800);
+    const mongoDb = await getMongoDb("paperino", 4500);
     if (!mongoDb) return [];
     const col = mongoDb.collection("materials");
     const cleanSem = String(semId).replace(/^semester-/, "");
@@ -96,9 +96,10 @@ function getVerifiedFallbackMaterials(departmentId: string, semId: string, candi
   );
 }
 
-// Server-side in-memory cache for materials (60-second TTL)
+// Server-side in-memory cache for materials (5-minute TTL)
 const materialsApiCache = new Map<string, { materials: MaterialRecord[]; timestamp: number }>();
-const CACHE_TTL_MS = 60 * 1000;
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const MATERIALS_EDGE_CACHE = "public, s-maxage=180, stale-while-revalidate=600";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -138,7 +139,7 @@ export async function GET(req: NextRequest) {
           { success: true, materials: cached.materials, count: cached.materials.length, source: "cache" },
           {
             headers: {
-              "Cache-Control": "public, s-maxage=10, stale-while-revalidate=60",
+              "Cache-Control": MATERIALS_EDGE_CACHE,
             },
           }
         );
@@ -147,10 +148,10 @@ export async function GET(req: NextRequest) {
 
     const materials: MaterialRecord[] = [];
 
-    // PRIORITY 1: Check MongoDB Atlas with bounded timeout (never stall 30s on TLS/network issues)
+    // PRIORITY 1: Check MongoDB Atlas with bounded timeout (enough headroom for 2.8s+ cold SRV/TLS handshake)
     const mongoMaterials = await withTimeout(
       getMongoMaterials(departmentId, semId, candidateSubjectIds),
-      2200,
+      4800,
       []
     );
     if (mongoMaterials.length > 0) {
@@ -291,7 +292,7 @@ export async function GET(req: NextRequest) {
       },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=10, stale-while-revalidate=60",
+          "Cache-Control": forceRefresh ? "no-store, no-cache, must-revalidate" : MATERIALS_EDGE_CACHE,
         },
       }
     );

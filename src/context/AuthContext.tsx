@@ -116,7 +116,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     getRedirectResult(auth).then(async (result) => {
       if (result?.user) {
         // Redirect sign-in succeeded — onAuthStateChanged will handle the rest
-        console.log("Redirect sign-in successful:", result.user.email);
       }
     }).catch((error) => {
       console.error("Redirect result error:", error);
@@ -313,7 +312,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             try {
               const tokenResult = await currentUser.getIdTokenResult();
               if (tokenResult.claims && tokenResult.claims.plan) {
-                console.log("Using fallback claims for plan:", tokenResult.claims.plan);
                 finalUserData = {
                   role: "student",
                   plan: tokenResult.claims.plan,
@@ -440,7 +438,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               const isClaimExpired = claimExpiryMs !== null && Date.now() > claimExpiryMs;
               if (!isClaimCancelled && !isClaimExpired && tokenResult.claims && tokenResult.claims.plan && tokenResult.claims.plan !== "free") {
                 const claimPlan = tokenResult.claims.plan as PlanType;
-                console.log("Server Claims override plan to:", claimPlan);
                 setPlan(claimPlan);
                 setIsPremiumActive(true);
                 setRazorpaySubscriptionId(tokenResult.claims.razorpaySubscriptionId as string || "");

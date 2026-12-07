@@ -8,13 +8,14 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { useToast } from "@/components/Toast";
 import {
   GraduationCap, Briefcase, Award, Code, CheckCircle, AlertTriangle, HelpCircle,
-  TrendingUp, RefreshCw, Layers, Sparkles, Send, Upload, Trash2, ArrowRight,
+  TrendingUp, RefreshCw, Layers, Send, Upload, Trash2, ArrowRight,
   Shield, Bell, BrainCircuit, Globe, Edit2, CheckSquare, Square, User, X, ExternalLink, Lock
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { CareerDnaProfile, CareerOpportunity } from "@/types/careerDna";
 import { ensureDirectApplyUrl } from "@/services/internshipService";
 import GitHubIntelligence from "@/components/GitHubIntelligence";
+import Icon3D from "@/components/Icon3D";
 
 const AmbientOrbs = dynamic(() => import("@/components/AmbientOrbs"), { ssr: false });
 
@@ -635,7 +636,7 @@ export default function CareerDnaPage() {
                     "name": "Can Internship DNA analyze GitHub projects?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Yes! Internship DNA seamlessly integrates with Paperino GitHub Intelligence to inspect code depth, project evidence, and engineering quality from your public GitHub profile."
+                      "text": "Yes! Internship DNA connects directly with Paperino GitHub Intelligence to inspect code depth, project evidence, and engineering quality from your public GitHub profile."
                     }
                   },
                   {
@@ -725,7 +726,7 @@ export default function CareerDnaPage() {
                 href="/pricing"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-lg transition-all"
               >
-                <Sparkles size={16} /> Unlock with Pro (₹59/mo)
+                Unlock with Pro (₹59/mo)
               </Link>
             </div>
           </div>
@@ -1569,14 +1570,18 @@ export default function CareerDnaPage() {
                     Career Progress
                   </h3>
                   {analysis?.readinessLevel && (
-                    <span className={`inline-flex items-center gap-1 text-xs px-3 py-1 rounded-full font-bold border ${
+                    <span className={`inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full font-bold border ${
                       analysis.readinessLevel === "High Ready" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" :
                       analysis.readinessLevel === "Medium Ready" ? "bg-yellow-500/10 text-yellow-400 border-yellow-500/20" :
                       "bg-rose-500/10 text-rose-400 border-rose-500/20"
                     }`}>
-                      {analysis.readinessLevel === "High Ready" ? "🟢 High Ready" :
-                       analysis.readinessLevel === "Medium Ready" ? "🟡 Medium Ready" :
-                       "🔴 Beginner"}
+                      {analysis.readinessLevel === "High Ready" ? (
+                        <><Icon3D name="status-green" size={13} /><span>High Ready</span></>
+                      ) : analysis.readinessLevel === "Medium Ready" ? (
+                        <><Icon3D name="status-yellow" size={13} /><span>Medium Ready</span></>
+                      ) : (
+                        <><Icon3D name="status-red" size={13} /><span>Beginner</span></>
+                      )}
                     </span>
                   )}
                 </div>
@@ -1832,7 +1837,6 @@ export default function CareerDnaPage() {
               {/* AI Improvement Advisor */}
               <div className="rounded-[2.5rem] border border-white/5 bg-[#0f0a1a]/40 backdrop-blur-xl p-6 space-y-4">
                 <h3 className="text-md font-bold text-white flex items-center gap-2">
-                  <Sparkles className="text-purple-400" />
                   AI Improvement Advisor
                 </h3>
                 <div className="space-y-2.5">
@@ -2270,7 +2274,7 @@ export default function CareerDnaPage() {
             <div className="space-y-2">
               <h3 className="font-bold text-purple-300 text-sm">Can Internship DNA analyze GitHub projects?</h3>
               <p className="text-gray-400 leading-relaxed">
-                Yes! Internship DNA seamlessly integrates with Paperino GitHub Intelligence to inspect code depth, project evidence, and engineering quality from your public GitHub profile.
+                Yes! Internship DNA connects directly with Paperino GitHub Intelligence to inspect code depth, project evidence, and engineering quality from your public GitHub profile.
               </p>
             </div>
 

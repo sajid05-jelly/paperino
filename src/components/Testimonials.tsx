@@ -1,6 +1,6 @@
 "use client";
 
-import { Star, Sparkles } from "lucide-react";
+import { Star } from "lucide-react";
 
 const REVIEWS = [
   { name: "Sanjay", text: "Paperino made finding PYQs and notes super easy before exams." },
@@ -63,7 +63,6 @@ export default function Testimonials() {
       {/* Header */}
       <div className="flex flex-col items-center text-center mb-16 px-6 relative z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 shadow-[0_0_20px_rgba(139,92,246,0.15)]">
-          <Sparkles size={14} className="text-violet-400" aria-hidden="true" />
           <span>Loved by Students</span>
         </div>
         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">

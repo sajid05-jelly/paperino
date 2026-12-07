@@ -3,10 +3,10 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useSubjects } from "@/context/SubjectsContext";
+import Icon3D from "@/components/Icon3D";
 // Client Firestore imports removed in favor of Server Admin API
 import { 
   AlertTriangle, 
-  Sparkles, 
   BookOpen, 
   Clock, 
   Award, 
@@ -361,8 +361,8 @@ export default function ExamEmergencyPage() {
                       ? "bg-red-500/10 border-red-500/25 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.1)]" 
                       : "bg-red-500/5 border-red-500/20 text-red-300/90 shadow-[0_0_15px_rgba(239,68,68,0.05)]"
                   }`}>
-                    <Zap size={14} className={getRemainingUses() === 0 ? "text-red-400 animate-pulse" : "text-red-400"} />
-                    🚨 Emergency Uses Remaining: {getRemainingUses()}/{monthlyLimit} (Pro Plan)
+                    <Icon3D name="alert" size={14} />
+                    <span>Emergency Uses Remaining: {getRemainingUses()}/{monthlyLimit} (Pro Plan)</span>
                   </div>
                 )}
               </div>
@@ -441,7 +441,6 @@ export default function ExamEmergencyPage() {
                 className="w-full mt-8 group relative disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 overflow-hidden bg-gradient-to-r from-red-600 via-red-500 to-red-600 shadow-[0_0_30px_rgba(239,68,68,0.35)] hover:shadow-[0_0_45px_rgba(239,68,68,0.5)] active:scale-[0.98]"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out" />
-                <Sparkles size={18} className="relative z-10 animate-pulse" />
                 <span className="relative z-10 tracking-wide uppercase text-sm">Activate Emergency Mode</span>
               </button>
             </div>
@@ -485,7 +484,6 @@ export default function ExamEmergencyPage() {
               {/* Left Column: Repeated, Probable Questions & Pass Kit */}
               <div className="lg:col-span-2 space-y-8">
                 
-                {/* 📌 Most Repeated Questions */}
                 <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 md:p-8 transition-all duration-300">
                   <h3 className="text-xl md:text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/10 text-red-400 font-bold"><BookOpen size={18} /></span>
@@ -503,7 +501,6 @@ export default function ExamEmergencyPage() {
                   </div>
                 </div>
 
-                {/* 🎯 High Probability Questions */}
                 <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 md:p-8 transition-all duration-300">
                   <h3 className="text-xl md:text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-orange-500/10 text-orange-400 font-bold"><Award size={18} /></span>
@@ -521,7 +518,6 @@ export default function ExamEmergencyPage() {
                   </div>
                 </div>
 
-                {/* 💀 Pass Kit */}
                 <div className="backdrop-blur-xl bg-red-500/[0.02] border border-red-500/15 hover:border-red-500/30 hover:shadow-[0_0_30px_rgba(239,68,68,0.08)] rounded-3xl p-6 md:p-8 transition-all duration-300">
                   <h3 className="text-xl md:text-2xl font-bold text-red-300 mb-6 flex items-center gap-3 border-b border-red-500/10 pb-4">
                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/20 text-red-400 font-bold"><ShieldAlert size={18} /></span>
@@ -542,7 +538,6 @@ export default function ExamEmergencyPage() {
               {/* Right Column: Important Units, Revision, Notes & Formulas */}
               <div className="lg:col-span-1 space-y-8">
 
-                {/* ⚡ Important Units */}
                 <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 transition-all duration-300">
                   <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-yellow-500/10 text-yellow-400 font-bold"><Zap size={16} /></span>
@@ -566,7 +561,6 @@ export default function ExamEmergencyPage() {
                   </div>
                 </div>
 
-                {/* ⏳ 2-Hour Revision Plan */}
                 <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 transition-all duration-300">
                   <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-cyan-500/10 text-cyan-400 font-bold"><Clock size={16} /></span>
@@ -586,7 +580,6 @@ export default function ExamEmergencyPage() {
                   </div>
                 </div>
 
-                {/* 🧠 Key Formulas & Last Minute Notes */}
                 <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 transition-all duration-300">
                   <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-violet-500/10 text-violet-400 font-bold"><BookOpen size={16} /></span>

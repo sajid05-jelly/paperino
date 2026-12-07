@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Calendar, Clock, ArrowRight, Sparkles, GraduationCap } from "lucide-react";
+import { BookOpen, Calendar, Clock, ArrowRight, GraduationCap } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 const BLOG_POSTS = [
   {
     slug: "paperino-srm-study-hub",
-    title: "Paperino: Your All-in-One SRM Study Hub for Notes, PYQs, and Smarter Learning",
-    summary: "Discover how Paperino empowers SRM students with semester-wise notes, previous year question papers, AI study tools, and GPA calculators.",
+    title: "Paperino: SRM Study Hub & Academic Platform for Notes, PYQs, and Smarter Learning",
+    summary: "Discover how Paperino helps SRM students with semester-wise notes, previous year question papers, AI study tools, and GPA calculators.",
     date: "October 10, 2026",
     readTime: "6 min read",
     category: "Platform Guide",

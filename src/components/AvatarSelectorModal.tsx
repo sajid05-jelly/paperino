@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { AVATARS } from './UserAvatar';
-import { Sparkles, Check, ChevronRight, X } from 'lucide-react';
+import { User, Check, ChevronRight, X } from 'lucide-react';
 
 interface AvatarSelectorModalProps {
   onSelect: (avatarId: string) => void;
@@ -78,7 +78,7 @@ if (!isOpen) return null;
             {/* Header */}
             <div className="text-center mb-6 sm:mb-10">
               <div className="inline-flex items-center justify-center p-3 bg-white/[0.05] rounded-2xl mb-4 border border-white/10">
-                <Sparkles className="text-[color:var(--primary-400)]" size={24} />
+                <User className="text-[color:var(--primary-400)]" size={24} />
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3">
                 {isFirstLogin ? 'Choose Your Identity' : 'Update Your Avatar'}

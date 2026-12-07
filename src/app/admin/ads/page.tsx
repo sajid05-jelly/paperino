@@ -484,7 +484,7 @@ export default function AdminAdsPage() {
       setUploadFeedback(`✓ ${file.name} uploaded successfully`);
     } catch (err: unknown) {
       const errorMsg = err instanceof Error ? err.message : "Upload failed";
-      setUploadFeedback(`❌ ${errorMsg}`);
+      setUploadFeedback(`Error: ${errorMsg}`);
     } finally {
       setUploading(false);
     }
