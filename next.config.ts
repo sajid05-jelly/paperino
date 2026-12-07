@@ -15,18 +15,6 @@ const nextConfig: NextConfig = {
       './node_modules/pdfjs-dist/standard_fonts/**/*',
     ],
   },
-  outputFileTracingExcludes: {
-    '**/*': [
-      './tests/**',
-      './scripts/**',
-      './scratch/**',
-      './.git/**',
-      './*.js',
-      './*.mjs',
-      './*.html',
-      './*.md',
-    ],
-  },
   turbopack: {
     root: process.cwd(),
   },
