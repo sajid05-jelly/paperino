@@ -50,7 +50,7 @@ export default function GlobalSubjectSearch({
                 const linkHref = getSubjectSeoPath(sub);
                   
                 return (
-                  <Link key={`${sub.departmentId}-${sub.semesterId}-${sub.id}-${i}`} href={linkHref}>
+                  <Link key={`${sub.departmentId}-${sub.semesterId}-${sub.id}-${i}`} href={linkHref} prefetch={false}>
                     <div className="vision-glass p-6 rounded-[2rem] group cursor-pointer vision-hover h-full flex flex-col justify-between min-h-[160px] relative overflow-hidden border border-white/5 hover:border-purple-500/30">
                       <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       <div className="flex items-center justify-between mb-4 relative z-10">

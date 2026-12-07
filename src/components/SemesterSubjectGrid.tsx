@@ -72,6 +72,7 @@ export default function SemesterSubjectGrid({ initialData, deptId, semId }: Seme
           <Link 
             key={sub.id} 
             href={seoPath}
+            prefetch={false}
             className="vision-glass p-6 h-full block group cursor-pointer relative overflow-hidden vision-hover border border-white/5 hover:border-purple-500/30 transition-all text-left no-underline"
           >
             <div className="flex items-center justify-between mb-4">

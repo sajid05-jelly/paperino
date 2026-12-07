@@ -125,7 +125,7 @@ export function getStaticUnifiedData(filterDeptId?: string, filterSemId?: string
   return memoizedStaticUnifiedData;
 }
 
-const DISK_CACHE_DIR = path.join(process.cwd(), "node_modules", ".cache");
+const DISK_CACHE_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "node_modules", ".cache");
 const DISK_CACHE_PATH = path.join(DISK_CACHE_DIR, "unified_subjects_cache.json");
 
 function getDiskCache(): { departments: UnifiedDepartment[]; subjects: UnifiedSubject[] } | null {

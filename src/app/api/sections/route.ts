@@ -18,7 +18,14 @@ export async function GET(req: NextRequest) {
     const now = Date.now();
     const cached = sectionsCache.get(cacheKey);
     if (cached && (now - cached.timestamp < SECTIONS_CACHE_TTL)) {
-      return NextResponse.json({ success: true, sections: cached.data });
+      return NextResponse.json(
+        { success: true, sections: cached.data },
+        {
+          headers: {
+            "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600"
+          }
+        }
+      );
     }
 
     let allSections: any[] = [];

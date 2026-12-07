@@ -62,7 +62,7 @@ export function AdsProvider({ children }: { children: React.ReactNode }) {
     inFlightFetchPromise = (async () => {
       try {
         setLoading(true);
-        const res = await fetch("/api/campaigns/active", { cache: "no-cache" });
+        const res = await fetch("/api/campaigns/active");
         lastFetchTimestamp = Date.now();
         if (!res.ok) {
           setManifest(null);
@@ -114,23 +114,23 @@ export function AdsProvider({ children }: { children: React.ReactNode }) {
       return; // No advertisement placements on this page — completely skip fetching!
     }
 
-    // Fetch immediately if not yet fetched or stale (>60s)
-    if (!manifest || Date.now() - lastFetchTimestamp > 60000) {
+    // Fetch immediately if not yet fetched or stale (>5m)
+    if (!manifest || Date.now() - lastFetchTimestamp > 300000) {
       fetchManifest();
     }
 
-    // Bounded polling sync (60s) only when active slots exist and tab is visible
+    // Bounded polling sync (5m) only when active slots exist and tab is visible
     const interval = setInterval(() => {
       if (typeof document !== "undefined" && document.visibilityState === "visible") {
         fetchManifest();
       }
-    }, 60000);
+    }, 300000);
 
     const onVisibilityChange = () => {
       if (
         typeof document !== "undefined" &&
         document.visibilityState === "visible" &&
-        Date.now() - lastFetchTimestamp >= 60000
+        Date.now() - lastFetchTimestamp >= 300000
       ) {
         fetchManifest();
       }

@@ -55,8 +55,8 @@ let fontFamilyItalic = "sans-serif";
 /** Resolve a file path cleanly across Next.js local dev and Vercel serverless CWD layouts */
 export function resolvePaperinoAssetPath(...segments: string[]): string | null {
   const candidates = [
-    path.resolve(process.cwd(), ...segments),
-    path.resolve(process.cwd(), "paperino", ...segments),
+    path.resolve(/*turbopackIgnore: true*/ process.cwd(), ...segments),
+    path.resolve(/*turbopackIgnore: true*/ process.cwd(), "paperino", ...segments),
   ];
   for (const candidate of candidates) {
     try {

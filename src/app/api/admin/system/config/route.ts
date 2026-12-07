@@ -5,7 +5,7 @@ import { verifyServerAuth } from "@/lib/auth-verify";
 export const dynamic = "force-dynamic";
 
 let cachedSiteConfig: { config: Record<string, any>; timestamp: number } | null = null;
-const CONFIG_CACHE_TTL_MS = 60 * 1000;
+const CONFIG_CACHE_TTL_MS = 5 * 60 * 1000;
 
 const ALLOWED_ADMINS = [
   "mohamedsajid.sa@gmail.com",
@@ -27,7 +27,7 @@ export async function GET() {
         { success: true, config: cachedSiteConfig.config },
         {
           headers: {
-            "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+            "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900",
           },
         }
       );
@@ -69,7 +69,7 @@ export async function GET() {
       },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900",
         },
       }
     );
