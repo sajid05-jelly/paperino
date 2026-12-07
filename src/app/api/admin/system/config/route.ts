@@ -27,7 +27,8 @@ export async function GET() {
         { success: true, config: cachedSiteConfig.config },
         {
           headers: {
-            "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900",
+            "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=900",
+            "Vercel-CDN-Cache-Control": "public, s-maxage=600, stale-while-revalidate=1800",
           },
         }
       );
@@ -69,7 +70,8 @@ export async function GET() {
       },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900",
+          "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=900",
+          "Vercel-CDN-Cache-Control": "public, s-maxage=600, stale-while-revalidate=1800",
         },
       }
     );

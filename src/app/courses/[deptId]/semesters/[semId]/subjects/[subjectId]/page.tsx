@@ -18,12 +18,8 @@ export const dynamicParams = true;
 export const revalidate = 86400; // 24-hour Edge CDN caching (ISR) with stale-while-revalidate
 
 export async function generateStaticParams() {
-  const { subjects } = getStaticUnifiedData();
-  return subjects.map((s) => ({
-    deptId: s.departmentId,
-    semId: s.semesterId,
-    subjectId: s.id,
-  }));
+  // Canonical /srm/... routes are pre-rendered at build time; keep /courses/... on-demand 24h Edge ISR
+  return [];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ deptId: string, semId: string, subjectId: string }> }): Promise<Metadata> {

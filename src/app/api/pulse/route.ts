@@ -35,9 +35,11 @@ interface CacheEntry {
 }
 const cache = new Map<string, CacheEntry>();
 const CACHE_TTL_MS = 5 * 60 * 1000;
-const PULSE_EDGE_CACHE = "public, s-maxage=180, stale-while-revalidate=600";
+const PULSE_EDGE_CACHE = "public, max-age=60, s-maxage=300, stale-while-revalidate=600";
+const PULSE_VERCEL_CDN_CACHE = "public, s-maxage=600, stale-while-revalidate=1800";
 
 export async function GET(req: NextRequest) {
+  let activeCacheKey = "All_60";
   try {
     if (!adminDb) {
       return NextResponse.json({ success: false, error: "Database not initialized" }, { status: 500 });
@@ -47,13 +49,19 @@ export async function GET(req: NextRequest) {
     const category = searchParams.get("category") || "All";
     const limitNum = Math.min(100, Math.max(10, parseInt(searchParams.get("limit") || "60", 10)));
     const cacheKey = `${category}_${limitNum}`;
+    activeCacheKey = cacheKey;
 
     const now = Date.now();
     const cached = cache.get(cacheKey);
     if (cached && now - cached.timestamp < CACHE_TTL_MS) {
       return NextResponse.json(
         { success: true, updates: cached.data, cached: true },
-        { headers: { "Cache-Control": PULSE_EDGE_CACHE } }
+        {
+          headers: {
+            "Cache-Control": PULSE_EDGE_CACHE,
+            "Vercel-CDN-Cache-Control": PULSE_VERCEL_CDN_CACHE,
+          },
+        }
       );
     }
 
@@ -85,7 +93,11 @@ export async function GET(req: NextRequest) {
       });
     } catch (queryErr: any) {
       console.warn("[Pulse API] Standard query fallback notice:", queryErr?.message);
-      // Fallback without orderBy in case of index issues
+      const isQuotaErr = queryErr?.code === 8 || String(queryErr?.message || "").includes("RESOURCE_EXHAUSTED");
+      if (isQuotaErr) {
+        throw queryErr;
+      }
+      // Fallback without orderBy only on non-quota index issues
       const fallbackSnap = await adminDb.collection("pulse_updates").limit(50).get();
       fallbackSnap.forEach((doc) => {
         const raw = doc.data();
@@ -115,9 +127,28 @@ export async function GET(req: NextRequest) {
         updates: finalResult,
         total: finalResult.length,
       },
-      { headers: { "Cache-Control": PULSE_EDGE_CACHE } }
+      {
+        headers: {
+          "Cache-Control": PULSE_EDGE_CACHE,
+          "Vercel-CDN-Cache-Control": PULSE_VERCEL_CDN_CACHE,
+        },
+      }
     );
   } catch (error: any) {
+    const stale = cache.get(activeCacheKey);
+    if (stale && stale.data.length > 0) {
+      return NextResponse.json(
+        { success: true, updates: stale.data, total: stale.data.length, cached: true },
+        { headers: { "Cache-Control": "public, max-age=30, s-maxage=120" } }
+      );
+    }
+    const isQuotaErr = error?.code === 8 || String(error?.message || "").includes("RESOURCE_EXHAUSTED");
+    if (isQuotaErr) {
+      return NextResponse.json(
+        { success: true, updates: [], total: 0, quotaFallback: true },
+        { status: 200, headers: { "Cache-Control": "public, max-age=30, s-maxage=60" } }
+      );
+    }
     console.error("[Pulse API Error]:", error);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to load Pulse updates" },

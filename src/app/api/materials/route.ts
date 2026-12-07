@@ -99,7 +99,8 @@ function getVerifiedFallbackMaterials(departmentId: string, semId: string, candi
 // Server-side in-memory cache for materials (5-minute TTL)
 const materialsApiCache = new Map<string, { materials: MaterialRecord[]; timestamp: number }>();
 const CACHE_TTL_MS = 5 * 60 * 1000;
-const MATERIALS_EDGE_CACHE = "public, s-maxage=180, stale-while-revalidate=600";
+const MATERIALS_EDGE_CACHE = "public, max-age=60, s-maxage=300, stale-while-revalidate=600";
+const MATERIALS_VERCEL_CDN_CACHE = "public, s-maxage=600, stale-while-revalidate=1800";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -140,6 +141,7 @@ export async function GET(req: NextRequest) {
           {
             headers: {
               "Cache-Control": MATERIALS_EDGE_CACHE,
+              "Vercel-CDN-Cache-Control": MATERIALS_VERCEL_CDN_CACHE,
             },
           }
         );
@@ -291,9 +293,12 @@ export async function GET(req: NextRequest) {
         source: materials.some(m => m.isVerifiedStore) ? "verified_store" : "firestore",
       },
       {
-        headers: {
-          "Cache-Control": forceRefresh ? "no-store, no-cache, must-revalidate" : MATERIALS_EDGE_CACHE,
-        },
+        headers: forceRefresh
+          ? { "Cache-Control": "no-store, no-cache, must-revalidate" }
+          : {
+              "Cache-Control": MATERIALS_EDGE_CACHE,
+              "Vercel-CDN-Cache-Control": MATERIALS_VERCEL_CDN_CACHE,
+            },
       }
     );
   } catch (error: unknown) {

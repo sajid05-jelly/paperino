@@ -127,7 +127,7 @@ const nextConfig: NextConfig = {
         ]
       },
       {
-        source: "/:path*.(png|jpg|jpeg|svg|webp|ico|woff2|mp3)",
+        source: "/:path*.(png|jpg|jpeg|svg|webp|gif|avif|ico|woff|woff2|ttf|mp3|mjs)",
         headers: [
           {
             key: "Cache-Control",

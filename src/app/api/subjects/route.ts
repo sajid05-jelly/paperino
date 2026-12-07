@@ -17,11 +17,14 @@ export async function GET(req: NextRequest) {
         subjects: data.subjects,
       },
       {
-        headers: {
-          "Cache-Control": forceRefresh
-            ? "no-store, no-cache, must-revalidate"
-            : "public, s-maxage=300, stale-while-revalidate=900",
-        },
+        headers: forceRefresh
+          ? {
+              "Cache-Control": "no-store, no-cache, must-revalidate",
+            }
+          : {
+              "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=900",
+              "Vercel-CDN-Cache-Control": "public, s-maxage=600, stale-while-revalidate=1800",
+            },
       }
     );
   } catch (err: any) {
