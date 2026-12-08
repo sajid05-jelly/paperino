@@ -583,7 +583,7 @@ export async function renderCreditsCoverPageJpeg(
   ctx.fillStyle = "#52525B";
   ctx.font = `${pt(9.5)}px ${fontFamilyRegular}`;
   ctx.fillText(
-    "All-in-One Student Academic & Career Ecosystem  \u2022  @paperino_hi",
+    "All-in-One Student Academic & Career Ecosystem  \u2022  @paperino_site",
     centerX,
     footerDividerY + pt(40)
   );
