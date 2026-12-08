@@ -44,7 +44,7 @@ export default function Home() {
             className="block w-full aspect-[8/1] rounded-xl sm:rounded-2xl overflow-hidden border border-purple-500/30 bg-[#0d071a]/80 shadow-[0_0_25px_rgba(168,85,247,0.18)] hover:border-purple-400/60 hover:shadow-[0_0_35px_rgba(168,85,247,0.32)] hover:-translate-y-0.5 transition-all duration-300 group"
           >
             <img
-              src="/images/bootcamp-banner.webp"
+              src="/images/bootcamp-banner.webp?v=2"
               alt="Paperino 1-Month Practical Bootcamp - Build Real Full-Stack Websites & AI Tools"
               width={1024}
               height={128}
