@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
 import { verifyServerAuth } from "@/lib/auth-verify";
+import { getMongoDb } from "@/lib/mongodb";
 
 export const dynamic = "force-dynamic";
 
@@ -108,6 +109,14 @@ export async function DELETE(req: NextRequest) {
     }
 
     await adminDb.collection("materials").doc(id).delete();
+    try {
+      const mongoDb = await getMongoDb("paperino");
+      if (mongoDb) {
+        await mongoDb.collection("materials").deleteMany({ id });
+      }
+    } catch (mongoErr) {
+      console.warn("[Admin Materials API DELETE] MongoDB sync warning:", mongoErr);
+    }
 
     return NextResponse.json({
       success: true,
@@ -144,6 +153,17 @@ export async function PATCH(req: NextRequest) {
     if (subjectId !== undefined) updatePayload.subjectId = subjectId;
 
     await adminDb.collection("materials").doc(id).update(updatePayload);
+    try {
+      const mongoDb = await getMongoDb("paperino");
+      if (mongoDb && Object.keys(updatePayload).length > 0) {
+        await mongoDb.collection("materials").updateOne(
+          { id },
+          { $set: { ...updatePayload, updatedAt: new Date() } }
+        );
+      }
+    } catch (mongoErr) {
+      console.warn("[Admin Materials API PATCH] MongoDB sync warning:", mongoErr);
+    }
 
     return NextResponse.json({
       success: true,

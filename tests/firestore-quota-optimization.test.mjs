@@ -91,4 +91,29 @@ test("Firestore Quota Optimization Guardrails", async (t) => {
     assert.ok(syncPlanRoute.includes("countDocuments"));
     assert.ok(syncPlanRoute.includes("hasSyncProfileChanges"));
   });
+
+  await t.test("4. Dynamic subject/department stores try MongoDB before Firestore fallback", () => {
+    const dynStore = fs.readFileSync(
+      path.resolve(process.cwd(), "src/lib/dynamicSubjectsStore.ts"),
+      "utf8"
+    );
+    const unifiedData = fs.readFileSync(
+      path.resolve(process.cwd(), "src/lib/unifiedSubjectData.ts"),
+      "utf8"
+    );
+    const materialCounts = fs.readFileSync(
+      path.resolve(process.cwd(), "src/app/api/stats/material-counts/route.ts"),
+      "utf8"
+    );
+    const materialsRoute = fs.readFileSync(
+      path.resolve(process.cwd(), "src/app/api/materials/route.ts"),
+      "utf8"
+    );
+
+    assert.ok(dynStore.includes("if (!loadedFromMongo && adminDb)"));
+    assert.ok(unifiedData.includes("if (!loadedFromMongo && adminDb)"));
+    assert.ok(materialCounts.includes("CACHE_TTL_MS"));
+    assert.ok(materialCounts.includes("Vercel-CDN-Cache-Control"));
+    assert.ok(materialsRoute.includes('? "mongodb"'));
+  });
 });

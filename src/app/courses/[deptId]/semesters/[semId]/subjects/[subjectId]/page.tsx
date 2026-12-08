@@ -4,12 +4,14 @@ import { getSubjectCanonicalUrl, generateSubjectJsonLd, getSubjectSeoPath } from
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import SubjectClientComponent from "@/components/SubjectClientComponent";
 import { adminDb } from "@/lib/firebase-admin";
+import { getMongoDb } from "@/lib/mongodb";
 import { isMatchingDepartment } from "@/lib/subjects";
 import { sanitizePublicMaterialAttribution } from "@/lib/contributorAttribution";
 import {
   resolveCandidateSubjectIds,
   filterVerifiedMaterials,
   mergeMaterialRecords,
+  matchesSubjectCandidate,
   withTimeout,
 } from "@/lib/materialMatcher";
 import verifiedMaterialsData from "@/data/verified_materials.json";
@@ -96,7 +98,43 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
 
   try {
     const materials: any[] = [];
-    if (verified.length === 0) {
+
+    // Priority 1: Query MongoDB Atlas first (0 Firestore reads)
+    await withTimeout(
+      (async () => {
+        try {
+          const mongoDb = await getMongoDb("paperino", 4500);
+          if (!mongoDb) return;
+          const numSem = parseInt(cleanSemId, 10);
+          const docs = await mongoDb.collection("materials").find({
+            $or: [
+              { semesterId: cleanSemId },
+              { semesterId: `semester-${cleanSemId}` },
+              ...(!isNaN(numSem) ? [{ semesterId: numSem }] : []),
+            ],
+            status: "approved",
+          }).toArray();
+
+          for (const m of docs) {
+            if (deptId && deptId !== "all" && !isMatchingDepartment(deptId, m.departmentId)) continue;
+            if (matchesSubjectCandidate(m.subjectId, candidateIds, false)) {
+              const { _id, ...rest } = m;
+              materials.push(
+                sanitizePublicMaterialAttribution({
+                  id: m.id || String(_id),
+                  ...rest,
+                })
+              );
+            }
+          }
+        } catch {}
+      })(),
+      4800,
+      undefined
+    );
+
+    // Priority 2: Fallback to Firestore only when MongoDB and static store both returned 0 docs
+    if (materials.length === 0 && verified.length === 0 && adminDb) {
       const numericSemId = parseInt(cleanSemId, 10);
       const queries: Promise<any>[] = [];
       candidateIds.forEach((sId) => {

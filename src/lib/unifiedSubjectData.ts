@@ -274,34 +274,40 @@ export const getAllUnifiedData = cache(async (
       const timeoutMs = 3000;
       const timeout = (ms: number) => new Promise((_, reject) => setTimeout(() => reject(new Error("Firestore fetch timeout")), ms));
 
-      const [deptResult, subResult, mongoResult] = await Promise.allSettled([
-        adminDb ? Promise.race([adminDb.collection("departments").get(), timeout(timeoutMs)]) : Promise.resolve(null),
-        adminDb ? Promise.race([adminDb.collection("dynamic_subjects").get(), timeout(timeoutMs)]) : Promise.resolve(null),
-        Promise.race([
+      let loadedFromMongo = false;
+      try {
+        const mongoRes = await Promise.race([
           (async () => {
             const mdb = await getMongoDb("paperino", 4500);
-            if (!mdb) return { depts: [], subs: [] };
+            if (!mdb) return null;
             const [subs, depts] = await Promise.all([
               mdb.collection("dynamic_subjects").find({}).toArray(),
               mdb.collection("departments").find({}).toArray(),
             ]);
             return { depts, subs };
           })(),
-          new Promise<{ depts: any[]; subs: any[] }>((resolve) =>
-            setTimeout(() => resolve({ depts: [], subs: [] }), 4800)
-          ),
-        ]),
-      ]);
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 4800)),
+        ]);
 
-      if (deptResult.status === "fulfilled" && deptResult.value) {
-        deptDocs.push(...(deptResult.value as any).docs.map((d: any) => ({ id: d.id, ...d.data() })));
-      }
-      if (subResult.status === "fulfilled" && subResult.value) {
-        subjectDocs.push(...(subResult.value as any).docs.map((d: any) => ({ id: d.id, ...d.data() })));
-      }
-      if (mongoResult.status === "fulfilled" && mongoResult.value) {
-        deptDocs.push(...mongoResult.value.depts);
-        subjectDocs.push(...mongoResult.value.subs);
+        if (mongoRes && (mongoRes.depts.length > 0 || mongoRes.subs.length > 0)) {
+          deptDocs.push(...mongoRes.depts);
+          subjectDocs.push(...mongoRes.subs);
+          loadedFromMongo = true;
+        }
+      } catch {}
+
+      if (!loadedFromMongo && adminDb) {
+        const [deptResult, subResult] = await Promise.allSettled([
+          Promise.race([adminDb.collection("departments").get(), timeout(timeoutMs)]),
+          Promise.race([adminDb.collection("dynamic_subjects").get(), timeout(timeoutMs)]),
+        ]);
+
+        if (deptResult.status === "fulfilled" && deptResult.value) {
+          deptDocs.push(...(deptResult.value as any).docs.map((d: any) => ({ id: d.id, ...d.data() })));
+        }
+        if (subResult.status === "fulfilled" && subResult.value) {
+          subjectDocs.push(...(subResult.value as any).docs.map((d: any) => ({ id: d.id, ...d.data() })));
+        }
       }
     } else if (db) {
       const deptSnap = await getDocs(collection(db, "departments"));

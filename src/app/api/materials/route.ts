@@ -290,7 +290,11 @@ export async function GET(req: NextRequest) {
         materials,
         sections: availableSections,
         count: materials.length,
-        source: materials.some(m => m.isVerifiedStore) ? "verified_store" : "firestore",
+        source: materials.some(m => m.isMongoStore)
+          ? "mongodb"
+          : materials.some(m => m.isVerifiedStore)
+          ? "verified_store"
+          : "firestore",
       },
       {
         headers: forceRefresh

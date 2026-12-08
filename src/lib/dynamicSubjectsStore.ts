@@ -117,18 +117,37 @@ export async function getAllDynamicSubjectsAndDepts(
   const deptMap = new Map<string, DynamicDepartmentRecord>();
   const subjectMap = new Map<string, DynamicSubjectRecord>();
 
-  const [mongoRes, firestoreRes] = await Promise.allSettled([
-    (async () => {
-      const mdb = await getMongoDb("paperino");
-      if (!mdb) return { depts: [], subs: [] };
-      const [subs, depts] = await Promise.all([
-        mdb.collection("dynamic_subjects").find({}).toArray(),
-        mdb.collection("departments").find({}).toArray(),
-      ]);
-      return { depts, subs };
-    })(),
-    (async () => {
-      if (!adminDb) return { depts: [], subs: [] };
+  const allDeptDocs: any[] = [];
+  const allSubDocs: any[] = [];
+
+  // Priority 1: Read from MongoDB Atlas first so dynamic subject/department lookups consume 0 Firestore reads.
+  let loadedFromMongo = false;
+  try {
+    const mongoRes = await withTimeout(
+      (async () => {
+        const mdb = await getMongoDb("paperino", 4500);
+        if (!mdb) return null;
+        const [subs, depts] = await Promise.all([
+          mdb.collection("dynamic_subjects").find({}).toArray(),
+          mdb.collection("departments").find({}).toArray(),
+        ]);
+        return { depts, subs };
+      })(),
+      4800,
+      "MongoDB dynamic subjects fetch"
+    );
+    if (mongoRes && (mongoRes.depts.length > 0 || mongoRes.subs.length > 0)) {
+      allDeptDocs.push(...mongoRes.depts);
+      allSubDocs.push(...mongoRes.subs);
+      loadedFromMongo = true;
+    }
+  } catch (mongoErr) {
+    console.warn("[dynamicSubjectsStore] MongoDB fetch warn, falling back to Firestore:", mongoErr);
+  }
+
+  // Priority 2: Fallback to Firestore only if MongoDB was unavailable or empty.
+  if (!loadedFromMongo && adminDb) {
+    try {
       const [deptSnap, subSnap] = await withTimeout(
         Promise.all([
           adminDb.collection("departments").get(),
@@ -137,23 +156,11 @@ export async function getAllDynamicSubjectsAndDepts(
         3500,
         "Firestore dynamic subjects fetch"
       );
-      return {
-        depts: deptSnap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) })),
-        subs: subSnap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) })),
-      };
-    })(),
-  ]);
-
-  const allDeptDocs: any[] = [];
-  const allSubDocs: any[] = [];
-
-  if (mongoRes.status === "fulfilled") {
-    allDeptDocs.push(...mongoRes.value.depts);
-    allSubDocs.push(...mongoRes.value.subs);
-  }
-  if (firestoreRes.status === "fulfilled") {
-    allDeptDocs.push(...firestoreRes.value.depts);
-    allSubDocs.push(...firestoreRes.value.subs);
+      allDeptDocs.push(...deptSnap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) })));
+      allSubDocs.push(...subSnap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) })));
+    } catch (fsErr) {
+      console.warn("[dynamicSubjectsStore] Firestore fallback warn:", fsErr);
+    }
   }
 
   for (const d of allDeptDocs) {
