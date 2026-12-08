@@ -35,26 +35,6 @@ export default function Home() {
         {/* AD 01: Top Banner */}
         <PartnerSlot placement="home_top" />
 
-        <div className="w-full max-w-6xl mx-auto mb-8">
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSeoSoDPyGnHCJk-fO9mvS2bLzUVvagu1Z-ktOUTYg-Yh6nDSg/viewform"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Register for Paperino 1-Month Practical Bootcamp"
-            className="block w-full aspect-[8/1] rounded-xl sm:rounded-2xl overflow-hidden border border-purple-500/30 bg-[#0d071a]/80 shadow-[0_0_25px_rgba(168,85,247,0.18)] hover:border-purple-400/60 hover:shadow-[0_0_35px_rgba(168,85,247,0.32)] hover:-translate-y-0.5 transition-all duration-300 group"
-          >
-            <img
-              src="/images/bootcamp-banner.webp?v=2"
-              alt="Paperino 1-Month Practical Bootcamp - Build Real Full-Stack Websites & AI Tools"
-              width={1024}
-              height={128}
-              loading="eager"
-              decoding="async"
-              className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300"
-            />
-          </a>
-        </div>
-
       <section className="flex flex-col items-center text-center w-full max-w-4xl mx-auto mb-20">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-medium mb-8 shadow-[0_0_20px_rgba(168,85,247,0.2)] hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-shadow animate-float">
           <Icon3D name="tree" size={16} />
