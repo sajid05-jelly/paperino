@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { getStaticUnifiedData } from '@/lib/unifiedSubjectData';
 import { getSubjectSeoPath } from '@/lib/seoUtils';
 import { SITE_CONFIG, getAbsoluteUrl } from '@/lib/siteConfig';
+import { NEW_BLOG_ARTICLES } from '@/lib/blogArticlesData';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
@@ -119,6 +120,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.85,
     },
+    ...Object.keys(NEW_BLOG_ARTICLES).map((slug) => ({
+      url: getAbsoluteUrl(`/blog/${slug}`),
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
+    })),
   ];
 
   // Fetch all unified courses, semesters, and subjects (100% Static Catalog Fallback: Zero Reads)

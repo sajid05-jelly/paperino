@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Calendar, Clock, ArrowRight, GraduationCap } from "lucide-react";
+import { BookOpen, Calendar, Clock, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/siteConfig";
+import { ALL_BLOG_POSTS_META } from "@/lib/blogArticlesData";
 
 export const metadata: Metadata = {
   title: "Engineering Blog & Study Guides",
@@ -11,44 +12,7 @@ export const metadata: Metadata = {
   },
 };
 
-const BLOG_POSTS = [
-  {
-    slug: "paperino-srm-study-hub",
-    title: "Paperino: SRM Study Hub & Academic Platform for Notes, PYQs, and Smarter Learning",
-    summary: "Discover how Paperino helps SRM students with semester-wise notes, previous year question papers, AI study tools, and GPA calculators.",
-    date: "October 10, 2026",
-    readTime: "6 min read",
-    category: "Platform Guide",
-    tagColor: "violet",
-  },
-  {
-    slug: "how-to-score-9-cgpa-in-srm",
-    title: "How to Score 9+ CGPA in SRM University: Proven Semester Study Strategies",
-    summary: "A practical roadmap for engineering students to master internal assessments, semester exams, credit weightage, and high-scoring study habits.",
-    date: "November 25, 2026",
-    readTime: "8 min read",
-    category: "Academic Success",
-    tagColor: "fuchsia",
-  },
-  {
-    slug: "engineering-exam-pyq-preparation-guide",
-    title: "The Ultimate Guide to Engineering Exam Preparation: Why PYQs Are Your Secret Weapon",
-    summary: "Learn how analyzing previous year question papers helps predict repeated exam patterns, optimize revision time, and score top grades.",
-    date: "November 25, 2026",
-    readTime: "7 min read",
-    category: "Exam Strategy",
-    tagColor: "cyan",
-  },
-  {
-    slug: "mastering-ats-resumes-for-campus-placements",
-    title: "Mastering ATS Resumes for College Campus Placements & Tech Internships",
-    summary: "Step-by-step techniques to format engineering resumes, incorporate keyword density, beat Applicant Tracking Systems, and land interview calls.",
-    date: "November 25, 2026",
-    readTime: "7 min read",
-    category: "Career & Placements",
-    tagColor: "emerald",
-  },
-];
+const BLOG_POSTS = ALL_BLOG_POSTS_META;
 
 export default function BlogIndexPage() {
   return (

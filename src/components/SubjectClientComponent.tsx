@@ -27,6 +27,7 @@ import { usePlanGate } from "@/context/PlanGateContext";
 import { logFirestoreRead, logFirestoreCacheHit } from "@/lib/firestoreDiagnostics";
 
 import { getSubjectSlug } from "@/lib/seoUtils";
+import { buildSubjectStudyGuide } from "@/lib/subjectGuideBuilder";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, isMatchingDepartment } from "@/lib/subjects";
 import { resolveContributorCreditName } from "@/lib/contributorAttribution";
@@ -782,28 +783,60 @@ export default function SubjectClientComponent({
                     </p>
                   );
                 })()}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-white/[0.06] text-xs text-gray-400">
-                  <div>
-                    <h2 className="text-white font-semibold mb-1">Unit-Wise Concept Preparation</h2>
-                    <p className="leading-relaxed">
-                      Start {serverOverview.subjectName} revision by reviewing core definitions, derivations, and problem frameworks across {serverOverview.deptName} modules before solving full papers.
-                    </p>
-                  </div>
-                  <div>
-                    <h2 className="text-white font-semibold mb-1">PYQ Pattern Strategy</h2>
-                    <p className="leading-relaxed">
-                      Solve past end-semester and cycle test questions under timed conditions to spot recurring high-weightage problems in {serverOverview.subjectName}.
-                    </p>
-                  </div>
-                  <div>
-                    <h2 className="text-white font-semibold mb-1">Academic Tools &amp; Guides</h2>
-                    <p className="leading-relaxed">
-                      Pair these materials with our{" "}
-                      <Link href="/gpa" className="text-purple-400 hover:text-purple-300 underline">GPA Calculator</Link> and{" "}
-                      <Link href="/blog/engineering-exam-pyq-preparation-guide" className="text-purple-400 hover:text-purple-300 underline">Exam PYQ Guide</Link>.
-                    </p>
-                  </div>
-                </div>
+                {(() => {
+                  const activeMats = materials.length > 0 ? materials : initialMaterials;
+                  const guide = buildSubjectStudyGuide({
+                    subjectName: serverOverview.subjectName,
+                    subjectCode: serverOverview.subjectCode,
+                    deptName: serverOverview.deptName,
+                    deptCode: serverOverview.deptCode,
+                    semId: serverOverview.semId,
+                    materials: activeMats,
+                  });
+
+                  return (
+                    <>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-white/[0.06] text-xs text-gray-400">
+                        <div>
+                          <h2 className="text-white font-semibold mb-1">{guide.focusHeading}</h2>
+                          <p className="leading-relaxed">{guide.focusBody}</p>
+                        </div>
+                        <div>
+                          <h2 className="text-white font-semibold mb-1">{guide.examHeading}</h2>
+                          <p className="leading-relaxed">{guide.examBody}</p>
+                        </div>
+                        <div>
+                          <h2 className="text-white font-semibold mb-1">{guide.toolsHeading}</h2>
+                          <p className="leading-relaxed">
+                            Use our{" "}
+                            {guide.guideLinks.map((gLink, idx) => (
+                              <span key={gLink.href}>
+                                {idx > 0 && (idx === guide.guideLinks.length - 1 ? " and " : ", ")}
+                                <Link href={gLink.href} className="text-purple-400 hover:text-purple-300 underline">
+                                  {gLink.label}
+                                </Link>
+                              </span>
+                            ))}
+                            .
+                          </p>
+                        </div>
+                      </div>
+
+                      {guide.highlights.length > 0 && (
+                        <div className="mt-4 pt-4 border-t border-white/[0.06]">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-purple-300 mb-2">
+                            Available Study Resources for {serverOverview.subjectName}
+                          </p>
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-gray-400">
+                            {guide.highlights.map((item, idx) => (
+                              <li key={idx} className="truncate">• {item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
             </div>
           )}
