@@ -4,6 +4,9 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ['firebase-admin', '@napi-rs/canvas', 'pdfjs-dist'],
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'framer-motion', 'three', '@react-three/drei'],
+  },
   outputFileTracingIncludes: {
     '/api/download': [
       './public/paperino-logo.png',

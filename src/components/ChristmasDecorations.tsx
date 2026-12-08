@@ -17,26 +17,14 @@ interface SnowflakeSpec {
 }
 
 const SNOWFLAKES: SnowflakeSpec[] = [
-  { id: 1, leftPct: 4, sizePx: 4, durationSec: 11, delaySec: 0, opacity: 0.45, driftPx: 18 },
-  { id: 2, leftPct: 9, sizePx: 6, durationSec: 14, delaySec: -4, opacity: 0.35, driftPx: -22 },
-  { id: 3, leftPct: 14, sizePx: 3, durationSec: 9.5, delaySec: -2, opacity: 0.5, driftPx: 12 },
-  { id: 4, leftPct: 20, sizePx: 5, durationSec: 13, delaySec: -7, opacity: 0.3, driftPx: -15 },
-  { id: 5, leftPct: 26, sizePx: 4, durationSec: 10.5, delaySec: -1, opacity: 0.45, driftPx: 20 },
-  { id: 6, leftPct: 32, sizePx: 6, durationSec: 15, delaySec: -9, opacity: 0.28, driftPx: -18 },
-  { id: 7, leftPct: 38, sizePx: 3.5, durationSec: 12, delaySec: -3, opacity: 0.42, driftPx: 14 },
-  { id: 8, leftPct: 44, sizePx: 5, durationSec: 13.5, delaySec: -6, opacity: 0.32, driftPx: -20 },
-  { id: 9, leftPct: 50, sizePx: 4, durationSec: 11, delaySec: -8, opacity: 0.4, driftPx: 16 },
-  { id: 10, leftPct: 56, sizePx: 5.5, durationSec: 14.5, delaySec: -2.5, opacity: 0.34, driftPx: -14 },
-  { id: 11, leftPct: 62, sizePx: 3.5, durationSec: 10, delaySec: -5, opacity: 0.48, driftPx: 19 },
-  { id: 12, leftPct: 68, sizePx: 5, durationSec: 12.5, delaySec: -10, opacity: 0.3, driftPx: -16 },
-  { id: 13, leftPct: 74, sizePx: 4.5, durationSec: 13, delaySec: -1.5, opacity: 0.4, driftPx: 15 },
-  { id: 14, leftPct: 80, sizePx: 6, durationSec: 15.5, delaySec: -6.5, opacity: 0.28, driftPx: -21 },
-  { id: 15, leftPct: 86, sizePx: 3.5, durationSec: 9.8, delaySec: -3.5, opacity: 0.46, driftPx: 13 },
-  { id: 16, leftPct: 91, sizePx: 5, durationSec: 12, delaySec: -8.5, opacity: 0.36, driftPx: -17 },
-  { id: 17, leftPct: 96, sizePx: 4, durationSec: 11.2, delaySec: -4.5, opacity: 0.42, driftPx: 12 },
-  { id: 18, leftPct: 17, sizePx: 4.5, durationSec: 14.2, delaySec: -11, opacity: 0.3, driftPx: 16 },
-  { id: 19, leftPct: 47, sizePx: 3, durationSec: 10.8, delaySec: -5.5, opacity: 0.45, driftPx: -12 },
-  { id: 20, leftPct: 77, sizePx: 4.5, durationSec: 13.8, delaySec: -9.5, opacity: 0.32, driftPx: 18 },
+  { id: 1, leftPct: 6, sizePx: 4, durationSec: 12, delaySec: 0, opacity: 0.4, driftPx: 16 },
+  { id: 2, leftPct: 18, sizePx: 5, durationSec: 14, delaySec: -4, opacity: 0.35, driftPx: -18 },
+  { id: 3, leftPct: 31, sizePx: 3.5, durationSec: 11, delaySec: -2, opacity: 0.42, driftPx: 14 },
+  { id: 4, leftPct: 45, sizePx: 5, durationSec: 13.5, delaySec: -6, opacity: 0.32, driftPx: -16 },
+  { id: 5, leftPct: 58, sizePx: 4, durationSec: 12.5, delaySec: -3, opacity: 0.38, driftPx: 15 },
+  { id: 6, leftPct: 71, sizePx: 5, durationSec: 15, delaySec: -8, opacity: 0.3, driftPx: -18 },
+  { id: 7, leftPct: 84, sizePx: 3.5, durationSec: 10.5, delaySec: -1.5, opacity: 0.42, driftPx: 12 },
+  { id: 8, leftPct: 94, sizePx: 4.5, durationSec: 13, delaySec: -5, opacity: 0.35, driftPx: -14 },
 ];
 
 const FAIRY_BULBS = [
@@ -148,7 +136,6 @@ export default function ChristmasDecorations() {
                 width: `${flake.sizePx}px`,
                 height: `${flake.sizePx}px`,
                 opacity: flake.opacity,
-                boxShadow: "0 0 6px rgba(255,255,255,0.65)",
                 animationDuration: `${flake.durationSec}s`,
                 animationDelay: `${flake.delaySec}s`,
                 "--snow-drift": `${flake.driftPx}px`,
@@ -228,7 +215,7 @@ export default function ChristmasDecorations() {
           onClick={handleShowSanta}
           aria-label="Open Christmas Thatha gift box"
           title="Open Christmas Thatha Gift"
-          className="fixed bottom-5 left-4 md:bottom-8 md:left-6 z-[9700] flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#130922]/90 border border-rose-400/40 text-xs font-bold text-rose-100 shadow-[0_0_20px_rgba(239,68,68,0.3)] hover:scale-105 transition-all cursor-pointer backdrop-blur-xl"
+          className="fixed bottom-5 left-4 md:bottom-8 md:left-6 z-[9700] flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#130922]/95 border border-rose-400/40 text-xs font-bold text-rose-100 shadow-lg hover:scale-105 transition-transform cursor-pointer"
         >
           <Icon3D name="santa" size={16} />
           <span className="hidden sm:inline">Gift</span>
@@ -237,7 +224,7 @@ export default function ChristmasDecorations() {
         <div className="fixed bottom-5 left-4 md:bottom-8 md:left-6 z-[9700] flex flex-col items-start gap-2.5">
           {/* Interactive Gift Popover Card */}
           {giftModalOpen && (
-            <div className="w-[300px] sm:w-[355px] rounded-2xl bg-[#0e081c]/95 border border-rose-400/35 backdrop-blur-2xl p-4 shadow-[0_12px_45px_rgba(0,0,0,0.65),0_0_28px_rgba(239,68,68,0.22)] animate-in fade-in slide-in-from-bottom-4 duration-300 relative overflow-hidden">
+            <div className="w-[300px] sm:w-[355px] rounded-2xl bg-[#0e081c]/95 border border-rose-400/35 p-4 shadow-[0_12px_36px_rgba(0,0,0,0.65)] animate-in fade-in slide-in-from-bottom-4 duration-200 relative overflow-hidden">
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400" />
               <div className="flex items-center justify-between gap-2 mb-2 pt-1">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-[10px] font-bold uppercase tracking-wider text-rose-200">

@@ -132,12 +132,12 @@ body {
   width: 100%;
   position: relative;
   touch-action: manipulation;
-  /* Premium glowing mesh background */
+  /* Soft ambient radial backdrop (scroll-attached to prevent full-screen GPU repaints) */
   background-image: 
-    radial-gradient(circle at 15% 50%, rgba(var(--primary-rgb), 0.15), transparent 50%),
-    radial-gradient(circle at 85% 30%, rgba(var(--accent-rgb), 0.15), transparent 50%),
-    radial-gradient(circle at 50% 80%, rgba(var(--secondary-rgb), 0.1), transparent 60%);
-  background-attachment: fixed;
+    radial-gradient(circle at 15% 50%, rgba(var(--primary-rgb), 0.14), transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(var(--accent-rgb), 0.12), transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(var(--secondary-rgb), 0.09), transparent 60%);
+  background-attachment: scroll;
 }
 
 /* Fast touch response for all interactive elements (Removes 300ms iOS tap delay) */
@@ -186,13 +186,13 @@ a, button, input, select, textarea, [role="button"] {
 }
 
 .glass-card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
   border-top: 1px solid rgba(255, 255, 255, 0.08); /* Inner top highlight */
   border-radius: 1rem;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease;
   position: relative;
   overflow: hidden;
 }
@@ -221,18 +221,19 @@ a, button, input, select, textarea, [role="button"] {
 }
 
 .premium-panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: 1.5rem;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 20px 40px -10px rgba(0, 0, 0, 0.5);
 }
 
 .liquid-glass {
-  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.01) 100%);
-  backdrop-filter: blur(24px) saturate(120%);
-  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-top: 1px solid rgba(255, 255, 255, 0.25);
   border-left: 1px solid rgba(255, 255, 255, 0.15);
@@ -258,7 +259,12 @@ a, button, input, select, textarea, [role="button"] {
     transparent
   );
   transform: skewX(-20deg);
-  animation: shimmer-sweep 8s infinite linear;
+  pointer-events: none;
+  transition: transform 0.7s ease;
+}
+
+.liquid-glass:hover::after {
+  transform: translateX(350%) skewX(-20deg);
 }
 
 @keyframes shimmer-sweep {
@@ -270,9 +276,9 @@ a, button, input, select, textarea, [role="button"] {
 /* ── Apple Vision Pro / Liquid Glass Extensions ─────────── */
 
 .vision-glass {
-  background: linear-gradient(135deg, rgba(168,85,247,0.1) 0%, rgba(236,72,153,0.03) 100%);
-  backdrop-filter: blur(40px) saturate(150%);
-  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  background: linear-gradient(135deg, rgba(168,85,247,0.12) 0%, rgba(236,72,153,0.04) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: 
     0 8px 32px 0 rgba(0, 0, 0, 0.4),
     inset 0 1px 1px rgba(255, 255, 255, 0.15),
@@ -313,8 +319,12 @@ a, button, input, select, textarea, [role="button"] {
     transparent
   );
   transform: skewX(-20deg);
-  animation: shimmer-sweep 8s infinite linear;
+  transition: transform 0.7s ease;
   pointer-events: none;
+}
+
+.vision-glass:hover::after {
+  transform: translateX(350%) skewX(-20deg);
 }
 
 .vision-glass::before {
@@ -343,15 +353,15 @@ a, button, input, select, textarea, [role="button"] {
       0 0 40px rgba(168, 85, 247, 0.35),
       inset 0 0 20px rgba(168, 85, 247, 0.1) !important;
     background: linear-gradient(to bottom right, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.05)) !important;
-    backdrop-filter: blur(24px) saturate(150%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
   }
 }
 
 .modal-glass {
-  background: rgba(5, 3, 10, 0.45);
-  backdrop-filter: blur(60px) saturate(200%);
-  -webkit-backdrop-filter: blur(60px) saturate(200%);
+  background: rgba(8, 5, 16, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   box-shadow: 
     0 25px 50px -12px rgba(0, 0, 0, 0.7),
     inset 0 1px 1px rgba(255, 255, 255, 0.2),
@@ -428,7 +438,17 @@ a, button, input, select, textarea, [role="button"] {
   height: 100%;
   background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
   transform: skewX(-20deg);
-  animation: shimmer-sweep 6s infinite linear;
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+.liquid-btn:hover::after {
+  transform: translateX(350%) skewX(-20deg);
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
 }
 
 /* ── Animations ────────────────────────────────────────────── */

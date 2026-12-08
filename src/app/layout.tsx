@@ -20,14 +20,9 @@ import BlaRuntimeDefense from "@/components/BlaRuntimeDefense";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import Script from "next/script";
+import DeferredFloatingWidgets from "@/components/DeferredFloatingWidgets";
 
-const FloatingFeedback = dynamic(() => import("@/components/FloatingFeedback"));
-const ThemeSelector = dynamic(() => import("@/components/ThemeSelector"));
-
-const BackToTop = dynamic(() => import("@/components/BackToTop"));
 const PlanUpgradeModal = dynamic(() => import("@/components/PlanUpgradeModal"));
-const CookieConsent = dynamic(() => import("@/components/CookieConsent"));
-const ChristmasDecorations = dynamic(() => import("@/components/ChristmasDecorations"));
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -172,13 +167,8 @@ export default function RootLayout({
                       </main>
                       <Footer />
 
-                      {/* Floating global elements */}
-                      <FloatingFeedback />
-                      <ThemeSelector />
-
-                      <BackToTop />
-                      <CookieConsent />
-                      <ChristmasDecorations />
+                      {/* Deferred floating global elements (post-idle hydration) */}
+                      <DeferredFloatingWidgets />
                     </MaintenanceGuard>
 
                     {/* Global Plan Upgrade Modal */}

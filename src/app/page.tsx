@@ -36,7 +36,7 @@ export default function Home() {
         <PartnerSlot placement="home_top" />
 
       <section className="flex flex-col items-center text-center w-full max-w-4xl mx-auto mb-20">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-medium mb-8 shadow-[0_0_20px_rgba(168,85,247,0.2)] hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-shadow animate-float">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-medium mb-8 shadow-[0_0_20px_rgba(168,85,247,0.2)] hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-shadow">
           <Icon3D name="tree" size={16} />
           <Zap size={16} className="text-purple-400" aria-hidden="true" />
           <span className="tracking-wide inline-flex items-center gap-1.5">
@@ -46,7 +46,7 @@ export default function Home() {
         </div>
         <h1 className="text-5xl md:text-7xl lg:text-[5rem] font-bold tracking-tight text-white mb-6 w-full text-center leading-tight">
           The Universe of <br className="hidden md:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-violet-400 text-glow animate-pulse">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-violet-400 text-glow">
             Study Materials
           </span>
         </h1>
@@ -84,7 +84,7 @@ export default function Home() {
       {/* AD 02: Featured Brand Showcase */}
       <PartnerSlot placement="home_featured" />
 
-      <section className="w-full max-w-6xl mx-auto mb-24">
+      <section className="w-full max-w-6xl mx-auto mb-24 cv-auto">
         <div className="flex flex-col items-center justify-center text-center mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-3">
             <Building2 size={14} className="text-purple-400" />
@@ -102,7 +102,7 @@ export default function Home() {
           <Link href="/courses" className="block">
             <div className="vision-glass p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] cursor-pointer relative overflow-hidden transition-all duration-500 border border-purple-500/30 border-t-white/25 bg-[#0f0a1a]/60 hover:border-purple-500/60 hover:bg-[#120924]/80 shadow-[0_0_30px_rgba(139,92,246,0.15)] hover:shadow-[0_0_50px_rgba(139,92,246,0.3)] group">
               <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-full blur-[80px] opacity-20 pointer-events-none group-hover:opacity-30 transition-opacity"></div>
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[radial-gradient(circle,rgba(139,92,246,0.22)_0%,transparent_70%)] rounded-full pointer-events-none"></div>
               
               <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
@@ -157,7 +157,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full max-w-5xl mx-auto mb-32 mt-20 px-4 md:px-0">
+      <section className="w-full max-w-5xl mx-auto mb-32 mt-20 px-4 md:px-0 cv-auto">
         <div className="flex flex-col items-center justify-center text-center mb-12 w-full">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 shadow-[0_0_20px_rgba(var(--primary-rgb),0.15)]">
             <BrainCircuit size={14} className="text-violet-400" aria-hidden="true" />
@@ -172,9 +172,9 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 w-full perspective-[1000px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 w-full">
           <Link href="/pyq" className="w-full flex">
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
                 <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 transition-all duration-500 shadow-sm md:shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)] hardware-accelerated">
@@ -193,7 +193,7 @@ export default function Home() {
           </Link>
 
           <Link href="/ats" className="w-full flex">
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
                 <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
@@ -212,7 +212,7 @@ export default function Home() {
           </Link>
 
           <Link href="/career-dna" className="w-full flex">
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
                 <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
@@ -231,7 +231,7 @@ export default function Home() {
           </Link>
 
           <Link href="/attendance-mafia" className="w-full flex">
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
                 <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
@@ -259,7 +259,7 @@ export default function Home() {
             }} 
             className="w-full flex"
           >
-            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 md:bg-[#110F1C]/90 md:backdrop-blur-xl border border-[rgba(124,58,237,0.2)] md:border-[rgba(124,58,237,0.35)] border-t-white/25 shadow-md md:shadow-[0_0_30px_rgba(124,58,237,0.25)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] hover:border-[rgba(124,58,237,0.5)] hardware-accelerated">
+            <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
                 <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
@@ -280,15 +280,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="w-full max-w-5xl mx-auto mb-24 relative animate-in fade-in slide-in-from-bottom-10 duration-1000 mt-16 md:mt-32 px-2">
-        <div className="absolute -inset-[2px] bg-gradient-to-r from-violet-600/20 via-fuchsia-500/20 to-purple-600/20 rounded-[2rem] md:rounded-[3rem] blur-xl opacity-50 group-hover:opacity-100 transition-all duration-1000 pointer-events-none"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle,rgba(var(--primary-rgb),0.1)_0%,transparent_60%)] rounded-full blur-[100px] pointer-events-none"></div>
+      <section id="about" className="w-full max-w-5xl mx-auto mb-24 relative mt-16 md:mt-32 px-2 cv-auto">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle,rgba(var(--primary-rgb),0.1)_0%,transparent_65%)] rounded-full pointer-events-none"></div>
         
-        <div className="relative group p-[1px] rounded-[2rem] md:rounded-[3rem] bg-gradient-to-b from-white/[0.1] via-white/[0.02] to-transparent overflow-hidden shadow-[0_0_40px_rgba(var(--primary-rgb),0.05)] transition-all duration-1000 hover:shadow-[0_0_80px_rgba(var(--primary-rgb),0.15)] hover:border-violet-500/20">
-          <div className="absolute inset-0 bg-[#07050d]/80 backdrop-blur-[50px] transition-all duration-1000 group-hover:bg-[#07050d]/60"></div>
+        <div className="relative group p-[1px] rounded-[2rem] md:rounded-[3rem] bg-gradient-to-b from-white/[0.12] via-white/[0.03] to-transparent overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-colors duration-300 hover:border-violet-500/25">
+          <div className="absolute inset-0 bg-[#07050d]/92"></div>
           
           <div className="relative p-6 md:p-10 lg:p-16 flex flex-col items-center text-center z-10">
-            <div className="inline-flex items-center justify-center gap-2 px-4 py-1 md:px-5 md:py-1.5 rounded-full bg-violet-500/[0.05] border border-violet-500/[0.15] backdrop-blur-3xl mb-6 md:mb-8 shadow-[0_0_20px_rgba(var(--primary-rgb),0.15)]">
+            <div className="inline-flex items-center justify-center gap-2 px-4 py-1 md:px-5 md:py-1.5 rounded-full bg-violet-500/[0.08] border border-violet-500/[0.18] mb-6 md:mb-8">
               <BookOpen className="w-3 h-3 md:w-3.5 md:h-3.5 text-violet-400" aria-hidden="true" />
               <span className="text-[10px] md:text-xs font-light text-violet-100 uppercase tracking-[0.2em] pt-0.5">
                 About The Platform
