@@ -97,10 +97,13 @@ interface Icon3DProps {
 
 export function Icon3D({ name, size = 18, className = "" }: Icon3DProps) {
   const uid = useId().replace(/:/g, "");
+  if (name === "tree" || name === "snowflake" || name === "sparkle") {
+    return null;
+  }
   const id = (suffix: string) => `i3d-${uid}-${suffix}`;
 
   const renderGlyph = () => {
-    switch (name) {
+    switch (name as Icon3DName) {
       case "tree":
         return (
           <>

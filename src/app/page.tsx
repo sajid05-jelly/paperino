@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { usePlanGate } from "@/context/PlanGateContext";
-import { BookOpen, Zap, FileText, Calculator, FileSearch, Download, GraduationCap, Heart, BrainCircuit, ArrowRight, Bot, Building2, ChevronRight } from "lucide-react";
+import { BookOpen, Layers, FileText, Calculator, FileSearch, Download, GraduationCap, Heart, ArrowRight, Bot, Building2, ChevronRight } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useSubjects } from "@/context/SubjectsContext";
 import { sortDepartments } from "@/lib/courseSorting";
@@ -38,7 +38,7 @@ export default function Home() {
       <section className="flex flex-col items-center text-center w-full max-w-4xl mx-auto mb-20">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-medium mb-8 shadow-[0_0_20px_rgba(168,85,247,0.2)] hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-shadow">
           <Icon3D name="tree" size={16} />
-          <Zap size={16} className="text-purple-400" aria-hidden="true" />
+          <BookOpen size={16} className="text-purple-400" aria-hidden="true" />
           <span className="tracking-wide inline-flex items-center gap-1.5">
             Season&apos;s Greetings • Prepare for exams at lightspeed
             <Icon3D name="sparkle" size={15} />
@@ -160,7 +160,7 @@ export default function Home() {
       <section className="w-full max-w-5xl mx-auto mb-32 mt-20 px-4 md:px-0 cv-auto">
         <div className="flex flex-col items-center justify-center text-center mb-12 w-full">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 shadow-[0_0_20px_rgba(var(--primary-rgb),0.15)]">
-            <BrainCircuit size={14} className="text-violet-400" aria-hidden="true" />
+            <Layers size={14} className="text-violet-400" aria-hidden="true" />
             <span className="inline-flex items-center gap-1.5">Smart Tools • Holiday Edition <Icon3D name="sparkle" size={14} /></span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
@@ -179,7 +179,7 @@ export default function Home() {
               <div className="flex flex-col h-full relative z-10">
                 <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 transition-all duration-500 shadow-sm md:shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)] hardware-accelerated">
                   <span aria-hidden="true" className="absolute -top-1.5 -right-1.5"><Icon3D name="snowflake" size={16} /></span>
-                  <BrainCircuit size={26} aria-hidden="true" />
+                  <Layers size={26} aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3 tracking-tight group-hover:text-violet-300 transition-colors">PYQ Predictor</h3>
                 <p className="text-gray-400 flex-grow leading-relaxed font-light text-xs md:text-sm">Upload multiple Previous Year Question papers and let our AI cross-reference them to predict the most important concepts for your next exam.</p>
