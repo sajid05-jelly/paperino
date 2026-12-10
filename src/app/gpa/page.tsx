@@ -276,7 +276,7 @@ export default function GPACalculatorPage() {
                   <div className={`hidden md:block absolute inset-0 blur-2xl opacity-50 rounded-full transition-colors ${gpaFailed ? 'bg-red-500' : 'bg-cyan-500'} hardware-accelerated`}></div>
                   <div className={`relative w-40 h-40 rounded-full border-4 flex items-center justify-center bg-black/50 backdrop-blur-sm ${gpaFailed ? 'border-red-500/50' : 'border-cyan-500/50'} hardware-accelerated`}>
                     <div className="text-center">
-                      <span className={`text-5xl font-black block ${gpaFailed ? 'text-red-400' : 'text-transparent bg-clip-text bg-gradient-to-br from-cyan-300 to-purple-400'}`}>
+                      <span className={`text-5xl font-black block ${gpaFailed ? 'text-red-400' : 'text-zinc-100 '}`}>
                         {gpa.toFixed(2)}
                       </span>
                       <span className="text-gray-400 text-sm font-medium">GPA</span>
@@ -386,7 +386,7 @@ export default function GPACalculatorPage() {
                   <div className="hidden md:block absolute inset-0 bg-cyan-500 blur-2xl opacity-40 rounded-full hardware-accelerated"></div>
                   <div className="relative w-40 h-40 rounded-full border-4 border-cyan-500/50 flex items-center justify-center bg-black/50 backdrop-blur-sm hardware-accelerated">
                     <div className="text-center">
-                      <span className="text-5xl font-black block text-transparent bg-clip-text bg-gradient-to-br from-cyan-300 to-blue-400">
+                      <span className="text-5xl font-black block text-zinc-100 ">
                         {cgpa.toFixed(2)}
                       </span>
                       <span className="text-gray-400 text-sm font-medium">CGPA</span>
@@ -419,7 +419,7 @@ export default function GPACalculatorPage() {
       )}
       {activeTab === "semester" && (
         !isSemesterAllowed ? (
-          <div className="glass-panel p-10 md:p-12 rounded-3xl border border-purple-500/25 text-center max-w-xl mx-auto space-y-4 shadow-[0_0_40px_rgba(168,85,247,0.15)] animate-in fade-in duration-300">
+          <div className="glass-panel p-10 md:p-12 rounded-3xl border border-purple-500/25 text-center max-w-xl mx-auto space-y-4 shadow-sm animate-in fade-in duration-300">
             <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mx-auto text-purple-400">
               <Lock size={30} />
             </div>
@@ -432,7 +432,7 @@ export default function GPACalculatorPage() {
                 href="/pricing"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-lg transition-all"
               >
-                Unlock with Plus (₹29/mo)
+                Access with Plus (₹29/mo)
               </Link>
             </div>
             <p className="text-[11px] text-gray-500 pt-1">

@@ -66,7 +66,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
           },
           {
             label: "Minimum Pass Requirement",
-            detail: "Students must satisfy both internal eligibility and minimum end-semester theory threshold—high internals alone do not compensate for a failing university exam paper.",
+            detail: "Students must satisfy both internal eligibility and minimum end-semester theory threshold - high internals alone do not compensate for a failing university exam paper.",
           },
         ],
       },
@@ -102,7 +102,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
       {
         heading: "1. Why Cycle Test 1 (Unit 1 & Early Unit 2) Is the Easiest Score",
         paragraphs: [
-          "CT1 arrives when the syllabus is smallest—usually only one full module and the opening half of module two. Questions are tightly scoped to classroom notes, board derivations, and tutorial numericals.",
+          "CT1 arrives when the syllabus is smallest - usually only one full module and the opening half of module two. Questions are tightly scoped to classroom notes, board derivations, and tutorial numericals.",
           "If you convert CT1 into an easy 90%+ score by reviewing lecture slides for two evenings prior, you build immediate momentum before lab submissions and project deadlines pile up later in the term.",
         ],
       },
@@ -134,7 +134,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
       },
     ],
     keyTakeaway:
-      "Treat Cycle Test 1 and CLAs as non-negotiable free points—securing 45/50 internals makes an A+ or O grade realistic with calm, focused end-semester revision.",
+      "Treat Cycle Test 1 and CLAs as non-negotiable free points - securing 45/50 internals makes an A+ or O grade realistic with calm, focused end-semester revision.",
     relatedLinks: [
       { label: "Check PYQ Question Predictor", href: "/pyq" },
       { label: "Read 9+ CGPA Strategy Guide", href: "/blog/how-to-score-9-cgpa-in-srm" },
@@ -152,7 +152,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
     readTime: "6 min read",
     category: "Campus Guide",
     intro:
-      "Every semester at SRM, dozens of capable students run into last-minute detention stress—not because their overall average attendance was low, but because a single 2-credit or lab subject slipped to 71% or 73%. Unlike schools that only check total semester attendance, SRM enforces minimum attendance independently for every course.",
+      "Every semester at SRM, dozens of capable students run into last-minute detention stress - not because their overall average attendance was low, but because a single 2-credit or lab subject slipped to 71% or 73%. Unlike schools that only check total semester attendance, SRM enforces minimum attendance independently for every course.",
     sections: [
       {
         heading: "1. Subject-Wise Percentage vs Overall Average",
@@ -174,7 +174,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
       {
         heading: "2. Medical Condonation, OD & Grace Thresholds",
         paragraphs: [
-          "For official hackathons, NSS/NCC activities, or technical events, ensure your On-Duty (OD) form is signed by your faculty advisor and submitted within the department deadline—retroactive OD claims weeks later are routinely rejected.",
+          "For official hackathons, NSS/NCC activities, or technical events, ensure your On-Duty (OD) form is signed by your faculty advisor and submitted within the department deadline - retroactive OD claims weeks later are routinely rejected.",
           "Medical leave typically applies only to documented emergencies with hospital records and rarely rescues routine casual absences below 65%.",
         ],
       },
@@ -204,7 +204,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
     readTime: "7 min read",
     category: "Practical Exams",
     intro:
-      "Laboratory and practical-integrated courses carry easy high grades if handled systematically—yet rushing to write 10 records the night before certification leaves zero time to practice actual program execution or viva reasoning. Here is how to prepare for programming, electronics, and core engineering labs at SRM cleanly.",
+      "Laboratory and practical-integrated courses carry easy high grades if handled systematically - yet rushing to write 10 records the night before certification leaves zero time to practice actual program execution or viva reasoning. Here is how to prepare for programming, electronics, and core engineering labs at SRM cleanly.",
     sections: [
       {
         heading: "1. Getting Observation & Record Signatures Done Early",
@@ -215,7 +215,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
       {
         heading: "2. Handling Coding & Engineering Model Practicals",
         paragraphs: [
-          "During the 90-to-120-minute practical exam, examiners grade both your algorithmic logic and clean edge-case handling—not just whether a hardcoded test case prints output.",
+          "During the 90-to-120-minute practical exam, examiners grade both your algorithmic logic and clean edge-case handling - not just whether a hardcoded test case prints output.",
         ],
         bullets: [
           {
@@ -254,12 +254,12 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
     description:
       "Practical advice for SRM University first-year students covering Engineering Mathematics, Physics, Chemistry, C/Python programming, and building early habits.",
     summary:
-      "Navigate Semester 1 and 2 core subjects—Calculus, Physics, Chemistry, and Programming—with smart note-taking, PYQ practice, and GPA habits from Day 1.",
+      "Navigate Semester 1 and 2 core subjects - Calculus, Physics, Chemistry, and Programming - with smart note-taking, PYQ practice, and GPA habits from Day 1.",
     date: "December 8, 2026",
     readTime: "8 min read",
     category: "Freshman Guide",
     intro:
-      "The transition from Class 12 board exams to first-year B.Tech at SRM can feel surprisingly fast. Within twelve weeks you cover multi-variable calculus, differential equations, quantum physics or semiconductor theory, engineering graphics, and C or Python programming—alongside clubs, hostels, and new friends. Getting your academic rhythm right in Semesters 1 and 2 creates a high CGPA foundation that carries through placements.",
+      "The transition from Class 12 board exams to first-year B.Tech at SRM can feel surprisingly fast. Within twelve weeks you cover multi-variable calculus, differential equations, quantum physics or semiconductor theory, engineering graphics, and C or Python programming - alongside clubs, hostels, and new friends. Getting your academic rhythm right in Semesters 1 and 2 creates a high CGPA foundation that carries through placements.",
     sections: [
       {
         heading: "1. Why Sem 1 & Sem 2 Matter More Than Seniors Sometimes Admit",
@@ -283,7 +283,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
           },
           {
             label: "Programming in C & Python",
-            detail: "Type and trace loops, pointers, arrays, functions, and file handling on your laptop—dry-running code on paper becomes crucial for written Cycle Tests.",
+            detail: "Type and trace loops, pointers, arrays, functions, and file handling on your laptop - dry-running code on paper becomes crucial for written Cycle Tests.",
           },
         ],
       },
@@ -313,7 +313,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
     readTime: "9 min read",
     category: "Career & Placements",
     intro:
-      "By the time placement drives begin in Semester 7 at SRM University, recruiting companies—from mass recruiters to product-based Super Dream offers—filter candidates through three consistent stages: CGPA cutoffs and resume shortlisting, online coding and aptitude rounds, and technical interviews testing real project depth plus core fundamentals.",
+      "By the time placement drives begin in Semester 7 at SRM University, recruiting companies - from mass recruiters to product-based Super Dream offers - filter candidates through three consistent stages: CGPA cutoffs and resume shortlisting, online coding and aptitude rounds, and technical interviews testing real project depth plus core fundamentals.",
     sections: [
       {
         heading: "1. Online Assessment & DSA Fundamentals (Semesters 3 to 5)",
@@ -327,7 +327,7 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
           },
           {
             label: "SQL & Aptitude Speed",
-            detail: "Practice SQL joins, group-by aggregations, and 30-minute timed quantitative aptitude—many product and fintech OAs eliminate strong coders via SQL/MCQs.",
+            detail: "Practice SQL joins, group-by aggregations, and 30-minute timed quantitative aptitude - many product and fintech OAs eliminate strong coders via SQL/MCQs.",
           },
         ],
       },

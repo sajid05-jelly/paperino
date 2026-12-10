@@ -101,7 +101,7 @@ export default function TermsOfServicePage() {
 
       <div className="max-w-4xl mx-auto relative z-10 animate-in fade-in slide-in-from-bottom-10 duration-[1500ms]">
         <div className="text-center mb-20">
-          <div className="inline-flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-violet-500/[0.05] border border-violet-500/[0.15] backdrop-blur-3xl mb-8 shadow-[0_0_20px_rgba(var(--primary-rgb),0.15)]">
+          <div className="inline-flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-violet-500/[0.05] border border-violet-500/[0.15] backdrop-blur-3xl mb-8 shadow-sm">
             <FileText className="w-4 h-4 text-violet-400" />
             <span className="text-xs font-light text-violet-100 uppercase tracking-[0.2em] pt-0.5">
               Legal
@@ -109,7 +109,7 @@ export default function TermsOfServicePage() {
           </div>
 
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
-            <span className="text-transparent bg-clip-text bg-gradient-to-br from-white via-violet-200 to-violet-500">
+            <span className="text-zinc-100 ">
               Terms of Service
             </span>
           </h1>
@@ -123,7 +123,7 @@ export default function TermsOfServicePage() {
           {sections.map((section, index) => (
             <div 
               key={section.id} 
-              className={`relative group p-[1px] rounded-3xl bg-gradient-to-b from-white/[0.1] to-transparent overflow-hidden transition-all duration-700 hover:shadow-[0_0_40px_rgba(var(--primary-rgb),0.15)] ${index === 7 ? 'md:col-span-2' : ''}`}
+              className={`relative group p-[1px] rounded-3xl bg-gradient-to-b from-white/[0.1] to-transparent overflow-hidden transition-all duration-700 hover:shadow-sm ${index === 7 ? 'md:col-span-2' : ''}`}
             >
               <div className="absolute inset-0 bg-[#07050d]/80 backdrop-blur-xl transition-all duration-700 group-hover:bg-[#07050d]/60"></div>
               <div className="absolute -inset-10 bg-violet-500/10 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
@@ -146,7 +146,7 @@ export default function TermsOfServicePage() {
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-violet-500/30 to-transparent mb-12"></div>
 
         <div className="flex flex-col items-center justify-center text-center">
-          <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-violet-500/5 border border-violet-500/10 shadow-[0_0_20px_rgba(var(--primary-rgb),0.1)]">
+          <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-violet-500/5 border border-violet-500/10 shadow-sm">
             <Heart className="w-4 h-4 text-rose-500 animate-pulse" />
             <span className="text-sm font-medium text-violet-200 tracking-wider">
               Built with passion for students and innovation.

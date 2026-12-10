@@ -413,7 +413,7 @@ export async function GET(req: NextRequest) {
 
     if (allRepos.length === 0 && totalPublicReposCount > 0) {
       return NextResponse.json({
-        error: "Analysis incomplete — repository contents could not be fully verified.",
+        error: "Analysis incomplete - repository contents could not be fully verified.",
         analysisConfidence: "LOW",
         analysisComplete: false,
         isPartialAnalysis: true,
@@ -888,7 +888,7 @@ export async function GET(req: NextRequest) {
           ? (fileCountPoints + footprintPoints + businessLogicPoints + diversityPoints)
           : 0;
 
-        // 2. NON-BINARY ARCHITECTURE (0-15) — Adapted to projectType
+        // 2. NON-BINARY ARCHITECTURE (0-15) - Adapted to projectType
         let archPoints = 0;
         const hasOrgStructure = treeFetched && (srcDetected || filteredFileList.some(f => f.includes("/")));
         const hasModuleSep = treeFetched && (uiModules > 0 || serviceModules > 0);
@@ -913,7 +913,7 @@ export async function GET(req: NextRequest) {
         }
         let architecture = treeFetched ? Math.min(15, archPoints) : 0;
 
-        // 3. DISTINCT EVIDENCE COMPLEXITY (0-15) — Requiring source evidence files
+        // 3. DISTINCT EVIDENCE COMPLEXITY (0-15) - Requiring source evidence files
         let compPoints = 0;
         if (hasBE) compPoints += 3; // Verified API/backend logic = 3
         if (hasDB) compPoints += 3; // Verified database persistence = 3
@@ -961,7 +961,7 @@ export async function GET(req: NextRequest) {
         // 7. TESTING (0-5)
         let testingScore = hasTest ? 5 : 0;
 
-        // 8. DEPLOYMENT (0-5) — Differentiating CI test/lint from actual deployment pipeline/live URL
+        // 8. DEPLOYMENT (0-5) - Differentiating CI test/lint from actual deployment pipeline/live URL
         let deployCi = 0;
         if (hasPages) deployCi += 3;
         if (hasDeploymentPipeline) deployCi += 2;
@@ -1116,7 +1116,7 @@ export async function GET(req: NextRequest) {
                     `✓ ${businessLogicPoints > 0 ? (controllerModules + serviceModules + modelModules + uiModules) : 0} business logic modules verified (+${businessLogicPoints}/8 pts)`,
                     `✓ Module diversity depth (+${diversityPoints}/6 pts)`
                   ]
-                : ["Source evidence unavailable — 0 pts awarded"],
+                : ["Source evidence unavailable - 0 pts awarded"],
             },
             architecture: {
               score: architecture,
@@ -1281,7 +1281,7 @@ export async function GET(req: NextRequest) {
     // ── STEP 5: 3-STATE REPOSITORY PARTITIONING & TRANSPARENCY AUDIT ──
     // State A: Deeply inspected candidate repos (tree fetched & verified RQS >= 50)
     const deepAuditedRepos = classifiedRepos.filter(r => r.auditState === "DEEP_AUDITED");
-    // State B: Repos NOT deeply inspected — includes both:
+    // State B: Repos NOT deeply inspected - includes both:
     //   - Repos outside deep audit sampling budget (NOT_DEEP_AUDITED)
     //   - Metadata-excluded repos (forks, archived, empty, dotfiles) that were NEVER deeply inspected (EXCLUDED_WITH_EVIDENCE)
     const notDeepAuditedRepos = classifiedRepos.filter(r => r.auditState === "NOT_DEEP_AUDITED" || r.auditState === "EXCLUDED_WITH_EVIDENCE");
@@ -1317,7 +1317,7 @@ export async function GET(req: NextRequest) {
     const proj1 = verifiedProjects[0] || null;
     const bestRQS = proj1 ? proj1.rqs : 0;
 
-    // 1. BEST PROJECT QUALITY — 20 Points Max
+    // 1. BEST PROJECT QUALITY - 20 Points Max
     const baseQuality = (bestRQS / 100) * 16;
     let portfolioQualityBonus = 0;
     if (verifiedProjects.length >= 12) portfolioQualityBonus = 3;
@@ -1327,12 +1327,12 @@ export async function GET(req: NextRequest) {
     const substantialBonus = substantialProjects.length >= 3 ? 1 : 0;
     const bestProjectQualityScore = Math.min(20, Math.round(baseQuality + portfolioQualityBonus + substantialBonus));
 
-    // 2. OVERALL PROJECTS — 20 Points Max
+    // 2. OVERALL PROJECTS - 20 Points Max
     const verifiedScore = Math.min(14, verifiedProjects.length * 1.5);
     const substantialScore = Math.min(6, substantialProjects.length * 1.5);
     const overallProjectQualityScore = Math.min(20, Math.round(verifiedScore + substantialScore));
 
-    // 3. TECHNICAL DEPTH — 15 Points Max (Specialist Fairness + Strongly Verified Competencies)
+    // 3. TECHNICAL DEPTH - 15 Points Max (Specialist Fairness + Strongly Verified Competencies)
     // Gather inspected technical skills
     const feEvidenceRepos = deepAuditedRepos.filter(r => r.hasFE);
     const beEvidenceRepos = deepAuditedRepos.filter(r => r.hasBE);
@@ -1360,7 +1360,7 @@ export async function GET(req: NextRequest) {
     else if (stronglyVerifiedSkillCount === 2) technicalDepthScore = 7;
     else if (stronglyVerifiedSkillCount === 1) technicalDepthScore = 4;
 
-    // 4. PORTFOLIO DEPTH — 15 Points Max
+    // 4. PORTFOLIO DEPTH - 15 Points Max
     const verifiedDepth = Math.min(7, verifiedProjects.length * 0.6);
     const substantialDepth = Math.min(4, substantialProjects.length);
     const diversityDepth = Math.min(4, stronglyVerifiedSkillCount * 0.7);
@@ -1368,18 +1368,18 @@ export async function GET(req: NextRequest) {
       ? Math.min(15, Math.round(verifiedDepth + substantialDepth + diversityDepth))
       : 0;
 
-    // 5. ENGINEERING PRACTICES — 10 Points Max
+    // 5. ENGINEERING PRACTICES - 10 Points Max
     const validCiCd = verifiedProjects.some(r => r.hasCiCd);
     const validDocker = verifiedProjects.some(r => r.evidenceList.some(e => e.includes("Docker")));
     const engineeringPracticesScore = verifiedProjects.length > 0 ? ((validCiCd ? 6 : 0) + (validDocker ? 4 : 0)) : 0;
 
-    // 6. DOCUMENTATION — 5 Points Max
+    // 6. DOCUMENTATION - 5 Points Max
     const validReadmeCount = verifiedProjects.filter(r => r.hasReadme).length;
     const documentationScore = verifiedProjects.length > 0
       ? Math.min(5, (validReadmeCount >= 2 ? 3 : validReadmeCount === 1 ? 2 : 0) + (userData.bio ? 2 : 0))
       : 0;
 
-    // 7. MAINTENANCE — 5 Points Max (Strictly verified implementation activity)
+    // 7. MAINTENANCE - 5 Points Max (Strictly verified implementation activity)
     const daysSinceUpdate = proj1?.updatedAt
       ? Math.floor((now - new Date(allRepos[0]?.updated_at || now).getTime()) / (1000 * 60 * 60 * 24))
       : 999;
@@ -1395,7 +1395,7 @@ export async function GET(req: NextRequest) {
       ? Math.min(5, (daysSinceUpdate <= 30 ? 2 : daysSinceUpdate <= 90 ? 1 : 0) + (hasReleaseEvidence ? 1 : 0) + (hasActiveCiCdPipeline ? 1 : 0) + (hasMultipleActiveVerified ? 1 : 0))
       : 0;
 
-    // 8. COLLABORATION — 5 Points Max (Strictly verified codebase collaboration evidence)
+    // 8. COLLABORATION - 5 Points Max (Strictly verified codebase collaboration evidence)
     const hasPRCollaboration = deepAuditedRepos.some(r => r.evidenceList.some(e => e.toLowerCase().includes("pr") || e.toLowerCase().includes("pull request")));
     const hasMultiContributorCodebase = deepAuditedRepos.some(r => r.forks > 0 && r.isMeaningful);
     const isOrgMember = Boolean(userData.company && userData.company.startsWith("@"));
@@ -1404,7 +1404,7 @@ export async function GET(req: NextRequest) {
       ? Math.min(5, (hasMultiContributorCodebase ? 2 : 0) + (hasPRCollaboration ? 2 : 0) + (isOrgMember ? 1 : 0))
       : 0;
 
-    // 9. TESTING / RELIABILITY — 5 Points Max
+    // 9. TESTING / RELIABILITY - 5 Points Max
     const testingSkillScore = testingEvidenceRepos.length > 0 ? Math.min(100, testingEvidenceRepos.length * 50) : 0;
     const testingReliabilityScore = Math.round((testingSkillScore / 100) * 5);
 
@@ -1953,7 +1953,7 @@ export async function GET(req: NextRequest) {
     const growth = {
       reposCreatedCount: allRepos.length,
       technologiesLearnedCount: Object.keys(techBreakdown).length,
-      activityTrend: daysSinceUpdate <= 30 ? "Active Development 📈" : "Steady Profile 🏗️",
+      activityTrend: daysSinceUpdate <= 30 ? "Active Development 📈" : "Steady Profile 🏗",
       mostProductiveMonth: proj1?.updatedAt || "Recent Months",
       latestProject: sortedBestRepos[0] ? { name: sortedBestRepos[0].name, url: sortedBestRepos[0].url, date: sortedBestRepos[0].updatedAt } : null,
       mostSuccessfulProject: sortedBestRepos[0] ? { name: sortedBestRepos[0].name, url: sortedBestRepos[0].url, stars: sortedBestRepos[0].stars } : null,

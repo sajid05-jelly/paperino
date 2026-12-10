@@ -111,7 +111,7 @@ export function AdsProvider({ children }: { children: React.ReactNode }) {
   // On-Demand Fetching: only fetch and poll when at least one advertisement slot is mounted
   useEffect(() => {
     if (activeCount === 0) {
-      return; // No advertisement placements on this page — completely skip fetching!
+      return; // No advertisement placements on this page - completely skip fetching!
     }
 
     // Fetch immediately if not yet fetched or stale (>5m)

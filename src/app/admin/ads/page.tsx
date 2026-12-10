@@ -41,7 +41,7 @@ export default function AdminAdsPage() {
   const [saving, setSaving] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
 
-  // Simplified Form Fields — only essentials
+  // Simplified Form Fields - only essentials
   const [formTitle, setFormTitle] = useState("");
   const [formBrand, setFormBrand] = useState("");
   const [formPlacement, setFormPlacement] = useState<AdPlacementId>("home_top");
@@ -933,11 +933,11 @@ export default function AdminAdsPage() {
                 </div>
               </div>
 
-              {/* ── Creative Upload — Drag & Drop Zone ── */}
+              {/* ── Creative Upload - Drag & Drop Zone ── */}
               <div className="space-y-3">
                 <span className="text-gray-400 font-bold uppercase tracking-wider text-[10px]">Upload Creative *</span>
                 
-                {/* Desktop Creative — Drag & Drop */}
+                {/* Desktop Creative - Drag & Drop */}
                 <div
                   onDragOver={(e) => { e.preventDefault(); setDraggingDesktop(true); }}
                   onDragLeave={() => setDraggingDesktop(false)}
@@ -1017,7 +1017,7 @@ export default function AdminAdsPage() {
                     </div>
 
                     {/* Live Square Preview Box matching PartnerSlot */}
-                    <div className="w-40 h-40 aspect-square mx-auto rounded-2xl border border-purple-500/40 overflow-hidden relative shadow-[0_0_25px_rgba(168,85,247,0.25)] bg-[#0d071a]">
+                    <div className="w-40 h-40 aspect-square mx-auto rounded-2xl border border-purple-500/40 overflow-hidden relative shadow-sm bg-[#0d071a]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={formDesktopUrl}
@@ -1051,7 +1051,7 @@ export default function AdminAdsPage() {
                     </div>
 
                     {/* Live Responsive Hero Banner Preview matching Mega Challenge Box */}
-                    <div className="w-full aspect-[1024/460] rounded-3xl border-2 border-lime-500/40 bg-gradient-to-br from-[#0a180d]/95 via-[#06110a]/95 to-[#0e071c]/95 overflow-hidden relative shadow-[0_0_40px_rgba(34,197,94,0.2)]">
+                    <div className="w-full aspect-[1024/460] rounded-3xl border-2 border-lime-500/40 bg-gradient-to-br from-[#0a180d]/95 via-[#06110a]/95 to-[#0e071c]/95 overflow-hidden relative shadow-sm">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={formDesktopUrl}

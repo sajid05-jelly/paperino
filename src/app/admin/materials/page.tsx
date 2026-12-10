@@ -207,7 +207,7 @@ export default function ManageMaterialsPage() {
       </div>
 
       {/* Long Elongated Search Bar + Optional Category Filter */}
-      <div className="glass-panel p-3.5 rounded-2xl mb-8 flex flex-col sm:flex-row items-center gap-3 border border-white/5 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+      <div className="glass-panel p-3.5 rounded-2xl mb-8 flex flex-col sm:flex-row items-center gap-3 border border-white/5 shadow-sm">
         {/* Full-Width Search Input */}
         <div className="relative flex-1 w-full">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400 pointer-events-none" size={18} />
@@ -356,7 +356,7 @@ export default function ManageMaterialsPage() {
                 </select>
               </div>
 
-              <button type="submit" disabled={actionLoading} className="w-full bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)]">
+              <button type="submit" disabled={actionLoading} className="w-full bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-sm">
                 {actionLoading ? "Saving..." : "Save Changes"}
               </button>
             </form>

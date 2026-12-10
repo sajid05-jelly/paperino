@@ -4,11 +4,11 @@ import { runApiGuard } from "@/lib/api-guard";
 import { generateChatResponse } from "@/services/groqService";
 
 export async function POST(req: NextRequest) {
-  /* 🛡️ Security: require auth + enforce server-side limit 🛡️ */
+  /* 🛡 Security: require auth + enforce server-side limit 🛡 */
   const guard = await runApiGuard(req);
   if (guard.blocked) return guard.response;
 
-  /* 🛡️ Entitlement Check 🛡️ */
+  /* 🛡 Entitlement Check 🛡 */
   const authHeader = req.headers.get("authorization");
   const entitlement = await verifyFeatureAccess(authHeader, 'examEmergency');
   

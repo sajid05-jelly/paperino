@@ -74,7 +74,7 @@ export default function AdminHeaderMessagePage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Top Banner */}
-      <div className="relative rounded-3xl overflow-hidden p-8 border border-violet-500/30 shadow-[0_0_50px_rgba(139,92,246,0.15)]" style={{
+      <div className="relative rounded-3xl overflow-hidden p-8 border border-violet-500/30 shadow-sm" style={{
         background: "linear-gradient(135deg, rgba(88,28,135,0.3) 0%, rgba(49,10,101,0.4) 50%, rgba(17,5,40,0.8) 100%)"
       }}>
         <div className="relative z-10 space-y-2">
@@ -91,7 +91,7 @@ export default function AdminHeaderMessagePage() {
       </div>
 
       {/* Main Card */}
-      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 space-y-6 shadow-[0_0_30px_rgba(139,92,246,0.1)] relative overflow-hidden" style={{
+      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 space-y-6 shadow-sm relative overflow-hidden" style={{
         background: "linear-gradient(160deg, rgba(15,8,30,0.8) 0%, rgba(7,3,15,0.95) 100%)"
       }}>
         <div className="flex items-center gap-3 border-b border-white/10 pb-4">

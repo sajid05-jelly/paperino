@@ -332,7 +332,7 @@ export default async function SubjectSeoPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Main Interactive Paperino Interface — all content rendered visibly */}
+      {/* Main Interactive Paperino Interface - all content rendered visibly */}
       <SubjectClientComponent params={clientParams} serverOverview={serverOverview} initialMaterials={serverMaterials} />
     </>
   );

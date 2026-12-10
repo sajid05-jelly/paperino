@@ -271,7 +271,7 @@ if (!isOpen) return null;
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={!loading ? onClose : undefined}></div>
       
-      <div className="relative w-full max-w-lg bg-black/80 backdrop-blur-3xl border border-white/10 rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+      <div className="relative w-full max-w-lg bg-black/80 backdrop-blur-3xl border border-white/10 rounded-[2rem] shadow-sm overflow-hidden animate-in fade-in zoom-in-95 duration-300">
         {/* Modal Header */}
         <div className="p-6 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
           <div>
@@ -288,7 +288,7 @@ if (!isOpen) return null;
         <div className="p-6">
           {success ? (
             <div className="flex flex-col items-center justify-center py-10 animate-in zoom-in fade-in duration-500">
-              <div className="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mb-4 border border-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+              <div className="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mb-4 border border-emerald-500/50 shadow-sm">
                 <CheckCircle2 size={40} className="text-emerald-400" />
               </div>
               <h3 className="text-2xl font-bold text-white mb-2">
@@ -313,7 +313,7 @@ if (!isOpen) return null;
                   disabled={loading}
                   className={`w-full bg-white/5 border rounded-xl p-3 text-white outline-none focus:bg-white/10 transition-all duration-500 ${
                     autoFillGlow 
-                      ? 'border-[color:var(--primary-400)] shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]' 
+                      ? 'border-[color:var(--primary-400)] shadow-sm' 
                       : 'border-white/10 focus:border-[color:var(--primary-400)]'
                   }`} 
                 />
@@ -372,7 +372,7 @@ if (!isOpen) return null;
               <button 
                 type="submit" 
                 disabled={loading || !title || !file} 
-                className="w-full bg-[color:var(--primary-600)] hover:bg-[color:var(--primary-500)] text-white font-bold py-3 px-4 rounded-xl transition-all disabled:opacity-50 flex justify-center items-center gap-2 shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.5)]"
+                className="w-full bg-[color:var(--primary-600)] hover:bg-[color:var(--primary-500)] text-white font-bold py-3 px-4 rounded-xl transition-all disabled:opacity-50 flex justify-center items-center gap-2 shadow-sm hover:shadow-sm"
               >
                 {loading ? (
                   <>

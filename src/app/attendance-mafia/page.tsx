@@ -75,7 +75,7 @@ export default function AttendanceShieldPage() {
         return {
           color: "text-emerald-400 border-emerald-500/20 bg-emerald-500/5",
           ringColor: "stroke-emerald-400",
-          shadow: "shadow-[0_0_20px_rgba(16,185,129,0.2)]",
+          shadow: "shadow-sm",
           label: "Safe",
           message: "You are comfortably above target. You can take a breather!"
         };
@@ -83,7 +83,7 @@ export default function AttendanceShieldPage() {
         return {
           color: "text-amber-400 border-emerald-500/20 bg-amber-500/5",
           ringColor: "stroke-amber-400",
-          shadow: "shadow-[0_0_20px_rgba(245,158,11,0.2)]",
+          shadow: "shadow-sm",
           label: "Warning",
           message: "You are close to the target limit. Be careful with skips."
         };
@@ -91,7 +91,7 @@ export default function AttendanceShieldPage() {
         return {
           color: "text-red-400 border-red-500/20 bg-red-500/5",
           ringColor: "stroke-red-500",
-          shadow: "shadow-[0_0_20px_rgba(239,68,68,0.2)]",
+          shadow: "shadow-sm",
           label: "Critical",
           message: "You are below the required attendance. Immediate attendance required."
         };
@@ -123,13 +123,13 @@ export default function AttendanceShieldPage() {
             <div className="relative">
               <div className="absolute inset-0 rounded-full bg-[rgba(var(--primary-rgb),0.35)] blur-[25px] animate-pulse" />
               <div className="absolute -inset-3 rounded-full bg-[rgba(var(--primary-rgb),0.18)] blur-[18px] animate-pulse [animation-delay:1s]" />
-              <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-[rgba(var(--primary-rgb),0.35)] via-[rgba(var(--secondary-rgb),0.25)] to-[rgba(var(--primary-rgb),0.35)] backdrop-blur-xl border border-[rgba(var(--primary-rgb),0.28)] flex items-center justify-center shadow-[0_0_35px_rgba(var(--primary-rgb),0.3)]">
-                <Target size={36} className="text-[rgb(var(--primary-rgb))] drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.75)] animate-pulse" />
+              <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-[rgba(var(--primary-rgb),0.35)] via-[rgba(var(--secondary-rgb),0.25)] to-[rgba(var(--primary-rgb),0.35)] backdrop-blur-xl border border-[rgba(var(--primary-rgb),0.28)] flex items-center justify-center shadow-sm">
+                <Target size={36} className="text-[rgb(var(--primary-rgb))] drop-shadow-sm animate-pulse" />
               </div>
             </div>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-100 to-gray-400 mb-4 drop-shadow-[0_0_15px_rgba(var(--primary-rgb),0.25)]">
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-100  mb-4 drop-shadow-sm">
             Attendance Shield
           </h1>
           <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
@@ -141,7 +141,7 @@ export default function AttendanceShieldPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Inputs Panel (Left) */}
-          <div className="lg:col-span-5 backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 hover:border-violet-500/40 rounded-3xl p-6 md:p-8 shadow-[0_0_40px_rgba(var(--primary-rgb),0.12)] space-y-6 transition-all duration-300">
+          <div className="lg:col-span-5 backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 hover:border-violet-500/40 rounded-3xl p-6 md:p-8 shadow-sm space-y-6 transition-all duration-300">
             <h3 className="text-lg font-bold text-white border-b border-white/[0.08] pb-3 flex items-center gap-2">
               <Calendar size={18} className="text-violet-400" />
               <span>Attendance Stats</span>
@@ -159,7 +159,7 @@ export default function AttendanceShieldPage() {
                   e.target.value = clean;
                   setTotalClasses(Math.max(0, parseInt(clean) || 0));
                 }}
-                className="w-full bg-black/50 border border-white/[0.1] focus:border-violet-500/40 rounded-xl p-3.5 text-white outline-none focus:shadow-[0_0_15px_rgba(var(--primary-rgb),0.15)] transition-all font-medium"
+                className="w-full bg-black/50 border border-white/[0.1] focus:border-violet-500/40 rounded-xl p-3.5 text-white outline-none focus:shadow-sm transition-all font-medium"
               />
             </div>
 
@@ -176,7 +176,7 @@ export default function AttendanceShieldPage() {
                   e.target.value = clean;
                   setAttendedClasses(Math.min(totalClasses, Math.max(0, parseInt(clean) || 0)));
                 }}
-                className="w-full bg-black/50 border border-white/[0.1] focus:border-violet-500/40 rounded-xl p-3.5 text-white outline-none focus:shadow-[0_0_15px_rgba(var(--primary-rgb),0.15)] transition-all font-medium"
+                className="w-full bg-black/50 border border-white/[0.1] focus:border-violet-500/40 rounded-xl p-3.5 text-white outline-none focus:shadow-sm transition-all font-medium"
               />
             </div>
 
@@ -190,7 +190,7 @@ export default function AttendanceShieldPage() {
                     onClick={() => setTargetAttendance(pct)}
                     className={`py-3 rounded-xl border text-xs font-bold transition-all ${
                       targetAttendance === pct 
-                        ? "bg-violet-600 border-violet-500 text-white shadow-[0_0_15px_rgba(var(--primary-rgb),0.3)]" 
+                        ? "bg-violet-600 border-violet-500 text-white shadow-sm" 
                         : "bg-white/[0.04] border-white/[0.08] text-gray-400 hover:bg-white/[0.08]"
                     }`}
                   >
@@ -205,7 +205,7 @@ export default function AttendanceShieldPage() {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Main Stats Card */}
-            <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 md:p-8 shadow-[0_0_40px_rgba(var(--primary-rgb),0.12)] flex flex-col md:flex-row items-center gap-8 relative overflow-hidden transition-all duration-300">
+            <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8 relative overflow-hidden transition-all duration-300">
               
               {/* Circular Progress Ring */}
               <div className="relative w-44 h-44 flex items-center justify-center shrink-0">
@@ -247,7 +247,7 @@ export default function AttendanceShieldPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               
               {/* Safe Skips */}
-              <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 flex items-center gap-4 hover:border-emerald-500/30 shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] transition-all">
+              <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 flex items-center gap-4 hover:border-emerald-500/30 shadow-sm transition-all">
                 <span className="flex items-center justify-center w-12 h-12 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 text-emerald-400"><CheckCircle2 size={26} /></span>
                 <div>
                   <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Classes You Can Skip</span>
@@ -256,7 +256,7 @@ export default function AttendanceShieldPage() {
               </div>
 
               {/* Required Attendance */}
-              <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 flex items-center gap-4 hover:border-red-500/30 shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] transition-all">
+              <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 flex items-center gap-4 hover:border-red-500/30 shadow-sm transition-all">
                 <span className="flex items-center justify-center w-12 h-12 bg-red-500/10 rounded-2xl border border-red-500/20 text-red-400"><AlertTriangle size={26} /></span>
                 <div>
                   <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Must Attend Consecutively</span>
@@ -266,7 +266,7 @@ export default function AttendanceShieldPage() {
             </div>
 
             {/* Smart Insights & Projections */}
-            <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 md:p-8 space-y-4 shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)]">
+            <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 md:p-8 space-y-4 shadow-sm">
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
                 <Sparkles size={16} className="text-violet-400" />
                 <span>Smart Predictions & Suggestions</span>

@@ -16,7 +16,7 @@ export default function CompanionVisual({ id, className = "w-12 h-12", size }: C
       return (
         <svg
           viewBox="0 0 64 64"
-          className={`${className} drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]`}
+          className={`${className} drop-shadow-sm`}
           style={finalStyle}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -63,7 +63,7 @@ export default function CompanionVisual({ id, className = "w-12 h-12", size }: C
       return (
         <svg
           viewBox="0 0 64 64"
-          className={`${className} drop-shadow-[0_0_12px_rgba(59,130,246,0.6)]`}
+          className={`${className} drop-shadow-sm`}
           style={finalStyle}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -105,7 +105,7 @@ export default function CompanionVisual({ id, className = "w-12 h-12", size }: C
       return (
         <svg
           viewBox="0 0 64 64"
-          className={`${className} drop-shadow-[0_0_10px_rgba(234,179,8,0.6)]`}
+          className={`${className} drop-shadow-sm`}
           style={finalStyle}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -149,7 +149,7 @@ export default function CompanionVisual({ id, className = "w-12 h-12", size }: C
       return (
         <svg
           viewBox="0 0 64 64"
-          className={`${className} drop-shadow-[0_0_10px_rgba(236,72,153,0.6)]`}
+          className={`${className} drop-shadow-sm`}
           style={finalStyle}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -188,7 +188,7 @@ export default function CompanionVisual({ id, className = "w-12 h-12", size }: C
       return (
         <svg
           viewBox="0 0 64 64"
-          className={`${className} drop-shadow-[0_0_12px_rgba(168,85,247,0.7)]`}
+          className={`${className} drop-shadow-sm`}
           style={finalStyle}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -227,7 +227,7 @@ export default function CompanionVisual({ id, className = "w-12 h-12", size }: C
       return (
         <svg
           viewBox="0 0 64 64"
-          className={`${className} drop-shadow-[0_0_14px_rgba(34,211,238,0.7)]`}
+          className={`${className} drop-shadow-sm`}
           style={finalStyle}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -264,7 +264,7 @@ export default function CompanionVisual({ id, className = "w-12 h-12", size }: C
       return (
         <svg
           viewBox="0 0 64 64"
-          className={`${className} drop-shadow-[0_0_12px_rgba(139,92,246,0.6)]`}
+          className={`${className} drop-shadow-sm`}
           style={finalStyle}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -310,7 +310,7 @@ export default function CompanionVisual({ id, className = "w-12 h-12", size }: C
       return (
         <svg
           viewBox="0 0 64 64"
-          className={`${className} drop-shadow-[0_0_10px_rgba(99,102,241,0.5)]`}
+          className={`${className} drop-shadow-sm`}
           style={finalStyle}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -351,7 +351,7 @@ export default function CompanionVisual({ id, className = "w-12 h-12", size }: C
       return (
         <svg
           viewBox="0 0 64 64"
-          className={`${className} drop-shadow-[0_0_12px_rgba(234,179,8,0.6)]`}
+          className={`${className} drop-shadow-sm`}
           style={finalStyle}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

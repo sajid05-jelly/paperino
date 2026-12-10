@@ -248,7 +248,7 @@ export default function YouTubeStudyPage() {
           </div>
 
           {/* YouTube Player */}
-          <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_40px_rgba(139,92,246,0.15)] bg-black/50">
+          <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-sm bg-black/50">
             {activeVideo.embeddable === false ? (
               <div className="flex flex-col items-center justify-center p-12 text-center border border-white/5 rounded-2xl bg-black" style={{ minHeight: "400px" }}>
                 <MonitorPlay size={48} className="text-gray-500 mb-4" />
@@ -260,7 +260,7 @@ export default function YouTubeStudyPage() {
                   href={`https://www.youtube.com/watch?v=${activeVideo.videoId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition-all shadow-[0_0_20px_rgba(220,38,38,0.4)] hover:shadow-[0_0_30px_rgba(220,38,38,0.6)]"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition-all shadow-sm hover:shadow-sm"
                 >
                   <MonitorPlay size={16} />
                   Open on YouTube
@@ -353,7 +353,7 @@ export default function YouTubeStudyPage() {
             <MonitorPlay size={14} className="text-red-400" />
             <span>Paperino Labs</span>
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-red-100 to-red-200 mb-3 tracking-tight">
+          <h1 className="text-3xl md:text-5xl font-bold text-zinc-100  mb-3 tracking-tight">
             YouTube Study
           </h1>
           <p className="text-gray-400 text-sm md:text-base max-w-xl mx-auto">
@@ -362,7 +362,7 @@ export default function YouTubeStudyPage() {
         </div>
 
         {/* Search Form */}
-        <div className="backdrop-blur-3xl bg-white/[0.03] border border-white/10 rounded-3xl p-6 md:p-8 shadow-[0_0_55px_rgba(139,92,246,0.08)] mb-8">
+        <div className="backdrop-blur-3xl bg-white/[0.03] border border-white/10 rounded-3xl p-6 md:p-8 shadow-sm mb-8">
 
           {/* Subject Select */}
           <div className="mb-5">
@@ -471,7 +471,7 @@ export default function YouTubeStudyPage() {
               className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-violet-500/40 transition-colors"
             />
             <p className="text-[10px] text-gray-600 mt-1">
-              You can type in English, Tamil, or Tanglish — we&apos;ll understand the intent.
+              You can type in English, Tamil, or Tanglish - we&apos;ll understand the intent.
             </p>
           </div>
 
@@ -487,7 +487,7 @@ export default function YouTubeStudyPage() {
                   onClick={() => setLanguage(lang_option)}
                   className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all capitalize ${
                     language === lang_option
-                      ? "bg-violet-500/20 border border-violet-500/40 text-violet-300 shadow-[0_0_15px_rgba(139,92,246,0.2)]"
+                      ? "bg-violet-500/20 border border-violet-500/40 text-violet-300 shadow-sm"
                       : "bg-white/[0.04] border border-white/10 text-gray-400 hover:text-white hover:border-white/20"
                   }`}
                 >
@@ -502,7 +502,7 @@ export default function YouTubeStudyPage() {
           <button
             onClick={handleSearch}
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm shadow-[0_0_25px_rgba(239,68,68,0.3)] hover:shadow-[0_0_35px_rgba(239,68,68,0.45)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm shadow-sm hover:shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>
@@ -556,7 +556,7 @@ export default function YouTubeStudyPage() {
               {videos.map((video, idx) => (
                 <div
                   key={video.videoId}
-                  className="group backdrop-blur-3xl bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden hover:border-violet-500/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.1)]"
+                  className="group backdrop-blur-3xl bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden hover:border-violet-500/30 transition-all duration-300 hover:shadow-sm"
                 >
                   {/* Thumbnail */}
                   <div className="relative cursor-pointer" onClick={() => setActiveVideo(video)}>

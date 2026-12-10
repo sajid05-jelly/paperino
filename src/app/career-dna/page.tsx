@@ -518,7 +518,7 @@ export default function CareerDnaPage() {
                 <span>Checking session...</span>
               </div>
             ) : (
-              <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-[0_0_20px_rgba(139,92,246,0.5)] transition-all">
+              <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-sm transition-all">
                 Login / Signup <ArrowRight size={18} />
               </Link>
             )}
@@ -678,7 +678,7 @@ export default function CareerDnaPage() {
 
       <header className="w-full mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10 border-b border-white/[0.06] pb-8">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-100 to-purple-300 flex items-center gap-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100  flex items-center gap-3">
             Discover Your Internship DNA <span className="text-sm font-semibold tracking-wider text-purple-400 bg-purple-500/10 border border-purple-500/30 px-3 py-1 rounded-full uppercase">AI Mentor</span>
           </h1>
           <p className="text-gray-300 text-sm mt-2 max-w-2xl leading-relaxed">
@@ -691,7 +691,7 @@ export default function CareerDnaPage() {
             {!isEditing && (
               <button
                 onClick={() => setShowProfileModal(true)}
-                className="px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 hover:text-white hover:bg-purple-500/20 transition text-xs font-semibold cursor-pointer flex items-center gap-2 shadow-[0_0_15px_rgba(168,85,247,0.2)]"
+                className="px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 hover:text-white hover:bg-purple-500/20 transition text-xs font-semibold cursor-pointer flex items-center gap-2 shadow-sm"
               >
                 <User size={12} />
                 View DNA Profile
@@ -713,7 +713,7 @@ export default function CareerDnaPage() {
 
       <div className="w-full relative z-10">
         {!isAllowed ? (
-          <div className="backdrop-blur-3xl bg-white/[0.04] border border-purple-500/25 rounded-3xl p-12 text-center max-w-xl mx-auto space-y-5 shadow-[0_0_50px_rgba(168,85,247,0.15)] my-12">
+          <div className="backdrop-blur-3xl bg-white/[0.04] border border-purple-500/25 rounded-3xl p-12 text-center max-w-xl mx-auto space-y-5 shadow-sm my-12">
             <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mx-auto text-purple-400">
               <Lock size={32} />
             </div>
@@ -726,7 +726,7 @@ export default function CareerDnaPage() {
                 href="/pricing"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-lg transition-all"
               >
-                Unlock with Pro (₹59/mo)
+                Access with Pro (₹59/mo)
               </Link>
             </div>
           </div>
@@ -1490,7 +1490,7 @@ export default function CareerDnaPage() {
                       type="button"
                       onClick={handleSubmit}
                       disabled={analysing}
-                      className="px-6 py-2.5 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-[0_0_20px_rgba(139,92,246,0.5)] transition-all text-xs flex items-center gap-2 cursor-pointer"
+                      className="px-6 py-2.5 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-sm transition-all text-xs flex items-center gap-2 cursor-pointer"
                     >
                       {analysing && <RefreshCw size={12} className="animate-spin" />}
                       {analysing ? "Analyzing Internship DNA..." : "Generate Internship DNA Analysis"}
@@ -1666,7 +1666,7 @@ export default function CareerDnaPage() {
                     <button
                       onClick={() => triggerAnalysis(formData, true)}
                       disabled={analysing}
-                      className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-600/80 hover:bg-purple-600 border border-purple-500/30 text-white transition text-xs font-bold cursor-pointer shadow-[0_0_15px_rgba(168,85,247,0.25)] hover:shadow-[0_0_20px_rgba(168,85,247,0.4)]"
+                      className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-600/80 hover:bg-purple-600 border border-purple-500/30 text-white transition text-xs font-bold cursor-pointer shadow-sm hover:shadow-sm"
                     >
                       <RefreshCw size={12} className={analysing ? "animate-spin" : ""} />
                       {analysing ? "Syncing..." : "Sync AI"}
@@ -1759,7 +1759,7 @@ export default function CareerDnaPage() {
                                   href={ensureDirectApplyUrl(opp.company, opp.applyLink, opp.role)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="px-5 py-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all cursor-pointer text-center inline-flex items-center gap-1.5"
+                                  className="px-5 py-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold shadow-sm transition-all cursor-pointer text-center inline-flex items-center gap-1.5"
                                 >
                                   <span>Apply Now</span>
                                   <ExternalLink size={12} />
@@ -1815,7 +1815,7 @@ export default function CareerDnaPage() {
                         <div className="flex flex-col items-center justify-center pt-6 pb-2">
                           <button
                             onClick={() => setVisibleCount(prev => prev + 6)}
-                            className="px-6 py-3 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 font-bold text-xs transition-all flex items-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(168,85,247,0.15)]"
+                            className="px-6 py-3 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 font-bold text-xs transition-all flex items-center gap-2 cursor-pointer shadow-sm"
                           >
                             <Layers size={14} />
                             Load More Opportunities ({filteredOpportunities.length - visibleCount} remaining)
@@ -1862,7 +1862,7 @@ export default function CareerDnaPage() {
                   <div className="relative pl-4 border-l border-purple-500/30 space-y-4 py-1">
                     {analysis.roadmap.map((step: string, idx: number) => (
                       <div key={idx} className="relative text-xs text-gray-300">
-                        <div className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-purple-500 border border-[#05030a] shadow-[0_0_8px_rgba(168,85,247,0.5)]" />
+                        <div className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-purple-500 border border-[#05030a] shadow-sm" />
                         <span className="font-bold text-white block mb-0.5">Phase {formatSerial(idx + 1)}</span>
                         <span>{step}</span>
                       </div>
@@ -2244,7 +2244,7 @@ export default function CareerDnaPage() {
               How Internship DNA Helps Students
             </h2>
             <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-              Internship DNA gives students a clear, objective assessment of where their technical skills stand today. By comparing student profiles against industry standards, students can naturally understand which areas need targeted practice—such as building full-stack projects, learning backend APIs, or adding automated unit tests—before applying for competitive internships and campus placements.
+              Internship DNA gives students a clear, objective assessment of where their technical skills stand today. By comparing student profiles against industry standards, students can naturally understand which areas need targeted practice - such as building full-stack projects, learning backend APIs, or adding automated unit tests - before applying for competitive internships and campus placements.
             </p>
           </div>
         </div>

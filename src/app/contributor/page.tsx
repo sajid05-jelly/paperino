@@ -164,8 +164,8 @@ export default function ContributorDashboardPage() {
   // Badge Level Selection
   const badgeLevel = approvedCount >= 20 ? "elite" : approvedCount >= 5 ? "active" : approvedCount >= 1 ? "contributor" : "normal";
   const badgeInfo = {
-    elite: { name: "Elite Contributor", icon: <Award size={30} className="text-yellow-400" />, color: "text-yellow-400 bg-yellow-500/10 border-yellow-500/20 shadow-[0_0_15px_rgba(234,179,8,0.15)]" },
-    active: { name: "Active Contributor", icon: <Award size={30} className="text-cyan-400" />, color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20 shadow-[0_0_15px_rgba(6,182,212,0.15)]" },
+    elite: { name: "Elite Contributor", icon: <Award size={30} className="text-yellow-400" />, color: "text-yellow-400 bg-yellow-500/10 border-yellow-500/20 shadow-sm" },
+    active: { name: "Active Contributor", icon: <Award size={30} className="text-cyan-400" />, color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20 shadow-sm" },
     contributor: { name: "Contributor", icon: <Award size={30} className="text-amber-400" />, color: "text-amber-400 bg-amber-500/10 border-amber-500/20" },
     normal: { name: "Academic Explorer", icon: <BookOpen size={30} className="text-gray-400" />, color: "text-gray-400 bg-gray-500/10 border-gray-500/20" }
   }[badgeLevel];
@@ -179,10 +179,10 @@ export default function ContributorDashboardPage() {
       <div className="flex flex-col md:flex-row justify-between md:items-end gap-4">
         <div>
           <h1 className="text-3xl font-bold text-white mb-2">My Dashboard</h1>
-          <p className="text-gray-400">Upload study materials, track review status, and unlock your Free Plus plan.</p>
+          <p className="text-gray-400">Upload study materials, track review status, and access your Free Plus plan.</p>
         </div>
         <div className="flex gap-3">
-          <a href="/contributor/upload" className="bg-gradient-to-r from-fuchsia-600 to-rose-600 hover:from-fuchsia-500 hover:to-rose-500 text-white font-bold py-2.5 px-6 rounded-xl transition-all shadow-[0_0_20px_rgba(232,121,249,0.3)] flex items-center gap-2 text-sm">
+          <a href="/contributor/upload" className="bg-gradient-to-r from-fuchsia-600 to-rose-600 hover:from-fuchsia-500 hover:to-rose-500 text-white font-bold py-2.5 px-6 rounded-xl transition-all shadow-sm flex items-center gap-2 text-sm">
             <Upload size={16} /> Contribute Now
           </a>
         </div>
@@ -234,11 +234,11 @@ export default function ContributorDashboardPage() {
       </div>
 
       {/* 10+ Approved Materials = Free Plus Plan (Featured Hero Card) */}
-      <div className="relative overflow-hidden rounded-3xl border border-purple-500/30 bg-gradient-to-br from-violet-950/40 via-purple-950/30 to-fuchsia-950/40 p-6 md:p-8 shadow-[0_0_50px_rgba(168,85,247,0.12)]">
+      <div className="relative overflow-hidden rounded-3xl border border-purple-500/30 bg-gradient-to-br from-violet-950/40 via-purple-950/30 to-fuchsia-950/40 p-6 md:p-8 shadow-sm">
         <div className="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-fuchsia-500/20 to-purple-600/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
           <div className="space-y-2.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-purple-500/20 to-fuchsia-500/20 border border-purple-400/30 text-purple-200 text-xs font-bold tracking-wide shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-purple-500/20 to-fuchsia-500/20 border border-purple-400/30 text-purple-200 text-xs font-bold tracking-wide shadow-sm">
               <Gift size={14} className="text-fuchsia-400 animate-pulse" />
               <span>SPECIAL CONTRIBUTOR PERK</span>
             </div>
@@ -253,7 +253,7 @@ export default function ContributorDashboardPage() {
           <div className="w-full lg:w-auto flex-shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Link
               href="/contributor/upload"
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-[0_0_20px_rgba(217,70,239,0.35)] active:scale-95 text-sm"
+              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-sm active:scale-95 text-sm"
             >
               <Upload size={16} /> Contribute Notes
             </Link>
@@ -269,7 +269,7 @@ export default function ContributorDashboardPage() {
             </span>
             {uploadsRemaining > 0 ? (
               <span className="text-fuchsia-300 bg-fuchsia-500/15 border border-fuchsia-500/30 px-3 py-1 rounded-full font-bold">
-                {uploadsRemaining} more approved material{uploadsRemaining > 1 ? "s" : ""} left to unlock
+                {uploadsRemaining} more approved material{uploadsRemaining > 1 ? "s" : ""} left to access
               </span>
             ) : (
               <span className="text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-full font-bold flex items-center gap-1.5">
@@ -280,7 +280,7 @@ export default function ContributorDashboardPage() {
 
           <div className="w-full bg-black/60 border border-white/10 h-3 rounded-full overflow-hidden p-0.5 shadow-inner">
             <div 
-              className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 h-full rounded-full transition-all duration-700 shadow-[0_0_12px_rgba(217,70,239,0.6)]"
+              className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 h-full rounded-full transition-all duration-700 shadow-sm"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -315,7 +315,7 @@ export default function ContributorDashboardPage() {
           <span className="text-[10px] text-gray-500">Student downloads</span>
         </div>
         <div className="glass-panel p-5 rounded-2xl border border-purple-500/20 col-span-2 md:col-span-1 bg-purple-500/5 hover:border-purple-500/40 transition-colors">
-          <p className="text-xs text-purple-300 font-medium uppercase tracking-wider mb-1">Plus Unlock</p>
+          <p className="text-xs text-purple-300 font-medium uppercase tracking-wider mb-1">Plus Access</p>
           <p className="text-lg font-bold text-purple-200 truncate flex items-center gap-1.5">
             {approvedCount >= 10 ? (
               <>
@@ -432,7 +432,7 @@ export default function ContributorDashboardPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <CheckCircle2 size={16} className="text-emerald-400 flex-shrink-0" />
-                    <span className="text-sm text-gray-200"><strong>₹0 Forever</strong> — No payments or renewal fees</span>
+                    <span className="text-sm text-gray-200"><strong>₹0 Forever</strong> - No payments or renewal fees</span>
                   </div>
                 </div>
 
@@ -477,7 +477,7 @@ export default function ContributorDashboardPage() {
                           </span>
                         )}
                         {mat.status === "rejected" && (
-                          <span className="text-[10px] font-bold bg-gradient-to-r from-rose-500/20 to-red-500/20 text-rose-300 px-2.5 py-0.5 rounded-full border border-rose-500/40 whitespace-nowrap shadow-[0_0_10px_rgba(244,63,94,0.15)] font-mono ml-2">
+                          <span className="text-[10px] font-bold bg-gradient-to-r from-rose-500/20 to-red-500/20 text-rose-300 px-2.5 py-0.5 rounded-full border border-rose-500/40 whitespace-nowrap shadow-sm font-mono ml-2">
                             Rejected
                           </span>
                         )}
@@ -517,7 +517,7 @@ export default function ContributorDashboardPage() {
       {editingMat && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-[#05030a]/90 backdrop-blur-sm" onClick={() => !actionLoading && setEditingMat(null)}></div>
-          <div className="relative w-full max-w-lg bg-[#0a0714] border border-fuchsia-500/20 rounded-[2rem] shadow-[0_0_50px_rgba(217,70,239,0.1)] p-8 animate-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-lg bg-[#0a0714] border border-fuchsia-500/20 rounded-[2rem] shadow-sm p-8 animate-in zoom-in-95 duration-200">
             <h2 className="text-xl font-bold text-white mb-6">Edit Upload Metadata</h2>
             <form onSubmit={handleEditSave} className="space-y-4">
               <div>
@@ -553,7 +553,7 @@ export default function ContributorDashboardPage() {
               
               <div className="pt-4 flex justify-end gap-3">
                 <button type="button" onClick={() => setEditingMat(null)} disabled={actionLoading} className="px-5 py-2.5 rounded-xl font-medium text-sm text-gray-300 hover:bg-white/5 transition-colors">Cancel</button>
-                <button type="submit" disabled={actionLoading} className="px-5 py-2.5 rounded-xl font-medium text-sm bg-fuchsia-600 hover:bg-fuchsia-500 text-white shadow-[0_0_20px_rgba(217,70,239,0.3)] transition-all flex items-center gap-2">
+                <button type="submit" disabled={actionLoading} className="px-5 py-2.5 rounded-xl font-medium text-sm bg-fuchsia-600 hover:bg-fuchsia-500 text-white shadow-sm transition-all flex items-center gap-2">
                   {actionLoading ? <Loader2 size={16} className="animate-spin" /> : "Save Changes"}
                 </button>
               </div>

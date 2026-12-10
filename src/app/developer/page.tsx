@@ -36,11 +36,11 @@ export default function DeveloperPage() {
 
       {/* Floating Violet Glass Particles - Desktop Only */}
       <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[15%] left-[20%] w-3 h-3 bg-violet-400/40 backdrop-blur-md rounded-full shadow-[0_0_20px_rgba(var(--primary-rgb),0.8)] animate-[bounce_6s_infinite] mix-blend-screen"></div>
-        <div className="absolute top-[65%] left-[85%] w-5 h-5 bg-fuchsia-400/30 backdrop-blur-md rounded-full shadow-[0_0_25px_rgba(var(--secondary-rgb),0.6)] animate-[bounce_7s_infinite_1s] mix-blend-screen"></div>
-        <div className="absolute top-[85%] left-[25%] w-2 h-2 bg-purple-300/50 backdrop-blur-md rounded-full shadow-[0_0_15px_rgba(216,180,254,0.9)] animate-[bounce_5s_infinite_2s] mix-blend-screen"></div>
-        <div className="absolute top-[35%] left-[75%] w-4 h-4 bg-violet-500/20 backdrop-blur-md rounded-full shadow-[0_0_30px_rgba(var(--primary-rgb),0.5)] animate-[bounce_8s_infinite_1.5s] mix-blend-screen"></div>
-        <div className="absolute top-[50%] left-[10%] w-2.5 h-2.5 bg-indigo-400/40 backdrop-blur-md rounded-full shadow-[0_0_18px_rgba(129,140,248,0.7)] animate-[bounce_9s_infinite_0.5s] mix-blend-screen"></div>
+        <div className="absolute top-[15%] left-[20%] w-3 h-3 bg-violet-400/40 backdrop-blur-md rounded-full shadow-sm animate-[bounce_6s_infinite] mix-blend-screen"></div>
+        <div className="absolute top-[65%] left-[85%] w-5 h-5 bg-fuchsia-400/30 backdrop-blur-md rounded-full shadow-sm animate-[bounce_7s_infinite_1s] mix-blend-screen"></div>
+        <div className="absolute top-[85%] left-[25%] w-2 h-2 bg-purple-300/50 backdrop-blur-md rounded-full shadow-sm animate-[bounce_5s_infinite_2s] mix-blend-screen"></div>
+        <div className="absolute top-[35%] left-[75%] w-4 h-4 bg-violet-500/20 backdrop-blur-md rounded-full shadow-sm animate-[bounce_8s_infinite_1.5s] mix-blend-screen"></div>
+        <div className="absolute top-[50%] left-[10%] w-2.5 h-2.5 bg-indigo-400/40 backdrop-blur-md rounded-full shadow-sm animate-[bounce_9s_infinite_0.5s] mix-blend-screen"></div>
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -49,7 +49,7 @@ export default function DeveloperPage() {
         <div className="flex flex-col items-center justify-center mb-16 animate-in fade-in slide-in-from-bottom-10 duration-[1500ms]">
           
           {/* Reduced Lead Developer Badge */}
-          <div className="inline-flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-violet-500/[0.05] border border-violet-500/[0.15] backdrop-blur-3xl mb-6 shadow-[0_0_20px_rgba(var(--primary-rgb),0.15)] transition-all duration-500 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.25)]">
+          <div className="inline-flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-violet-500/[0.05] border border-violet-500/[0.15] backdrop-blur-3xl mb-6 shadow-sm transition-all duration-500 hover:shadow-sm">
             <span className="text-[10px] font-light text-violet-100 uppercase tracking-[0.3em] pt-0.5">
               The Lead Developer
             </span>
@@ -61,7 +61,7 @@ export default function DeveloperPage() {
             <div className="absolute -inset-[1px] bg-gradient-to-r from-violet-600/30 via-fuchsia-500/30 to-purple-600/30 rounded-[2.5rem] opacity-30 blur-xl transition-all duration-1000 group-hover:opacity-100 group-hover:from-violet-500/50 group-hover:via-fuchsia-400/50 group-hover:to-purple-500/50 group-hover:blur-2xl"></div>
             
             {/* Advanced Glassmorphism Panel */}
-            <div className="relative p-[1px] rounded-[2.5rem] bg-gradient-to-b from-white/[0.1] via-white/[0.02] to-transparent overflow-hidden shadow-[0_0_40px_rgba(var(--primary-rgb),0.05)] transition-all duration-1000 group-hover:shadow-[0_0_80px_rgba(var(--primary-rgb),0.25)] group-hover:border-violet-500/20">
+            <div className="relative p-[1px] rounded-[2.5rem] bg-gradient-to-b from-white/[0.1] via-white/[0.02] to-transparent overflow-hidden shadow-sm transition-all duration-1000 group-hover:shadow-sm group-hover:border-violet-500/20">
               <div className="absolute inset-0 bg-[#07050d]/80 backdrop-blur-[50px] transition-all duration-1000 group-hover:bg-[#07050d]/60"></div>
               
               <div className="relative p-6 md:p-10 flex flex-col items-center text-center">
@@ -86,7 +86,7 @@ export default function DeveloperPage() {
 
                 {/* Elegant Typography */}
                 <h1 className="text-2xl md:text-4xl font-light tracking-tight mb-2 leading-tight">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-br from-white via-violet-100 to-violet-300/60">
+                  <span className="text-zinc-100 ">
                     S. Mohamed Sajid
                   </span>
                 </h1>
@@ -96,7 +96,7 @@ export default function DeveloperPage() {
                 </p>
 
                 {/* Cinematic Slogan */}
-                <p className="text-lg md:text-xl font-serif italic text-transparent bg-clip-text bg-gradient-to-r from-violet-200 to-gray-500 tracking-wide mb-8 drop-shadow-[0_0_8px_rgba(var(--primary-rgb),0.3)]">
+                <p className="text-lg md:text-xl font-serif italic text-zinc-100  tracking-wide mb-8 drop-shadow-sm">
                   "Conquer for all works"
                 </p>
 
@@ -110,7 +110,7 @@ export default function DeveloperPage() {
                     <div className="absolute inset-0 bg-white/5 backdrop-blur-xl rounded-[1rem]"></div>
                     <div className="absolute inset-0 bg-violet-600/0 group-hover/btn:bg-violet-600/30 blur-lg transition-colors duration-300 rounded-[1rem]"></div>
                     <div className="relative w-12 h-12 flex items-center justify-center text-violet-300/50 group-hover/btn:text-white transition-colors duration-300">
-                      <GithubIcon className="group-hover/btn:drop-shadow-[0_0_15px_rgba(var(--primary-rgb),1)] transition-all duration-300 w-5 h-5" />
+                      <GithubIcon className="group-hover/btn:drop-shadow-sm transition-all duration-300 w-5 h-5" />
                     </div>
                   </a>
                   
@@ -119,7 +119,7 @@ export default function DeveloperPage() {
                     <div className="absolute inset-0 bg-white/5 backdrop-blur-xl rounded-[1rem]"></div>
                     <div className="absolute inset-0 bg-violet-600/0 group-hover/btn:bg-violet-600/30 blur-lg transition-colors duration-300 rounded-[1rem]"></div>
                     <div className="relative w-12 h-12 flex items-center justify-center text-violet-300/50 group-hover/btn:text-white transition-colors duration-300">
-                      <LinkedinIcon className="group-hover/btn:drop-shadow-[0_0_15px_rgba(var(--primary-rgb),1)] transition-all duration-300 w-5 h-5" />
+                      <LinkedinIcon className="group-hover/btn:drop-shadow-sm transition-all duration-300 w-5 h-5" />
                     </div>
                   </a>
 
@@ -128,7 +128,7 @@ export default function DeveloperPage() {
                     <div className="absolute inset-0 bg-white/5 backdrop-blur-xl rounded-[1rem]"></div>
                     <div className="absolute inset-0 bg-violet-600/0 group-hover/btn:bg-violet-600/30 blur-lg transition-colors duration-300 rounded-[1rem]"></div>
                     <div className="relative w-12 h-12 flex items-center justify-center text-violet-300/50 group-hover/btn:text-white transition-colors duration-300">
-                      <InstagramIcon className="group-hover/btn:drop-shadow-[0_0_15px_rgba(var(--primary-rgb),1)] transition-all duration-300 w-5 h-5" />
+                      <InstagramIcon className="group-hover/btn:drop-shadow-sm transition-all duration-300 w-5 h-5" />
                     </div>
                   </a>
 
@@ -142,7 +142,7 @@ export default function DeveloperPage() {
                     <div className="absolute inset-0 bg-white/5 backdrop-blur-xl rounded-[1rem] pointer-events-none"></div>
                     <div className="absolute inset-0 bg-violet-600/0 group-hover/btn:bg-violet-600/30 blur-lg transition-colors duration-300 rounded-[1rem] pointer-events-none"></div>
                     <div className="relative w-12 h-12 flex items-center justify-center text-violet-300/50 group-hover/btn:text-white transition-colors duration-300 pointer-events-none">
-                      <Mail className="group-hover/btn:drop-shadow-[0_0_15px_rgba(var(--primary-rgb),1)] transition-all duration-300 w-5 h-5 pointer-events-none" />
+                      <Mail className="group-hover/btn:drop-shadow-sm transition-all duration-300 w-5 h-5 pointer-events-none" />
                     </div>
                   </a>
                 </div>
@@ -156,7 +156,7 @@ export default function DeveloperPage() {
         {/* --- COMMUNITY ADMINS SECTION --- */}
         <div className="animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500 mt-20 relative z-20">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-light text-transparent bg-clip-text bg-gradient-to-r from-white to-violet-300/50 mb-4 tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-light text-zinc-100  mb-4 tracking-tight">
               Community Admins
             </h2>
             <p className="text-violet-200/50 text-sm max-w-2xl mx-auto font-light">
@@ -190,10 +190,10 @@ export default function DeveloperPage() {
                   </p>
                   
                   <div className="flex items-center gap-4 mt-auto">
-                    <a href="https://github.com/sudhalakshmi7205" target="_blank" rel="noopener noreferrer" className="text-violet-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.8)]"><GithubIcon className="w-4 h-4" /></a>
-                    <a href="https://www.linkedin.com/in/sudha-lakshmi-826009333/" target="_blank" rel="noopener noreferrer" className="text-violet-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.8)]"><LinkedinIcon className="w-4 h-4" /></a>
-                    <a href="https://www.instagram.com/quite_pretty_7?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="text-violet-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.8)]"><InstagramIcon className="w-4 h-4" /></a>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sudharajsekar2005@gmail.com&su=Contacting Sudha Lakshmi" target="_blank" rel="noopener noreferrer" className="text-violet-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.8)]"><Mail className="w-4 h-4 pointer-events-none" /></a>
+                    <a href="https://github.com/sudhalakshmi7205" target="_blank" rel="noopener noreferrer" className="text-violet-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><GithubIcon className="w-4 h-4" /></a>
+                    <a href="https://www.linkedin.com/in/sudha-lakshmi-826009333/" target="_blank" rel="noopener noreferrer" className="text-violet-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><LinkedinIcon className="w-4 h-4" /></a>
+                    <a href="https://www.instagram.com/quite_pretty_7?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="text-violet-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><InstagramIcon className="w-4 h-4" /></a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sudharajsekar2005@gmail.com&su=Contacting Sudha Lakshmi" target="_blank" rel="noopener noreferrer" className="text-violet-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><Mail className="w-4 h-4 pointer-events-none" /></a>
                   </div>
                 </div>
               </div>
@@ -223,10 +223,10 @@ export default function DeveloperPage() {
                   </p>
                   
                   <div className="flex items-center gap-4 mt-auto">
-                    <a href="https://github.com/IrfanNaseer27" target="_blank" rel="noopener noreferrer" className="text-fuchsia-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--secondary-rgb),0.8)]"><GithubIcon className="w-4 h-4" /></a>
-                    <a href="https://www.linkedin.com/in/irfan-naseer-30683b2b7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" className="text-fuchsia-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--secondary-rgb),0.8)]"><LinkedinIcon className="w-4 h-4" /></a>
-                    <a href="https://www.instagram.com/irfan_27_02?igsh=MWw5cGhsZGR6dmUzZg==" target="_blank" rel="noopener noreferrer" className="text-fuchsia-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--secondary-rgb),0.8)]"><InstagramIcon className="w-4 h-4" /></a>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=irfanrahimansuntop@gmail.com&su=Contacting Irfan Naseer" target="_blank" rel="noopener noreferrer" className="text-fuchsia-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--secondary-rgb),0.8)]"><Mail className="w-4 h-4 pointer-events-none" /></a>
+                    <a href="https://github.com/IrfanNaseer27" target="_blank" rel="noopener noreferrer" className="text-fuchsia-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><GithubIcon className="w-4 h-4" /></a>
+                    <a href="https://www.linkedin.com/in/irfan-naseer-30683b2b7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" className="text-fuchsia-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><LinkedinIcon className="w-4 h-4" /></a>
+                    <a href="https://www.instagram.com/irfan_27_02?igsh=MWw5cGhsZGR6dmUzZg==" target="_blank" rel="noopener noreferrer" className="text-fuchsia-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><InstagramIcon className="w-4 h-4" /></a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=irfanrahimansuntop@gmail.com&su=Contacting Irfan Naseer" target="_blank" rel="noopener noreferrer" className="text-fuchsia-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><Mail className="w-4 h-4 pointer-events-none" /></a>
                   </div>
                 </div>
               </div>
@@ -256,10 +256,10 @@ export default function DeveloperPage() {
                   </p>
                   
                   <div className="flex items-center gap-4 mt-auto">
-                    <a href="https://github.com/samuel8877" target="_blank" rel="noopener noreferrer" className="text-purple-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.8)]"><GithubIcon className="w-4 h-4" /></a>
-                    <a href="https://www.linkedin.com/in/s-samuel-jebaraj-38396028b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" className="text-purple-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.8)]"><LinkedinIcon className="w-4 h-4" /></a>
-                    <a href="https://www.instagram.com/sam_joel_77?igsh=bjdwbWMzcXVncHlx" target="_blank" rel="noopener noreferrer" className="text-purple-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.8)]"><InstagramIcon className="w-4 h-4" /></a>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Ssamueljr51@gmail.com&su=Contacting Samuel Jebaraj" target="_blank" rel="noopener noreferrer" className="text-purple-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-[0_0_10px_rgba(var(--primary-rgb),0.8)]"><Mail className="w-4 h-4 pointer-events-none" /></a>
+                    <a href="https://github.com/samuel8877" target="_blank" rel="noopener noreferrer" className="text-purple-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><GithubIcon className="w-4 h-4" /></a>
+                    <a href="https://www.linkedin.com/in/s-samuel-jebaraj-38396028b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" className="text-purple-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><LinkedinIcon className="w-4 h-4" /></a>
+                    <a href="https://www.instagram.com/sam_joel_77?igsh=bjdwbWMzcXVncHlx" target="_blank" rel="noopener noreferrer" className="text-purple-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><InstagramIcon className="w-4 h-4" /></a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Ssamueljr51@gmail.com&su=Contacting Samuel Jebaraj" target="_blank" rel="noopener noreferrer" className="text-purple-400/50 hover:text-white transition-colors duration-300 hover:drop-shadow-sm"><Mail className="w-4 h-4 pointer-events-none" /></a>
                   </div>
                 </div>
               </div>

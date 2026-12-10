@@ -97,7 +97,7 @@ export default function MaintenanceAdminPage() {
               isActive ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'
             }`}
           />
-          {isActive ? 'Maintenance Active' : 'Live — All Systems Go'}
+          {isActive ? 'Maintenance Active' : 'Live - All Systems Go'}
         </span>
       </div>
 
@@ -156,7 +156,7 @@ export default function MaintenanceAdminPage() {
                        resize-none transition-colors"
           />
           <p className="text-xs text-gray-500">
-            Leave blank to use the default message. This updates live — no refresh needed.
+            Leave blank to use the default message. This updates live - no refresh needed.
           </p>
         </div>
 

@@ -45,9 +45,9 @@ if (!isOpen) return null;
         onClick={() => onClose?.()}
       />
 
-      {/* Modal Shell — full responsive container */}
+      {/* Modal Shell - full responsive container */}
       <div
-        className="relative w-full max-w-4xl flex flex-col bg-black/40 backdrop-blur-3xl border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_0_80px_rgba(var(--primary-rgb),0.15)] animate-in fade-in zoom-in-95 duration-500"
+        className="relative w-full max-w-4xl flex flex-col bg-black/40 backdrop-blur-3xl border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] shadow-sm animate-in fade-in zoom-in-95 duration-500"
         style={{ maxHeight: '90vh' }}
       >
         {/* Optional Close Button */}
@@ -88,7 +88,7 @@ if (!isOpen) return null;
               </p>
             </div>
 
-            {/* Avatar Grid — 2 cols on mobile, 3 on sm, 5 on md+ */}
+            {/* Avatar Grid - 2 cols on mobile, 3 on sm, 5 on md+ */}
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 mb-4 sm:mb-6">
               {AVATARS.map((avatar) => {
                 const isSelected = selected === avatar.id;
@@ -100,7 +100,7 @@ if (!isOpen) return null;
                     onClick={() => setSelected(avatar.id)}
                     className={`relative group flex flex-col items-center justify-center p-4 sm:p-5 md:p-6 rounded-2xl sm:rounded-3xl border transition-all duration-300 ${
                       isSelected
-                        ? 'border-[color:var(--primary-500)] bg-[color:var(--primary-500)]/10 scale-[1.04] shadow-[0_0_30px_rgba(var(--primary-rgb),0.2)]'
+                        ? 'border-[color:var(--primary-500)] bg-[color:var(--primary-500)]/10 scale-[1.04] shadow-sm'
                         : 'border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20'
                     }`}
                   >
@@ -125,7 +125,7 @@ if (!isOpen) return null;
 
                     {/* Selected Check Badge */}
                     {isSelected && (
-                      <div className="absolute top-2 right-2 w-5 h-5 bg-[color:var(--primary-500)] rounded-full flex items-center justify-center animate-in zoom-in shadow-[0_0_10px_rgba(var(--primary-rgb),0.6)]">
+                      <div className="absolute top-2 right-2 w-5 h-5 bg-[color:var(--primary-500)] rounded-full flex items-center justify-center animate-in zoom-in shadow-sm">
                         <Check size={11} className="text-white" />
                       </div>
                     )}
@@ -137,7 +137,7 @@ if (!isOpen) return null;
           </div>
         </div>
 
-        {/* ── STICKY SAVE BUTTON — always visible at bottom ── */}
+        {/* ── STICKY SAVE BUTTON - always visible at bottom ── */}
         <div className="relative flex-shrink-0 px-5 py-4 sm:px-8 sm:py-5 md:px-12 md:py-6 border-t border-white/[0.06] bg-black/30 backdrop-blur-xl rounded-b-[2rem] sm:rounded-b-[2.5rem]">
           {/* Subtle glow line at the top edge of sticky footer */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-[rgba(var(--primary-rgb),0.4)] to-transparent" />
@@ -149,7 +149,7 @@ if (!isOpen) return null;
               className={`flex items-center gap-2 px-7 py-3.5 sm:px-8 sm:py-4 rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 ${
                 !selected
                   ? 'bg-white/5 text-gray-500 cursor-not-allowed'
-                  : 'bg-[color:var(--primary-500)] hover:bg-[color:var(--primary-600)] text-white shadow-[0_0_20px_rgba(var(--primary-rgb),0.4)] hover:shadow-[0_0_40px_rgba(var(--primary-rgb),0.6)] hover:scale-105 active:scale-100'
+                  : 'bg-[color:var(--primary-500)] hover:bg-[color:var(--primary-600)] text-white shadow-sm hover:shadow-sm hover:scale-105 active:scale-100'
               }`}
             >
               {saving ? 'Saving Identity...' : isFirstLogin ? 'Enter Paperino' : 'Save Changes'}

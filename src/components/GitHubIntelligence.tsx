@@ -272,7 +272,7 @@ export default function GitHubIntelligence({
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
             <Link
               href="/github-intelligence"
-              className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-extrabold text-xs text-white transition-all duration-300 shadow-[0_0_25px_rgba(168,85,247,0.4)] hover:shadow-[0_0_35px_rgba(168,85,247,0.7)] hover:scale-[1.03]"
+              className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-extrabold text-xs text-white transition-all duration-300 shadow-sm hover:shadow-sm hover:scale-[1.03]"
               style={{
                 background: "linear-gradient(135deg, rgba(168,85,247,0.95) 0%, rgba(124,58,237,0.95) 100%)",
                 border: "1px solid rgba(216,180,254,0.5)",

@@ -145,7 +145,7 @@ export default function ChallengesControlPage() {
     <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
       
       {/* Header Panel */}
-      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 relative overflow-hidden shadow-[0_0_40px_rgba(var(--primary-rgb),0.1)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 relative overflow-hidden shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="absolute -right-20 -top-20 w-64 h-64 bg-violet-500/20 blur-[80px] rounded-full pointer-events-none"></div>
         <div>
           <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">

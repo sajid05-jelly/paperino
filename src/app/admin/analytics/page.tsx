@@ -308,7 +308,7 @@ export default function AdminDashboard() {
     <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
       
       {/* Header */}
-      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 relative overflow-hidden shadow-[0_0_40px_rgba(var(--primary-rgb),0.1)]">
+      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 relative overflow-hidden shadow-sm">
         <div className="absolute -right-20 -top-20 w-64 h-64 bg-violet-500/20 blur-[80px] rounded-full pointer-events-none"></div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -339,13 +339,13 @@ export default function AdminDashboard() {
 
       {isQuotaExceeded && (
         <>
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm flex items-center gap-3 shadow-[0_0_20px_rgba(245,158,11,0.05)]">
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm flex items-center gap-3 shadow-sm">
             <AlertCircle size={20} className="shrink-0" />
             <div>
               Analytics are temporarily running in offline mode because today's Firebase free usage limit has been reached. Core Paperino features continue to work normally.
             </div>
           </div>
-          <div className="fixed bottom-6 left-6 z-[9999] flex items-center gap-2 px-4 py-2 bg-amber-500/20 border border-amber-500/30 text-amber-300 rounded-full text-xs font-bold shadow-[0_0_15px_rgba(245,158,11,0.15)] backdrop-blur-md animate-in slide-in-from-bottom-5">
+          <div className="fixed bottom-6 left-6 z-[9999] flex items-center gap-2 px-4 py-2 bg-amber-500/20 border border-amber-500/30 text-amber-300 rounded-full text-xs font-bold shadow-sm backdrop-blur-md animate-in slide-in-from-bottom-5">
             <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
             <span>Service Notice: Offline Mode</span>
           </div>
@@ -447,7 +447,7 @@ export default function AdminDashboard() {
             {/* Stat Card 1 */}
             <div className="vision-glass p-6 rounded-3xl relative overflow-hidden group vision-hover">
               <div className="flex justify-between items-start mb-4">
-                <div className="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(var(--primary-rgb),0.2)]">
+                <div className="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform shadow-sm">
                   <Users size={24} />
                 </div>
                 {stats.newUsersToday > 0 && (
@@ -463,7 +463,7 @@ export default function AdminDashboard() {
             {/* Stat Card 2 */}
             <div className="vision-glass p-6 rounded-3xl relative overflow-hidden group vision-hover">
               <div className="flex justify-between items-start mb-4">
-                <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(var(--accent-rgb),0.2)]">
+                <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform shadow-sm">
                   <Activity size={24} />
                 </div>
                 {stats.liveActiveNow > 0 && (
@@ -481,7 +481,7 @@ export default function AdminDashboard() {
             {/* Stat Card 4 */}
             <div className="vision-glass p-6 rounded-3xl relative overflow-hidden group vision-hover">
               <div className="flex justify-between items-start mb-4">
-                <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform shadow-sm">
                   <FileSearch size={24} />
                 </div>
               </div>
@@ -530,12 +530,12 @@ export default function AdminDashboard() {
               
               <div className="space-y-5">
                 {[
-                  { label: "Question Papers (PYQs)", value: materialCounts.pyqs, color: "bg-fuchsia-500", shadow: "shadow-[0_0_10px_rgba(var(--secondary-rgb),0.5)]" },
-                  { label: "Handwritten Notes", value: materialCounts.notes, color: "bg-violet-500", shadow: "shadow-[0_0_10px_rgba(var(--primary-rgb),0.5)]" },
-                  { label: "Important Questions", value: materialCounts.questions, color: "bg-emerald-500", shadow: "shadow-[0_0_10px_rgba(16,185,129,0.5)]" },
-                  { label: "Lab Manuals", value: materialCounts.manuals, color: "bg-cyan-500", shadow: "shadow-[0_0_10px_rgba(var(--accent-rgb),0.5)]" },
-                  { label: "Syllabus PDFs", value: materialCounts.syllabus, color: "bg-blue-500", shadow: "shadow-[0_0_10px_rgba(59,130,246,0.5)]" },
-                  { label: "Other Resources", value: materialCounts.other, color: "bg-gray-400", shadow: "shadow-[0_0_10px_rgba(156,163,175,0.5)]" },
+                  { label: "Question Papers (PYQs)", value: materialCounts.pyqs, color: "bg-fuchsia-500", shadow: "shadow-sm" },
+                  { label: "Handwritten Notes", value: materialCounts.notes, color: "bg-violet-500", shadow: "shadow-sm" },
+                  { label: "Important Questions", value: materialCounts.questions, color: "bg-emerald-500", shadow: "shadow-sm" },
+                  { label: "Lab Manuals", value: materialCounts.manuals, color: "bg-cyan-500", shadow: "shadow-sm" },
+                  { label: "Syllabus PDFs", value: materialCounts.syllabus, color: "bg-blue-500", shadow: "shadow-sm" },
+                  { label: "Other Resources", value: materialCounts.other, color: "bg-gray-400", shadow: "shadow-sm" },
                 ].map((item, i) => (
                   <div key={i}>
                     <div className="flex justify-between text-sm mb-2">

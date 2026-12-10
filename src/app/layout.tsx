@@ -139,7 +139,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[var(--background)] text-gray-200 overflow-x-hidden w-full max-w-full" suppressHydrationWarning style={{ overflowX: 'clip' }}>
 
-        {/* GA4 — loads after hydration, never blocks render */}
+        {/* GA4 - loads after hydration, never blocks render */}
         <GoogleAnalytics />
         <ErrorSniffer />
         <BlaRuntimeDefense />
@@ -158,7 +158,7 @@ export default function RootLayout({
                       <RouteTracker />
                     </Suspense>
 
-                    {/* Maintenance banner — sits above navbar, reads from Firestore */}
+                    {/* Maintenance banner - sits above navbar, reads from Firestore */}
                     <MaintenanceBanner />
 
                     <MaintenanceGuard>

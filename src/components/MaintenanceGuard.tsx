@@ -169,7 +169,7 @@ export default function MaintenanceGuard({ children }: { children: React.ReactNo
             </button>
 
             <div className="flex flex-col items-center text-center space-y-5">
-              <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(139,92,246,0.2)]">
+              <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-3xl shadow-sm">
                 <CheckCircle2 size={30} className="text-purple-400" />
               </div>
               <div className="space-y-2">

@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   // All authorized admins have full access to System Control (Maintenance, Challenges, etc.)
   const isLeadAdmin = isAdmin;
 
-  // System Control Sub-menu Expand State — open by default so all controls are visible
+  // System Control Sub-menu Expand State - open by default so all controls are visible
   const isSystemPath = ["/admin/system", "/admin/analytics", "/admin/header-message", "/admin/ats", "/admin/career-dna"].some(path => pathname?.startsWith(path));
   const [isSystemControlOpen, setIsSystemControlOpen] = useState(true);
 
@@ -124,7 +124,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <span>Pending Reviews</span>
               </span>
               {adminPendingReviewsCount > 0 && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-1.5 text-[10px] font-black text-white shadow-[0_0_10px_rgba(239,68,68,0.7)]">
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-1.5 text-[10px] font-black text-white shadow-sm">
                   {adminPendingReviewsCount >= 10 ? "10+" : adminPendingReviewsCount}
                 </span>
               )}
@@ -140,7 +140,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     onClick={() => setIsSystemControlOpen(!isSystemControlOpen)}
                     className={`flex items-center justify-between w-full px-4 py-3 rounded-lg transition-all font-medium border cursor-pointer ${
                       isSystemPath 
-                        ? "bg-red-500/15 border-red-500/40 text-red-300 shadow-[0_0_15px_rgba(239,68,68,0.2)]" 
+                        ? "bg-red-500/15 border-red-500/40 text-red-300 shadow-sm" 
                         : "text-red-400 hover:text-red-300 hover:bg-red-500/10 border-red-500/20"
                     }`}
                   >
@@ -221,7 +221,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <span>Subject Requests</span>
               </span>
               {adminSubjectRequestsCount > 0 && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-1.5 text-[10px] font-black text-white shadow-[0_0_10px_rgba(245,158,11,0.7)]">
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-1.5 text-[10px] font-black text-white shadow-sm">
                   {adminSubjectRequestsCount >= 10 ? "10+" : adminSubjectRequestsCount}
                 </span>
               )}
@@ -242,7 +242,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               href="/admin/ads" 
               className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors font-medium border ${
                 pathname === "/admin/ads" 
-                  ? "bg-purple-600/20 text-purple-300 font-semibold border-purple-500/40 shadow-[0_0_15px_rgba(168,85,247,0.2)]" 
+                  ? "bg-purple-600/20 text-purple-300 font-semibold border-purple-500/40 shadow-sm" 
                   : "text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 border-purple-500/20"
               }`}
             >

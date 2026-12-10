@@ -388,7 +388,7 @@ export default function SubjectClientComponent({
         }
       }
 
-      // Seamlessly combine static verified materials + live API/Firestore materials
+      // Smoothly combine static verified materials + live API/Firestore materials
       const combinedMaterials = mergeMaterialRecords(verifiedList, matList || []);
 
       // Only include categories that actually have approved materials uploaded!
@@ -534,7 +534,7 @@ export default function SubjectClientComponent({
     if (!isAdmin && !isOwner) {
       return (
         <div className="flex flex-col items-center justify-center min-h-[50vh] text-center px-4 animate-in fade-in zoom-in duration-500">
-          <div className="w-20 h-20 bg-amber-500/10 rounded-full flex items-center justify-center mb-6 border border-amber-500/20 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
+          <div className="w-20 h-20 bg-amber-500/10 rounded-full flex items-center justify-center mb-6 border border-amber-500/20 shadow-sm">
             <Clock size={40} className="text-amber-400" />
           </div>
           <h1 className="text-3xl font-bold text-white mb-4">Course Pending Approval</h1>
@@ -706,15 +706,15 @@ export default function SubjectClientComponent({
     <div className="w-full min-h-screen bg-gradient-to-b from-[rgba(var(--primary-rgb),0.12)] via-[var(--background)] to-[var(--background)] text-white py-12 relative overflow-hidden selection:bg-purple-500/20">
       {/* ── Background Ambient Glow Layers (Responsive GPU-optimized) ── */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Primary violet orb — top-left */}
+        {/* Primary violet orb - top-left */}
         <div className="absolute top-[-10%] left-[-10%] w-[350px] sm:w-[500px] md:w-[900px] h-[350px] sm:h-[500px] md:h-[900px] bg-[radial-gradient(circle,rgba(var(--primary-rgb),0.22)_0%,transparent_65%)] rounded-full md:mix-blend-screen filter blur-[40px] sm:blur-[60px] md:blur-[100px]" />
-        {/* Secondary cyan orb — bottom-right */}
+        {/* Secondary cyan orb - bottom-right */}
         <div className="absolute bottom-[-10%] right-[-10%] w-[300px] sm:w-[450px] md:w-[800px] h-[300px] sm:h-[450px] md:h-[800px] bg-[radial-gradient(circle,rgba(var(--secondary-rgb),0.16)_0%,transparent_65%)] rounded-full md:mix-blend-screen filter blur-[40px] sm:blur-[60px] md:blur-[120px]" />
         {/* Center hero glow */}
         <div className="absolute top-[5%] left-1/2 -translate-x-1/2 w-[300px] sm:w-[450px] md:w-[700px] h-[200px] sm:h-[300px] md:h-[400px] bg-[radial-gradient(ellipse,rgba(var(--primary-rgb),0.18)_0%,transparent_70%)] filter blur-[35px] sm:blur-[50px] md:blur-[80px]" />
         {/* Subtle mid-page violet wash (Desktop only to prevent mobile overdraw) */}
         <div className="hidden md:block absolute top-[40%] left-[20%] w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(var(--primary-rgb),0.08)_0%,transparent_70%)] filter blur-[90px]" />
-        {/* Cyan accent — right side (Desktop only to prevent mobile overdraw) */}
+        {/* Cyan accent - right side (Desktop only to prevent mobile overdraw) */}
         <div className="hidden md:block absolute top-[30%] right-[-5%] w-[400px] h-[600px] bg-[radial-gradient(circle,rgba(var(--secondary-rgb),0.10)_0%,transparent_70%)] filter blur-[100px]" />
       </div>
 
@@ -725,7 +725,7 @@ export default function SubjectClientComponent({
           <Link 
             href={backUrl}
             onClick={handleBackToMaterials}
-            className="group inline-flex items-center gap-2 text-xs font-semibold text-gray-400 hover:text-white transition-all bg-white/[0.04] backdrop-blur-md px-4.5 py-2 rounded-full border border-white/[0.08] hover:-translate-x-0.5 shadow-[0_0_15px_rgba(var(--primary-rgb),0.05)] cursor-pointer"
+            className="group inline-flex items-center gap-2 text-xs font-semibold text-gray-400 hover:text-white transition-all bg-white/[0.04] backdrop-blur-md px-4.5 py-2 rounded-full border border-white/[0.08] hover:-translate-x-0.5 shadow-sm cursor-pointer"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
             <span>Back to Materials</span>
@@ -747,7 +747,7 @@ export default function SubjectClientComponent({
         <div className="mb-12 animate-in fade-in slide-in-from-top-4 duration-500 relative">
           <div className="absolute -top-8 -left-8 w-[300px] h-[200px] bg-[radial-gradient(ellipse,rgba(var(--primary-rgb),0.20)_0%,transparent_70%)] filter blur-[60px] pointer-events-none" />
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--primary-400)] mb-1 relative z-10">SRM University • {currentDeptName}{!(subject as any)?.hideSemester ? ` • Semester ${semId}` : ""}</p>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-2 relative z-10 drop-shadow-[0_0_25px_rgba(var(--primary-rgb),0.15)]">{subjectName}</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-2 relative z-10 drop-shadow-sm">{subjectName}</h1>
           <p className="text-gray-400 text-sm md:text-base max-w-xl leading-relaxed relative z-10">
             Access {subjectName} notes, syllabus, previous year question papers (PYQs), important questions and study materials for SRM Institute of Science and Technology students on Paperino.
           </p>
@@ -858,7 +858,7 @@ export default function SubjectClientComponent({
                   onClick={() => handleSectionClick(key)}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
                     isEnabled
-                      ? "bg-purple-600/15 border-purple-500/40 text-purple-200 shadow-[0_0_15px_rgba(168,85,247,0.15)] hover:bg-purple-600/25"
+                      ? "bg-purple-600/15 border-purple-500/40 text-purple-200 shadow-sm hover:bg-purple-600/25"
                       : "bg-white/[0.03] hover:bg-white/[0.08] border-white/10 text-gray-400 hover:text-white"
                   }`}
                   title={isEnabled ? `${conf.label} (Active)` : `Upload to create ${conf.label} section`}
@@ -882,7 +882,7 @@ export default function SubjectClientComponent({
             <p className="text-xs text-gray-400 mb-6">Network or server error occurred while retrieving study materials.</p>
             <button
               onClick={() => fetchMaterials(true)}
-              className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)] cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
             >
               Retry Loading
             </button>
@@ -957,7 +957,7 @@ export default function SubjectClientComponent({
             
             {/* PYQ Section */}
             {activeSections.includes("pyq") && (
-              <div id="section-card-pyq" className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative flex flex-col justify-between min-h-[300px] shadow-[0_0_30px_rgba(var(--primary-rgb),0.06)] transition-all duration-300">
+              <div id="section-card-pyq" className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative flex flex-col justify-between min-h-[300px] shadow-sm transition-all duration-300">
                 <div>
                   <div className="flex justify-between items-center mb-6">
                     <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -991,7 +991,7 @@ export default function SubjectClientComponent({
 
             {/* Notes Section */}
             {activeSections.includes("notes") && (
-              <div id="section-card-notes" className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative flex flex-col justify-between min-h-[300px] shadow-[0_0_30px_rgba(var(--primary-rgb),0.06)] transition-all duration-300">
+              <div id="section-card-notes" className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative flex flex-col justify-between min-h-[300px] shadow-sm transition-all duration-300">
                 <div>
                   <div className="flex justify-between items-center mb-6">
                     <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -1025,7 +1025,7 @@ export default function SubjectClientComponent({
 
             {/* Important Questions Section */}
             {activeSections.includes("questions") && (
-              <div id="section-card-questions" className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative flex flex-col justify-between min-h-[300px] shadow-[0_0_30px_rgba(var(--primary-rgb),0.06)] transition-all duration-300">
+              <div id="section-card-questions" className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative flex flex-col justify-between min-h-[300px] shadow-sm transition-all duration-300">
                 <div>
                   <div className="flex justify-between items-center mb-6">
                     <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -1066,7 +1066,7 @@ export default function SubjectClientComponent({
       {previewMat && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-24 pb-4 animate-in fade-in duration-300">
           <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setPreviewMat(null)}></div>
-          <div className="bg-[#0b0816] w-full max-w-6xl h-[calc(100vh-6rem)] rounded-3xl border border-white/10 overflow-hidden flex flex-col relative z-10 shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+          <div className="bg-[#0b0816] w-full max-w-6xl h-[calc(100vh-6rem)] rounded-3xl border border-white/10 overflow-hidden flex flex-col relative z-10 shadow-sm">
             
             {/* Header */}
             <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#0e091b] relative z-20 flex-shrink-0">
@@ -1144,7 +1144,7 @@ export default function SubjectClientComponent({
       {/* Admin Subject Delete Confirmation Modal */}
       {showDeleteSubjectModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#120d1d] border border-rose-500/30 p-6 rounded-3xl max-w-md w-full shadow-[0_0_50px_rgba(244,63,94,0.2)] animate-in zoom-in-95 duration-200">
+          <div className="bg-[#120d1d] border border-rose-500/30 p-6 rounded-3xl max-w-md w-full shadow-sm animate-in zoom-in-95 duration-200">
             <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-4">
               <Trash2 size={24} />
             </div>
@@ -1178,7 +1178,7 @@ export default function SubjectClientComponent({
                 type="button"
                 onClick={handleDeleteSubject}
                 disabled={isDeletingSubject}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-sm font-bold shadow-[0_0_20px_rgba(225,29,72,0.4)] transition-all cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50"
               >
                 {isDeletingSubject ? (
                   <>

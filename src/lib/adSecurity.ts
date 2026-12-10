@@ -1,5 +1,5 @@
 /**
- * PAPERINO ADS — Security & Validation Layer
+ * PAPERINO ADS - Security & Validation Layer
  * Enforces URL safety, media integrity, manifest sanitization,
  * ISOBMFF video box inspection, and Cloudflare R2 presigned upload generation with zero external dependencies.
  */

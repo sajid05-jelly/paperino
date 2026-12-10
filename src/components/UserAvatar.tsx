@@ -157,7 +157,7 @@ export default function UserAvatar({ avatarId, frameId = "none", companionId = "
           </div>
         )}
         {plan === "premium" && (
-          <div className="absolute -bottom-1 -right-1 z-[60] bg-gradient-to-r from-amber-500 to-yellow-400 text-black text-[9px] font-bold px-1.5 py-0.5 rounded border border-white/40 shadow-[0_0_10px_#f59e0b] whitespace-nowrap scale-75 md:scale-90">
+          <div className="absolute -bottom-1 -right-1 z-[60] bg-gradient-to-r from-amber-500 to-yellow-400 text-black text-[9px] font-bold px-1.5 py-0.5 rounded border border-white/40 shadow-sm whitespace-nowrap scale-75 md:scale-90">
             PREM
           </div>
         )}

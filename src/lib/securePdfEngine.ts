@@ -662,7 +662,7 @@ export async function buildProtectedPdfFromPdfBuffer(
 
   const finalDoc = await PDFDocument.create({ updateMetadata: false });
 
-  // 1. Prepend Page 1 — White & Black Paperino Credits Cover Page (rasterized JPEG)
+  // 1. Prepend Page 1 - White & Black Paperino Credits Cover Page (rasterized JPEG)
   const coverJpeg = await renderCreditsCoverPageJpeg(options, targetDpi, COVER_JPEG_QUALITY);
   const coverImg = await finalDoc.embedJpg(coverJpeg);
   const coverPage = finalDoc.addPage([COVER_PAGE_WIDTH_PT, COVER_PAGE_HEIGHT_PT]);

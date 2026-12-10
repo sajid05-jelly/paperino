@@ -226,7 +226,7 @@ export default function SubjectRequestsAdminPage() {
         </div>
         <Link
           href="/admin/reviews"
-          className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs whitespace-nowrap transition-all shadow-[0_0_15px_rgba(147,51,234,0.3)]"
+          className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs whitespace-nowrap transition-all shadow-sm"
         >
           Go to Pending Reviews →
         </Link>

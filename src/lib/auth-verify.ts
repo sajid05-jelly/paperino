@@ -75,7 +75,7 @@ export async function verifyServerAuth(authHeader: string | null): Promise<Verif
       return null;
     }
 
-    // Check hardcoded admin list FIRST — skip Firestore role fetch if already known admin
+    // Check hardcoded admin list FIRST - skip Firestore role fetch if already known admin
     const allowedAdmins = [
       "mohamedsajid.sa@gmail.com",
       "sudharajsekar2005@gmail.com",
@@ -89,7 +89,7 @@ export async function verifyServerAuth(authHeader: string | null): Promise<Verif
     ];
 
     if (allowedAdmins.includes(email.toLowerCase())) {
-      // Known admin — no need to fetch role from Firestore
+      // Known admin - no need to fetch role from Firestore
       return { uid, email, role: "admin" };
     }
 

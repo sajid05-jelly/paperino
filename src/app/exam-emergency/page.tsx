@@ -197,7 +197,7 @@ export default function ExamEmergencyPage() {
   // Route-level protection for direct access
   useEffect(() => {
     if (!isAdmin && (plan === "free" || plan === "plus")) {
-      showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to unlock Exam Emergency Mode.");
+      showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to access Exam Emergency Mode.");
     }
   }, [isAdmin, plan, showPlanGate]);
 
@@ -262,7 +262,7 @@ export default function ExamEmergencyPage() {
       <div className="w-full min-h-screen bg-gradient-to-b from-[rgba(var(--primary-rgb),0.15)] via-[var(--background)] to-[var(--background)] text-white py-8 relative overflow-hidden flex items-center justify-center">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.007)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.007)_1px,transparent_1px)] bg-[size:45px_45px]" />
         
-        <div className="backdrop-blur-3xl bg-white/[0.04] border border-purple-500/30 rounded-3xl p-12 max-w-xl mx-auto relative overflow-hidden flex flex-col items-center justify-center text-center z-10 shadow-[0_0_55px_rgba(168,85,247,0.15)]">
+        <div className="backdrop-blur-3xl bg-white/[0.04] border border-purple-500/30 rounded-3xl p-12 max-w-xl mx-auto relative overflow-hidden flex flex-col items-center justify-center text-center z-10 shadow-sm">
            <div className="absolute top-0 right-0 w-48 h-48 bg-purple-500/10 blur-[80px] rounded-full pointer-events-none" />
            <div className="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mb-6 border border-purple-500/30">
               <Lock className="w-8 h-8 text-purple-400" />
@@ -272,8 +272,8 @@ export default function ExamEmergencyPage() {
            <p className="text-gray-400 mb-8 max-w-sm">This feature is exclusively available on Paperino Pro and Premium.</p>
            
            <button 
-             onClick={() => showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to unlock Exam Emergency Mode.")} 
-             className="px-8 py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-xl font-bold text-white shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all hover:scale-105"
+             onClick={() => showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to access Exam Emergency Mode.")} 
+             className="px-8 py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-xl font-bold text-white shadow-sm transition-all hover:scale-105"
            >
              Upgrade to Pro
            </button>
@@ -317,13 +317,13 @@ export default function ExamEmergencyPage() {
               <div className="relative">
                 <div className="absolute inset-0 rounded-full bg-[rgba(var(--primary-rgb),0.3)] blur-[25px] animate-pulse" />
                 <div className="absolute -inset-3 rounded-full bg-[rgba(var(--primary-rgb),0.15)] blur-[18px] animate-pulse [animation-delay:1s]" />
-                <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-[rgba(var(--primary-rgb),0.35)] via-[rgba(var(--secondary-rgb),0.2)] to-[rgba(var(--primary-rgb),0.35)] backdrop-blur-xl border border-[rgba(var(--primary-rgb),0.3)] flex items-center justify-center shadow-[0_0_40px_rgba(var(--primary-rgb),0.35)] animate-bounce duration-3000">
-                  <ShieldAlert size={36} className="text-[rgb(var(--primary-rgb))] drop-shadow-[0_0_12px_rgba(var(--primary-rgb),0.85)] animate-pulse" />
+                <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-[rgba(var(--primary-rgb),0.35)] via-[rgba(var(--secondary-rgb),0.2)] to-[rgba(var(--primary-rgb),0.35)] backdrop-blur-xl border border-[rgba(var(--primary-rgb),0.3)] flex items-center justify-center shadow-sm animate-bounce duration-3000">
+                  <ShieldAlert size={36} className="text-[rgb(var(--primary-rgb))] drop-shadow-sm animate-pulse" />
                 </div>
               </div>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-100 to-gray-400 tracking-tight leading-tight mb-4 drop-shadow-[0_0_15px_rgba(var(--primary-rgb),0.25)]">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-zinc-100  tracking-tight leading-tight mb-4 drop-shadow-sm">
               Exam Emergency Mode
             </h1>
             
@@ -335,7 +335,7 @@ export default function ExamEmergencyPage() {
             </p>
 
             {/* Selector Card */}
-            <div className="backdrop-blur-3xl bg-white/[0.04] border border-violet-500/20 hover:border-violet-500/40 transition-all duration-500 rounded-3xl p-8 shadow-[0_0_55px_rgba(var(--primary-rgb),0.15)] max-w-xl mx-auto relative overflow-hidden">
+            <div className="backdrop-blur-3xl bg-white/[0.04] border border-violet-500/20 hover:border-violet-500/40 transition-all duration-500 rounded-3xl p-8 shadow-sm max-w-xl mx-auto relative overflow-hidden">
               <div className="absolute top-0 right-0 w-48 h-48 bg-[rgba(var(--primary-rgb),0.06)] blur-[80px] rounded-full pointer-events-none" />
               
               {/* Monthly usage indicator */}
@@ -349,17 +349,17 @@ export default function ExamEmergencyPage() {
                   <div className="flex flex-col items-center gap-2">
                     <div className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-300 font-bold text-xs shadow-md">
                       <Lock size={14} className="text-purple-400" />
-                      Locked on {plan.toUpperCase()} — Requires Paperino Pro or Premium
+                      Locked on {plan.toUpperCase()} - Requires Paperino Pro or Premium
                     </div>
                     <Link href="/pricing" className="text-xs text-purple-400 hover:text-purple-300 underline font-medium">
-                      Upgrade to unlock 11 uses/month →
+                      Upgrade to access 11 uses/month →
                     </Link>
                   </div>
                 ) : (
                   <div className={`inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full border text-xs font-bold transition-all ${
                     getRemainingUses() === 0 
-                      ? "bg-red-500/10 border-red-500/25 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.1)]" 
-                      : "bg-red-500/5 border-red-500/20 text-red-300/90 shadow-[0_0_15px_rgba(239,68,68,0.05)]"
+                      ? "bg-red-500/10 border-red-500/25 text-red-400 shadow-sm" 
+                      : "bg-red-500/5 border-red-500/20 text-red-300/90 shadow-sm"
                   }`}>
                     <Icon3D name="alert" size={14} />
                     <span>Emergency Uses Remaining: {getRemainingUses()}/{monthlyLimit} (Pro Plan)</span>
@@ -374,7 +374,7 @@ export default function ExamEmergencyPage() {
                   <select 
                     value={selectedDept}
                     onChange={(e) => { setSelectedDept(e.target.value); setSelectedSem(""); setSelectedSubject(""); }}
-                    className="w-full bg-black/60 border border-white/[0.08] rounded-xl p-3.5 text-white outline-none focus:border-red-500/40 focus:shadow-[0_0_15px_rgba(239,68,68,0.1)] transition-all cursor-pointer"
+                    className="w-full bg-black/60 border border-white/[0.08] rounded-xl p-3.5 text-white outline-none focus:border-red-500/40 focus:shadow-sm transition-all cursor-pointer"
                   >
                     <option value="" className="bg-gray-900">Choose Department...</option>
                     {departments.filter(d => d.status === "approved").map(d => (
@@ -390,7 +390,7 @@ export default function ExamEmergencyPage() {
                     disabled={!selectedDept}
                     value={selectedSem}
                     onChange={(e) => { setSelectedSem(e.target.value); setSelectedSubject(""); }}
-                    className="w-full bg-black/60 border border-white/[0.08] rounded-xl p-3.5 text-white outline-none focus:border-red-500/40 focus:shadow-[0_0_15px_rgba(239,68,68,0.1)] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full bg-black/60 border border-white/[0.08] rounded-xl p-3.5 text-white outline-none focus:border-red-500/40 focus:shadow-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <option value="" className="bg-gray-900">Choose Semester...</option>
                     {semestersArray.map(sem => (
@@ -406,7 +406,7 @@ export default function ExamEmergencyPage() {
                     disabled={!selectedSem || loadingSubjects}
                     value={selectedSubject}
                     onChange={(e) => setSelectedSubject(e.target.value)}
-                    className="w-full bg-black/60 border border-white/[0.08] rounded-xl p-3.5 text-white outline-none focus:border-red-500/40 focus:shadow-[0_0_15px_rgba(239,68,68,0.1)] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full bg-black/60 border border-white/[0.08] rounded-xl p-3.5 text-white outline-none focus:border-red-500/40 focus:shadow-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {!selectedSem ? (
                       <option value="" className="bg-gray-900">Choose Semester first...</option>
@@ -438,7 +438,7 @@ export default function ExamEmergencyPage() {
               <button 
                 onClick={handleActivateMode}
                 disabled={!selectedSubject || isActivating || loadingSubjects}
-                className="w-full mt-8 group relative disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 overflow-hidden bg-gradient-to-r from-red-600 via-red-500 to-red-600 shadow-[0_0_30px_rgba(239,68,68,0.35)] hover:shadow-[0_0_45px_rgba(239,68,68,0.5)] active:scale-[0.98]"
+                className="w-full mt-8 group relative disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 overflow-hidden bg-gradient-to-r from-red-600 via-red-500 to-red-600 shadow-sm hover:shadow-sm active:scale-[0.98]"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out" />
                 <span className="relative z-10 tracking-wide uppercase text-sm">Activate Emergency Mode</span>
@@ -484,7 +484,7 @@ export default function ExamEmergencyPage() {
               {/* Left Column: Repeated, Probable Questions & Pass Kit */}
               <div className="lg:col-span-2 space-y-8">
                 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 md:p-8 transition-all duration-300">
+                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 md:p-8 transition-all duration-300">
                   <h3 className="text-xl md:text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/10 text-red-400 font-bold"><BookOpen size={18} /></span>
                     Most Repeated Questions
@@ -501,7 +501,7 @@ export default function ExamEmergencyPage() {
                   </div>
                 </div>
 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 md:p-8 transition-all duration-300">
+                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 md:p-8 transition-all duration-300">
                   <h3 className="text-xl md:text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-orange-500/10 text-orange-400 font-bold"><Award size={18} /></span>
                     High Probability Questions
@@ -518,7 +518,7 @@ export default function ExamEmergencyPage() {
                   </div>
                 </div>
 
-                <div className="backdrop-blur-xl bg-red-500/[0.02] border border-red-500/15 hover:border-red-500/30 hover:shadow-[0_0_30px_rgba(239,68,68,0.08)] rounded-3xl p-6 md:p-8 transition-all duration-300">
+                <div className="backdrop-blur-xl bg-red-500/[0.02] border border-red-500/15 hover:border-red-500/30 hover:shadow-sm rounded-3xl p-6 md:p-8 transition-all duration-300">
                   <h3 className="text-xl md:text-2xl font-bold text-red-300 mb-6 flex items-center gap-3 border-b border-red-500/10 pb-4">
                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/20 text-red-400 font-bold"><ShieldAlert size={18} /></span>
                     Pass Kit (Essential)
@@ -538,7 +538,7 @@ export default function ExamEmergencyPage() {
               {/* Right Column: Important Units, Revision, Notes & Formulas */}
               <div className="lg:col-span-1 space-y-8">
 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 transition-all duration-300">
+                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
                   <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-yellow-500/10 text-yellow-400 font-bold"><Zap size={16} /></span>
                     Important Units
@@ -552,7 +552,7 @@ export default function ExamEmergencyPage() {
                         </div>
                         <div className="w-full bg-white/[0.04] h-2 rounded-full overflow-hidden">
                           <div 
-                            className="h-full rounded-full bg-gradient-to-r from-yellow-500 to-amber-500 shadow-[0_0_8px_rgba(234,179,8,0.3)] transition-all duration-1000"
+                            className="h-full rounded-full bg-gradient-to-r from-yellow-500 to-amber-500 shadow-sm transition-all duration-1000"
                             style={{ width: `${unit.weight}%` }}
                           />
                         </div>
@@ -561,7 +561,7 @@ export default function ExamEmergencyPage() {
                   </div>
                 </div>
 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 transition-all duration-300">
+                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
                   <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-cyan-500/10 text-cyan-400 font-bold"><Clock size={16} /></span>
                     2-Hour Revision Plan
@@ -570,7 +570,7 @@ export default function ExamEmergencyPage() {
                     {emergencyData.revisionPlan.map((plan, i) => (
                       <div key={i} className="relative">
                         {/* Timeline node */}
-                        <div className="absolute -left-[21.5px] top-1 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.5)] border border-black" />
+                        <div className="absolute -left-[21.5px] top-1 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-sm border border-black" />
                         <div>
                           <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider block mb-0.5">{plan.duration}</span>
                           <p className="text-xs text-gray-300 leading-relaxed">{plan.task}</p>
@@ -580,7 +580,7 @@ export default function ExamEmergencyPage() {
                   </div>
                 </div>
 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.08)] rounded-3xl p-6 transition-all duration-300">
+                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
                   <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
                     <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-violet-500/10 text-violet-400 font-bold"><BookOpen size={16} /></span>
                     Formulas & Key Notes

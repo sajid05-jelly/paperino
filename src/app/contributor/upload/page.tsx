@@ -330,7 +330,7 @@ export default function ContributorUploadPage() {
 
           {/* Header */}
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shadow-[0_0_20px_rgba(139,92,246,0.2)]">
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shadow-sm">
               <BookOpen size={22} />
             </div>
             <div>
@@ -341,7 +341,7 @@ export default function ContributorUploadPage() {
 
           {success ? (
             <div className="flex flex-col items-center justify-center text-center py-12 space-y-4 animate-in zoom-in duration-300">
-              <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-[0_0_25px_rgba(16,185,129,0.3)] mb-2">
+              <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-sm mb-2">
                 <CheckCircle2 size={36} className="animate-bounce" />
               </div>
               <h3 className="text-2xl font-bold text-white">Subject & Material Submitted!</h3>
@@ -358,7 +358,7 @@ export default function ContributorUploadPage() {
                   setFile(null);
                   setError("");
                 }}
-                className="mt-4 px-6 py-2.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-500/50 text-white text-xs font-bold transition-all cursor-pointer shadow-[0_0_15px_rgba(168,85,247,0.3)]"
+                className="mt-4 px-6 py-2.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-500/50 text-white text-xs font-bold transition-all cursor-pointer shadow-sm"
               >
                 Upload Another Material
               </button>
@@ -480,7 +480,7 @@ export default function ContributorUploadPage() {
                     onClick={() => setSelectedCategory("pyq")}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                       selectedCategory === "pyq"
-                        ? "bg-purple-600/30 border-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)] ring-1 ring-purple-500"
+                        ? "bg-purple-600/30 border-purple-500 text-white shadow-sm ring-1 ring-purple-500"
                         : "bg-white/5 border-white/10 text-gray-300 hover:bg-white/10 hover:border-white/20"
                     }`}
                   >
@@ -493,7 +493,7 @@ export default function ContributorUploadPage() {
                     onClick={() => setSelectedCategory("notes")}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                       selectedCategory === "notes"
-                        ? "bg-purple-600/30 border-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)] ring-1 ring-purple-500"
+                        ? "bg-purple-600/30 border-purple-500 text-white shadow-sm ring-1 ring-purple-500"
                         : "bg-white/5 border-white/10 text-gray-300 hover:bg-white/10 hover:border-white/20"
                     }`}
                   >
@@ -506,7 +506,7 @@ export default function ContributorUploadPage() {
                     onClick={() => setSelectedCategory("questions")}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                       selectedCategory === "questions"
-                        ? "bg-purple-600/30 border-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)] ring-1 ring-purple-500"
+                        ? "bg-purple-600/30 border-purple-500 text-white shadow-sm ring-1 ring-purple-500"
                         : "bg-white/5 border-white/10 text-gray-300 hover:bg-white/10 hover:border-white/20"
                     }`}
                   >
@@ -558,11 +558,11 @@ export default function ContributorUploadPage() {
                     onClick={() => fileInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-2xl p-8 text-center transition-all cursor-pointer ${
                       isDragging
-                        ? "border-purple-500 bg-purple-500/10 shadow-[0_0_20px_rgba(168,85,247,0.2)]"
+                        ? "border-purple-500 bg-purple-500/10 shadow-sm"
                         : "border-white/10 hover:border-purple-500/40 bg-white/[0.02]"
                     }`}
                   >
-                    <div className="w-12 h-12 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mx-auto mb-3 shadow-[0_0_15px_rgba(168,85,247,0.15)]">
+                    <div className="w-12 h-12 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mx-auto mb-3 shadow-sm">
                       <Upload size={20} />
                     </div>
                     <p className="text-sm font-semibold text-white mb-1">
@@ -635,7 +635,7 @@ export default function ContributorUploadPage() {
                 <button
                   type="submit"
                   disabled={loading || !subjectName.trim() || !file || !materialTitle.trim()}
-                  className="px-7 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(168,85,247,0.4)] disabled:opacity-50 transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-7 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider shadow-sm disabled:opacity-50 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   {loading && <Loader2 size={14} className="animate-spin" />}
                   SUBMIT SUBJECT &amp; MATERIAL
@@ -650,7 +650,7 @@ export default function ContributorUploadPage() {
         <div className="space-y-6">
 
           {/* Help Expand Box */}
-          <div className="glass-panel p-6 rounded-3xl border border-fuchsia-500/20 bg-gradient-to-br from-fuchsia-500/10 via-purple-500/[0.02] to-transparent space-y-5 shadow-[0_0_30px_rgba(217,70,239,0.08)] relative overflow-hidden group">
+          <div className="glass-panel p-6 rounded-3xl border border-fuchsia-500/20 bg-gradient-to-br from-fuchsia-500/10 via-purple-500/[0.02] to-transparent space-y-5 shadow-sm relative overflow-hidden group">
             <div className="absolute -top-12 -right-12 w-24 h-24 bg-fuchsia-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700 pointer-events-none" />
             
             <h3 className="text-lg font-extrabold text-white flex items-center gap-2 tracking-tight">
@@ -671,7 +671,7 @@ export default function ContributorUploadPage() {
                 <div className="w-5 h-5 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
                   <Gift size={12} />
                 </div>
-                Unlock Free Plus Plan
+                Access Free Plus Plan
               </div>
               <div className="flex items-center gap-2.5 text-xs font-semibold text-cyan-300">
                 <div className="w-5 h-5 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">

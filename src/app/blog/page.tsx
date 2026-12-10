@@ -42,7 +42,7 @@ export default function BlogIndexPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="glass-panel p-7 rounded-3xl border border-white/10 hover:border-violet-500/40 bg-[#0d071a]/80 hover:bg-[#120a24] transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 shadow-[0_0_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_35px_rgba(139,92,246,0.2)]"
+              className="glass-panel p-7 rounded-3xl border border-white/10 hover:border-violet-500/40 bg-[#0d071a]/80 hover:bg-[#120a24] transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 shadow-sm hover:shadow-sm"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">

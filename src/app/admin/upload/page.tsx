@@ -353,7 +353,7 @@ export default function AdminUploadPage() {
         <button
           disabled={loading || pendingCount === 0 || !formData.subject}
           type="submit"
-          className="w-full bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold py-4 px-4 rounded-xl shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all disabled:opacity-50 flex justify-center items-center gap-2"
+          className="w-full bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold py-4 px-4 rounded-xl shadow-sm transition-all disabled:opacity-50 flex justify-center items-center gap-2"
         >
           {loading ? (
             <>

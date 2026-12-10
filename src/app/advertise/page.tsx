@@ -53,14 +53,14 @@ export default function AdvertisePage() {
       <div className="w-full max-w-5xl mx-auto relative z-10 space-y-16">
         {/* Header Hero */}
         <section className="text-center space-y-5 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-xs font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-xs font-bold uppercase tracking-widest shadow-sm">
             <Megaphone size={14} className="text-purple-400" />
             <span>Direct Brand Partnerships</span>
           </div>
 
           <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight">
             Connect Directly With <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-cyan-400">
+            <span className="text-zinc-100 ">
               Future Engineers
             </span>
           </h1>
@@ -73,7 +73,7 @@ export default function AdvertisePage() {
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <a
               href="mailto:paperino.study@gmail.com?subject=Paperino%20Sponsorship%20Inquiry"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-all active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-sm transition-all active:scale-95 cursor-pointer"
             >
               <Mail size={16} />
               <span>Contact Sponsorship Team</span>

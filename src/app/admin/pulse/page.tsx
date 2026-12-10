@@ -293,7 +293,7 @@ export default function AdminPulsePage() {
         <div className="flex items-center gap-3">
           <button 
             onClick={openModalForCreate}
-            className="flex items-center gap-2 px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-xl font-bold transition-colors shadow-[0_0_15px_rgba(6,182,212,0.4)]"
+            className="flex items-center gap-2 px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-xl font-bold transition-colors shadow-sm"
           >
             <Plus size={20} /> New Update
           </button>
@@ -301,7 +301,7 @@ export default function AdminPulsePage() {
       </div>
 
       {/* ── Knowafest Sync Control Box ── */}
-      <div className="rounded-2xl p-5 border border-amber-500/30 bg-gradient-to-r from-amber-950/20 via-black/40 to-violet-950/20 backdrop-blur-xl shadow-[0_0_30px_rgba(245,158,11,0.08)] flex flex-col gap-4 w-full max-w-full box-border">
+      <div className="rounded-2xl p-5 border border-amber-500/30 bg-gradient-to-r from-amber-950/20 via-black/40 to-violet-950/20 backdrop-blur-xl shadow-sm flex flex-col gap-4 w-full max-w-full box-border">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -319,7 +319,7 @@ export default function AdminPulsePage() {
           <button
             onClick={handleManualSync}
             disabled={syncing}
-            className="flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs rounded-xl shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-all cursor-pointer disabled:opacity-50 shrink-0"
+            className="flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer disabled:opacity-50 shrink-0"
           >
             <RefreshCw size={14} className={syncing ? "animate-spin" : ""} />
             <span>{syncing ? "Syncing Knowafest..." : "Sync Now"}</span>
@@ -393,7 +393,7 @@ export default function AdminPulsePage() {
       </div>
 
       {/* ── Multi-Source Hackathon Discovery Engine ── */}
-      <div className="rounded-2xl p-5 border border-cyan-500/30 bg-gradient-to-r from-cyan-950/20 via-black/40 to-blue-950/20 backdrop-blur-xl shadow-[0_0_30px_rgba(6,182,212,0.08)] flex flex-col gap-4 w-full max-w-full box-border">
+      <div className="rounded-2xl p-5 border border-cyan-500/30 bg-gradient-to-r from-cyan-950/20 via-black/40 to-blue-950/20 backdrop-blur-xl shadow-sm flex flex-col gap-4 w-full max-w-full box-border">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -411,7 +411,7 @@ export default function AdminPulsePage() {
           <button
             onClick={handleManualSync}
             disabled={syncing}
-            className="flex items-center gap-2 px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all cursor-pointer disabled:opacity-50 shrink-0"
+            className="flex items-center gap-2 px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer disabled:opacity-50 shrink-0"
           >
             <RefreshCw size={14} className={syncing ? "animate-spin" : ""} />
             <span>{syncing ? "Syncing All Sources..." : "Sync All Sources"}</span>
@@ -640,7 +640,7 @@ export default function AdminPulsePage() {
                 </button>
                 <button 
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl font-bold bg-cyan-500 hover:bg-cyan-600 text-white transition-colors shadow-[0_0_15px_rgba(6,182,212,0.3)]"
+                  className="px-5 py-2.5 rounded-xl font-bold bg-cyan-500 hover:bg-cyan-600 text-white transition-colors shadow-sm"
                 >
                   {editingId ? "Save Changes" : "Publish Update"}
                 </button>

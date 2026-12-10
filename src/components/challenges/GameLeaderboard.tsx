@@ -41,11 +41,11 @@ export default function GameLeaderboard({
   const getPodiumStyle = (rank: number) => {
     switch (rank) {
       case 1:
-        return "border-amber-500/50 bg-amber-500/10 shadow-[0_0_30px_rgba(245,158,11,0.2)]";
+        return "border-amber-500/50 bg-amber-500/10 shadow-sm";
       case 2:
-        return "border-slate-300/50 bg-slate-300/10 shadow-[0_0_20px_rgba(203,213,225,0.15)]";
+        return "border-slate-300/50 bg-slate-300/10 shadow-sm";
       case 3:
-        return "border-orange-700/50 bg-orange-700/10 shadow-[0_0_20px_rgba(194,65,12,0.15)]";
+        return "border-orange-700/50 bg-orange-700/10 shadow-sm";
       default:
         return "border-white/10 bg-white/5";
     }

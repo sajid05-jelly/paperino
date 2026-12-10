@@ -384,7 +384,7 @@ export default function DocPreviewViewer({ mat, onDownload, className = "" }: Do
       {/* Loading State Overlay */}
       {loading && (
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#07050d] space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shadow-[0_0_30px_rgba(168,85,247,0.2)]">
+          <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shadow-sm">
             <Loader2 size={24} className="animate-spin" />
           </div>
           <div className="text-center space-y-1">
@@ -397,7 +397,7 @@ export default function DocPreviewViewer({ mat, onDownload, className = "" }: Do
       {/* Error & Fallback UI */}
       {!loading && (error || viewType === "unsupported") && (
         <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-8 text-center bg-[#07050d] space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shadow-[0_0_40px_rgba(168,85,247,0.15)] mb-2">
+          <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shadow-sm mb-2">
             <FileText size={32} />
           </div>
           <div className="space-y-2 max-w-md">

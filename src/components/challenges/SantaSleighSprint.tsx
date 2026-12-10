@@ -567,7 +567,7 @@ export default function SantaSleighSprint({
             <div
               className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border transition-all ${
                 phase === "playing"
-                  ? "bg-cyan-950/35 border-cyan-400/60 shadow-[0_0_22px_rgba(6,182,212,0.24)]"
+                  ? "bg-cyan-950/35 border-cyan-400/60 shadow-sm"
                   : "bg-[#13141a] border-[#24262f]"
               }`}
             >
@@ -684,7 +684,7 @@ export default function SantaSleighSprint({
                 exit={{ opacity: 0 }}
                 className="mb-4 px-3.5 py-2 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs sm:text-sm font-bold text-center"
               >
-                Snowstorm Freeze — Penalty (-40 PTS)
+                Snowstorm Freeze - Penalty (-40 PTS)
               </motion.div>
             )}
           </AnimatePresence>
@@ -726,7 +726,7 @@ export default function SantaSleighSprint({
                           {!isArmed ? (
                             <Lock className="w-3 h-3 text-gray-500 shrink-0" />
                           ) : (
-                            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.9)]" />
+                            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-sm" />
                           )}
                         </div>
                         <div className="text-right sm:text-left">
@@ -749,7 +749,7 @@ export default function SantaSleighSprint({
                     whileTap={{ scale: 0.97 }}
                     transition={SPRING_TACTILE}
                     onClick={() => handleStartSprint(hasCompletedOfficialToday)}
-                    className="w-full sm:w-auto min-h-[50px] px-8 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 border border-white/15 border-t-white/30 text-white font-bold text-sm sm:text-base tracking-tight shadow-[0_0_28px_rgba(139,92,246,0.38)] hover:shadow-[0_0_36px_rgba(6,182,212,0.48)] transition-shadow inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 touch-manipulation"
+                    className="w-full sm:w-auto min-h-[50px] px-8 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 border border-white/15 border-t-white/30 text-white font-bold text-sm sm:text-base tracking-tight shadow-sm hover:shadow-sm transition-shadow inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 touch-manipulation"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     <span>
@@ -792,7 +792,7 @@ export default function SantaSleighSprint({
                   <div>
                     <div className="text-center mb-4">
                       <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight">
-                        Gate 01 — Odd Elf Out
+                        Gate 01 - Odd Elf Out
                       </h2>
                       <p className="text-xs sm:text-sm text-[#8a8f98]">
                         Spot and tap the single flawed icon in the 4x4 grid.
@@ -831,7 +831,7 @@ export default function SantaSleighSprint({
                 {currentGate === 2 && (
                   <div className="text-center">
                     <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight mb-1">
-                      Gate 02 — Chimney Light Sequence
+                      Gate 02 - Chimney Light Sequence
                     </h2>
                     <p
                       className={`text-sm font-semibold mb-5 ${
@@ -839,7 +839,7 @@ export default function SantaSleighSprint({
                       }`}
                     >
                       {isShowingSequence
-                        ? "Watch closely — Flashing pattern..."
+                        ? "Watch closely - Flashing pattern..."
                         : `Repeat the Sequence (${bulbInputIdx} / 4)`}
                     </p>
 
@@ -912,7 +912,7 @@ export default function SantaSleighSprint({
                 {currentGate === 3 && (
                   <div className="text-center">
                     <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight mb-1">
-                      Gate 03 — Sleigh Weight Balance
+                      Gate 03 - Sleigh Weight Balance
                     </h2>
                     <p className="text-xs sm:text-sm text-[#8a8f98] mb-5">
                       Tap the gift crate weight needed to balance the scale.
@@ -989,7 +989,7 @@ export default function SantaSleighSprint({
                 {currentGate === 4 && currentGate4Round && (
                   <div className="text-center">
                     <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight mb-2">
-                      Gate 04 — Foggy Rudolph Path ({gate4RoundIdx + 1} / 3)
+                      Gate 04 - Foggy Rudolph Path ({gate4RoundIdx + 1} / 3)
                     </h2>
 
                     <div className="inline-block rounded-xl bg-[#0B0C10] border border-[#24262f] px-3.5 py-2 text-xs sm:text-sm font-bold text-gray-200 mb-5">
@@ -1006,8 +1006,8 @@ export default function SantaSleighSprint({
                         transition={SPRING_TACTILE}
                         className={`w-28 h-28 sm:w-32 sm:h-32 rounded-3xl flex items-center justify-center border-2 ${
                           currentGate4Round.color === "green"
-                            ? "bg-emerald-500/15 border-emerald-400 text-emerald-400 shadow-[0_0_32px_rgba(16,185,129,0.28)]"
-                            : "bg-red-500/15 border-red-400 text-red-400 shadow-[0_0_32px_rgba(239,68,68,0.28)]"
+                            ? "bg-emerald-500/15 border-emerald-400 text-emerald-400 shadow-sm"
+                            : "bg-red-500/15 border-red-400 text-red-400 shadow-sm"
                         }`}
                       >
                         {currentGate4Round.arrowDir === "up" && (
@@ -1056,7 +1056,7 @@ export default function SantaSleighSprint({
                   <div>
                     <div className="text-center mb-5">
                       <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight mb-1">
-                        Gate 05 — North Pole Gift Defuse
+                        Gate 05 - North Pole Gift Defuse
                       </h2>
                       <p className="text-xs sm:text-sm text-[#8a8f98]">
                         Deduce and tap the one safe wire to stop the clock.
@@ -1142,7 +1142,7 @@ export default function SantaSleighSprint({
                     ? "Recording score to leaderboard..."
                     : submittedResult?.isOfficial
                     ? submittedResult.rank
-                      ? `Official score saved — Rank #${submittedResult.rank}`
+                      ? `Official score saved - Rank #${submittedResult.rank}`
                       : "Official score saved to leaderboard."
                     : isPracticeMode
                     ? "Practice sprint completed."
@@ -1208,7 +1208,7 @@ export default function SantaSleighSprint({
                     whileTap={{ scale: 0.97 }}
                     transition={SPRING_TACTILE}
                     onClick={() => handleStartSprint(true)}
-                    className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 border border-white/15 border-t-white/25 text-white font-bold text-sm shadow-[0_0_24px_rgba(139,92,246,0.35)] inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                    className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 border border-white/15 border-t-white/25 text-white font-bold text-sm shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>Play Again (Practice)</span>

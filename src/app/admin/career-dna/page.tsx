@@ -152,7 +152,7 @@ export default function CareerDnaManagement() {
     <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
       
       {/* Header */}
-      <div className="glass-panel p-8 rounded-3xl border border-purple-500/20 relative overflow-hidden shadow-[0_0_40px_rgba(168,85,247,0.1)]">
+      <div className="glass-panel p-8 rounded-3xl border border-purple-500/20 relative overflow-hidden shadow-sm">
         <div className="absolute -right-20 -top-20 w-64 h-64 bg-purple-500/20 blur-[80px] rounded-full pointer-events-none"></div>
         <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
           <BrainCircuit className="text-purple-400" /> Internship DNA Management & Analytics

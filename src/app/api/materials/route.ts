@@ -257,7 +257,7 @@ export async function GET(req: NextRequest) {
         const catName = cat === "pyq" ? "Past Question Papers" : cat === "notes" ? "Lecture Notes & Syllabus" : "Important Questions";
         materials.push({
           id: sec.id,
-          title: `${sec.subjectName || subjectId} — ${catName}`,
+          title: `${sec.subjectName || subjectId} - ${catName}`,
           fileName: `${sec.subjectId}_${cat}.pdf`,
           category: cat,
           departmentId: sec.departmentId,
@@ -348,7 +348,7 @@ export async function GET(req: NextRequest) {
           const catName = cat === "pyq" ? "Past Question Papers" : cat === "notes" ? "Lecture Notes & Syllabus" : "Important Questions";
           return {
             id: sec.id,
-            title: `${sec.subjectName || subjectId} — ${catName}`,
+            title: `${sec.subjectName || subjectId} - ${catName}`,
             fileName: `${sec.subjectId}_${cat}.pdf`,
             category: cat,
             departmentId: sec.departmentId,

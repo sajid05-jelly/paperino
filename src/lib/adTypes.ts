@@ -1,5 +1,5 @@
 /**
- * PAPERINO ADS — Type Definitions & Contracts
+ * PAPERINO ADS - Type Definitions & Contracts
  * Single source of truth for direct advertising campaigns, placements,
  * audience targeting, revenue, and public manifest payloads.
  */
@@ -34,7 +34,7 @@ export interface AdPlacementInfo {
 export const AD_PLACEMENTS: Record<ActiveAdPlacementId, AdPlacementInfo> = {
   home_top: {
     id: "home_top",
-    name: "AD 01 — Homepage Top Banner",
+    name: "AD 01 - Homepage Top Banner",
     page: "Homepage (/)",
     locationDescription: "Directly below Navbar and above Hero title section.",
     recommendedRatio: "8:1",
@@ -43,7 +43,7 @@ export const AD_PLACEMENTS: Record<ActiveAdPlacementId, AdPlacementInfo> = {
   },
   home_featured: {
     id: "home_featured",
-    name: "AD 02 — Homepage Featured Showcase",
+    name: "AD 02 - Homepage Featured Showcase",
     page: "Homepage (/)",
     locationDescription: "Directly below Semester Statistics cards, above Colleges Directory.",
     recommendedRatio: "3:1 or 4:1",
@@ -52,7 +52,7 @@ export const AD_PLACEMENTS: Record<ActiveAdPlacementId, AdPlacementInfo> = {
   },
   study_materials: {
     id: "study_materials",
-    name: "AD 03 — Study Materials Square Showcase",
+    name: "AD 03 - Study Materials Square Showcase",
     page: "All Subjects & Materials (/courses)",
     locationDescription: "Flanking square advertisements on the left and right sides of the All Subjects & Materials heading section.",
     recommendedRatio: "1:1 (Square)",
@@ -61,7 +61,7 @@ export const AD_PLACEMENTS: Record<ActiveAdPlacementId, AdPlacementInfo> = {
   },
   weekly_challenges: {
     id: "weekly_challenges",
-    name: "AD 04 — Weekly Challenges Featured Banner",
+    name: "AD 04 - Weekly Challenges Featured Banner",
     page: "Weekly Challenges (/weekly-challenges)",
     locationDescription: "Featured responsive hero banner directly below Weekly Challenges header, above challenge content.",
     recommendedRatio: "2.22:1 (Hero Banner)",
@@ -70,7 +70,7 @@ export const AD_PLACEMENTS: Record<ActiveAdPlacementId, AdPlacementInfo> = {
   },
   pulse_feed: {
     id: "pulse_feed",
-    name: "AD 05 — Paperino Pulse Sponsored Card",
+    name: "AD 05 - Paperino Pulse Sponsored Card",
     page: "Paperino Pulse (/pulse)",
     locationDescription: "Directly below category filter buttons and above the opportunities grid on Paperino Pulse (/pulse).",
     recommendedRatio: "Feed Card (approx 3:1)",

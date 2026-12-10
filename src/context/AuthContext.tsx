@@ -115,7 +115,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Handle redirect result from mobile Google Sign In
     getRedirectResult(auth).then(async (result) => {
       if (result?.user) {
-        // Redirect sign-in succeeded — onAuthStateChanged will handle the rest
+        // Redirect sign-in succeeded - onAuthStateChanged will handle the rest
       }
     }).catch((error) => {
       console.error("Redirect result error:", error);
@@ -789,7 +789,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       {children}
       {showTimeoutWarning && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-300">
-          <div className="relative w-full max-w-md bg-[#0a0714] border border-purple-500/20 rounded-[2rem] p-8 text-center shadow-[0_0_50px_rgba(139,92,246,0.2)]">
+          <div className="relative w-full max-w-md bg-[#0a0714] border border-purple-500/20 rounded-[2rem] p-8 text-center shadow-sm">
             <div className="w-16 h-16 bg-purple-500/10 border border-purple-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-purple-400">
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-bounce"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             </div>
@@ -800,7 +800,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             <div className="flex flex-col sm:flex-row gap-3">
               <button 
                 onClick={handleContinueSession}
-                className="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-[0_0_15px_rgba(139,92,246,0.3)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] cursor-pointer"
+                className="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-sm hover:shadow-sm cursor-pointer"
               >
                 Continue Session
               </button>

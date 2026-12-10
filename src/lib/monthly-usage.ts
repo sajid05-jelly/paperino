@@ -83,7 +83,7 @@ export async function checkMonthlyUsage(uid: string, feature: MonthlyFeature, re
         limit: 0,
         remaining: 0,
         month,
-        error: `This feature is not available on the ${plan.toUpperCase()} plan. Please upgrade to unlock.`
+        error: `This feature is not available on the ${plan.toUpperCase()} plan. Please upgrade to access.`
       };
     }
 
@@ -233,7 +233,7 @@ export async function checkAndConsumeMonthlyUsage(uid: string, feature: MonthlyF
     if (limit <= 0) {
       return {
         allowed: false, plan, used: 0, limit: 0, remaining: 0, month,
-        error: `This feature is not available on the ${plan.toUpperCase()} plan. Please upgrade to unlock.`
+        error: `This feature is not available on the ${plan.toUpperCase()} plan. Please upgrade to access.`
       };
     }
 

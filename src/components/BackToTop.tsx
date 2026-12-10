@@ -51,7 +51,7 @@ export default function BackToTop() {
           'border border-violet-500/30 text-violet-300 text-xs font-medium',
           // hover states
           'hover:border-violet-400 hover:text-white',
-          'hover:shadow-[0_0_15px_rgba(139,92,246,0.4)]',
+          'hover:shadow-sm',
           // smooth transitions
           'transition-all duration-200 ease-in-out',
           // cursor

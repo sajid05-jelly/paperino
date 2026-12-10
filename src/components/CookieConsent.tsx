@@ -36,7 +36,7 @@ export default function CookieConsent() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 animate-in fade-in slide-in-from-bottom-5 duration-500">
-      <div className="glass-panel p-5 rounded-2xl border border-violet-500/30 bg-[#0c0818]/95 backdrop-blur-xl shadow-[0_0_35px_rgba(139,92,246,0.25)] flex flex-col gap-3 relative overflow-hidden">
+      <div className="glass-panel p-5 rounded-2xl border border-violet-500/30 bg-[#0c0818]/95 backdrop-blur-xl shadow-sm flex flex-col gap-3 relative overflow-hidden">
         {/* Glow backdrop */}
         <div className="absolute -right-10 -top-10 w-32 h-32 bg-violet-600/20 rounded-full blur-2xl pointer-events-none" />
 

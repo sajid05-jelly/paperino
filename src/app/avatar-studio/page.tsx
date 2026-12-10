@@ -187,17 +187,17 @@ export default function AvatarStudioPage() {
             </div>
             <div className="flex items-center justify-center gap-2 pt-1">
               {plan === "premium" && (
-                <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-[0_0_15px_rgba(245,158,11,0.5)] border border-yellow-300">
+                <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-sm border border-yellow-300">
                   PREMIUM
                 </span>
               )}
               {plan === "pro" && (
-                <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.5)] border border-cyan-400/40">
+                <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-sm border border-cyan-400/40">
                   PRO
                 </span>
               )}
               {plan === "plus" && (
-                <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-purple-400/40">
+                <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-sm border border-purple-400/40">
                   PLUS {isContributorPlus ? "(Contributor)" : ""}
                 </span>
               )}
@@ -209,7 +209,7 @@ export default function AvatarStudioPage() {
             </div>
             {/* Temporarily disabled for launch
             <div className="text-xs text-violet-400 font-bold tracking-wider uppercase">
-              Lv. {level} — {levelLabel}
+              Lv. {level} - {levelLabel}
             </div>
             <div className="text-xs text-gray-400">
               Community: <span className="text-cyan-400 font-semibold">{reputation.label}</span>
@@ -239,7 +239,7 @@ export default function AvatarStudioPage() {
           <button
             onClick={handleEquip}
             disabled={saving || (previewAvatar === equippedAvatar && previewFrame === equippedFrame && previewCompanion === equippedCompanion)}
-            className="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold transition-all shadow-[0_0_30px_rgba(139,92,246,0.3)] disabled:opacity-50 disabled:shadow-none"
+            className="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold transition-all shadow-sm disabled:opacity-50 disabled:shadow-none"
           >
             {saving ? "Equipping..." : saveSuccess ? "✓ Equipped!" : "Equip Customizations"}
           </button>

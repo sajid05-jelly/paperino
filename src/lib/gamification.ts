@@ -149,7 +149,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     category: "other",
     unlockType: "frame",
     unlockId: "scholar",
-    unlockName: "🎓 Scholar Frame",
+    unlockName: " Scholar Frame",
     check: (s) => !!s.careerDnaCompleted
   },
   {
@@ -169,7 +169,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     category: "other",
     unlockType: "effect",
     unlockId: "galaxy-dust",
-    unlockName: "✨ Galaxy Dust Profile Effect",
+    unlockName: " Galaxy Dust Profile Effect",
     check: (s) => !!s.isInTop10
   }
 ];
@@ -177,19 +177,19 @@ export const ACHIEVEMENTS: Achievement[] = [
 export const FRAMES = [
   { id: "none", name: "None", class: "" },
   { id: "classic", name: "Classic", class: "border-gray-500/30" },
-  { id: "purple-glow", name: "Purple Glow", class: "border-purple-500 shadow-[0_0_10px_#a855f7]" },
-  { id: "neon", name: "Neon", class: "border-cyan-400 shadow-[0_0_10px_#22d3ee]" },
-  { id: "scholar", name: "Scholar", class: "border-indigo-500 shadow-[0_0_10px_#6366f1]" },
-  { id: "galaxy", name: "Galaxy", class: "border-fuchsia-500 shadow-[0_0_15px_#d946ef]" },
-  { id: "fire", name: "Fire", class: "border-orange-500 shadow-[0_0_15px_#f97316]" },
-  { id: "ice", name: "Ice", class: "border-sky-400 shadow-[0_0_15px_#38bdf8]" },
+  { id: "purple-glow", name: "Purple Glow", class: "border-purple-500 shadow-sm" },
+  { id: "neon", name: "Neon", class: "border-cyan-400 shadow-sm" },
+  { id: "scholar", name: "Scholar", class: "border-indigo-500 shadow-sm" },
+  { id: "galaxy", name: "Galaxy", class: "border-fuchsia-500 shadow-sm" },
+  { id: "fire", name: "Fire", class: "border-orange-500 shadow-sm" },
+  { id: "ice", name: "Ice", class: "border-sky-400 shadow-sm" },
   { id: "rainbow", name: "Rainbow", class: "border-transparent bg-clip-border bg-gradient-to-r from-red-500 via-green-500 to-blue-500" },
-  { id: "diamond", name: "Diamond", class: "border-slate-100 shadow-[0_0_15px_rgba(255,255,255,0.7)]" },
+  { id: "diamond", name: "Diamond", class: "border-slate-100 shadow-sm" },
   { id: "minimal", name: "Minimal", class: "border-white/20" },
-  { id: "bronze", name: "Bronze", class: "border-amber-700 shadow-[0_0_8px_rgba(180,83,9,0.5)]" },
-  { id: "silver", name: "Silver", class: "border-slate-300 shadow-[0_0_10px_rgba(203,213,225,0.6)]" },
-  { id: "gold", name: "Gold", class: "border-yellow-500 shadow-[0_0_15px_#eab308]" },
-  { id: "legendary", name: "Legendary Gold Crown", class: "border-yellow-400 shadow-[0_0_20px_#eab308]" }
+  { id: "bronze", name: "Bronze", class: "border-amber-700 shadow-sm" },
+  { id: "silver", name: "Silver", class: "border-slate-300 shadow-sm" },
+  { id: "gold", name: "Gold", class: "border-yellow-500 shadow-sm" },
+  { id: "legendary", name: "Legendary Gold Crown", class: "border-yellow-400 shadow-sm" }
 ];
 
 export const COMPANIONS = [

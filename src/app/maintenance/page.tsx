@@ -10,7 +10,7 @@ import Icon3D from "@/components/Icon3D";
 const QUOTES = [
   "Building something amazing for you.",
   "Small updates. Big future.",
-  "Almost there — worth the wait.",
+  "Almost there - worth the wait.",
   "Education deserves better.",
   "Good things take time.",
   "Precision engineering, for students.",
@@ -483,7 +483,7 @@ export default function VisitorMaintenancePage() {
               </div>
             </div>
 
-            {/* ═══════════════════ RIGHT PANEL — REPAIR STATION ═══════════════════ */}
+            {/* ═══════════════════ RIGHT PANEL - REPAIR STATION ═══════════════════ */}
             <div className="w-full max-w-[480px] shrink-0">
               <div className="relative rounded-3xl overflow-hidden neon-border"
                 style={{

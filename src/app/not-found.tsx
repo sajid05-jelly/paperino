@@ -12,7 +12,7 @@ export default function NotFound() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
       >
-        {/* Large violet orb — top-left */}
+        {/* Large violet orb - top-left */}
         <div
           style={{
             position: 'absolute',
@@ -26,7 +26,7 @@ export default function NotFound() {
             filter: 'blur(48px)',
           }}
         />
-        {/* Fuchsia orb — bottom-right */}
+        {/* Fuchsia orb - bottom-right */}
         <div
           style={{
             position: 'absolute',
@@ -135,7 +135,7 @@ export default function NotFound() {
           The page you&apos;re looking for has drifted into deep space.
         </p>
 
-        {/* CTA — return home */}
+        {/* CTA - return home */}
         <Link
           href="/"
           className="group mt-2 inline-flex items-center gap-2.5 rounded-xl px-7 py-3.5 font-semibold text-white text-base transition-all duration-300"

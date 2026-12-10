@@ -4,7 +4,7 @@
  * Loaded with `strategy="afterInteractive"` so it never blocks
  * First Contentful Paint or Time To Interactive.
  *
- * Place this ONCE in the root layout — it handles all subsequent
+ * Place this ONCE in the root layout - it handles all subsequent
  * route changes via the RouteTracker sibling component.
  */
 "use client";
@@ -17,7 +17,7 @@ export default function GoogleAnalytics() {
 
   return (
     <>
-      {/* Load gtag.js library — afterInteractive = loaded after hydration */}
+      {/* Load gtag.js library - afterInteractive = loaded after hydration */}
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
         strategy="afterInteractive"

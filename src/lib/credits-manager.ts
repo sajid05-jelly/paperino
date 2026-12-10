@@ -49,7 +49,7 @@ export async function checkAndGetCredits(authHeader: string | null, tool: ToolTy
         plan,
         used: 0,
         limit: 0,
-        error: `${toolName} is not available on the Free plan. Upgrade to Paperino Plus or Pro to unlock.`
+        error: `${toolName} is not available on the Free plan. Upgrade to Paperino Plus or Pro to access.`
       };
     }
 

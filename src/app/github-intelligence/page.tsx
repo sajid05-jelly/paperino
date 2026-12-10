@@ -277,7 +277,7 @@ export default function GitHubIntelligencePage() {
             className="font-black leading-tight text-white tracking-tight"
             style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", fontFamily: "'Outfit', 'Inter', sans-serif" }}
           >
-            GitHub <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-300 to-cyan-400">Intelligence</span>
+            GitHub <span className="text-zinc-100 ">Intelligence</span>
           </h1>
 
           <p className="text-gray-300 text-base md:text-lg leading-relaxed font-light">
@@ -289,7 +289,7 @@ export default function GitHubIntelligencePage() {
 
           {/* Search Box Input */}
           <div className="max-w-xl mx-auto pt-4 space-y-3">
-            <div className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-2 rounded-3xl bg-white/5 border border-purple-500/30 backdrop-blur-2xl shadow-[0_0_40px_rgba(109,40,217,0.15)]">
+            <div className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-2 rounded-3xl bg-white/5 border border-purple-500/30 backdrop-blur-2xl shadow-sm">
               <div className="relative flex-1 flex items-center pl-4">
                 <Search size={18} className="text-gray-400 shrink-0 mr-2" />
                 <span className="text-gray-400 text-sm font-semibold select-none mr-1">@</span>
@@ -377,7 +377,7 @@ export default function GitHubIntelligencePage() {
                       src={analysis.avatarUrl}
                       alt={analysis.username}
                       onError={() => setImgError(true)}
-                      className="w-24 h-24 rounded-3xl border-2 border-purple-500/50 object-cover shrink-0 shadow-[0_0_30px_rgba(139,92,246,0.4)]"
+                      className="w-24 h-24 rounded-3xl border-2 border-purple-500/50 object-cover shrink-0 shadow-sm"
                     />
                   ) : (
                     <div className="w-24 h-24 rounded-3xl border-2 border-purple-500/50 bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center shrink-0 text-white font-black text-3xl shadow-lg">
@@ -396,7 +396,7 @@ export default function GitHubIntelligencePage() {
                     {analysis.bio && <p className="text-xs md:text-sm text-gray-300 max-w-xl leading-relaxed">{analysis.bio}</p>}
 
                     <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-1">
-                      <span className="px-3 py-1 rounded-full text-xs font-black tracking-wide bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                      <span className="px-3 py-1 rounded-full text-xs font-black tracking-wide bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/40 shadow-sm">
                         {analysis.developerMetrics?.level || "Advanced Developer"}
                       </span>
                       <span className="text-amber-400 font-bold text-sm tracking-widest">
@@ -411,7 +411,7 @@ export default function GitHubIntelligencePage() {
                       </span>
                       <button
                         onClick={() => setShowVerifiedModal(true)}
-                        className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition-all cursor-pointer shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+                        className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition-all cursor-pointer shadow-sm"
                       >
                         <ShieldCheck size={14} className="text-emerald-400" />
                         <strong className="font-bold">{(analysis.developerMetrics as any)?.transparencyAudit?.meaningfulProjectsCount ?? (analysis.developerMetrics as any)?.transparencyAudit?.meaningfulProjects ?? 0}</strong> Verified Projects →
@@ -467,7 +467,7 @@ export default function GitHubIntelligencePage() {
                   </div>
 
                   <div className="mt-3 space-y-0.5">
-                    <span className="text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-fuchsia-300 to-cyan-300 block">
+                    <span className="text-xs font-bold text-zinc-100  block">
                       Developer Score
                     </span>
                     {analysis.developerMetrics?.rankPercentile ? (
@@ -485,7 +485,7 @@ export default function GitHubIntelligencePage() {
                   <button
                     onClick={handleDownloadReport}
                     disabled={pdfGenerating}
-                    className="mt-4 w-full sm:w-auto px-5 py-2.5 rounded-2xl font-bold text-xs text-white transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] border border-purple-400/40 hover:scale-[1.02] disabled:opacity-50"
+                    className="mt-4 w-full sm:w-auto px-5 py-2.5 rounded-2xl font-bold text-xs text-white transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 shadow-sm hover:shadow-sm border border-purple-400/40 hover:scale-[1.02] disabled:opacity-50"
                     style={{
                       background: "linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%)",
                     }}
@@ -734,7 +734,7 @@ export default function GitHubIntelligencePage() {
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-xs font-mono font-bold text-emerald-300 bg-emerald-500/20 px-3.5 py-1.5 rounded-xl border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                    <span className="text-xs font-mono font-bold text-emerald-300 bg-emerald-500/20 px-3.5 py-1.5 rounded-xl border border-emerald-500/30 shadow-sm">
                       {(analysis.developerMetrics?.badges || []).filter(b => b.unlocked).length} / {(analysis.developerMetrics?.badges || []).length || 10} UNLOCKED
                     </span>
                   </div>
@@ -760,7 +760,7 @@ export default function GitHubIntelligencePage() {
                   </div>
                   <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5 border border-white/10">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-cyan-400 transition-all duration-1000 ease-out shadow-[0_0_15px_rgba(168,85,247,0.5)]"
+                      className="h-full rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-cyan-400 transition-all duration-1000 ease-out shadow-sm"
                       style={{
                         width: `${Math.max(
                           10,
@@ -782,7 +782,7 @@ export default function GitHubIntelligencePage() {
                     onClick={() => setSelectedBadge(badge)}
                     className={`p-4 rounded-3xl border transition-all duration-300 flex flex-col items-center text-center space-y-2.5 relative overflow-hidden cursor-pointer ${
                       badge.unlocked
-                        ? "bg-white/[0.04] border-purple-500/40 hover:scale-[1.03] shadow-[0_0_25px_rgba(168,85,247,0.25)]"
+                        ? "bg-white/[0.04] border-purple-500/40 hover:scale-[1.03] shadow-sm"
                         : "bg-white/[0.015] border-white/5 opacity-55 hover:opacity-85 hover:border-white/20"
                     }`}
                     style={badge.unlocked ? { boxShadow: `0 0 25px ${badge.glowColor}` } : {}}
@@ -808,7 +808,7 @@ export default function GitHubIntelligencePage() {
                     <span
                       className={`text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mt-auto tracking-wider ${
                         badge.unlocked
-                          ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.3)]"
+                          ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
                           : "bg-gray-500/20 text-gray-400 border border-gray-500/30"
                       }`}
                     >
@@ -825,7 +825,7 @@ export default function GitHubIntelligencePage() {
                   onClick={() => setSelectedBadge(null)}
                 >
                   <div
-                    className="p-6 md:p-8 rounded-3xl bg-slate-900 border border-purple-500/30 max-w-lg w-full space-y-5 relative shadow-[0_0_50px_rgba(168,85,247,0.3)]"
+                    className="p-6 md:p-8 rounded-3xl bg-slate-900 border border-purple-500/30 max-w-lg w-full space-y-5 relative shadow-sm"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <button
@@ -864,7 +864,7 @@ export default function GitHubIntelligencePage() {
                       <p className="text-gray-200 leading-relaxed font-medium">{selectedBadge.unlockReason}</p>
                       {selectedBadge.suggestion && (
                         <p className="text-cyan-300 pt-1 text-[11px] leading-normal font-semibold">
-                          <strong>How to unlock:</strong> {selectedBadge.suggestion}
+                          <strong>How to access:</strong> {selectedBadge.suggestion}
                         </p>
                       )}
                     </div>
@@ -1020,7 +1020,7 @@ export default function GitHubIntelligencePage() {
                   {(analysis.developerJourney?.timeline || []).map((m: any, idx: number) => (
                     <div key={idx} className="relative group flex items-start gap-4">
                       {/* Node Bullet */}
-                      <div className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-[#07050e] border-2 border-purple-400 flex items-center justify-center shadow-[0_0_12px_rgba(168,85,247,0.5)] group-hover:scale-110 transition-transform">
+                      <div className="absolute -left-6 top-1 w-6 h-6 rounded-full bg-[#07050e] border-2 border-purple-400 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
                         <Emoji3D value={m.icon} size={13} />
                       </div>
 
@@ -1445,7 +1445,7 @@ export default function GitHubIntelligencePage() {
               <span className="inline-block text-[10px] font-extrabold uppercase tracking-widest text-purple-300 bg-purple-500/10 px-3.5 py-1.5 rounded-full border border-purple-500/20 backdrop-blur-md">
                 Developer Knowledge & Overview
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-fuchsia-300 to-cyan-300 tracking-tight leading-snug pt-1">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-zinc-100  tracking-tight leading-snug pt-1">
                 GitHub Profile Analytics & Engineering Standards
               </h2>
               <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-lg mx-auto">
@@ -1549,7 +1549,7 @@ export default function GitHubIntelligencePage() {
         {/* ── VERIFIED & EXCLUDED PROJECTS TRANSPARENCY MODAL ── */}
         {showVerifiedModal && analysis && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl animate-fade-in">
-            <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#0d081f] border border-purple-500/40 p-6 md:p-8 space-y-6 shadow-[0_0_60px_rgba(109,40,217,0.3)]">
+            <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#0d081f] border border-purple-500/40 p-6 md:p-8 space-y-6 shadow-sm">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
@@ -1654,7 +1654,7 @@ export default function GitHubIntelligencePage() {
         {/* ── PROJECT EVIDENCE AUDIT MODAL ── */}
         {selectedProjectAudit && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-2xl animate-fade-in">
-            <div className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#090514] border border-emerald-500/40 p-6 md:p-8 space-y-6 shadow-[0_0_80px_rgba(16,185,129,0.25)]">
+            <div className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#090514] border border-emerald-500/40 p-6 md:p-8 space-y-6 shadow-sm">
               {/* Header */}
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="space-y-1">

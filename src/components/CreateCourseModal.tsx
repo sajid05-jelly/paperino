@@ -224,7 +224,7 @@ export default function CreateCourseModal({
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={!loading ? onClose : undefined}></div>
       
-      <div className="relative w-full max-w-lg bg-[#07050d] border border-fuchsia-500/20 rounded-[2rem] shadow-[0_0_50px_rgba(232,121,249,0.15)] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+      <div className="relative w-full max-w-lg bg-[#07050d] border border-fuchsia-500/20 rounded-[2rem] shadow-sm overflow-hidden animate-in fade-in zoom-in-95 duration-300">
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-fuchsia-500/20 rounded-full blur-[60px] pointer-events-none"></div>
 
         <div className="p-6 border-b border-white/5 flex justify-between items-center relative z-10 bg-white/[0.02]">
@@ -239,7 +239,7 @@ export default function CreateCourseModal({
         <div className="p-6 relative z-10">
           {success ? (
             <div className="flex flex-col items-center justify-center py-10 animate-in zoom-in fade-in duration-500">
-              <div className="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mb-4 border border-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+              <div className="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mb-4 border border-emerald-500/50 shadow-sm">
                 <CheckCircle2 size={40} className="text-emerald-400" />
               </div>
               <h3 className="text-2xl font-bold text-white mb-2">
@@ -415,7 +415,7 @@ export default function CreateCourseModal({
               <button 
                 type="submit" 
                 disabled={loading || isDuplicate || (deptMode === "new" ? !newDeptName.trim() : !subjectName.trim())} 
-                className="w-full bg-gradient-to-r from-fuchsia-600 to-rose-600 hover:from-fuchsia-500 hover:to-rose-500 text-white font-bold py-3.5 px-4 rounded-xl transition-all disabled:opacity-50 flex justify-center items-center gap-2 shadow-[0_0_20px_rgba(232,121,249,0.3)] hover:shadow-[0_0_30px_rgba(232,121,249,0.5)]"
+                className="w-full bg-gradient-to-r from-fuchsia-600 to-rose-600 hover:from-fuchsia-500 hover:to-rose-500 text-white font-bold py-3.5 px-4 rounded-xl transition-all disabled:opacity-50 flex justify-center items-center gap-2 shadow-sm hover:shadow-sm"
               >
                 {loading ? (
                   <>

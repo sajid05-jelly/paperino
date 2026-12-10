@@ -5,7 +5,7 @@ import BlogArticleClient from "./BlogArticleClient";
 export const metadata: Metadata = {
   title: "Paperino: Your All-in-One SRM Study Hub for Notes, PYQs, AI Tools and Smarter Learning",
   description:
-    "Discover how Paperino helps SRM students access semester-wise notes, PYQs, AI-powered exam tools, GPA calculators, YouTube Study and career guidance — all in one platform.",
+    "Discover how Paperino helps SRM students access semester-wise notes, PYQs, AI-powered exam tools, GPA calculators, YouTube Study and career guidance - all in one platform.",
   keywords: [
     "Paperino",
     "SRM Study Hub",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     url: "https://www.paperino.site/blog/paperino-srm-study-hub",
     title: "Paperino: Your All-in-One SRM Study Hub for Notes, PYQs, AI Tools and Smarter Learning",
     description:
-      "Discover how Paperino helps SRM students access semester-wise notes, PYQs, AI-powered exam tools, GPA calculators, YouTube Study and career guidance — all in one platform.",
+      "Discover how Paperino helps SRM students access semester-wise notes, PYQs, AI-powered exam tools, GPA calculators, YouTube Study and career guidance - all in one platform.",
     siteName: "Paperino",
     images: [{ url: "/og-image.png?v=2", width: 1200, height: 630, alt: "Paperino – SRM Study Hub" }],
     publishedTime: "2026-10-10T00:00:00+05:30",
@@ -77,7 +77,7 @@ export default function BlogArticlePage() {
         headline:
           "Paperino: Your All-in-One SRM Study Hub for Notes, PYQs, AI Tools and Smarter Learning",
         description:
-          "Discover how Paperino helps SRM students access semester-wise notes, PYQs, AI-powered exam tools, GPA calculators, YouTube Study and career guidance — all in one platform.",
+          "Discover how Paperino helps SRM students access semester-wise notes, PYQs, AI-powered exam tools, GPA calculators, YouTube Study and career guidance - all in one platform.",
         image: "https://www.paperino.site/og-image.png?v=2",
         datePublished: "2026-10-10T00:00:00+05:30",
         dateModified: "2026-10-10T00:00:00+05:30",

@@ -38,31 +38,31 @@ export default function BecomeContributorPage() {
         
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-5 duration-700">
-          <div className="inline-flex items-center justify-center p-3.5 bg-violet-500/10 border border-violet-500/20 rounded-full shadow-[0_0_30px_rgba(168,85,247,0.2)]">
+          <div className="inline-flex items-center justify-center p-3.5 bg-violet-500/10 border border-violet-500/20 rounded-full shadow-sm">
             <Award size={28} className="text-violet-400" />
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight leading-tight">
-            Become a <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">Contributor</span>
+            Become a <span className="text-zinc-100 ">Contributor</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-300 font-medium">
-            Help students, share knowledge, earn rewards, and unlock premium benefits.
+            Help students, share knowledge, earn rewards, and access premium benefits.
           </p>
         </div>
 
         {/* Introduction Section */}
-        <div className="vision-glass p-8 md:p-10 rounded-[2.5rem] border border-white/5 shadow-[0_0_50px_rgba(0,0,0,0.3)] max-w-3xl mx-auto text-center space-y-6">
+        <div className="vision-glass p-8 md:p-10 rounded-[2.5rem] border border-white/5 shadow-sm max-w-3xl mx-auto text-center space-y-6">
           <p className="text-gray-300 text-base md:text-lg leading-relaxed">
             Have study materials, notes, lab manuals, question papers, PYQs, or useful academic resources?
             Upload them to Paperino and help fellow students succeed.
           </p>
-          <p className="text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-rose-400">
+          <p className="text-sm font-bold text-zinc-100 ">
             Every approved contribution helps the community and earns you rewards.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <button
               onClick={handleStartContributing}
-              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold rounded-2xl transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_40px_rgba(168,85,247,0.5)] flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold rounded-2xl transition-all shadow-sm hover:shadow-sm flex items-center justify-center gap-2"
             >
               Start Contributing <ArrowRight size={18} />
             </button>
@@ -102,7 +102,7 @@ export default function BecomeContributorPage() {
               <div className="absolute -right-6 -top-6 w-20 h-20 bg-amber-500/10 blur-xl rounded-full group-hover:bg-amber-500/20 transition-all"></div>
               <Star size={28} className="text-amber-400" />
               <div>
-                <h3 className="text-base font-bold text-white mb-1.5">Unlock Premium</h3>
+                <h3 className="text-base font-bold text-white mb-1.5">Access Premium</h3>
                 <p className="text-xs text-gray-400 leading-relaxed">Get ATS Analyzer and PYQ Analyzer rewards.</p>
               </div>
             </div>
@@ -143,7 +143,7 @@ export default function BecomeContributorPage() {
 
             <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-4 text-center space-y-2">
               <div className="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-black mx-auto text-sm">3</div>
-              <h4 className="text-xs font-bold text-white">Unlock Rewards</h4>
+              <h4 className="text-xs font-bold text-white">Access Rewards</h4>
               <p className="text-[10px] text-gray-500">Earn points, premium access & ranks</p>
             </div>
 

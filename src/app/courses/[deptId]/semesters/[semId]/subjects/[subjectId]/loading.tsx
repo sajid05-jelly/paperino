@@ -26,7 +26,7 @@ export default function SubjectLoading() {
 
       {/* Content area */}
       <div className="flex flex-col items-center justify-center pt-16 space-y-4">
-        <div className="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shadow-[0_0_30px_rgba(168,85,247,0.15)]">
+        <div className="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shadow-sm">
           <Loader2 size={28} className="text-purple-400 animate-spin" />
         </div>
         <p className="text-sm text-gray-400 font-medium animate-pulse">Loading study materials...</p>

@@ -107,7 +107,7 @@ function FeatureCard({
   return (
     <Link
       href={href}
-      className="group block p-5 rounded-2xl bg-white/[0.025] border border-white/10 hover:border-violet-500/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.08)]"
+      className="group block p-5 rounded-2xl bg-white/[0.025] border border-white/10 hover:border-violet-500/30 transition-all duration-300 hover:shadow-sm"
     >
       <div className="flex items-start gap-3">
         <div className="p-1.5 rounded-lg bg-white/[0.05] shrink-0">{icon}</div>
@@ -167,7 +167,7 @@ export default function BlogArticleClient() {
 
         {/* ─── HERO ─── */}
         <header className="mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/[0.06] border border-violet-500/[0.15] backdrop-blur-3xl mb-6 shadow-[0_0_20px_rgba(var(--primary-rgb),0.15)]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/[0.06] border border-violet-500/[0.15] backdrop-blur-3xl mb-6 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-violet-400" />
             <span className="text-[10px] font-bold text-violet-200 uppercase tracking-[0.2em]">
               Platform Guide
@@ -180,7 +180,7 @@ export default function BlogArticleClient() {
 
           <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-3xl">
             A comprehensive guide to every study resource, academic calculator, AI-powered tool, and
-            campus utility available on Paperino — built for SRM students, by SRM students.
+            campus utility available on Paperino - built for SRM students, by SRM students.
           </p>
 
           {/* Meta line */}
@@ -246,7 +246,7 @@ export default function BlogArticleClient() {
             Paperino is an academic platform designed specifically for students at SRM Institute of Science and Technology. It brings together study materials, AI-powered preparation tools, campus utilities, and career guidance into a single, cohesive experience.
           </p>
           <p>
-            Rather than juggling between scattered WhatsApp groups, random Google Drive links, and multiple websites, Paperino gives you one reliable place where you can find semester-wise notes, previous year question papers, GPA calculators, and much more — organized by your exact course and semester.
+            Rather than juggling between scattered WhatsApp groups, random Google Drive links, and multiple websites, Paperino gives you one reliable place where you can find semester-wise notes, previous year question papers, GPA calculators, and much more - organized by your exact course and semester.
           </p>
           <p>
             The platform is built and maintained by SRM students who understand the academic ecosystem firsthand. Every feature addresses a real problem that students face during their university life.
@@ -255,14 +255,14 @@ export default function BlogArticleClient() {
 
         <Section id="study-materials" icon={<FileText size={20} className="text-cyan-400" />} title="Semester-Wise Study Materials & Previous Year Questions">
           <p>
-            The core of Paperino is its organized library of academic resources. Materials are arranged by department (B.Tech, MCA, B.Com, B.Sc, and more), semester, and subject — so you can navigate directly to what you need without searching through unrelated files.
+            The core of Paperino is its organized library of academic resources. Materials are arranged by department (B.Tech, MCA, B.Com, B.Sc, and more), semester, and subject - so you can navigate directly to what you need without searching through unrelated files.
           </p>
           <p>For each subject, you can find:</p>
           <ul className="list-none space-y-2 ml-1">
-            <li className="flex items-start gap-2"><span className="text-violet-400 mt-1.5">•</span><span><strong className="text-white">Previous Year Question Papers (PYQs)</strong> — actual exam papers from past semesters, useful for understanding question patterns and expected difficulty levels.</span></li>
-            <li className="flex items-start gap-2"><span className="text-violet-400 mt-1.5">•</span><span><strong className="text-white">Lecture Notes</strong> — comprehensive notes covering syllabus topics, shared by students and verified by the community.</span></li>
-            <li className="flex items-start gap-2"><span className="text-violet-400 mt-1.5">•</span><span><strong className="text-white">Lab Manuals</strong> — practical experiment documentation and lab procedures for laboratory courses.</span></li>
-            <li className="flex items-start gap-2"><span className="text-violet-400 mt-1.5">•</span><span><strong className="text-white">Important Questions</strong> — curated sets of high-weightage questions frequently appearing in exams.</span></li>
+            <li className="flex items-start gap-2"><span className="text-violet-400 mt-1.5">•</span><span><strong className="text-white">Previous Year Question Papers (PYQs)</strong> - actual exam papers from past semesters, useful for understanding question patterns and expected difficulty levels.</span></li>
+            <li className="flex items-start gap-2"><span className="text-violet-400 mt-1.5">•</span><span><strong className="text-white">Lecture Notes</strong> - comprehensive notes covering syllabus topics, shared by students and verified by the community.</span></li>
+            <li className="flex items-start gap-2"><span className="text-violet-400 mt-1.5">•</span><span><strong className="text-white">Lab Manuals</strong> - practical experiment documentation and lab procedures for laboratory courses.</span></li>
+            <li className="flex items-start gap-2"><span className="text-violet-400 mt-1.5">•</span><span><strong className="text-white">Important Questions</strong> - curated sets of high-weightage questions frequently appearing in exams.</span></li>
           </ul>
           <p>
             The subject catalog covers semesters 1 through 8, with subjects ranging from Calculus and Linear Algebra in the first semester to advanced specialization electives in later semesters. New subjects are continuously added through community contributions and student requests.
@@ -289,7 +289,7 @@ export default function BlogArticleClient() {
             The calculator uses the official 10-point grading scale: O (10), A+ (9), A (8), B+ (7), B (6), C (5), and F (0). It accounts for credit weighting to give you an accurate GPA that matches your official transcript.
           </p>
           <p>
-            Plus subscribers and above also get access to the <strong className="text-white">Semester Target Calculator</strong>, which works in reverse — you enter your current internal marks and desired final grade, and it calculates the minimum marks you need in the semester exam to hit your target.
+            Plus subscribers and above also get access to the <strong className="text-white">Semester Target Calculator</strong>, which works in reverse - you enter your current internal marks and desired final grade, and it calculates the minimum marks you need in the semester exam to hit your target.
           </p>
           <p>
             Paperino also has a dedicated <Link href="/grades" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">Grading System</Link> reference page that shows the complete university evaluation scale, percentage thresholds, and result statuses.
@@ -326,7 +326,7 @@ export default function BlogArticleClient() {
 
           <h3 className="text-base font-bold text-white mt-6 mb-2">ATS Resume Analyzer</h3>
           <p>
-            When preparing for placements and internships, having an ATS-compatible resume matters. The ATS Analyzer scans your resume (PDF or Word format), evaluates it against Applicant Tracking System standards, and provides a compatibility score along with specific suggestions for improvement — such as missing keywords, formatting issues, or structural problems.
+            When preparing for placements and internships, having an ATS-compatible resume matters. The ATS Analyzer scans your resume (PDF or Word format), evaluates it against Applicant Tracking System standards, and provides a compatibility score along with specific suggestions for improvement - such as missing keywords, formatting issues, or structural problems.
           </p>
           <p>
             Free users get 2 analyses per month, with higher limits on paid plans.
@@ -334,7 +334,7 @@ export default function BlogArticleClient() {
 
           <h3 className="text-base font-bold text-white mt-6 mb-2">Exam Emergency Mode</h3>
           <p>
-            For those last-minute preparation sessions, Exam Emergency Mode provides rapid access to essential study packets — formula sheets, key concepts, and top-priority questions filtered for maximum exam coverage in minimum time. Available on Pro and Premium plans.
+            For those last-minute preparation sessions, Exam Emergency Mode provides rapid access to essential study packets - formula sheets, key concepts, and top-priority questions filtered for maximum exam coverage in minimum time. Available on Pro and Premium plans.
           </p>
 
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -355,12 +355,12 @@ export default function BlogArticleClient() {
           </div>
         </Section>
 
-        <Section id="youtube-study" icon={<MonitorPlay size={20} className="text-red-400" />} title="YouTube Study — Video Learning Inside Paperino">
+        <Section id="youtube-study" icon={<MonitorPlay size={20} className="text-red-400" />} title="YouTube Study - Video Learning Inside Paperino">
           <p>
             YouTube Study is Paperino&apos;s integrated video learning feature. Instead of searching YouTube manually and getting distracted by unrelated recommendations, you can search for specific syllabus topics directly within Paperino.
           </p>
           <p>
-            The tool uses AI to understand your topic — even if you type in Tamil, Tanglish, or informal phrasing — and translates it into optimized YouTube search queries. It then ranks the results based on educational relevance, suitable video duration (prioritizing 5–30 minute lectures), language preference (Tamil or English), and content quality signals.
+            The tool uses AI to understand your topic - even if you type in Tamil, Tanglish, or informal phrasing - and translates it into optimized YouTube search queries. It then ranks the results based on educational relevance, suitable video duration (prioritizing 5–30 minute lectures), language preference (Tamil or English), and content quality signals.
           </p>
           <p>
             Each result card shows the video title, channel name, duration, detected language, and an AI relevance score. You can watch the selected video directly inside Paperino&apos;s embedded player without leaving the platform.
@@ -380,14 +380,14 @@ export default function BlogArticleClient() {
           </div>
         </Section>
 
-        <Section id="labs" icon={<Sparkles size={20} className="text-purple-400" />} title="Paperino Labs — Campus Utilities & Career Tools">
+        <Section id="labs" icon={<Sparkles size={20} className="text-purple-400" />} title="Paperino Labs - Campus Utilities & Career Tools">
           <p>
             Paperino Labs is a collection of specialized tools designed around the practical needs of university students. These go beyond study materials to address day-to-day campus life and career preparation.
           </p>
 
           <h3 className="text-base font-bold text-white mt-6 mb-2">Attendance Shield</h3>
           <p>
-            The Attendance Shield (also known as the &quot;75% Calculator&quot;) helps you manage your attendance percentage. Enter your current attendance data, and it calculates exactly how many classes you can safely skip — or how many consecutive lectures you need to attend to recover above the 75% threshold. Free for all users.
+            The Attendance Shield (also known as the &quot;75% Calculator&quot;) helps you manage your attendance percentage. Enter your current attendance data, and it calculates exactly how many classes you can safely skip - or how many consecutive lectures you need to attend to recover above the 75% threshold. Free for all users.
           </p>
 
           <h3 className="text-base font-bold text-white mt-6 mb-2">Paperino Labs</h3>
@@ -402,7 +402,7 @@ export default function BlogArticleClient() {
 
           <h3 className="text-base font-bold text-white mt-6 mb-2">Internship DNA</h3>
           <p>
-            Internship DNA maps your technical profile — CGPA, programming skills, and GitHub experience — against live internship opportunities. It generates a tailored career roadmap and matches you with relevant verified opportunities. Available on Pro and Premium plans.
+            Internship DNA maps your technical profile - CGPA, programming skills, and GitHub experience - against live internship opportunities. It generates a tailored career roadmap and matches you with relevant verified opportunities. Available on Pro and Premium plans.
           </p>
 
           <h3 className="text-base font-bold text-white mt-6 mb-2">GitHub Intelligence</h3>
@@ -440,9 +440,9 @@ export default function BlogArticleClient() {
           </div>
         </Section>
 
-        <Section id="pulse" icon={<Globe size={20} className="text-pink-400" />} title="Paperino Pulse — Campus Opportunity Radar">
+        <Section id="pulse" icon={<Globe size={20} className="text-pink-400" />} title="Paperino Pulse - Campus Opportunity Radar">
           <p>
-            Paperino Pulse is a real-time feed that aggregates verified student opportunities — hackathons, internships, technical workshops, coding competitions, and placement drives. Instead of monitoring dozens of WhatsApp groups and social media pages, you get a single, curated stream of relevant opportunities.
+            Paperino Pulse is a real-time feed that aggregates verified student opportunities - hackathons, internships, technical workshops, coding competitions, and placement drives. Instead of monitoring dozens of WhatsApp groups and social media pages, you get a single, curated stream of relevant opportunities.
           </p>
           <p>
             Each listing is verified and includes relevant details like deadlines, eligibility, and direct application links. Pulse also features unread notification counters so you can quickly catch up on new opportunities since your last visit.
@@ -461,20 +461,20 @@ export default function BlogArticleClient() {
           </div>
         </Section>
 
-        <Section id="challenges" icon={<Gamepad2 size={20} className="text-yellow-400" />} title="Weekly Challenges — Gamified Brain Training">
+        <Section id="challenges" icon={<Gamepad2 size={20} className="text-yellow-400" />} title="Weekly Challenges - Gamified Brain Training">
           <p>
-            Every week, Paperino hosts a series of brain-training challenges that test logic, memory, vocabulary, and cognitive reflexes. These aren&apos;t academic quizzes — they&apos;re fun, competitive mini-games designed to sharpen your thinking skills.
+            Every week, Paperino hosts a series of brain-training challenges that test logic, memory, vocabulary, and cognitive reflexes. These aren&apos;t academic quizzes - they&apos;re fun, competitive mini-games designed to sharpen your thinking skills.
           </p>
           <p>The current challenge lineup includes:</p>
           <ul className="list-none space-y-2 ml-1">
-            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Code Breaker</strong> — crack hidden numerical passcodes through logic deduction.</span></li>
-            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Memory Matrix</strong> — recall flashing grid patterns in a visual memory test.</span></li>
-            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Impossible Room</strong> — solve lateral thinking escape room puzzles.</span></li>
-            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Word Forge</strong> — assemble valid words from letter sets under time pressure.</span></li>
-            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Target Number</strong> — hit target numbers using given arithmetic operations.</span></li>
-            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Memory Heist</strong> — a timed visual recall challenge testing attention to detail.</span></li>
-            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">The Impostor</strong> — a clue-based elimination game.</span></li>
-            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Paradox</strong> — a high-speed cognitive reflex challenge.</span></li>
+            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Code Breaker</strong> - crack hidden numerical passcodes through logic deduction.</span></li>
+            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Memory Matrix</strong> - recall flashing grid patterns in a visual memory test.</span></li>
+            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Impossible Room</strong> - solve lateral thinking escape room puzzles.</span></li>
+            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Word Forge</strong> - assemble valid words from letter sets under time pressure.</span></li>
+            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Target Number</strong> - hit target numbers using given arithmetic operations.</span></li>
+            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Memory Heist</strong> - a timed visual recall challenge testing attention to detail.</span></li>
+            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">The Impostor</strong> - a clue-based elimination game.</span></li>
+            <li className="flex items-start gap-2"><span className="text-yellow-400 mt-1.5">•</span><span><strong className="text-white">Paradox</strong> - a high-speed cognitive reflex challenge.</span></li>
           </ul>
           <p>
             Each student gets one official attempt per challenge. Scores are ranked on a live weekly leaderboard. Challenges are scheduled on Tuesdays, Thursdays, and Fridays.
@@ -493,10 +493,10 @@ export default function BlogArticleClient() {
 
         <Section id="community" icon={<Users size={20} className="text-rose-400" />} title="Community Contributions & Contributor Rewards">
           <p>
-            Paperino grows through its community. Any registered student can upload study materials — notes, question papers, lab manuals — through the <Link href="/contributor/upload" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">Contributor Upload</Link> page. Submitted materials go through a review process before being published.
+            Paperino grows through its community. Any registered student can upload study materials - notes, question papers, lab manuals - through the <Link href="/contributor/upload" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">Contributor Upload</Link> page. Submitted materials go through a review process before being published.
           </p>
           <p>
-            There&apos;s a genuine incentive to contribute: students who get <strong className="text-white">10 or more uploads approved</strong> automatically unlock <strong className="text-white">Paperino Plus for free</strong> — no subscription payment required. This includes benefits like PDF preview, Semester Calculator, and increased monthly usage limits.
+            There&apos;s a genuine incentive to contribute: students who get <strong className="text-white">10 or more uploads approved</strong> automatically access <strong className="text-white">Paperino Plus for free</strong> - no subscription payment required. This includes benefits like PDF preview, Semester Calculator, and increased monthly usage limits.
           </p>
           <p>
             Contributors can track their upload history, approval statuses, and earned benefits from their <Link href="/contributor" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">Contributor Dashboard</Link>. Students can also suggest new subjects or courses they want to see on the platform.
@@ -523,7 +523,7 @@ export default function BlogArticleClient() {
             Your Paperino profile is more than just a name. The Avatar Studio lets you personalize your identity on the platform with custom avatars, animated neon profile frames, floating companion mascots, and collectible badges.
           </p>
           <p>
-            Different customization tiers unlock at different subscription levels — avatar changes start at Plus, profile frames at Pro, and animated companions at Premium. You also earn XP points through platform activity and challenge participation.
+            Different customization tiers access at different subscription levels - avatar changes start at Plus, profile frames at Pro, and animated companions at Premium. You also earn XP points through platform activity and challenge participation.
           </p>
 
           <div className="mt-6">
@@ -538,7 +538,7 @@ export default function BlogArticleClient() {
 
         <Section id="plans" icon={<Star size={20} className="text-violet-400" />} title="Plans & Pricing">
           <p>
-            Paperino offers a generous free tier that covers essential academic tools. Paid plans unlock advanced AI features, higher usage limits, and profile customizations.
+            Paperino offers a generous free tier that covers essential academic tools. Paid plans access advanced AI features, higher usage limits, and profile customizations.
           </p>
 
           <div className="mt-4 overflow-x-auto">
@@ -556,11 +556,11 @@ export default function BlogArticleClient() {
                 <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">Downloads</td><td className="text-center py-2">5/mo</td><td className="text-center py-2">10/mo</td><td className="text-center py-2">Unlimited</td><td className="text-center py-2">Unlimited</td></tr>
                 <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">GPA Calculator</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
                 <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">Challenges & Pulse</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
-                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">PDF Preview</td><td className="text-center py-2">—</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
-                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">PYQ Analyzer</td><td className="text-center py-2">—</td><td className="text-center py-2">4/mo</td><td className="text-center py-2">11/mo</td><td className="text-center py-2">Unlimited</td></tr>
-                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">Internship DNA</td><td className="text-center py-2">—</td><td className="text-center py-2">—</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
-                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">YouTube Study</td><td className="text-center py-2">—</td><td className="text-center py-2">—</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
-                <tr><td className="py-2 px-3 text-white font-medium">Exam Emergency</td><td className="text-center py-2">—</td><td className="text-center py-2">—</td><td className="text-center py-2">11/mo</td><td className="text-center py-2">Unlimited</td></tr>
+                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">PDF Preview</td><td className="text-center py-2"> - </td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
+                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">PYQ Analyzer</td><td className="text-center py-2"> - </td><td className="text-center py-2">4/mo</td><td className="text-center py-2">11/mo</td><td className="text-center py-2">Unlimited</td></tr>
+                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">Internship DNA</td><td className="text-center py-2"> - </td><td className="text-center py-2"> - </td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
+                <tr className="border-b border-white/5"><td className="py-2 px-3 text-white font-medium">YouTube Study</td><td className="text-center py-2"> - </td><td className="text-center py-2"> - </td><td className="text-center py-2">✓</td><td className="text-center py-2">✓</td></tr>
+                <tr><td className="py-2 px-3 text-white font-medium">Exam Emergency</td><td className="text-center py-2"> - </td><td className="text-center py-2"> - </td><td className="text-center py-2">11/mo</td><td className="text-center py-2">Unlimited</td></tr>
               </tbody>
             </table>
           </div>
@@ -581,10 +581,10 @@ export default function BlogArticleClient() {
 
         <Section id="get-started" icon={<ArrowRight size={20} className="text-green-400" />} title="Getting Started with Paperino">
           <p>
-            Getting started takes about 30 seconds. Sign in with your Google account, and you immediately have access to all free-tier features — study materials, GPA calculator, Attendance Shield, Paperino Pulse, Weekly Challenges, and more.
+            Getting started takes about 30 seconds. Sign in with your Google account, and you immediately have access to all free-tier features - study materials, GPA calculator, Attendance Shield, Paperino Pulse, Weekly Challenges, and more.
           </p>
           <p>
-            If you want to contribute, head to the <Link href="/contributor/upload" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">upload page</Link> and start sharing your notes. Ten approved uploads unlock Plus for free.
+            If you want to contribute, head to the <Link href="/contributor/upload" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">upload page</Link> and start sharing your notes. Ten approved uploads access Plus for free.
           </p>
           <p>
             For advanced AI tools like PYQ Analyzer, YouTube Study, and Internship DNA, check the <Link href="/pricing" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">pricing page</Link> to find a plan that fits your needs. All paid plans are monthly subscriptions with no long-term commitment.
@@ -594,7 +594,7 @@ export default function BlogArticleClient() {
           <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
             <Link
               href="/courses"
-              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white font-bold text-sm shadow-[0_0_25px_rgba(139,92,246,0.3)] hover:shadow-[0_0_35px_rgba(139,92,246,0.45)] transition-all"
+              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white font-bold text-sm shadow-sm hover:shadow-sm transition-all"
             >
               <BookOpen size={16} />
               Explore Study Materials

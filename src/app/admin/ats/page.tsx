@@ -103,7 +103,7 @@ export default function ATSManagement() {
     <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
       
       {/* Header */}
-      <div className="glass-panel p-8 rounded-3xl border border-emerald-500/20 relative overflow-hidden shadow-[0_0_40px_rgba(16,185,129,0.1)]">
+      <div className="glass-panel p-8 rounded-3xl border border-emerald-500/20 relative overflow-hidden shadow-sm">
         <div className="absolute -right-20 -top-20 w-64 h-64 bg-emerald-500/20 blur-[80px] rounded-full pointer-events-none"></div>
         <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
           <Bot className="text-emerald-400" /> ATS Management
@@ -224,7 +224,7 @@ export default function ATSManagement() {
              
              <div className="bg-black/30 border border-white/5 p-5 rounded-2xl relative z-10">
                <div className="text-sm text-gray-400 mb-1">Total Resumes Analyzed</div>
-               <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+               <div className="text-4xl font-bold text-zinc-100 ">
                  {atsUsage.toLocaleString()}
                </div>
              </div>

@@ -11,7 +11,7 @@ export default function FloatingFeedback() {
         target="_blank"
         rel="noopener noreferrer"
         
-        className="relative group w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center transition-all duration-500 shadow-[0_0_15px_rgba(139,92,246,0.3)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] hover:scale-110 bg-[#0f0a1a] border border-violet-500/30 text-violet-400 hover:text-white liquid-glass no-underline"
+        className="relative group w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center transition-all duration-500 shadow-sm hover:shadow-sm hover:scale-110 bg-[#0f0a1a] border border-violet-500/30 text-violet-400 hover:text-white liquid-glass no-underline"
         title="Send Feedback"
       >
         <MessageCircle size={28} />

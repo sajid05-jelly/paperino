@@ -265,37 +265,37 @@ export default function PartnerSlot({ placement, className = "" }: PartnerSlotPr
   switch (placement) {
     case "home_top":
       containerStyles +=
-        " w-full max-w-6xl mx-auto my-3 sm:my-6 rounded-xl sm:rounded-2xl border border-purple-500/20 bg-[#0d071a]/80 shadow-[0_0_20px_rgba(168,85,247,0.1)] hover:border-purple-500/40";
+        " w-full max-w-6xl mx-auto my-3 sm:my-6 rounded-xl sm:rounded-2xl border border-purple-500/20 bg-[#0d071a]/80 shadow-sm hover:border-purple-500/40";
       aspectWrapper += " w-full";
       break;
 
     case "home_featured":
       containerStyles +=
-        " w-full max-w-4xl mx-auto my-6 sm:my-10 rounded-2xl sm:rounded-[2rem] border border-purple-500/30 bg-[#0f0a1d]/90 shadow-[0_0_35px_rgba(147,51,234,0.15)] hover:border-purple-500/60 hover:shadow-[0_0_50px_rgba(147,51,234,0.25)]";
+        " w-full max-w-4xl mx-auto my-6 sm:my-10 rounded-2xl sm:rounded-[2rem] border border-purple-500/30 bg-[#0f0a1d]/90 shadow-sm hover:border-purple-500/60 hover:shadow-sm";
       aspectWrapper += " w-full";
       break;
 
     case "study_materials":
       containerStyles +=
-        " rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-[0_0_25px_rgba(168,85,247,0.15)] hover:border-purple-500/50 hover:shadow-[0_0_35px_rgba(168,85,247,0.25)]";
+        " rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-sm hover:border-purple-500/50 hover:shadow-sm";
       aspectWrapper += " w-full h-full aspect-square relative overflow-hidden";
       break;
 
     case "weekly_challenges":
       containerStyles +=
-        " w-full rounded-3xl border-2 border-lime-500/40 bg-gradient-to-br from-[#0a180d]/95 via-[#06110a]/95 to-[#0e071c]/95 shadow-[0_0_50px_rgba(34,197,94,0.18)] hover:border-lime-400/60 transition-all overflow-hidden";
+        " w-full rounded-3xl border-2 border-lime-500/40 bg-gradient-to-br from-[#0a180d]/95 via-[#06110a]/95 to-[#0e071c]/95 shadow-sm hover:border-lime-400/60 transition-all overflow-hidden";
       aspectWrapper += " w-full aspect-[1024/460] sm:aspect-[2.22/1] relative overflow-hidden";
       break;
 
     case "desktop_sidebar":
       containerStyles +=
-        " w-full rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-[0_0_25px_rgba(168,85,247,0.12)] hover:border-purple-500/50 transition-all overflow-hidden";
+        " w-full rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-sm hover:border-purple-500/50 transition-all overflow-hidden";
       aspectWrapper += " w-full relative overflow-hidden";
       break;
 
     case "pulse_feed":
       containerStyles +=
-        " w-full rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-[0_0_25px_rgba(168,85,247,0.12)] hover:border-purple-500/50 hover:shadow-[0_0_35px_rgba(168,85,247,0.2)] transition-all overflow-hidden";
+        " w-full rounded-2xl border border-purple-500/25 bg-[#0d071a]/85 shadow-sm hover:border-purple-500/50 hover:shadow-sm transition-all overflow-hidden";
       aspectWrapper += " w-full relative overflow-hidden";
       break;
   }

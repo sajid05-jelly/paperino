@@ -71,7 +71,7 @@ export function getProxyDownloadUrl(fileId: string, matId?: string, matName?: st
 }
 
 /**
- * Backward-compatible helper — returns the best available download URL.
+ * Backward-compatible helper - returns the best available download URL.
  * New documents have fileId; legacy documents may only have fileUrl (webViewLink).
  * Falls back to fileUrl only if fileId is missing.
  */

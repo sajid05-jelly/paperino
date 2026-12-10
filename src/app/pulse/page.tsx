@@ -618,7 +618,7 @@ export default function PulsePage() {
             {update.title}
           </h2>
 
-          {/* Full Markdown description — no truncation for internships */}
+          {/* Full Markdown description - no truncation for internships */}
           <div className={`flex-1 ${isLoggedOut ? "blur-[3px] select-none pointer-events-none opacity-25" : ""}`}
             style={{ fontFamily: "'Inter', sans-serif" }}>
             <FormattedDescription content={update.description} />
@@ -736,7 +736,7 @@ export default function PulsePage() {
                 <span>{cat}</span>
                 {unreadCount > 0 && (
                   <span className={`flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-extrabold ${
-                    active ? "bg-white text-purple-950" : "bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_8px_rgba(239,68,68,0.6)]"
+                    active ? "bg-white text-purple-950" : "bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-sm"
                   }`}>
                     {unreadCount}
                   </span>

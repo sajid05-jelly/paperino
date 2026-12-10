@@ -68,7 +68,7 @@ export default function PaperinoLoader() {
           fontFamily: "'Inter', 'Outfit', system-ui, sans-serif",
         }}
       >
-        {/* Subtle ambient glow — very minimal, no sci-fi */}
+        {/* Subtle ambient glow - very minimal, no sci-fi */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
           <div
             className="pl-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full"

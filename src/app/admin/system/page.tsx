@@ -129,7 +129,7 @@ export default function SystemControlPage() {
     <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
       
       {/* Header Panel */}
-      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 relative overflow-hidden shadow-[0_0_40px_rgba(var(--primary-rgb),0.1)]">
+      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 relative overflow-hidden shadow-sm">
         <div className="absolute -right-20 -top-20 w-64 h-64 bg-violet-500/20 blur-[80px] rounded-full pointer-events-none"></div>
         <div>
           <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
@@ -233,10 +233,10 @@ export default function SystemControlPage() {
                   onChange={(e) => setGame(e.target.value)}
                   className="w-full bg-[#110f1c] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-500/50 cursor-pointer"
                 >
-                  <option value="bookStack">Book Stack Challenge 📚</option>
+                  <option value="bookStack">Book Stack Challenge </option>
                   <option value="memoryMatch">Memory Match 🧠</option>
-                  <option value="quickQuiz">Quick Quiz Blitz ⚡</option>
-                  <option value="colorTap">Color Tap Challenge 🎯</option>
+                  <option value="quickQuiz">Quick Quiz Blitz </option>
+                  <option value="colorTap">Color Tap Challenge </option>
                   <option value="none">None (Hide game console)</option>
                 </select>
               </div>
@@ -302,7 +302,7 @@ export default function SystemControlPage() {
 
       </div>
 
-      {/* ⚠️ Toggle ON Confirmation Modal */}
+      {/* ⚠ Toggle ON Confirmation Modal */}
       {showConfirmModal && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="relative w-full max-w-md rounded-2xl border border-white/10 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.6)]" style={{ background: "rgba(12,8,24,0.98)", backdropFilter: "blur(20px)" }}>

@@ -36,7 +36,7 @@ export default function Home() {
         <PartnerSlot placement="home_top" />
 
       <section className="flex flex-col items-center text-center w-full max-w-4xl mx-auto mb-20">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-medium mb-8 shadow-[0_0_20px_rgba(168,85,247,0.2)] hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-shadow">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-medium mb-8 shadow-sm hover:shadow-sm transition-shadow">
           <Icon3D name="tree" size={16} />
           <BookOpen size={16} className="text-purple-400" aria-hidden="true" />
           <span className="tracking-wide inline-flex items-center gap-1.5">
@@ -46,7 +46,7 @@ export default function Home() {
         </div>
         <h1 className="text-5xl md:text-7xl lg:text-[5rem] font-bold tracking-tight text-white mb-6 w-full text-center leading-tight">
           The Universe of <br className="hidden md:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-violet-400 text-glow">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 text-glow">
             Study Materials
           </span>
         </h1>
@@ -72,7 +72,7 @@ export default function Home() {
                       <Icon3D name={stat.badge} size={15} />
                     </span>
                   )}
-                  <span className={`text-4xl font-black ${stat.color} drop-shadow-[0_0_15px_rgba(currentcolor,0.4)] mb-1`}>{stat.value}</span>
+                  <span className={`text-4xl font-black ${stat.color} drop-shadow-sm mb-1`}>{stat.value}</span>
                   <span className="text-xs text-gray-300 uppercase tracking-[0.2em] font-medium">{stat.label}</span>
                 </div>
               ))}
@@ -100,14 +100,14 @@ export default function Home() {
 
         <div className="w-full max-w-3xl mx-auto mb-10">
           <Link href="/courses" className="block">
-            <div className="vision-glass p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] cursor-pointer relative overflow-hidden transition-all duration-500 border border-purple-500/30 border-t-white/25 bg-[#0f0a1a]/60 hover:border-purple-500/60 hover:bg-[#120924]/80 shadow-[0_0_30px_rgba(139,92,246,0.15)] hover:shadow-[0_0_50px_rgba(139,92,246,0.3)] group">
+            <div className="vision-glass p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] cursor-pointer relative overflow-hidden transition-all duration-500 border border-purple-500/30 border-t-white/25 bg-[#0f0a1a]/60 hover:border-purple-500/60 hover:bg-[#120924]/80 shadow-sm hover:shadow-sm group">
               <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
               <div className="absolute top-0 right-0 w-64 h-64 bg-[radial-gradient(circle,rgba(139,92,246,0.22)_0%,transparent_70%)] rounded-full pointer-events-none"></div>
               
               <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
                   <div className="flex items-center gap-4 sm:block">
-                    <div className="relative w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-purple-600/30 to-indigo-600/30 border border-purple-500/40 flex items-center justify-center text-purple-300 shrink-0 shadow-[0_0_20px_rgba(139,92,246,0.2)] group-hover:scale-105 transition-transform">
+                    <div className="relative w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-purple-600/30 to-indigo-600/30 border border-purple-500/40 flex items-center justify-center text-purple-300 shrink-0 shadow-sm group-hover:scale-105 transition-transform">
                       <span aria-hidden="true" className="absolute -top-1.5 -right-1.5"><Icon3D name="snowflake" size={16} /></span>
                       <Building2 size={24} className="sm:hidden" />
                       <Building2 size={32} className="hidden sm:block" />
@@ -159,13 +159,13 @@ export default function Home() {
 
       <section className="w-full max-w-5xl mx-auto mb-32 mt-20 px-4 md:px-0 cv-auto">
         <div className="flex flex-col items-center justify-center text-center mb-12 w-full">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 shadow-[0_0_20px_rgba(var(--primary-rgb),0.15)]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 shadow-sm">
             <Layers size={14} className="text-violet-400" aria-hidden="true" />
             <span className="inline-flex items-center gap-1.5">Smart Tools • Holiday Edition <Icon3D name="sparkle" size={14} /></span>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
             Premium AI-powered <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">student tools</span>
+            <span className="text-zinc-100 ">student tools</span>
           </h2>
           <p className="text-gray-400 mt-5 max-w-2xl text-base md:text-lg mx-auto">
             Built-in academic and placement tools for SRM students. Analyze your resume or predict exam questions instantly.
@@ -177,7 +177,7 @@ export default function Home() {
             <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 transition-all duration-500 shadow-sm md:shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)] hardware-accelerated">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 transition-all duration-500 shadow-sm md:shadow-sm hardware-accelerated">
                   <span aria-hidden="true" className="absolute -top-1.5 -right-1.5"><Icon3D name="snowflake" size={16} /></span>
                   <Layers size={26} aria-hidden="true" />
                 </div>
@@ -196,7 +196,7 @@ export default function Home() {
             <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-sm">
                   <span aria-hidden="true" className="absolute -top-1.5 -right-1.5"><Icon3D name="tree" size={16} /></span>
                   <FileSearch size={26} aria-hidden="true" />
                 </div>
@@ -215,12 +215,12 @@ export default function Home() {
             <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-sm">
                   <span aria-hidden="true" className="absolute -top-1.5 -right-1.5"><Icon3D name="sparkle" size={16} /></span>
                   <Bot size={26} aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3 tracking-tight group-hover:text-violet-300 transition-colors">Internship DNA</h3>
-                <p className="text-gray-400 flex-grow leading-relaxed font-light text-xs md:text-sm">Build your professional identity. Map your academic parameters to placement analytics and unlock custom internship and career pathways.</p>
+                <p className="text-gray-400 flex-grow leading-relaxed font-light text-xs md:text-sm">Build your professional identity. Map your academic parameters to placement analytics and access custom internship and career pathways.</p>
                 <div className="mt-8 inline-flex items-center gap-2 text-violet-300 font-semibold text-xs group-hover:text-white transition-colors uppercase tracking-wider">
                   <span className="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 group-hover:bg-violet-500/20 inline-flex items-center gap-1.5 transition-all">
                     Build Internship DNA <Icon3D name="tree" size={14} /> <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" />
@@ -234,7 +234,7 @@ export default function Home() {
             <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-sm">
                   <span aria-hidden="true" className="absolute -top-1.5 -right-1.5"><Icon3D name="snowflake" size={16} /></span>
                   <Calculator size={26} aria-hidden="true" />
                 </div>
@@ -252,7 +252,7 @@ export default function Home() {
           <div 
             onClick={() => {
               if (plan === "free" || plan === "plus") {
-                showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to unlock Exam Emergency Mode.");
+                showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to access Exam Emergency Mode.");
               } else {
                 router.push("/exam-emergency");
               }
@@ -262,7 +262,7 @@ export default function Home() {
             <div className="relative w-full h-full rounded-[2.5rem] bg-[#110F1C]/95 border border-[rgba(124,58,237,0.28)] border-t-white/25 shadow-md md:shadow-[0_10px_28px_rgba(124,58,237,0.18)] p-8 md:p-10 flex flex-col group cursor-pointer overflow-hidden transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_14px_38px_rgba(124,58,237,0.3)] hover:border-[rgba(124,58,237,0.5)]">
               <div className="absolute top-0 inset-x-6 h-[1.5px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
               <div className="flex flex-col h-full relative z-10">
-                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-[0_0_15px_rgba(var(--primary-rgb),0.1)]">
+                <div className="relative w-14 h-14 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 mb-8 group-hover:scale-110 group-hover:bg-violet-500/20 group-hover:text-violet-300 transition-all duration-500 shadow-sm">
                   <span aria-hidden="true" className="absolute -top-1.5 -right-1.5"><Icon3D name="gift" size={16} /></span>
                   <GraduationCap size={26} aria-hidden="true" />
                 </div>
@@ -295,13 +295,13 @@ export default function Home() {
             </div>
 
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6 md:mb-8">
-              <span className="text-transparent bg-clip-text bg-gradient-to-br from-white via-violet-200 to-violet-500">
+              <span className="text-zinc-100 ">
                 What is Paperino?
               </span>
             </h2>
 
             <p className="text-lg md:text-xl text-violet-200/70 font-light max-w-3xl leading-relaxed mb-16">
-              <strong className="text-white font-medium">Paperino</strong> is a smart academic platform created specially for SRM students to access semester-wise study materials, previous year question papers, notes, GPA/CGPA calculators, ATS tools, and important academic resources in one seamless place.
+              <strong className="text-white font-medium">Paperino</strong> is a smart academic platform created specially for SRM students to access semester-wise study materials, previous year question papers, notes, GPA/CGPA calculators, ATS tools, and important academic resources in one smooth place.
             </p>
 
             <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-16">

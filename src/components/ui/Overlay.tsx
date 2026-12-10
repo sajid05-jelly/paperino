@@ -37,7 +37,7 @@ export function Overlay() {
           >
             <h1 className="text-6xl md:text-8xl font-black text-white leading-tight mb-6">
               THE <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] to-[#7b61ff]">
+              <span className="text-zinc-100 ">
                 FUTURE
               </span>
               <br /> IS HERE.
@@ -46,7 +46,7 @@ export function Overlay() {
               Experience the next generation of web design. Premium 3D interactions, 
               glassmorphism UI, and blazing fast performance.
             </p>
-            <button className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-semibold hover:bg-white/20 transition-all shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+            <button className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-semibold hover:bg-white/20 transition-all shadow-sm">
               EXPLORE NOW
             </button>
           </motion.div>

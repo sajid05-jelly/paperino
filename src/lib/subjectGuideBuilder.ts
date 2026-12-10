@@ -79,13 +79,13 @@ export function buildSubjectStudyGuide(input: SubjectGuideInput): SubjectGuideOu
       focusHeading = "Theorem & Formula Mastery";
       focusBody = `Keep a one-page formula sheet for ${subjectName}${codeText} covering standard identities, boundary conditions, and transform pairs. Practice solving 5–6 varied problems by hand per module.`;
       examHeading = "Numerical Accuracy Strategy";
-      examBody = `University math grading awards step marks cleanly—write every substitution, matrix step, and integral limit explicitly to protect marks even on long calculations.`;
+      examBody = `University math grading awards step marks cleanly - write every substitution, matrix step, and integral limit explicitly to protect marks even on long calculations.`;
       break;
     case "programming":
       focusHeading = "Dry-Run & Algorithm Tracing";
       focusBody = `Do not just memorize syntax for ${subjectName}${codeText}. Trace sample inputs line-by-line on paper and analyze best/worst-case time complexity before Cycle Tests.`;
       examHeading = "Code & Lab Readiness";
-      examBody = `Pair written theory answers with clean pseudocode, edge-case checks, and block diagrams—both Part-B logic questions and lab viva evaluate clean implementation habits.`;
+      examBody = `Pair written theory answers with clean pseudocode, edge-case checks, and block diagrams - both Part-B logic questions and lab viva evaluate clean implementation habits.`;
       break;
     case "ai_ml":
       focusHeading = "Model Intuition & Math Basis";
@@ -97,7 +97,7 @@ export function buildSubjectStudyGuide(input: SubjectGuideInput): SubjectGuideOu
       focusHeading = "Architecture & Protocol Flow";
       focusBody = `Sketch packet flows, state transitions, and schema diagrams while revising ${subjectName}${codeText}. Visual mastery simplifies scheduling, SQL normalization, and protocol questions.`;
       examHeading = "Scenario & Numerical Practice";
-      examBody = `Prepare numerical variants (subnetting, deadlock graphs, disk scheduling, normalization steps) from past papers—they reliably account for 35–45% of end-semester marks.`;
+      examBody = `Prepare numerical variants (subnetting, deadlock graphs, disk scheduling, normalization steps) from past papers - they reliably account for 35–45% of end-semester marks.`;
       break;
     case "electronics":
       focusHeading = "Circuit & Timing Diagrams";

@@ -300,7 +300,7 @@ export default function PricingPage() {
             <span>Transparent, Student-Friendly Plans</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-purple-300 tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-zinc-100  tracking-tight">
             Student Plans Built for Semester Exams &amp; Placements
           </h1>
 
@@ -348,10 +348,10 @@ export default function PricingPage() {
                 key={p.id}
                 className={`relative rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 ${
                   isSpecialOffer
-                    ? "bg-gradient-to-b from-[#241316] via-[#170c24] to-[#0c0817] border-2 border-amber-400/80 shadow-[0_0_50px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/40 lg:-translate-y-3"
+                    ? "bg-gradient-to-b from-[#241316] via-[#170c24] to-[#0c0817] border-2 border-amber-400/80 shadow-sm ring-1 ring-amber-400/40 lg:-translate-y-3"
                     : p.popular
-                    ? "bg-gradient-to-b from-[#180f2d] to-[#0c0817] border-2 border-purple-500/50 shadow-[0_0_40px_rgba(168,85,247,0.2)] lg:-translate-y-2"
-                    : "bg-[#0c0817]/90 border border-white/10 hover:border-white/20 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]"
+                    ? "bg-gradient-to-b from-[#180f2d] to-[#0c0817] border-2 border-purple-500/50 shadow-sm lg:-translate-y-2"
+                    : "bg-[#0c0817]/90 border border-white/10 hover:border-white/20 hover:shadow-sm"
                 }`}
               >
                 {p.badge && (
@@ -359,7 +359,7 @@ export default function PricingPage() {
                     <span
                       className={`text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md flex items-center gap-1.5 ${
                         isSpecialOffer
-                          ? "bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white border border-amber-300/40 shadow-[0_0_20px_rgba(245,158,11,0.4)] animate-pulse"
+                          ? "bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white border border-amber-300/40 shadow-sm animate-pulse"
                           : isContribPlusCard
                           ? "bg-emerald-500 text-black font-bold"
                           : p.popular
@@ -392,7 +392,7 @@ export default function PricingPage() {
                   {isSpecialOffer ? (
                     <div className="mb-6 pb-6 border-b border-white/10">
                       <div className="flex items-baseline gap-2">
-                        <span className="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400 tracking-tight">
+                        <span className="text-4xl sm:text-5xl font-black text-zinc-100  tracking-tight">
                           ₹79
                         </span>
                         <span className="text-lg text-gray-500 line-through font-semibold">
@@ -469,9 +469,9 @@ export default function PricingPage() {
                       isCurrent || p.id === "free" || isLoadingPlan !== null
                         ? "bg-white/10 text-gray-400 cursor-default border border-white/10"
                         : isSpecialOffer
-                        ? "bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-black shadow-[0_0_30px_rgba(245,158,11,0.45)] hover:scale-[1.02] cursor-pointer"
+                        ? "bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-black shadow-sm hover:scale-[1.02] cursor-pointer"
                         : p.popular
-                        ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-[0_0_25px_rgba(168,85,247,0.35)] hover:scale-[1.02] cursor-pointer"
+                        ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-sm hover:scale-[1.02] cursor-pointer"
                         : "bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20 cursor-pointer"
                     }`}
                   >
@@ -506,7 +506,7 @@ export default function PricingPage() {
         </div>
 
         {/* ── CONTRIBUTOR BENEFIT & HEARTFELT MESSAGE CARD ── */}
-        <div className="relative rounded-[2.5rem] p-8 sm:p-12 overflow-hidden border border-purple-500/25 bg-gradient-to-br from-[#120a22]/90 via-[#0d0718]/90 to-[#07040d]/90 shadow-[0_0_60px_rgba(168,85,247,0.12)]">
+        <div className="relative rounded-[2.5rem] p-8 sm:p-12 overflow-hidden border border-purple-500/25 bg-gradient-to-br from-[#120a22]/90 via-[#0d0718]/90 to-[#07040d]/90 shadow-sm">
           <div className="absolute top-0 right-0 w-80 h-80 bg-purple-500/10 rounded-full blur-[80px] pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-pink-500/10 rounded-full blur-[80px] pointer-events-none" />
 
@@ -527,16 +527,16 @@ export default function PricingPage() {
                 We work day and night to build and maintain Paperino for you. We constantly search for useful study materials, collect them, verify them, and organize them so that you can access the resources you need every day.
               </p>
               <p>
-                Plus at just ₹29, Pro at ₹59, and Premium at ₹99 — we’ve kept our plans student-friendly so that you can unlock more powerful features without spending too much.
+                Plus at just ₹29, Pro at ₹59, and Premium at ₹99 - we’ve kept our plans student-friendly so that you can access more powerful features without spending too much.
               </p>
               <p className="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-200 font-semibold">
                 And for our contributors: Share 10+ genuine and approved materials with the Paperino community and get the Plus plan Free.
               </p>
               <p className="text-xs text-gray-400">
-                Fake or low-quality materials won’t count — only genuine, useful contributions will qualify.
+                Fake or low-quality materials won’t count - only genuine, useful contributions will qualify.
               </p>
-              <p className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 text-base sm:text-lg pt-2">
-                Study. Share. Grow. — Paperino”
+              <p className="font-bold text-zinc-100  text-base sm:text-lg pt-2">
+                Study. Share. Grow. - Paperino”
               </p>
             </div>
 

@@ -103,7 +103,7 @@ export default function FormattedDescription({ content, className = "" }: Format
         <ul key={`ul-${blocks.length}`} className="my-3 space-y-2 pl-1">
           {currentList.items.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2 text-gray-300 text-sm md:text-base leading-relaxed">
-              <span className="w-1.5 h-1.5 rounded-full bg-violet-400 mt-2 shrink-0 shadow-[0_0_8px_rgba(167,139,250,0.8)]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-violet-400 mt-2 shrink-0 shadow-sm" />
               <div className="flex-1">{item}</div>
             </li>
           ))}

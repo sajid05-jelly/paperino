@@ -236,11 +236,11 @@ export default function ATSAnalyzerPage() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[rgba(var(--primary-rgb),0.15)] blur-[120px] rounded-full pointer-events-none mix-blend-screen"></div>
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
 
-        <div className="backdrop-blur-2xl bg-white/[0.01] max-w-2xl w-full mx-auto p-12 rounded-3xl border border-amber-500/20 shadow-[0_0_60px_rgba(245,158,11,0.05)] text-center relative z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000">
+        <div className="backdrop-blur-2xl bg-white/[0.01] max-w-2xl w-full mx-auto p-12 rounded-3xl border border-amber-500/20 shadow-sm text-center relative z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000">
           <div className="w-24 h-24 mx-auto bg-amber-500/10 rounded-full flex items-center justify-center mb-8 border border-amber-500/20 shadow-[inset_0_0_20px_rgba(245,158,11,0.2)]">
              <Bot className="text-amber-400 w-12 h-12" />
           </div>
-          <h2 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400 mb-6 tracking-tight flex items-center justify-center">
+          <h2 className="text-4xl font-bold text-zinc-100  mb-6 tracking-tight flex items-center justify-center">
             <TextWith3DIcons text={maintenanceTitle || "🚧 ATS Analyzer Building in Progress"} iconSize={32} className="justify-center gap-2.5" />
           </h2>
           <p className="text-gray-300 text-lg leading-relaxed max-w-xl mx-auto mb-10">
@@ -318,12 +318,12 @@ export default function ATSAnalyzerPage() {
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[radial-gradient(circle_at_center,rgba(var(--primary-rgb),0.25)_0%,transparent_60%)] -z-10 pointer-events-none"></div>
             
             {/* Animated AI Energy Rings */}
-            <div className="relative inline-flex items-center justify-center p-6 bg-[rgba(var(--primary-rgb),0.1)] rounded-full mb-6 border border-[rgba(var(--primary-rgb),0.2)] shadow-[0_0_50px_rgba(var(--primary-rgb),0.2)] group overflow-hidden">
+            <div className="relative inline-flex items-center justify-center p-6 bg-[rgba(var(--primary-rgb),0.1)] rounded-full mb-6 border border-[rgba(var(--primary-rgb),0.2)] shadow-sm group overflow-hidden">
               <div className="absolute inset-0 border border-t-[rgb(var(--primary-rgb))] border-r-[rgb(var(--secondary-rgb))] border-b-[rgb(var(--accent-rgb))] border-l-transparent rounded-full animate-spin duration-3000 pointer-events-none"></div>
               <Activity size={40} className="text-[rgb(var(--primary-rgb))] relative z-10 animate-pulse" />
             </div>
             
-            <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-100 to-gray-400 tracking-tight mb-4">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-zinc-100  tracking-tight mb-4">
               AI Resume Reviewer
             </h1>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-6 leading-relaxed">
@@ -335,7 +335,7 @@ export default function ATSAnalyzerPage() {
           </div>
 
           {/* UPLOAD CARD */}
-          <div className="backdrop-blur-3xl bg-black/45 border border-[rgba(var(--primary-rgb),0.2)] p-8 rounded-3xl relative overflow-hidden shadow-[0_0_50px_rgba(var(--primary-rgb),0.08)] hover:shadow-[0_0_60px_rgba(var(--primary-rgb),0.15)] transition-all duration-500">
+          <div className="backdrop-blur-3xl bg-black/45 border border-[rgba(var(--primary-rgb),0.2)] p-8 rounded-3xl relative overflow-hidden shadow-sm hover:shadow-sm transition-all duration-500">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[rgba(var(--primary-rgb),0.1)] blur-[100px] rounded-full pointer-events-none"></div>
             
             <div className="mb-8 relative z-10">
@@ -344,7 +344,7 @@ export default function ATSAnalyzerPage() {
                 <select 
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full bg-black/70 border border-[rgba(var(--primary-rgb),0.2)] rounded-2xl p-4 text-white outline-none focus:border-[rgba(var(--primary-rgb),0.5)] focus:shadow-[0_0_20px_rgba(var(--primary-rgb),0.2)] transition-all cursor-pointer appearance-none backdrop-blur-md"
+                  className="w-full bg-black/70 border border-[rgba(var(--primary-rgb),0.2)] rounded-2xl p-4 text-white outline-none focus:border-[rgba(var(--primary-rgb),0.5)] focus:shadow-sm transition-all cursor-pointer appearance-none backdrop-blur-md"
                 >
                   {roles.map(r => (
                     <option key={r} value={r} className="bg-gray-955 text-white">{r}</option>
@@ -361,7 +361,7 @@ export default function ATSAnalyzerPage() {
               <div 
                 className={`border-2 border-dashed rounded-2xl p-8 text-center transition-all cursor-pointer backdrop-blur-sm ${
                   isDragging ? 'border-[rgb(var(--primary-rgb))] bg-[rgba(var(--primary-rgb),0.15)] shadow-[inset_0_0_30px_rgba(var(--primary-rgb),0.15)]' : 
-                  file ? 'border-[rgba(var(--accent-rgb),0.4)] bg-[rgba(var(--accent-rgb),0.05)] shadow-[0_0_30px_rgba(var(--accent-rgb),0.08)]' : 'border-white/10 hover:border-[rgba(var(--primary-rgb),0.3)] hover:bg-[rgba(var(--primary-rgb),0.05)]'
+                  file ? 'border-[rgba(var(--accent-rgb),0.4)] bg-[rgba(var(--accent-rgb),0.05)] shadow-sm' : 'border-white/10 hover:border-[rgba(var(--primary-rgb),0.3)] hover:bg-[rgba(var(--primary-rgb),0.05)]'
                 }`}
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
@@ -378,7 +378,7 @@ export default function ATSAnalyzerPage() {
                 
                 {file ? (
                   <div className="flex flex-col items-center">
-                    <div className="w-16 h-16 rounded-full bg-[rgba(var(--accent-rgb),0.15)] flex items-center justify-center text-[rgb(var(--accent-rgb))] mb-4 shadow-[0_0_20px_rgba(var(--accent-rgb),0.25)]">
+                    <div className="w-16 h-16 rounded-full bg-[rgba(var(--accent-rgb),0.15)] flex items-center justify-center text-[rgb(var(--accent-rgb))] mb-4 shadow-sm">
                       <FileText size={32} />
                     </div>
                     <p className="text-white font-semibold text-lg mb-1">{file.name}</p>
@@ -400,7 +400,7 @@ export default function ATSAnalyzerPage() {
             <button 
               onClick={analyzeResume}
               disabled={!file || loading}
-              className="w-full bg-gradient-to-r from-[rgb(var(--primary-rgb))] via-[rgb(var(--accent-rgb))] to-[rgb(var(--secondary-rgb))] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] hover:shadow-[0_0_45px_rgba(var(--primary-rgb),0.65)] relative z-10 overflow-hidden group"
+              className="w-full bg-gradient-to-r from-[rgb(var(--primary-rgb))] via-[rgb(var(--accent-rgb))] to-[rgb(var(--secondary-rgb))] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-sm relative z-10 overflow-hidden group"
             >
               <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
               {loading ? (
@@ -419,7 +419,7 @@ export default function ATSAnalyzerPage() {
         <div ref={resultsRef} className="w-full max-w-7xl mx-auto px-4 md:px-8 flex flex-col lg:flex-row gap-6 animate-in fade-in slide-in-from-bottom-10 duration-700 relative z-10 pt-8 pb-12">
           
           {/* Left Pane: Resume Preview */}
-          <div className="w-full lg:w-[35%] flex flex-col bg-black/60 backdrop-blur-3xl border border-white/10 rounded-3xl overflow-hidden shadow-[0_0_30px_rgba(var(--primary-rgb),0.05)] h-[calc(100vh-6rem)] sticky top-8">
+          <div className="w-full lg:w-[35%] flex flex-col bg-black/60 backdrop-blur-3xl border border-white/10 rounded-3xl overflow-hidden shadow-sm h-[calc(100vh-6rem)] sticky top-8">
             <div className="p-4 border-b border-white/5 bg-white/[0.02] flex items-center justify-between backdrop-blur-md">
               <div className="flex items-center gap-2 text-[rgb(var(--primary-rgb))]">
                 <FileText size={18} />
@@ -453,7 +453,7 @@ export default function ATSAnalyzerPage() {
           <div className="w-full lg:w-[65%] flex flex-col gap-6">
             
             {/* HERO SCORE CARD */}
-            <div className="backdrop-blur-3xl bg-black/45 p-8 rounded-3xl flex flex-col md:flex-row items-center gap-8 border border-[rgba(var(--primary-rgb),0.1)] relative overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.3)]">
+            <div className="backdrop-blur-3xl bg-black/45 p-8 rounded-3xl flex flex-col md:flex-row items-center gap-8 border border-[rgba(var(--primary-rgb),0.1)] relative overflow-hidden shadow-sm">
               <div className={`absolute -right-20 -bottom-20 w-64 h-64 blur-[100px] rounded-full pointer-events-none ${
                 result.overallScore >= 80 ? 'bg-emerald-500/15' : 
                 result.overallScore >= 60 ? 'bg-orange-500/15' : 
@@ -478,7 +478,7 @@ export default function ATSAnalyzerPage() {
               </div>
 
               <div className="text-center md:text-left z-10">
-                <h2 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-300 mb-2">Overall ATS Score</h2>
+                <h2 className="text-3xl font-extrabold text-zinc-100  mb-2">Overall ATS Score</h2>
                 <div className="flex flex-wrap gap-2 justify-center md:justify-start mb-4">
                   <span className="bg-white/5 text-white px-3 py-1 rounded-full text-xs font-semibold border border-white/10">Target: {role}</span>
                   <span className="bg-[rgba(var(--primary-rgb),0.15)] text-[rgb(var(--primary-rgb))] px-3 py-1 rounded-full text-xs font-semibold border border-[rgba(var(--primary-rgb),0.2)]">Benchmark: {result.industryBenchmark}</span>
@@ -493,9 +493,9 @@ export default function ATSAnalyzerPage() {
 
             {/* RECRUITER SIMULATION */}
             <div className={`p-6 rounded-3xl border flex flex-col relative overflow-hidden backdrop-blur-2xl ${
-              result.recruiterSimulation?.decision === 'YES' ? 'bg-emerald-500/5 border-emerald-500/20 shadow-[0_0_30px_rgba(16,185,129,0.05)]' : 
-              result.recruiterSimulation?.decision === 'MAYBE' ? 'bg-orange-500/5 border-orange-500/20 shadow-[0_0_30px_rgba(245,158,11,0.05)]' : 
-              'bg-red-500/5 border-red-500/20 shadow-[0_0_30px_rgba(239,68,68,0.05)]'
+              result.recruiterSimulation?.decision === 'YES' ? 'bg-emerald-500/5 border-emerald-500/20 shadow-sm' : 
+              result.recruiterSimulation?.decision === 'MAYBE' ? 'bg-orange-500/5 border-orange-500/20 shadow-sm' : 
+              'bg-red-500/5 border-red-500/20 shadow-sm'
             }`}>
               <div className="flex items-center gap-3 mb-4">
                 <div className={`p-2.5 rounded-xl ${
@@ -543,7 +543,7 @@ export default function ATSAnalyzerPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
               {/* Keyword Match */}
-              <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.2)]">
+              <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-sm">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="font-bold text-white flex items-center gap-2">
                     Keyword Match
@@ -581,7 +581,7 @@ export default function ATSAnalyzerPage() {
               <div className="space-y-6">
                 
                 {/* ATS Compatibility */}
-                <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.2)]">
+                <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-sm">
                   <div className="flex justify-between items-center mb-4">
                     <h3 className="font-bold text-white text-sm">ATS Compatibility Checks</h3>
                     <span className={`font-bold ${getScoreColor(result.atsCompatibility?.score || 0)}`}>{result.atsCompatibility?.score || 0}%</span>
@@ -597,7 +597,7 @@ export default function ATSAnalyzerPage() {
                 </div>
 
                 {/* Granular Scores */}
-                <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.2)]">
+                <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-sm">
                   <h3 className="font-bold text-white text-sm mb-4">Sub-Scores</h3>
                   <div className="space-y-3.5">
                     {[
@@ -625,7 +625,7 @@ export default function ATSAnalyzerPage() {
 
             {/* ACTIONABLE IMPROVEMENTS */}
             {result.actionableImprovements?.length > 0 && (
-              <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.2)]">
+              <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-sm">
                 <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
                   <CheckCircle2 className="text-[rgb(var(--primary-rgb))]" /> Actionable Improvements
                 </h3>
@@ -649,7 +649,7 @@ export default function ATSAnalyzerPage() {
 
             {/* CRITICAL ISSUES */}
             {result.criticalIssues?.length > 0 && (
-              <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.2)]">
+              <div className="backdrop-blur-3xl bg-black/45 p-6 rounded-3xl border border-white/10 shadow-sm">
                 <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
                   <AlertTriangle className="text-orange-400" /> Critical Issues
                 </h3>

@@ -51,7 +51,7 @@ function checkAndRecordReplay(token?: string): boolean {
 }
 
 /**
- * Public Analytics Ingestion Endpoint — Phase 3 Hardened
+ * Public Analytics Ingestion Endpoint - Phase 3 Hardened
  * - Bounded client-side event batching and consolidation.
  * - Single aggregate document write per campaign/day (zero per-event writes to parent campaign).
  * - Analytics emergency kill switch (preserves ad delivery during quota spikes).

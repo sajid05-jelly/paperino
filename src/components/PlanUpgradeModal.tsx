@@ -16,7 +16,7 @@ const PLAN_CONFIG: Record<RequiredPlan, {
   plus: {
     label: "Plus",
     gradient: "from-purple-600 to-pink-500",
-    glow: "shadow-[0_0_60px_rgba(168,85,247,0.3)]",
+    glow: "shadow-sm",
     border: "border-purple-500/30",
     iconBg: "bg-purple-500/20",
     accessText: "Available with Plus, Pro, or Premium.",
@@ -24,7 +24,7 @@ const PLAN_CONFIG: Record<RequiredPlan, {
   pro: {
     label: "Pro",
     gradient: "from-blue-600 to-cyan-500",
-    glow: "shadow-[0_0_60px_rgba(59,130,246,0.3)]",
+    glow: "shadow-sm",
     border: "border-blue-500/30",
     iconBg: "bg-blue-500/20",
     accessText: "Available with Pro or Premium.",
@@ -32,7 +32,7 @@ const PLAN_CONFIG: Record<RequiredPlan, {
   premium: {
     label: "Premium",
     gradient: "from-amber-500 to-yellow-400",
-    glow: "shadow-[0_0_60px_rgba(245,158,11,0.3)]",
+    glow: "shadow-sm",
     border: "border-amber-500/30",
     iconBg: "bg-amber-500/20",
     accessText: "Available with Premium.",
@@ -63,7 +63,7 @@ export default function PlanUpgradeModal() {
   // Determine styling based on type and plan
   const config = type === "feature_lock" ? PLAN_CONFIG[requiredPlan] : PLAN_CONFIG["plus"]; // fallback style
   const limitBorder = "border-red-500/30";
-  const limitGlow = "shadow-[0_0_60px_rgba(239,68,68,0.25)]";
+  const limitGlow = "shadow-sm";
   const limitIconBg = "bg-red-500/20";
   const limitGradient = "from-red-500 to-orange-400";
   const displayPlanName = currentPlan ? currentPlan.toUpperCase() : "FREE";

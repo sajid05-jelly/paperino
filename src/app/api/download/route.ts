@@ -386,7 +386,7 @@ export async function GET(req: NextRequest) {
     
     console.log(`[Download API Stage 3 Complete] Binary stream received. Size: ${fileBuffer.length} bytes, Mime: ${mimeType}, Partial: ${isPartial}`);
 
-    // Non-blocking background sync: Ensure public reader permission on Drive so direct "Open in Google Drive" works seamlessly
+    // Non-blocking background sync: Ensure public reader permission on Drive so direct "Open in Google Drive" works smoothly
     drive.permissions.create({
       fileId: finalFileId,
       requestBody: { role: "reader", type: "anyone" }

@@ -265,7 +265,7 @@ export async function POST(req: NextRequest) {
           // Add approval notification
           await adminDb.collection("notifications").add({
             userId: targetUserId,
-            title: "Material Approved! ✅",
+            title: "Material Approved! ",
             message: `Your material '${title || fileName || "Untitled"}' has been approved and is now live.`,
             type: "material_approved",
             read: false,

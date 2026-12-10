@@ -29,10 +29,10 @@ export default function ContributorLayout({ children }: { children: React.ReactN
     <div className="flex flex-col md:flex-row w-full max-w-7xl mx-auto px-6 py-8 gap-8 animate-in fade-in duration-500">
       {/* Contributor Sidebar */}
       <div className="w-full md:w-64 flex-shrink-0">
-        <div className="glass-panel p-6 rounded-2xl md:sticky top-24 border border-fuchsia-500/20 shadow-[0_0_30px_rgba(217,70,239,0.05)] space-y-6">
+        <div className="glass-panel p-6 rounded-2xl md:sticky top-24 border border-fuchsia-500/20 shadow-sm space-y-6">
           <div>
             <h2 className="text-xl font-bold text-white flex items-center gap-3">
-              <span className="w-3 h-3 rounded-full bg-fuchsia-500 animate-pulse shadow-[0_0_10px_rgba(217,70,239,0.8)]"></span>
+              <span className="w-3 h-3 rounded-full bg-fuchsia-500 animate-pulse shadow-sm"></span>
               Contributor
             </h2>
             <p className="text-[11px] text-gray-400 mt-1">Study Material Hub</p>
@@ -69,7 +69,7 @@ export default function ContributorLayout({ children }: { children: React.ReactN
               <span>Free Plus Offer</span>
             </div>
             <p className="text-[11px] text-gray-300 leading-snug">
-              Upload <strong className="text-white">10+ approved materials</strong> to unlock Paperino Plus Plan 100% free!
+              Upload <strong className="text-white">10+ approved materials</strong> to access Paperino Plus Plan 100% free!
             </p>
           </div>
         </div>

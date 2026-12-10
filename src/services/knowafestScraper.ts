@@ -589,7 +589,7 @@ export async function syncKnowafestToFirestore(): Promise<SyncResult> {
             const locStr = [ev.college, ev.city].filter(Boolean).join(", ");
             await adminDb.collection("notifications").add({
               userId: "ALL",
-              title: `🎯 New Opportunity: ${ev.eventTitle}`,
+              title: ` New Opportunity: ${ev.eventTitle}`,
               message: `${ev.eventCategory || "Opportunity"} hosted by ${ev.organizer || ev.college || "Partner"}. ${locStr ? `Location: ${locStr}` : "Mode: " + ev.eventMode}`,
               type: "pulse_new",
               read: false,

@@ -25,12 +25,12 @@ export default function Testimonials() {
   const row2 = REVIEWS.slice(8, 15);
 
   const TestimonialCard = ({ review }: { review: { name: string, text: string } }) => (
-    <div className="w-[300px] md:w-[420px] shrink-0 p-6 md:p-8 rounded-[2rem] bg-[#0a0714]/90 md:bg-[#0a0714]/80 backdrop-blur-md md:backdrop-blur-xl border border-white/5 transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:z-20 hover:border-violet-500/40 hover:shadow-[0_0_50px_rgba(139,92,246,0.15)] hover:bg-[#120b29]/90 group relative overflow-hidden flex flex-col justify-between h-full hardware-accelerated">
+    <div className="w-[300px] md:w-[420px] shrink-0 p-6 md:p-8 rounded-[2rem] bg-[#0a0714]/90 md:bg-[#0a0714]/80 backdrop-blur-md md:backdrop-blur-xl border border-white/5 transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:z-20 hover:border-violet-500/40 hover:shadow-sm hover:bg-[#120b29]/90 group relative overflow-hidden flex flex-col justify-between h-full hardware-accelerated">
       <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-full blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
       
       <div>
         <div className="flex items-center mb-6">
-          <div className="flex gap-1 text-fuchsia-400 shadow-[0_0_15px_rgba(232,121,249,0.15)] rounded-full px-2.5 py-1 bg-fuchsia-500/5 border border-fuchsia-500/10">
+          <div className="flex gap-1 text-fuchsia-400 shadow-sm rounded-full px-2.5 py-1 bg-fuchsia-500/5 border border-fuchsia-500/10">
             {[1, 2, 3, 4, 5].map((star) => (
               <Star key={star} size={14} fill="currentColor" aria-hidden="true" />
             ))}
@@ -43,7 +43,7 @@ export default function Testimonials() {
       </div>
       
       <div className="flex items-center gap-4 relative z-10 mt-auto pt-6 border-t border-white/5">
-        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white font-bold text-sm md:text-base shadow-[0_0_15px_rgba(139,92,246,0.3)] shrink-0">
+        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white font-bold text-sm md:text-base shadow-sm shrink-0">
           {review.name[0]}
         </div>
         <div className="flex flex-col justify-center">
@@ -62,12 +62,12 @@ export default function Testimonials() {
 
       {/* Header */}
       <div className="flex flex-col items-center text-center mb-16 px-6 relative z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 shadow-[0_0_20px_rgba(139,92,246,0.15)]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 shadow-sm">
           <span>Loved by Students</span>
         </div>
         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
           See what students are <br className="hidden md:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">saying about Paperino</span>
+          <span className="text-zinc-100 ">saying about Paperino</span>
         </h2>
       </div>
 

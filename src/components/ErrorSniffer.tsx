@@ -67,7 +67,7 @@ export default function ErrorSniffer() {
 
   return (
     <div className="fixed bottom-28 left-4 right-4 sm:left-auto sm:right-6 z-[99999] max-w-lg w-full animate-in slide-in-from-bottom-5">
-      <div className="bg-[#1a0e1c]/95 backdrop-blur-xl border border-red-500/40 p-5 rounded-2xl shadow-[0_0_30px_rgba(239,68,68,0.25)] flex flex-col gap-3">
+      <div className="bg-[#1a0e1c]/95 backdrop-blur-xl border border-red-500/40 p-5 rounded-2xl shadow-sm flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-red-400 font-bold text-sm">
             <AlertCircle size={16} />

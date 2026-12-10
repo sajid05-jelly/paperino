@@ -626,7 +626,7 @@ export default function AdminReviewsPage() {
               <button
                 disabled={approvingAll || actionLoading !== null}
                 onClick={handleApproveAll}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 shadow-sm"
                 title="Approve and publish all pending materials at once"
               >
                 {approvingAll ? (
@@ -719,7 +719,7 @@ export default function AdminReviewsPage() {
                             </span>
                           )}
                           {mat.isNewSubjectRequest && (
-                            <span className="text-[10px] uppercase tracking-wider font-extrabold text-fuchsia-300 bg-fuchsia-500/20 border border-fuchsia-500/40 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-[0_0_12px_rgba(217,70,239,0.25)]">
+                            <span className="text-[10px] uppercase tracking-wider font-extrabold text-fuchsia-300 bg-fuchsia-500/20 border border-fuchsia-500/40 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
                               <Sparkles size={11} className="text-fuchsia-400" />
                               New Subject + Material
                             </span>
@@ -736,7 +736,7 @@ export default function AdminReviewsPage() {
                         </div>
 
                         <h4 className="text-white font-bold text-xl leading-tight mb-2 truncate" title={mat.title || mat.fileName}>
-                          {mat.isNewSubjectRequest && mat.subjectName ? `${mat.subjectName}${mat.subjectCode ? ` (${mat.subjectCode})` : ""} — ` : ""}
+                          {mat.isNewSubjectRequest && mat.subjectName ? `${mat.subjectName}${mat.subjectCode ? ` (${mat.subjectCode})` : ""} - ` : ""}
                           {mat.title || mat.fileName || "Untitled Material"}
                         </h4>
 
@@ -779,7 +779,7 @@ export default function AdminReviewsPage() {
                           onClick={() => handleDownloadMaterial(mat)}
                           disabled={downloadingId === mat.id}
                           title="Download Material"
-                          className="px-3.5 py-2 rounded-xl bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 transition-colors border border-violet-500/25 flex items-center justify-center gap-1.5 text-xs font-semibold shadow-[0_0_12px_rgba(139,92,246,0.15)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="px-3.5 py-2 rounded-xl bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 transition-colors border border-violet-500/25 flex items-center justify-center gap-1.5 text-xs font-semibold shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {downloadingId === mat.id ? (
                             <>
@@ -803,7 +803,7 @@ export default function AdminReviewsPage() {
                           <button
                             onClick={() => handleApprove(mat.id)}
                             disabled={actionLoading === mat.id}
-                            className="flex-1 xl:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-[0_0_15px_rgba(16,185,129,0.2)] transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
+                            className="flex-1 xl:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-sm transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
                           >
                             {actionLoading === mat.id
                               ? <Loader2 size={16} className="animate-spin" />
@@ -814,7 +814,7 @@ export default function AdminReviewsPage() {
                           <button
                             onClick={() => handleRestore(mat.id)}
                             disabled={actionLoading === mat.id}
-                            className="flex-1 xl:flex-none px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-[0_0_15px_rgba(99,102,241,0.2)] transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
+                            className="flex-1 xl:flex-none px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-sm transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
                           >
                             {actionLoading === mat.id
                               ? <Loader2 size={16} className="animate-spin" />
@@ -877,7 +877,7 @@ export default function AdminReviewsPage() {
       {deleteConfirmMat && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setDeleteConfirmMat(null)}>
           <div 
-            className="bg-[#160d21]/95 backdrop-blur-xl border border-red-500/30 rounded-2xl p-6 max-w-md w-full mx-4 shadow-[0_0_40px_rgba(239,68,68,0.2)]"
+            className="bg-[#160d21]/95 backdrop-blur-xl border border-red-500/30 rounded-2xl p-6 max-w-md w-full mx-4 shadow-sm"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 mb-4">
