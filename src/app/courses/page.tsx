@@ -12,7 +12,8 @@ import {
   Loader2, 
   Sparkles,
   FileText,
-  Building2
+  Building2,
+  Repeat
 } from "lucide-react";
 import { useSubjects } from "@/context/SubjectsContext";
 import AmbientOrbs from "@/components/AmbientOrbs";
@@ -61,7 +62,7 @@ export default function CoursesPage() {
     }
   }, []);
 
-  // Update search query and browser URL seamlessly without sticky session lock
+  // Update search query and browser URL smoothly without sticky session lock
   const handleSearchChange = useCallback((val: string) => {
     setSearchQuery(val);
     if (typeof window !== "undefined") {
@@ -113,16 +114,27 @@ export default function CoursesPage() {
 
           {/* Central Column: Main Header */}
           <div className="flex-1 w-full max-w-2xl xl:max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 shadow-[0_0_20px_rgba(168,85,247,0.15)]">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 shadow-sm">
               <BookOpen size={14} className="text-purple-400" />
               <span>STUDY MATERIALS LIBRARY • 2021 &amp; 2026 REGULATIONS</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-100 to-purple-300 mb-4 tracking-tight text-glow">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-zinc-100  mb-4 tracking-tight text-glow">
               All Subjects & Materials
             </h1>
             <p className="text-gray-400 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
               Directly access previous year question papers (PYQs), lecture notes, and exam guides. We are actively uploading subjects and materials for both 2021 and the new 2026 Regulation.
             </p>
+            <div className="mt-5 flex justify-center">
+              <Link
+                href="/repeated-vault"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 !text-black text-xs sm:text-sm font-extrabold shadow-[0_4px_20px_rgba(251,191,36,0.45),inset_0_-2px_0_rgba(0,0,0,0.2)] transition-all cursor-pointer"
+                style={{ color: "#000000" }}
+              >
+                <Repeat size={16} className="text-black" />
+                <span>4x Repeated Question Vault</span>
+                <ChevronRight size={16} className="text-black" />
+              </Link>
+            </div>
           </div>
 
           {/* Right Flank Square Ad (Desktop lg+) */}
@@ -150,7 +162,7 @@ export default function CoursesPage() {
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search any subject by name or code (e.g. Python, Maths, 21CSE354T)..."
-              className="w-full pl-12 pr-11 py-3.5 rounded-2xl bg-[#120924]/80 border border-purple-500/30 text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/40 text-sm md:text-base backdrop-blur-md transition-all shadow-[0_0_30px_rgba(139,92,246,0.15)]"
+              className="w-full pl-12 pr-11 py-3.5 rounded-2xl bg-[#120924]/80 border border-purple-500/30 text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/40 text-sm md:text-base backdrop-blur-md transition-all shadow-sm"
             />
             {searchQuery && (
               <button
@@ -168,7 +180,7 @@ export default function CoursesPage() {
           <button
             type="button"
             onClick={() => setIsAddModalOpen(true)}
-            className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:via-fuchsia-500 hover:to-pink-500 text-white font-bold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(168,85,247,0.35)] hover:shadow-[0_0_35px_rgba(168,85,247,0.55)] cursor-pointer active:scale-95 whitespace-nowrap"
+            className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:via-fuchsia-500 hover:to-pink-500 text-white font-bold text-sm tracking-wide transition-all shadow-sm hover:shadow-sm cursor-pointer active:scale-95 whitespace-nowrap"
           >
             <Plus size={18} className="stroke-[2.5]" />
             <span>Add Subject</span>
@@ -196,7 +208,7 @@ export default function CoursesPage() {
         ) : filteredSubjects.length === 0 ? (
           /* Empty Search State */
           <div className="vision-glass p-10 md:p-14 text-center rounded-3xl w-full max-w-2xl mx-auto border border-white/10 my-8 animate-in fade-in zoom-in-95">
-            <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mx-auto mb-5 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+            <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mx-auto mb-5 shadow-sm">
               <BookOpen size={30} />
             </div>
             <h3 className="text-xl md:text-2xl font-bold text-white mb-2">No subjects found</h3>
@@ -206,7 +218,7 @@ export default function CoursesPage() {
             <button
               type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-[0_0_20px_rgba(168,85,247,0.4)] cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-sm cursor-pointer"
             >
               <Plus size={16} />
               <span>Add &ldquo;{searchQuery}&rdquo; as a new subject</span>
@@ -225,7 +237,7 @@ export default function CoursesPage() {
 
               return (
                 <Link key={`${sub.departmentId}_${sub.semesterId}_${sub.id}_${index}`} href={href} prefetch={false} className="flex subject-card-contain">
-                  <div className="vision-glass p-6 rounded-[2rem] w-full border border-white/10 hover:border-purple-500/40 bg-[#0f0a1a]/60 hover:bg-[#150d28]/90 transition-all duration-300 group cursor-pointer relative overflow-hidden flex flex-col justify-between shadow-[0_0_15px_rgba(0,0,0,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.2)] hover:-translate-y-1">
+                  <div className="vision-glass p-6 rounded-[2rem] w-full border border-white/10 hover:border-purple-500/40 bg-[#0f0a1a]/60 hover:bg-[#150d28]/90 transition-all duration-300 group cursor-pointer relative overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-sm hover:-translate-y-1">
                     <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-violet-600/10 to-fuchsia-600/10 rounded-full blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
 
                     <div>

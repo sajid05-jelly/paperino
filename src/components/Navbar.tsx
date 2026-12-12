@@ -17,12 +17,12 @@ import { useBadges } from "@/context/BadgeContext";
 import Icon3D from "@/components/Icon3D";
 
 const THEMES = [
-  { id: "cosmic-violet", name: "Cosmic Violet", primary: "bg-violet-500", accent: "bg-fuchsia-500", shadow: "shadow-[0_0_15px_rgba(139,92,246,0.5)]" },
-  { id: "ocean-blue", name: "Ocean Blue", primary: "bg-blue-500", accent: "bg-cyan-500", shadow: "shadow-[0_0_15px_rgba(59,130,246,0.5)]" },
-  { id: "crimson-red", name: "Crimson Red", primary: "bg-red-500", accent: "bg-orange-500", shadow: "shadow-[0_0_15px_rgba(239,68,68,0.5)]" },
-  { id: "emerald-green", name: "Emerald Green", primary: "bg-emerald-500", accent: "bg-lime-500", shadow: "shadow-[0_0_15px_rgba(16,185,129,0.5)]" },
-  { id: "sunset-orange", name: "Sunset Orange", primary: "bg-orange-500", accent: "bg-pink-500", shadow: "shadow-[0_0_15px_rgba(249,115,22,0.5)]" },
-  { id: "midnight-silver", name: "Midnight Silver", primary: "bg-zinc-500", accent: "bg-white", shadow: "shadow-[0_0_15px_rgba(161,161,170,0.5)]" },
+  { id: "cosmic-violet", name: "Cosmic Violet", primary: "bg-violet-500", accent: "bg-fuchsia-500", shadow: "shadow-sm" },
+  { id: "ocean-blue", name: "Ocean Blue", primary: "bg-blue-500", accent: "bg-cyan-500", shadow: "shadow-sm" },
+  { id: "crimson-red", name: "Crimson Red", primary: "bg-red-500", accent: "bg-orange-500", shadow: "shadow-sm" },
+  { id: "emerald-green", name: "Emerald Green", primary: "bg-emerald-500", accent: "bg-lime-500", shadow: "shadow-sm" },
+  { id: "sunset-orange", name: "Sunset Orange", primary: "bg-orange-500", accent: "bg-pink-500", shadow: "shadow-sm" },
+  { id: "midnight-silver", name: "Midnight Silver", primary: "bg-zinc-500", accent: "bg-white", shadow: "shadow-sm" },
 ] as const;
 
 export default function Navbar() {
@@ -139,13 +139,13 @@ export default function Navbar() {
     const baseClass = `px-2 py-1.5 2xl:px-3.5 2xl:py-2 rounded-full text-xs 2xl:text-sm font-medium transition-all duration-300 border flex-shrink-0 whitespace-nowrap`;
     
     if (href === '/contributor') {
-      return `${baseClass} menu-team-glossy ${isActive ? 'active shadow-[0_0_20px_rgba(139,92,246,0.4)]' : ''}`;
+      return `${baseClass} menu-team-glossy ${isActive ? 'active shadow-sm' : ''}`;
     }
     if (href === '/developer') {
-      return `${baseClass} menu-dev-glossy ${isActive ? 'active shadow-[0_0_20px_rgba(249,115,22,0.4)]' : ''}`;
+      return `${baseClass} menu-dev-glossy ${isActive ? 'active shadow-sm' : ''}`;
     }
     if (href === '/pulse') {
-      return `${baseClass} menu-pulse-glossy ${isActive ? 'active shadow-[0_0_20px_rgba(6,182,212,0.4)]' : ''}`;
+      return `${baseClass} menu-pulse-glossy ${isActive ? 'active shadow-sm' : ''}`;
     }
 
     if (isActive) {
@@ -174,7 +174,7 @@ export default function Navbar() {
     }
 
     if (isActive) {
-      return `${baseClass} bg-violet-500/20 text-violet-300 border-violet-500/30 shadow-[0_0_15px_rgba(139,92,246,0.2)]`;
+      return `${baseClass} bg-violet-500/20 text-violet-300 border-violet-500/30 shadow-sm`;
     }
     
     if (isSpecial) {
@@ -199,7 +199,7 @@ export default function Navbar() {
         <div className={`mx-auto flex max-w-[1600px] w-full items-center justify-between px-3 sm:px-4 lg:px-5 2xl:px-6 transition-all duration-300 gap-2 2xl:gap-4 ${isScrolled ? 'py-2 lg:py-2.5 2xl:py-3' : 'py-3 lg:py-4 2xl:py-5'}`}>
           <Link href="/" className="flex items-center gap-2 2xl:gap-2.5 group flex-shrink-0">
             <div className="relative flex-shrink-0">
-              <div className="h-9 w-9 sm:h-10 sm:w-10 relative overflow-hidden rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(167,139,250,0.5)] group-hover:shadow-[0_0_30px_rgba(167,139,250,0.8)] transition-all duration-500 bg-black border border-white/5">
+              <div className="h-9 w-9 sm:h-10 sm:w-10 relative overflow-hidden rounded-full flex items-center justify-center shadow-sm group-hover:shadow-sm transition-all duration-500 bg-black border border-white/5">
                 <Logo className="w-full h-full object-cover scale-[1.3] group-hover:scale-[1.4] transition-transform duration-500" aria-hidden="true" />
               </div>
               <svg
@@ -223,10 +223,10 @@ export default function Navbar() {
             <div className="hidden xl:flex items-center justify-center gap-0.5 2xl:gap-1.5 font-medium flex-shrink-0"
           >
             <Link href="/courses" className={getLinkClass("/courses")}>
-              <span className="inline-flex items-center gap-1.5">Materials <Icon3D name="snowflake" size={14} /></span>
+              <span>Materials</span>
             </Link>
             <Link href="/gpa" className={getLinkClass("/gpa")}>
-              <span className="inline-flex items-center gap-1.5">GPA Calc <Icon3D name="sparkle" size={14} /></span>
+              <span>GPA Calc</span>
             </Link>
             
             {isAdmin && (() => {
@@ -236,8 +236,8 @@ export default function Navbar() {
                   href="/weekly-challenges" 
                   className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 2xl:px-3.5 rounded-full text-xs 2xl:text-sm font-bold tracking-wide transition-all duration-300 group flex-shrink-0 whitespace-nowrap cursor-pointer overflow-hidden ${
                     isActive 
-                      ? 'bg-gradient-to-r from-purple-900/90 via-purple-950 to-black text-purple-200 border border-purple-400/50 shadow-[0_0_20px_rgba(168,85,247,0.45)] ring-1 ring-purple-400/30 -translate-y-0.5 scale-[1.02]' 
-                      : 'bg-gradient-to-r from-purple-950/60 via-purple-900/40 to-black/80 text-gray-200 border border-purple-500/25 border-t-white/25 hover:border-purple-400/60 hover:text-white shadow-[0_0_12px_rgba(147,51,234,0.2)] hover:shadow-[0_0_22px_rgba(168,85,247,0.5)] hover:-translate-y-0.5 hover:scale-[1.02] backdrop-blur-md'
+                      ? 'bg-gradient-to-r from-purple-900/90 via-purple-950 to-black text-purple-200 border border-purple-400/50 shadow-sm ring-1 ring-purple-400/30 -translate-y-0.5 scale-[1.02]' 
+                      : 'bg-gradient-to-r from-purple-950/60 via-purple-900/40 to-black/80 text-gray-200 border border-purple-500/25 border-t-white/25 hover:border-purple-400/60 hover:text-white shadow-sm hover:shadow-sm hover:-translate-y-0.5 hover:scale-[1.02] backdrop-blur-md'
                   }`}
                 >
                   <span className="absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-transparent pointer-events-none rounded-full" />
@@ -246,14 +246,14 @@ export default function Navbar() {
                     size={14} 
                     className={`transition-all duration-300 flex-shrink-0 ${
                       isActive 
-                        ? 'text-purple-300 drop-shadow-[0_0_8px_rgba(168,85,247,0.9)] animate-pulse' 
-                        : 'text-purple-400 group-hover:text-purple-300 group-hover:rotate-12 group-hover:scale-110 drop-shadow-[0_0_5px_rgba(168,85,247,0.5)]'
+                        ? 'text-purple-300 drop-shadow-sm animate-pulse' 
+                        : 'text-purple-400 group-hover:text-purple-300 group-hover:rotate-12 group-hover:scale-110 drop-shadow-sm'
                     }`} 
                   />
                   
                   <span className="relative z-10 font-bold">Challenges</span>
 
-                  <span className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isActive ? 'bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,1)]' : 'bg-purple-500/40 group-hover:bg-purple-400'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isActive ? 'bg-purple-400 shadow-sm' : 'bg-purple-500/40 group-hover:bg-purple-400'}`} />
                 </Link>
               );
             })()}
@@ -262,17 +262,17 @@ export default function Navbar() {
             
             <div className="relative inline-flex items-center flex-shrink-0">
               <Link href="/pulse" className={getLinkClass("/pulse", true)}>
-                <span className="inline-flex items-center gap-1.5">Paperino Pulse <Icon3D name="sparkle" size={14} /></span>
+                <span>Paperino Pulse</span>
               </Link>
             </div>
             <Link href="/blog" className={getLinkClass("/blog")}>
-              <span className="inline-flex items-center gap-1.5">Guides <Icon3D name="tree" size={14} /></span>
+              <span>Guides</span>
             </Link>
             {user && !isAdmin && (
               <div className="relative inline-flex items-center flex-shrink-0">
                 <Link href="/contributor" className={getLinkClass("/contributor", true)}>Dashboard</Link>
                 {dashboardUnreadCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 z-20 flex h-4 min-w-[18px] items-center justify-center rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-500 px-1 text-[9px] font-black text-white shadow-[0_0_10px_rgba(217,70,239,0.7)] ring-2 ring-[#07050e] animate-in zoom-in duration-300">
+                  <span className="absolute -top-1.5 -right-1.5 z-20 flex h-4 min-w-[18px] items-center justify-center rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-500 px-1 text-[9px] font-black text-white shadow-sm ring-2 ring-[#07050e] animate-in zoom-in duration-300">
                     {dashboardUnreadCount >= 10 ? "10+" : dashboardUnreadCount}
                   </span>
                 )}
@@ -283,15 +283,15 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsLabsOpen(prev => !prev)}
-                className="relative px-2.5 py-1.5 2xl:px-3.5 rounded-full bg-gradient-to-r from-violet-600/10 to-cyan-500/10 backdrop-blur-xl border border-violet-500/20 hover:border-cyan-500/40 shadow-[0_0_15px_rgba(139,92,246,0.08)] hover:shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all duration-500 flex items-center gap-1.5 2xl:gap-2 font-bold text-xs 2xl:text-sm text-white hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer group whitespace-nowrap flex-shrink-0"
+                className="relative px-2.5 py-1.5 2xl:px-3.5 rounded-full bg-gradient-to-r from-violet-600/10 to-cyan-500/10 backdrop-blur-xl border border-violet-500/20 hover:border-cyan-500/40 shadow-sm hover:shadow-sm transition-all duration-500 flex items-center gap-1.5 2xl:gap-2 font-bold text-xs 2xl:text-sm text-white hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer group whitespace-nowrap flex-shrink-0"
               >
                 <span className="flex items-center gap-1.5 text-glow relative z-10">
                   <FlaskConical 
                     size={14} 
-                    className="text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.85)] animate-pulse group-hover:rotate-12 transition-transform duration-300 flex-shrink-0"
+                    className="text-cyan-400 drop-shadow-sm animate-pulse group-hover:rotate-12 transition-transform duration-300 flex-shrink-0"
                   />
                   <span>Paperino Labs</span>
-                  <Icon3D name="snowflake" size={14} />
+                  {/* snowflake removed */}
                 </span>
 
                 <ChevronDown size={14} className={`transition-transform duration-300 relative z-10 text-cyan-400 flex-shrink-0 ${isLabsOpen ? 'rotate-180' : ''}`} />
@@ -305,48 +305,55 @@ export default function Navbar() {
                     onClick={() => setIsLabsOpen(false)}
                     className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item"
                   >
-                    <BrainCircuit size={15} className="text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.6)] group-hover/item:text-cyan-400 transition-colors shrink-0" /> PYQ Analyzer
+                    <BrainCircuit size={15} className="text-amber-400 drop-shadow-sm group-hover/item:text-cyan-400 transition-colors shrink-0" /> PYQ Analyzer
+                  </Link>
+                  <Link
+                    href="/repeated-vault"
+                    onClick={() => setIsLabsOpen(false)}
+                    className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item"
+                  >
+                    <BookOpen size={15} className="text-purple-400 group-hover/item:text-cyan-400 transition-colors shrink-0" /> Repeated Q&amp;A Vault
                   </Link>
                   <Link
                     href="/ats"
                     onClick={() => setIsLabsOpen(false)}
                     className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item"
                   >
-                    <BrainCircuit size={15} className="text-violet-400 drop-shadow-[0_0_6px_rgba(139,92,246,0.6)] group-hover/item:text-cyan-400 transition-colors shrink-0" /> ATS Analyzer
+                    <BrainCircuit size={15} className="text-violet-400 drop-shadow-sm group-hover/item:text-cyan-400 transition-colors shrink-0" /> ATS Analyzer
                   </Link>
                   <button
                     onClick={() => {
                       setIsLabsOpen(false);
                       if (plan === "free" || plan === "plus") {
-                        showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to unlock Exam Emergency Mode.");
+                        showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to access Exam Emergency Mode.");
                       } else {
                         router.push("/exam-emergency");
                       }
                     }}
                     className="w-full flex items-center justify-start gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item text-left"
                   >
-                    <ShieldAlert size={15} className="text-rose-400 drop-shadow-[0_0_6px_rgba(244,63,94,0.6)] group-hover/item:text-cyan-400 transition-colors shrink-0" /> Exam Emergency
+                    <ShieldAlert size={15} className="text-rose-400 drop-shadow-sm group-hover/item:text-cyan-400 transition-colors shrink-0" /> Exam Emergency
                   </button>
                   <Link
                     href="/attendance-mafia"
                     onClick={() => setIsLabsOpen(false)}
                     className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item"
                   >
-                    <ShieldCheck size={15} className="text-emerald-400 drop-shadow-[0_0_6px_rgba(52,211,153,0.6)] group-hover/item:text-cyan-400 transition-colors shrink-0" /> Attendance Shield
+                    <ShieldCheck size={15} className="text-emerald-400 drop-shadow-sm group-hover/item:text-cyan-400 transition-colors shrink-0" /> Attendance Shield
                   </Link>
                   <Link
                     href="/career-dna"
                     onClick={() => setIsLabsOpen(false)}
                     className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item"
                   >
-                    <BrainCircuit size={15} className="text-purple-400 drop-shadow-[0_0_6px_rgba(168,85,247,0.6)] group-hover/item:text-cyan-400 transition-colors shrink-0" /> Internship DNA
+                    <BrainCircuit size={15} className="text-purple-400 drop-shadow-sm group-hover/item:text-cyan-400 transition-colors shrink-0" /> Internship DNA
                   </Link>
                   <Link
                     href="/github-intelligence"
                     onClick={() => setIsLabsOpen(false)}
                     className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item"
                   >
-                    <FolderGit2 size={15} className="text-purple-400 drop-shadow-[0_0_10px_rgba(168,85,247,0.9)] group-hover/item:text-cyan-400 group-hover/item:drop-shadow-[0_0_12px_rgba(34,211,238,0.9)] transition-all shrink-0" /> GitHub Intelligence
+                    <FolderGit2 size={15} className="text-purple-400 drop-shadow-sm group-hover/item:text-cyan-400 group-hover/item:drop-shadow-sm transition-all shrink-0" /> GitHub Intelligence
                   </Link>
                   {youtubeStudyEnabled && (
                     <Link
@@ -354,7 +361,7 @@ export default function Navbar() {
                       onClick={() => setIsLabsOpen(false)}
                       className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item"
                     >
-                      <MonitorPlay size={15} className="text-red-400 drop-shadow-[0_0_6px_rgba(239,68,68,0.6)] group-hover/item:text-cyan-400 transition-colors shrink-0" /> YouTube Study
+                      <MonitorPlay size={15} className="text-red-400 drop-shadow-sm group-hover/item:text-cyan-400 transition-colors shrink-0" /> YouTube Study
                     </Link>
                   )}
                 </div>
@@ -367,7 +374,7 @@ export default function Navbar() {
               <div className="relative inline-flex items-center flex-shrink-0">
                 <Link href="/admin/upload" className={getLinkClass("/admin", true)}>Admin</Link>
                 {adminTotalUnreadCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 z-20 flex h-4 min-w-[18px] items-center justify-center rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-1 text-[9px] font-black text-white shadow-[0_0_10px_rgba(239,68,68,0.7)] ring-2 ring-[#07050e] animate-in zoom-in duration-300">
+                  <span className="absolute -top-1.5 -right-1.5 z-20 flex h-4 min-w-[18px] items-center justify-center rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-1 text-[9px] font-black text-white shadow-sm ring-2 ring-[#07050e] animate-in zoom-in duration-300">
                     {adminTotalUnreadCount > 99 ? "99+" : adminTotalUnreadCount}
                   </span>
                 )}
@@ -385,7 +392,7 @@ export default function Navbar() {
               title="Join WhatsApp Community"
               className="w-8 h-8 rounded-full flex items-center justify-center text-green-400 hover:bg-green-500/10 transition-all duration-200 cursor-pointer"
             >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-[15px] h-[15px] drop-shadow-[0_0_4px_rgba(34,197,94,0.4)]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-[15px] h-[15px] drop-shadow-sm" aria-hidden="true">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
               </svg>
             </a>
@@ -398,7 +405,7 @@ export default function Navbar() {
               title="Follow on Instagram"
               className="w-8 h-8 rounded-full flex items-center justify-center text-pink-400 hover:bg-pink-500/10 transition-all duration-200 cursor-pointer"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-[14px] h-[14px] drop-shadow-[0_0_4px_rgba(236,72,153,0.4)]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-[14px] h-[14px] drop-shadow-sm" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" strokeWidth="2.5" />
@@ -411,7 +418,7 @@ export default function Navbar() {
               title="Customize Theme"
               className="w-8 h-8 rounded-full flex items-center justify-center text-violet-400 hover:bg-violet-500/10 transition-all duration-200 cursor-pointer"
             >
-              <Palette size={15} className="drop-shadow-[0_0_4px_rgba(139,92,246,0.4)]" aria-hidden="true" />
+              <Palette size={15} className="drop-shadow-sm" aria-hidden="true" />
             </button>
           </div>
 
@@ -427,7 +434,7 @@ export default function Navbar() {
                 className="w-7 h-7 rounded-full flex items-center justify-center text-green-400 hover:text-green-300 hover:scale-105 active:scale-95 transition-all duration-200"
                 aria-label="Join WhatsApp Community"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-[15px] h-[15px] drop-shadow-[0_0_4px_rgba(34,197,94,0.4)]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-[15px] h-[15px] drop-shadow-sm" aria-hidden="true">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                 </svg>
               </a>
@@ -441,7 +448,7 @@ export default function Navbar() {
                 className="w-7 h-7 rounded-full flex items-center justify-center text-pink-400 hover:text-pink-300 hover:scale-105 active:scale-95 transition-all duration-200"
                 aria-label="Follow on Instagram"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-[14px] h-[14px] drop-shadow-[0_0_4px_rgba(236,72,153,0.4)]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-[14px] h-[14px] drop-shadow-sm" aria-hidden="true">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" strokeWidth="2.5" />
@@ -455,13 +462,13 @@ export default function Navbar() {
                 aria-label="Customize Theme"
                 className="w-7 h-7 rounded-full flex items-center justify-center text-violet-400 hover:text-violet-300 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
               >
-                <Palette size={14} className="drop-shadow-[0_0_4px_rgba(139,92,246,0.4)]" aria-hidden="true" />
+                <Palette size={14} className="drop-shadow-sm" aria-hidden="true" />
               </button>
             </div>
 
             <Link
               href="/pricing"
-              className="flex flex-shrink-0 whitespace-nowrap items-center gap-1.5 px-2.5 py-1.5 2xl:px-3 rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/15 hover:from-purple-500/25 hover:to-pink-500/25 border border-purple-500/30 border-t-white/25 text-purple-200 hover:text-white text-xs font-bold transition-all shadow-[0_0_15px_rgba(168,85,247,0.15)]"
+              className="flex flex-shrink-0 whitespace-nowrap items-center gap-1.5 px-2.5 py-1.5 2xl:px-3 rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/15 hover:from-purple-500/25 hover:to-pink-500/25 border border-purple-500/30 border-t-white/25 text-purple-200 hover:text-white text-xs font-bold transition-all shadow-sm"
             >
               <Crown size={12} className="text-purple-400 flex-shrink-0" />
               <span className="inline-flex items-center gap-1">Plans <Icon3D name="gift" size={13} /></span>
@@ -482,15 +489,15 @@ export default function Navbar() {
                     {user.displayName?.split(' ')[0] || 'Student'}
                   </span>
                   {isAdmin ? (
-                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white shadow-[0_0_10px_rgba(244,63,94,0.6)]">
+                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white shadow-sm">
                       ADMIN
                     </span>
                   ) : plan === "premium" ? (
-                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-[0_0_8px_#f59e0b]">PREM</span>
+                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-sm">PREM</span>
                   ) : plan === "pro" ? (
-                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-[0_0_8px_rgba(6,182,212,0.5)]">PRO</span>
+                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-sm">PRO</span>
                   ) : plan === "plus" ? (
-                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-[0_0_8px_rgba(168,85,247,0.5)]">PLUS</span>
+                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-sm">PLUS</span>
                   ) : null}
                 </Link>
                 <div className="hidden md:flex items-center flex-shrink-0">
@@ -498,7 +505,7 @@ export default function Navbar() {
                     onClick={logout} 
                     title="Logout"
                     aria-label="Logout"
-                    className="flex flex-shrink-0 items-center justify-center w-8 h-8 2xl:w-9 2xl:h-9 rounded-full bg-red-500/5 border border-red-500/20 text-gray-400 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/30 transition-all duration-300 hover:shadow-[0_0_15px_rgba(239,68,68,0.2)] group"
+                    className="flex flex-shrink-0 items-center justify-center w-8 h-8 2xl:w-9 2xl:h-9 rounded-full bg-red-500/5 border border-red-500/20 text-gray-400 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/30 transition-all duration-300 hover:shadow-sm group"
                   >
                     <LogOut size={15} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
                   </button>
@@ -507,10 +514,10 @@ export default function Navbar() {
             ) : (
               <Link 
                 href="/login" 
-                className="flex-shrink-0 whitespace-nowrap rounded-full bg-white px-3 2xl:px-3.5 py-1.5 text-xs 2xl:text-sm font-semibold text-black transition-all hover:bg-gray-200 active:scale-95 shadow-[0_0_12px_rgba(255,255,255,0.2)] inline-flex items-center gap-1.5"
+                className="flex-shrink-0 whitespace-nowrap rounded-full bg-white px-3 2xl:px-3.5 py-1.5 text-xs 2xl:text-sm font-semibold text-black transition-all hover:bg-gray-200 active:scale-95 shadow-sm inline-flex items-center gap-1.5"
               >
                 <span>Log In</span>
-                <Icon3D name="snowflake" size={14} />
+                {/* snowflake removed */}
               </Link>
             )}
 
@@ -525,7 +532,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu — slide-in drawer */}
+      {/* Mobile Menu - slide-in drawer */}
       {isMobileMenuOpen && (
         <>
           {/* Backdrop */}
@@ -538,7 +545,7 @@ export default function Navbar() {
 
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08]">
               <div className="flex items-center gap-2.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-violet-500 shadow-[0_0_10px_rgba(139,92,246,0.9)] animate-pulse" />
+                <div className="w-2.5 h-2.5 rounded-full bg-violet-500 shadow-sm animate-pulse" />
                 <span className="text-sm font-bold text-white tracking-wide">Menu</span>
               </div>
               <button
@@ -556,7 +563,7 @@ export default function Navbar() {
                 <Link
                   onClick={() => setIsMobileMenuOpen(false)}
                   href="/login"
-                  className="flex items-center justify-center gap-2 w-full rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 px-4 py-2.5 text-white text-sm font-bold shadow-[0_0_20px_rgba(139,92,246,0.35)] active:scale-[0.98] transition-all"
+                  className="flex items-center justify-center gap-2 w-full rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 px-4 py-2.5 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition-all"
                 >
                   <LogIn size={16} />
                   <span>Log In / Sign In</span>
@@ -575,7 +582,7 @@ export default function Navbar() {
                     href="/courses" 
                     className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
                       (pathname === '/courses' || pathname?.startsWith('/courses/'))
-                        ? 'bg-violet-500/15 text-violet-200 border-violet-500/35 font-semibold shadow-[0_0_15px_rgba(139,92,246,0.15)]'
+                        ? 'bg-violet-500/15 text-violet-200 border-violet-500/35 font-semibold shadow-sm'
                         : 'bg-white/[0.03] border-white/[0.06] text-gray-300 hover:text-white hover:bg-white/[0.07] hover:border-white/15 font-medium'
                     }`}
                   >
@@ -584,7 +591,7 @@ export default function Navbar() {
                       <span>Materials</span>
                     </span>
                     {(pathname === '/courses' || pathname?.startsWith('/courses/')) && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(139,92,246,0.8)]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shadow-sm" />
                     )}
                   </Link>
 
@@ -594,7 +601,7 @@ export default function Navbar() {
                     href="/gpa" 
                     className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
                       (pathname === '/gpa' || pathname?.startsWith('/gpa/'))
-                        ? 'bg-violet-500/15 text-violet-200 border-violet-500/35 font-semibold shadow-[0_0_15px_rgba(139,92,246,0.15)]'
+                        ? 'bg-violet-500/15 text-violet-200 border-violet-500/35 font-semibold shadow-sm'
                         : 'bg-white/[0.03] border-white/[0.06] text-gray-300 hover:text-white hover:bg-white/[0.07] hover:border-white/15 font-medium'
                     }`}
                   >
@@ -603,7 +610,7 @@ export default function Navbar() {
                       <span>GPA Calculator</span>
                     </span>
                     {(pathname === '/gpa' || pathname?.startsWith('/gpa/')) && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(139,92,246,0.8)]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shadow-sm" />
                     )}
                   </Link>
 
@@ -616,7 +623,7 @@ export default function Navbar() {
                         href="/weekly-challenges" 
                         className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
                           isActive
-                            ? 'bg-gradient-to-r from-purple-900/80 via-purple-950 to-black text-purple-200 border-purple-400/50 shadow-[0_0_20px_rgba(168,85,247,0.3)] font-semibold'
+                            ? 'bg-gradient-to-r from-purple-900/80 via-purple-950 to-black text-purple-200 border-purple-400/50 shadow-sm font-semibold'
                             : 'bg-purple-950/20 text-purple-200/90 border-purple-500/25 hover:border-purple-400/50 hover:bg-purple-900/30 hover:text-white font-medium'
                         }`}
                       >
@@ -624,7 +631,7 @@ export default function Navbar() {
                           <Gamepad2 size={17} className={`text-purple-400 ${isActive ? 'animate-pulse text-purple-300' : ''}`} />
                           <span>Weekly Challenges</span>
                         </span>
-                        <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,1)]' : 'bg-purple-500/40'}`} />
+                        <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-purple-400 shadow-sm' : 'bg-purple-500/40'}`} />
                       </Link>
                     );
                   })()}
@@ -643,7 +650,7 @@ export default function Navbar() {
                       href="/pulse" 
                       className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
                         (pathname === '/pulse' || pathname?.startsWith('/pulse/'))
-                          ? 'bg-cyan-500/15 text-cyan-200 border-cyan-500/40 font-semibold shadow-[0_0_15px_rgba(6,182,212,0.2)]'
+                          ? 'bg-cyan-500/15 text-cyan-200 border-cyan-500/40 font-semibold shadow-sm'
                           : 'bg-cyan-500/[0.04] border-cyan-500/20 text-cyan-200/90 hover:bg-cyan-500/10 hover:border-cyan-500/35 hover:text-cyan-100 font-medium'
                       }`}
                     >
@@ -652,7 +659,7 @@ export default function Navbar() {
                         <span>Paperino Pulse</span>
                       </span>
                       {(pathname === '/pulse' || pathname?.startsWith('/pulse/')) && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm" />
                       )}
                     </Link>
                   </div>
@@ -663,7 +670,7 @@ export default function Navbar() {
                     href="/blog"
                     className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
                       (pathname === '/blog' || pathname?.startsWith('/blog/'))
-                        ? 'bg-violet-500/15 text-violet-200 border-violet-500/35 font-semibold shadow-[0_0_15px_rgba(139,92,246,0.15)]'
+                        ? 'bg-violet-500/15 text-violet-200 border-violet-500/35 font-semibold shadow-sm'
                         : 'bg-white/[0.03] border-white/[0.06] text-gray-300 hover:text-white hover:bg-white/[0.07] hover:border-white/15 font-medium'
                     }`}
                   >
@@ -681,7 +688,7 @@ export default function Navbar() {
                         href="/contributor" 
                         className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
                           (pathname === '/contributor' || pathname?.startsWith('/contributor/'))
-                            ? 'bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-500/40 font-semibold shadow-[0_0_15px_rgba(217,70,239,0.2)]'
+                            ? 'bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-500/40 font-semibold shadow-sm'
                             : 'bg-fuchsia-500/[0.04] border-fuchsia-500/20 text-fuchsia-200/90 hover:bg-fuchsia-500/10 hover:border-fuchsia-500/35 hover:text-fuchsia-100 font-medium'
                         }`}
                       >
@@ -690,12 +697,12 @@ export default function Navbar() {
                           <span>Dashboard</span>
                         </span>
                         {dashboardUnreadCount > 0 ? (
-                          <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-500 px-1.5 text-[10px] font-black text-white shadow-[0_0_10px_rgba(217,70,239,0.7)]">
+                          <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-500 px-1.5 text-[10px] font-black text-white shadow-sm">
                             {dashboardUnreadCount >= 10 ? "10+" : dashboardUnreadCount}
                           </span>
                         ) : (
                           (pathname === '/contributor' || pathname?.startsWith('/contributor/')) && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400 shadow-[0_0_8px_rgba(217,70,239,0.8)]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400 shadow-sm" />
                           )
                         )}
                       </Link>
@@ -726,6 +733,14 @@ export default function Navbar() {
                         >
                           <BrainCircuit size={15} className="text-amber-400 shrink-0" />
                           <span>PYQ Analyzer</span>
+                        </Link>
+                        <Link 
+                          onClick={() => { setIsMobileMenuOpen(false); setIsLabsMobileOpen(false); }} 
+                          href="/repeated-vault" 
+                          className={`flex items-center gap-2.5 w-full min-h-[40px] px-3 py-2 rounded-lg transition-all text-xs font-semibold ${pathname === '/repeated-vault' ? 'bg-purple-500/15 text-purple-300 border border-purple-500/30' : 'text-gray-300 hover:text-white hover:bg-white/[0.05]'}`}
+                        >
+                          <BookOpen size={15} className="text-purple-400 shrink-0" />
+                          <span>Repeated Q&amp;A Vault</span>
                         </Link>
                         <Link 
                           onClick={() => { setIsMobileMenuOpen(false); setIsLabsMobileOpen(false); }} 
@@ -787,7 +802,7 @@ export default function Navbar() {
                     href="/developer" 
                     className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
                       (pathname === '/developer' || pathname?.startsWith('/developer/'))
-                        ? 'bg-orange-500/15 text-orange-200 border-orange-500/40 font-semibold shadow-[0_0_15px_rgba(249,115,22,0.2)]'
+                        ? 'bg-orange-500/15 text-orange-200 border-orange-500/40 font-semibold shadow-sm'
                         : 'bg-orange-500/[0.04] border-orange-500/20 text-orange-200/90 hover:bg-orange-500/10 hover:border-orange-500/35 hover:text-orange-100 font-medium'
                     }`}
                   >
@@ -796,7 +811,7 @@ export default function Navbar() {
                       <span>Developer</span>
                     </span>
                     {(pathname === '/developer' || pathname?.startsWith('/developer/')) && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-orange-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-orange-400 shadow-sm" />
                     )}
                   </Link>
 
@@ -806,7 +821,7 @@ export default function Navbar() {
                     href="/pricing" 
                     className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
                       pathname === '/pricing'
-                        ? 'bg-purple-500/15 text-purple-200 border-purple-500/40 font-semibold shadow-[0_0_15px_rgba(168,85,247,0.2)]'
+                        ? 'bg-purple-500/15 text-purple-200 border-purple-500/40 font-semibold shadow-sm'
                         : 'bg-purple-500/[0.04] border-purple-500/20 text-purple-200/90 hover:bg-purple-500/10 hover:border-purple-500/35 hover:text-purple-100 font-medium'
                     }`}
                   >
@@ -829,7 +844,7 @@ export default function Navbar() {
                         href="/admin/upload" 
                         className={`flex items-center justify-between w-full min-h-[46px] px-3.5 py-2.5 rounded-xl transition-all duration-200 border text-sm cursor-pointer active:scale-[0.99] ${
                           pathname?.startsWith('/admin')
-                            ? 'bg-purple-500/15 text-purple-200 border-purple-500/40 font-semibold shadow-[0_0_15px_rgba(168,85,247,0.2)]'
+                            ? 'bg-purple-500/15 text-purple-200 border-purple-500/40 font-semibold shadow-sm'
                             : 'bg-purple-500/[0.04] border-purple-500/20 text-purple-200/90 hover:bg-purple-500/10 hover:border-purple-500/35 hover:text-purple-100 font-medium'
                         }`}
                       >
@@ -838,12 +853,12 @@ export default function Navbar() {
                           <span>Admin Dashboard</span>
                         </span>
                         {adminTotalUnreadCount > 0 ? (
-                          <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-1.5 text-[10px] font-black text-white shadow-[0_0_10px_rgba(239,68,68,0.7)]">
+                          <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-1.5 text-[10px] font-black text-white shadow-sm">
                             {adminTotalUnreadCount > 99 ? "99+" : adminTotalUnreadCount}
                           </span>
                         ) : (
                           pathname?.startsWith('/admin') && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,0.8)]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-sm" />
                           )
                         )}
                       </Link>
@@ -853,13 +868,13 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Drawer Footer — Auth */}
+            {/* Drawer Footer - Auth */}
             <div className="px-3 pb-6 pt-3 border-t border-white/[0.07]">
               {!user ? (
                 <Link
                   onClick={() => setIsMobileMenuOpen(false)}
                   href="/login"
-                  className="flex items-center justify-center w-full rounded-xl bg-[color:var(--primary-600)] px-6 py-3 text-white text-sm font-bold shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.5)] transition-all"
+                  className="flex items-center justify-center w-full rounded-xl bg-[color:var(--primary-600)] px-6 py-3 text-white text-sm font-bold shadow-sm hover:shadow-sm transition-all"
                 >
                   Log In
                 </Link>
@@ -876,13 +891,13 @@ export default function Navbar() {
                       <p className="text-[10px] text-gray-400 truncate">{user.email}</p>
                     </div>
                     {isAdmin ? (
-                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white shadow-[0_0_10px_rgba(244,63,94,0.6)]">ADMIN</span>
+                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white shadow-sm">ADMIN</span>
                     ) : plan === "premium" ? (
-                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-[0_0_8px_#f59e0b]">PREM</span>
+                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-sm">PREM</span>
                     ) : plan === "pro" ? (
-                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-[0_0_8px_rgba(6,182,212,0.5)]">PRO</span>
+                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-sm">PRO</span>
                     ) : plan === "plus" ? (
-                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-[0_0_8px_rgba(168,85,247,0.5)]">PLUS</span>
+                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-sm">PLUS</span>
                     ) : (
                       <span className="text-[9px] font-medium px-2 py-0.5 rounded bg-white/10 text-gray-400">FREE</span>
                     )}
@@ -914,7 +929,7 @@ export default function Navbar() {
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsThemeOpen(false)}></div>
           
-          <div className="relative w-full max-w-2xl bg-black/80 backdrop-blur-3xl border border-white/10 rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+          <div className="relative w-full max-w-2xl bg-black/80 backdrop-blur-3xl border border-white/10 rounded-[2rem] shadow-sm overflow-hidden animate-in fade-in zoom-in-95 duration-300">
             <div className="p-6 border-b border-white/5 flex justify-between items-center bg-white/[0.02]">
               <div>
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">

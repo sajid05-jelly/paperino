@@ -36,9 +36,17 @@ const FAIRY_BULBS = [
 
 const SANTA_GIFTS = [
   {
+    title: "4x Repeated Question Vault is Live!",
+    message:
+      "Get 4-year frequency-ranked Part B & Part C repeated questions for 34+ SRM subjects in clean 2026 exam format - ready for instant download!",
+    ctaLabel: "Open Repeated Vault",
+    ctaHref: "/repeated-vault",
+    tag: "New Feature Gift",
+  },
+  {
     title: "2026 Regulation Materials Are Live!",
     message:
-      "We have uploaded 2026 Regulation materials — check them out! If you have any 2026 notes or question papers, please upload them on Paperino. We will mention your name in Credits and give you Plus & Pro plans for FREE. Think of Paperino as your own website. Thank you, guys!",
+      "We have uploaded 2026 Regulation materials - check them out! If you have any 2026 notes or question papers, please upload them on Paperino. We will mention your name in Credits and give you Plus & Pro plans for FREE. Think of Paperino as your own website. Thank you, guys!",
     ctaLabel: "Check 2026 Materials",
     ctaHref: "/courses",
     tag: "2026 Regulation Gift",
@@ -46,7 +54,7 @@ const SANTA_GIFTS = [
   {
     title: "Get Free Plus & Pro Plans!",
     message:
-      "Share your 2026 Regulation notes and PYQs with other students on Paperino. Your name will be mentioned in the Credits, and contributors get Plus & Pro plans completely FREE. Treat Paperino like your own site — thank you!",
+      "Share your 2026 Regulation notes and PYQs with other students on Paperino. Your name will be mentioned in the Credits, and contributors get Plus & Pro plans completely FREE. Treat Paperino like your own site - thank you!",
     ctaLabel: "View Free Plans",
     ctaHref: "/pricing",
     tag: "Free Plans & Credits",
@@ -208,7 +216,7 @@ export default function ChristmasDecorations() {
         </div>
       </div>
 
-      {/* 4. Interactive Live "Christmas Thatha" (Santa Giving Gifts) Widget — Home Page Only */}
+      {/* 4. Interactive Live "Christmas Thatha" (Santa Giving Gifts) Widget - Home Page Only */}
       {SHOW_SANTA_GIFT_WIDGET && isHomePage && (santaHidden ? (
         <button
           type="button"
@@ -223,11 +231,13 @@ export default function ChristmasDecorations() {
       ) : (
         <div className="fixed bottom-5 left-4 md:bottom-8 md:left-6 z-[9700] flex flex-col items-start gap-2.5">
           {/* Interactive Gift Popover Card */}
-          {giftModalOpen && (
-            <div className="w-[300px] sm:w-[355px] rounded-2xl bg-[#0e081c]/95 border border-rose-400/35 p-4 shadow-[0_12px_36px_rgba(0,0,0,0.65)] animate-in fade-in slide-in-from-bottom-4 duration-200 relative overflow-hidden">
-              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400" />
+          {giftModalOpen && (() => {
+            const isVaultGift = giftIndex % SANTA_GIFTS.length === 0;
+            return (
+            <div className={`w-[300px] sm:w-[355px] rounded-2xl bg-[#0e081c]/95 border p-4 shadow-[0_12px_36px_rgba(0,0,0,0.65)] animate-in fade-in slide-in-from-bottom-4 duration-200 relative overflow-hidden ${isVaultGift ? "border-amber-400/60 shadow-sm" : "border-rose-400/35"}`}>
+              <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${isVaultGift ? "from-amber-300 via-yellow-400 to-amber-500" : "from-red-500 via-amber-400 to-emerald-400"}`} />
               <div className="flex items-center justify-between gap-2 mb-2 pt-1">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-[10px] font-bold uppercase tracking-wider text-rose-200">
+                <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${isVaultGift ? "bg-amber-400/20 border-amber-300/50 text-amber-200" : "bg-rose-500/15 border-rose-400/30 text-rose-200"}`}>
                   {activeGift.tag}
                 </span>
                 <button
@@ -251,7 +261,8 @@ export default function ChristmasDecorations() {
                 <Link
                   href={activeGift.ctaHref}
                   onClick={handleCloseGiftCard}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 hover:brightness-110 text-white text-xs font-bold shadow-md transition-all"
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r hover:brightness-110 text-xs font-extrabold transition-all ${isVaultGift ? "from-amber-300 via-yellow-400 to-amber-500 !text-black shadow-sm" : "from-rose-600 via-red-600 to-amber-600 text-white shadow-md"}`}
+                  style={isVaultGift ? { color: "#000000" } : undefined}
                 >
                   <span>{activeGift.ctaLabel}</span>
                   <ArrowRight size={13} />
@@ -266,7 +277,8 @@ export default function ChristmasDecorations() {
                 </button>
               </div>
             </div>
-          )}
+            );
+          })()}
 
           {/* Animated Santa Character & Gift Box Button */}
           <div className="relative group flex items-center gap-2">
