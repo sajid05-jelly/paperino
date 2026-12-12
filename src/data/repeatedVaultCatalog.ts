@@ -8,6 +8,7 @@ export interface VaultSubject {
 }
 
 export const REPEATED_VAULT_SUBJECTS: VaultSubject[] = [
+  { code: "21LEH104T", name: "GERMAN", regulation: "R2026", fileName: "21LEH104T_german_2026.pdf", repeatedCount: 13, totalQuestions: 13 },
   { code: "21LEH105T", name: "JAPANESE", regulation: "R2026", fileName: "21LEH105T_japanese_2026.pdf", repeatedCount: 14, totalQuestions: 14 },
   { code: "21MAB101T", name: "CALCULUS AND LINEAR ALGEBRA", regulation: "R2026", fileName: "21MAB101T_calculus-and-linear-algebra_2026.pdf", repeatedCount: 4, totalQuestions: 25 },
   { code: "21CYB101J", name: "CHEMISTRY", regulation: "R2026", fileName: "21CYB101J_chemistry_2026.pdf", repeatedCount: 4, totalQuestions: 25 },
