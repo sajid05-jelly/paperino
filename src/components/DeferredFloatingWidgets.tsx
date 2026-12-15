@@ -8,6 +8,7 @@ const ThemeSelector = dynamic(() => import("@/components/ThemeSelector"), { ssr:
 const BackToTop = dynamic(() => import("@/components/BackToTop"), { ssr: false });
 const CookieConsent = dynamic(() => import("@/components/CookieConsent"), { ssr: false });
 const ChristmasDecorations = dynamic(() => import("@/components/ChristmasDecorations"), { ssr: false });
+const FreeLaunchAnnouncement = dynamic(() => import("@/components/FreeLaunchAnnouncement"), { ssr: false });
 
 /**
  * Defers non-critical floating widgets until after initial paint/idle so main-thread
@@ -40,6 +41,7 @@ export default function DeferredFloatingWidgets() {
       <BackToTop />
       <CookieConsent />
       <ChristmasDecorations />
+      <FreeLaunchAnnouncement />
     </>
   );
 }
