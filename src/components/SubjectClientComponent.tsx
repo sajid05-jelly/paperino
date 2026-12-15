@@ -5,25 +5,15 @@ import { useRouter } from "next/navigation";
 import { db } from "@/lib/firebase";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import Link from "next/link";
-import { FileText, Loader2, Download, Check, History, BookOpen, HelpCircle, Upload, Sparkles, Clock, Lock, Eye, X, ThumbsUp, ThumbsDown, Trash2, Plus, ArrowLeft, Award } from "lucide-react";
+import { FileText, Loader2, Download, Check, History, BookOpen, HelpCircle, Upload, Sparkles, Clock, Lock, Eye, Trash2, Plus, ArrowLeft, Award } from "lucide-react";
 import { useSubjects } from "@/context/SubjectsContext";
 import { useAuth } from "@/context/AuthContext";
 import dynamic from "next/dynamic";
 
 const QuickUploadModal = dynamic(() => import("@/components/QuickUploadModal"), { ssr: false });
 const SuggestSubjectModal = dynamic(() => import("@/components/SuggestSubjectModal"), { ssr: false });
-const DocPreviewViewer = dynamic(() => import("@/components/DocPreviewViewer"), {
-  loading: () => (
-    <div className="flex flex-col items-center justify-center p-12 text-purple-400">
-      <Loader2 className="animate-spin mb-3" size={32} />
-      <p className="text-xs text-gray-400">Loading document viewer...</p>
-    </div>
-  ),
-  ssr: false
-});
 import { triggerSecureDownload, extractDriveFileId, getDriveViewUrl } from "@/lib/driveUtils";
 import { useToast } from "@/components/Toast";
-import { usePlanGate } from "@/context/PlanGateContext";
 import { logFirestoreRead, logFirestoreCacheHit } from "@/lib/firestoreDiagnostics";
 
 import { getSubjectSlug } from "@/lib/seoUtils";
@@ -96,8 +86,7 @@ export default function SubjectClientComponent({
   const router = useRouter();
   const resolvedParams = use(params);
   const { deptId, semId, subjectId } = resolvedParams;
-  const { user, isAdmin, isContributor, loading: authLoading, canAccess } = useAuth();
-  const { showPlanGate } = usePlanGate();
+  const { user, isAdmin, isContributor, loading: authLoading } = useAuth();
   const { showToast, dismissToast } = useToast();
   const { subjects: dynamicSubjects, lazyLoadSubjects, deleteSubject, departments } = useSubjects();
   const currentDeptName = serverOverview?.deptName || departments.find(d => d.id === deptId)?.name || (deptId === "btech" ? "B.Tech" : (deptId || "").toUpperCase());
@@ -129,7 +118,6 @@ export default function SubjectClientComponent({
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [uploadCategory, setUploadCategory] = useState<"pyq" | "notes" | "questions">("pyq");
-  const [previewMat, setPreviewMat] = useState<any | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [downloadedId, setDownloadedId] = useState<string | null>(null);
   const [showDeleteSubjectModal, setShowDeleteSubjectModal] = useState(false);
@@ -188,14 +176,14 @@ export default function SubjectClientComponent({
   const handlePreviewClick = (mat: any) => {
     const driveId = extractDriveFileId(mat.fileId || "") || extractDriveFileId(mat.fileUrl || "");
     if (driveId) {
-      setPreviewMat(mat);
+      window.open(getDriveViewUrl(driveId), "_blank", "noopener,noreferrer");
       return;
     }
-    if (!canAccess("pdfPreview")) {
-      showPlanGate("In-browser PDF Preview", "premium", "PDF preview is available with Paperino.");
+    if (mat.fileUrl) {
+      window.open(mat.fileUrl, "_blank", "noopener,noreferrer");
       return;
     }
-    setPreviewMat(mat);
+    showToast("No file available to view", "error");
   };
 
   const handleDownloadMaterial = async (mat: any) => {
@@ -671,14 +659,27 @@ export default function SubjectClientComponent({
           )}
         </div>
         <div className="flex items-center justify-center gap-1.5 shrink-0">
-          <button 
-            onClick={() => handlePreviewClick(mat)} 
-            className="p-2.5 text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10 rounded-xl transition-all border border-white/5 cursor-pointer" 
-            title={`Preview ${subjectName} ${mat.title}`} 
-            aria-label={`Preview ${subjectName} ${mat.title}`}
-          >
-            <Eye size={14} />
-          </button>
+          {driveViewHref ? (
+            <a
+              href={driveViewHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10 rounded-xl transition-all border border-white/5 cursor-pointer inline-flex items-center justify-center"
+              title={`View in Google Drive — ${subjectName} ${mat.title}`}
+              aria-label={`View ${subjectName} ${mat.title}`}
+            >
+              <Eye size={14} />
+            </a>
+          ) : (
+            <button
+              onClick={() => handlePreviewClick(mat)}
+              className="p-2.5 text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10 rounded-xl transition-all border border-white/5 cursor-pointer"
+              title={`View ${subjectName} ${mat.title}`}
+              aria-label={`View ${subjectName} ${mat.title}`}
+            >
+              <Eye size={14} />
+            </button>
+          )}
           {driveViewHref ? (
             <a
               href={driveViewHref}
@@ -1095,105 +1096,6 @@ export default function SubjectClientComponent({
         )}
 
       </div>
-
-      {/* PDF / Document Preview Lightbox Overlay */}
-      {previewMat && (
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-24 pb-4 animate-in fade-in duration-300">
-          <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setPreviewMat(null)}></div>
-          <div className="bg-[#0b0816] w-full max-w-6xl h-[calc(100vh-6rem)] rounded-3xl border border-white/10 overflow-hidden flex flex-col relative z-10 shadow-sm">
-            
-            {/* Header */}
-            <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#0e091b] relative z-20 flex-shrink-0">
-              <div className="min-w-0 pr-4">
-                <h3 className="text-sm font-bold text-white truncate" title={previewMat.title}>{previewMat.title}</h3>
-                <p className="text-[11px] text-purple-300/70 font-mono truncate mt-0.5">{previewMat.fileName}</p>
-              </div>
-              <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0 relative z-30">
-                {(() => {
-                  const previewDriveId = extractDriveFileId(previewMat.fileId || "") || extractDriveFileId(previewMat.fileUrl || "");
-                  const previewDriveHref = previewDriveId ? getDriveViewUrl(previewDriveId) : "";
-                  if (previewDriveHref) {
-                    return (
-                      <a
-                        href={previewDriveHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => {
-                          setDownloadedId(previewMat.id);
-                          setTimeout(() => {
-                            setDownloadedId(prev => (prev === previewMat.id ? null : prev));
-                          }, 2500);
-                        }}
-                        className={`p-2 rounded-xl transition-all border border-white/5 cursor-pointer inline-flex items-center justify-center ${
-                          downloadedId === previewMat.id
-                            ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                            : "bg-white/5 hover:bg-white/10 text-gray-300 hover:text-purple-300"
-                        }`}
-                        title="Open in Google Drive"
-                      >
-                        {downloadedId === previewMat.id ? (
-                          <Check size={16} className="text-emerald-400" />
-                        ) : (
-                          <Download size={16} />
-                        )}
-                      </a>
-                    );
-                  }
-                  return (
-                    <button 
-                      disabled={downloadingId === previewMat.id}
-                      onClick={() => handleDownloadMaterial(previewMat)} 
-                      className={`p-2 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
-                        downloadedId === previewMat.id
-                          ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                          : "bg-white/5 hover:bg-white/10 text-gray-300 hover:text-purple-300"
-                      }`}
-                      title={
-                        downloadingId === previewMat.id
-                          ? "Downloading..."
-                          : downloadedId === previewMat.id
-                          ? "Downloaded"
-                          : "Download File"
-                      }
-                    >
-                      {downloadingId === previewMat.id ? (
-                        <Loader2 size={16} className="text-purple-400 animate-spin" />
-                      ) : downloadedId === previewMat.id ? (
-                        <Check size={16} className="text-emerald-400" />
-                      ) : (
-                        <Download size={16} />
-                      )}
-                    </button>
-                  );
-                })()}
-                <button 
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setPreviewMat(null);
-                  }} 
-                  className="p-2 rounded-xl bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-400 transition-all cursor-pointer" 
-                  title="Close Preview"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-            </div>
-
-            {/* Document Preview container */}
-            <div className="flex-1 bg-[#050308] relative min-h-[500px]">
-              <DocPreviewViewer
-                mat={previewMat}
-                onDownload={() => {
-                  setDownloadingId(previewMat.id);
-                  triggerSecureDownload(previewMat, showToast, dismissToast, (loading) => {
-                    if (!loading) setDownloadingId(null);
-                  });
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Upload Modal */}
       {isUploadModalOpen && (

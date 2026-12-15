@@ -3,20 +3,9 @@ import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
 import path from "path";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ['firebase-admin', '@napi-rs/canvas', 'pdfjs-dist'],
+  serverExternalPackages: ['firebase-admin'],
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion', 'three', '@react-three/drei'],
-  },
-  outputFileTracingIncludes: {
-    '/api/download': [
-      './public/paperino-logo.png',
-      './public/standard_fonts/**/*',
-      './node_modules/pdfjs-dist/legacy/build/**/*',
-      './node_modules/pdfjs-dist/cmaps/**/*',
-      './node_modules/pdfjs-dist/wasm/**/*',
-      './node_modules/pdfjs-dist/iccs/**/*',
-      './node_modules/pdfjs-dist/standard_fonts/**/*',
-    ],
   },
   turbopack: {
     root: process.cwd(),

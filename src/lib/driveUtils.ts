@@ -109,195 +109,24 @@ export async function triggerSecureDownload(
     fileUrl?: string | null;
   },
   showToast?: (msg: string, type: "success" | "error" | "info" | "warning") => string | void,
-  dismissToast?: (id: string) => void,
+  _dismissToast?: (id: string) => void,
   onLoadingChange?: (loading: boolean) => void
 ): Promise<boolean> {
+  onLoadingChange?.(false);
   const driveId = extractDriveFileId(mat.fileId || "") || extractDriveFileId(mat.fileUrl || "");
   if (driveId) {
-    onLoadingChange?.(false);
     window.open(getDriveViewUrl(driveId), "_blank", "noopener,noreferrer");
-    showToast?.("Opening in Google Drive for free download.", "success");
+    showToast?.("Opening in Google Drive for free view & download.", "success");
     return true;
   }
 
-  if ((!mat.id && !mat.fileId) || (mat.fileUrl && mat.fileUrl.includes("firebasestorage.googleapis.com"))) {
-    if (mat.fileUrl) {
-      window.open(mat.fileUrl, "_blank", "noopener,noreferrer");
-      return true;
-    }
-    showToast?.("No file available for download", "error");
-    return false;
-  }
-
-  try {
-    const { auth } = await import("./firebase");
-    const user = auth.currentUser;
-    if (!user) {
-      onLoadingChange?.(false);
-      showToast?.("Please sign in to download this material.", "error");
-      return false;
-    }
-
-    onLoadingChange?.(true);
-    if (typeof window !== "undefined") {
-      (window as any).__activeDownloads = true;
-    }
-
-    const token = await user.getIdToken();
-
-    // Resolve user's actual profile name from Firebase Auth / Google Provider / sessionStorage / email
-    let clientDisplayName = user.displayName || "";
-    if (!clientDisplayName && user.providerData && user.providerData.length > 0) {
-      for (const provider of user.providerData) {
-        if (provider.displayName) {
-          clientDisplayName = provider.displayName;
-          break;
-        }
-      }
-    }
-    if (!clientDisplayName && typeof window !== "undefined") {
-      try {
-        const cachedRaw = sessionStorage.getItem(`paperino_user_profile_${user.uid}`);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          const d = cached?.data;
-          if (d?.displayName && d.displayName !== "Student" && d.displayName !== "Paperino User") {
-            clientDisplayName = d.displayName;
-          } else if (d?.username) {
-            clientDisplayName = d.username;
-          } else if (d?.name) {
-            clientDisplayName = d.name;
-          }
-        }
-      } catch {}
-    }
-    if (!clientDisplayName && user.email) {
-      clientDisplayName = user.email.split("@")[0].replace(/[._-]/g, " ").trim();
-    }
-
-    // 1. Fetch secure temporary download token with retry & direct Firebase ID token fallback
-    let downloadToken = "";
-    const tokenEndpoint =
-      typeof window !== "undefined" && window.location?.origin
-        ? `${window.location.origin}/api/download/token`
-        : "/api/download/token";
-
-    let lastTokenFetchErr: any = null;
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const tokenRes = await fetch(tokenEndpoint, {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            displayName: clientDisplayName || user.displayName || "",
-            email: user.email || "",
-            uid: user.uid
-          })
-        });
-
-        if (!tokenRes.ok) {
-          const tokenErr = await tokenRes.json().catch(() => ({}));
-
-          if (tokenRes.status === 403 && tokenErr.limit !== undefined && tokenErr.plan) {
-            if (typeof window !== "undefined") {
-              window.dispatchEvent(
-                new CustomEvent("LIMIT_REACHED", {
-                  detail: { featureName: "Downloads", plan: tokenErr.plan, limit: tokenErr.limit }
-                })
-              );
-            }
-            throw new Error("LIMIT_REACHED");
-          }
-
-          throw new Error(tokenErr.message || "Failed to establish a secure download session.");
-        }
-
-        const tokenJson = await tokenRes.json();
-        if (tokenJson?.token) {
-          downloadToken = tokenJson.token;
-          break;
-        }
-      } catch (fetchErr: any) {
-        if (fetchErr?.message === "LIMIT_REACHED") throw fetchErr;
-        lastTokenFetchErr = fetchErr;
-        if (attempt === 0) {
-          await new Promise((r) => setTimeout(r, 350));
-        }
-      }
-    }
-
-    // If /api/download/token failed with a transient network error ("Failed to fetch"),
-    // fall back directly to the verified Firebase ID token, which /api/download natively accepts.
-    if (!downloadToken) {
-      if (token) {
-        downloadToken = token;
-      } else {
-        throw lastTokenFetchErr || new Error("Failed to establish a secure download session.");
-      }
-    }
-
-    // 2. Direct browser download trigger via token URL
-    const resolvedFileId = mat.fileId || extractDriveFileId(mat.fileUrl || "");
-    const matParam = mat.id ? `matId=${encodeURIComponent(mat.id)}` : "";
-    const fileParam = resolvedFileId ? `fileId=${encodeURIComponent(resolvedFileId)}` : "";
-    const nameParam = (mat.fileName || mat.title) ? `fileName=${encodeURIComponent(mat.fileName || mat.title || "")}` : "";
-    const identifierQuery = [matParam, fileParam, nameParam].filter(Boolean).join("&");
-    const downloadUrl = `/api/download?${identifierQuery}&token=${encodeURIComponent(downloadToken)}`;
-
-    // Cross-browser & Mobile download trigger handling:
-    // Using target="_blank" and download attribute initiates download without unloading the current page,
-    // completely eliminating the black/blank screen issue on mobile (iOS Safari & Chrome Android).
-    const isMobile = typeof navigator !== "undefined" && (
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
-    );
-
-    let downloadFileName = mat.fileName || mat.title || "material.pdf";
-    if (!downloadFileName.includes(".") && (!mat.fileUrl || !mat.fileUrl.match(/\.(docx|pptx|xlsx|zip|png|jpg|jpeg)/i))) {
-      downloadFileName = `${downloadFileName}.pdf`;
-    }
-
-    const link = document.createElement("a");
-    link.href = downloadUrl;
-    link.setAttribute("download", downloadFileName);
-    if (isMobile) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
-    link.style.display = "none";
-    document.body.appendChild(link);
-    link.click();
-    setTimeout(() => {
-      try {
-        document.body.removeChild(link);
-      } catch {}
-    }, 500);
-
-    setTimeout(() => {
-      if (typeof window !== "undefined") {
-        (window as any).__activeDownloads = false;
-      }
-      onLoadingChange?.(false);
-    }, 1000);
-
-    showToast?.("Download started successfully", "success");
+  if (mat.fileUrl) {
+    window.open(mat.fileUrl, "_blank", "noopener,noreferrer");
     return true;
-  } catch (err: any) {
-    if (typeof window !== "undefined") {
-      (window as any).__activeDownloads = false;
-    }
-    onLoadingChange?.(false);
-
-    if (err.message === "LIMIT_REACHED") return false;
-
-    console.error("Secure download failed:", err);
-    showToast?.(err.message || "Failed to download material.", "error");
-    return false;
   }
+
+  showToast?.("No file available for download", "error");
+  return false;
 }
 
 /**
