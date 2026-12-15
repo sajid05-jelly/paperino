@@ -485,10 +485,10 @@ export async function renderCreditsCoverPageJpeg(
   // 4 separated rows
   const formattedIST = formatISTTimestamp(input.downloadedAt || new Date());
   const rows: Array<{ label: string; value: string; mono?: boolean }> = [
-    { label: "DOWNLOADED BY", value: input.userName || "Paperino User" },
-    { label: "USER ID", value: input.userId },
-    { label: "DOWNLOADED ON", value: formattedIST },
-    { label: "DOWNLOAD ID", value: input.downloadId },
+    { label: "CURATED BY", value: "Paperino Academic Team" },
+    { label: "EDITION", value: "Official Verified Study Resource (2026)" },
+    { label: "PLATFORM", value: "Paperino Study Hub" },
+    { label: "WEBSITE", value: "paperino.site" },
   ];
 
   const labelColX = cardX + pt(18);
@@ -614,7 +614,7 @@ export function drawDiagonalBrandWatermark(
   ctx.translate(width / 2, height / 2);
   ctx.rotate((-30 * Math.PI) / 180);
   ctx.font = `bold ${fontSize}px ${fontFamilyBold}`;
-  ctx.fillStyle = "rgba(25, 25, 25, 0.10)";
+  ctx.fillStyle = "rgba(25, 25, 25, 0.18)";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 

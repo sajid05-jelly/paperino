@@ -85,7 +85,9 @@ const VideoThumbnail = ({ video }: { video: VideoResult }) => {
   );
 };
 
-export default function YouTubeStudyPage() {
+import PremiumAiGate from "@/components/PremiumAiGate";
+
+function YouTubeStudyPageInner() {
   const { showToast } = useToast();
   const { user, isAdmin, canAccess } = useAuth();
   const { showPlanGate } = usePlanGate();
@@ -176,9 +178,14 @@ export default function YouTubeStudyPage() {
     setHasSearched(true);
 
     try {
+      const { auth } = await import("@/lib/firebase");
+      const token = await auth.currentUser?.getIdToken();
       const res = await fetch("/api/youtube-study/search", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           subject: subjectName,
           topic: topic.trim(),
@@ -663,5 +670,14 @@ export default function YouTubeStudyPage() {
         )}
       </div>
     </div>
+  );
+}
+
+
+export default function YouTubeStudyPage() {
+  return (
+    <PremiumAiGate toolName="YouTube Study AI">
+      <YouTubeStudyPageInner />
+    </PremiumAiGate>
   );
 }

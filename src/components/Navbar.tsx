@@ -321,19 +321,13 @@ export default function Navbar() {
                   >
                     <BrainCircuit size={15} className="text-violet-400 drop-shadow-sm group-hover/item:text-cyan-400 transition-colors shrink-0" /> ATS Analyzer
                   </Link>
-                  <button
-                    onClick={() => {
-                      setIsLabsOpen(false);
-                      if (plan === "free" || plan === "plus") {
-                        showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to access Exam Emergency Mode.");
-                      } else {
-                        router.push("/exam-emergency");
-                      }
-                    }}
-                    className="w-full flex items-center justify-start gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item text-left"
+                  <Link
+                    href="/exam-emergency"
+                    onClick={() => setIsLabsOpen(false)}
+                    className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/[0.04] transition-all text-xs font-bold group/item"
                   >
                     <ShieldAlert size={15} className="text-rose-400 drop-shadow-sm group-hover/item:text-cyan-400 transition-colors shrink-0" /> Exam Emergency
-                  </button>
+                  </Link>
                   <Link
                     href="/attendance-mafia"
                     onClick={() => setIsLabsOpen(false)}
@@ -494,10 +488,6 @@ export default function Navbar() {
                     </span>
                   ) : plan === "premium" ? (
                     <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-sm">PREM</span>
-                  ) : plan === "pro" ? (
-                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-sm">PRO</span>
-                  ) : plan === "plus" ? (
-                    <span className="hidden sm:inline-block text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-sm">PLUS</span>
                   ) : null}
                 </Link>
                 <div className="hidden md:flex items-center flex-shrink-0">
@@ -894,13 +884,7 @@ export default function Navbar() {
                       <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white shadow-sm">ADMIN</span>
                     ) : plan === "premium" ? (
                       <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-sm">PREM</span>
-                    ) : plan === "pro" ? (
-                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-sm">PRO</span>
-                    ) : plan === "plus" ? (
-                      <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-sm">PLUS</span>
-                    ) : (
-                      <span className="text-[9px] font-medium px-2 py-0.5 rounded bg-white/10 text-gray-400">FREE</span>
-                    )}
+                    ) : null}
                   </Link>
                   <button
                     onClick={() => { setIsMobileMenuOpen(false); logout(); }}

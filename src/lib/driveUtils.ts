@@ -15,6 +15,10 @@ export function extractDriveFileId(input: string): string {
   if (!input) return "";
   const trimmed = input.trim();
 
+  // Check query ?fileId= before non-Drive http rejection (handles /api/download?fileId=... links)
+  const matchFileIdParam = trimmed.match(/[?&]fileId=([a-zA-Z0-9_-]{10,60})/);
+  if (matchFileIdParam && matchFileIdParam[1]) return matchFileIdParam[1];
+
   // If it's a Firebase Storage or non-Drive URL, return empty so direct URL preview is used
   if (trimmed.includes("firebasestorage.googleapis.com") || (trimmed.startsWith("http") && !trimmed.includes("drive.google.com") && !trimmed.includes("docs.google.com"))) {
     return "";
@@ -82,6 +86,8 @@ export function getDownloadHref(mat: {
   fileId?: string | null;
   fileUrl?: string | null;
 }): string {
+  const driveId = extractDriveFileId(mat.fileId || "") || extractDriveFileId(mat.fileUrl || "");
+  if (driveId) return getDriveViewUrl(driveId);
   if (mat.id) return `/api/download?matId=${encodeURIComponent(mat.id)}`;
   if (mat.fileId) return getProxyDownloadUrl(mat.fileId, mat.id, mat.title || mat.fileName);
   if (mat.fileUrl) return mat.fileUrl; // legacy fallback
@@ -106,9 +112,17 @@ export async function triggerSecureDownload(
   dismissToast?: (id: string) => void,
   onLoadingChange?: (loading: boolean) => void
 ): Promise<boolean> {
+  const driveId = extractDriveFileId(mat.fileId || "") || extractDriveFileId(mat.fileUrl || "");
+  if (driveId) {
+    onLoadingChange?.(false);
+    window.open(getDriveViewUrl(driveId), "_blank", "noopener,noreferrer");
+    showToast?.("Opening in Google Drive for free download.", "success");
+    return true;
+  }
+
   if ((!mat.id && !mat.fileId) || (mat.fileUrl && mat.fileUrl.includes("firebasestorage.googleapis.com"))) {
     if (mat.fileUrl) {
-      window.open(mat.fileUrl, "_blank");
+      window.open(mat.fileUrl, "_blank", "noopener,noreferrer");
       return true;
     }
     showToast?.("No file available for download", "error");

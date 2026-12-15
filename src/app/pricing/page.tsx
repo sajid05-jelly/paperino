@@ -52,79 +52,24 @@ export default function PricingPage() {
       name: "Free",
       price: "₹0",
       period: "forever",
-      tagline: "Essential study tools and unlimited material uploads for every student.",
+      tagline: "Unlimited study material & PYQ downloads for every student, plus essential tools.",
       features: [
-        { name: "Downloads: 5 per month", enabled: true },
+        { name: "Downloads: UNLIMITED (Free Forever)", enabled: true, highlight: true },
+        { name: "In-browser PDF Preview", enabled: true },
         { name: "GPA Calculator", enabled: true },
         { name: "CGPA Calculator", enabled: true },
         { name: "Challenges & Weekly Leaderboards", enabled: true },
         { name: "Paperino Pulse", enabled: true },
         { name: "Attendance Shield (Paperino Labs)", enabled: true },
         { name: "Upload Materials: UNLIMITED", enabled: true },
-        { name: "ATS Resume Checker: 2 uses/month", enabled: true },
-        { name: "GitHub Intelligence: 2 uses/month", enabled: true },
-        { name: "In-browser PDF Preview", enabled: false },
+        { name: "ATS Resume Checker (Premium ₹99)", enabled: false },
+        { name: "GitHub Intelligence (Premium ₹99)", enabled: false },
         { name: "PYQ Analyzer", enabled: false },
         { name: "Exam Emergency Mode", enabled: false },
         { name: "Internship DNA", enabled: false },
         { name: "YouTube Study AI", enabled: false },
       ],
       cta: plan === "free" ? "Current Plan" : "Included",
-    },
-    {
-      id: "plus",
-      name: "Paperino Plus",
-      price: "₹29",
-      period: "per month",
-      badge: isContributorPlus ? "FREE FOR YOU (10+ UPLOADS)" : undefined,
-      tagline: "Expanded study capacity with PDF preview and Semester targets.",
-      features: [
-        { name: "Downloads: 10 per month", enabled: true, highlight: true },
-        { name: "PDF Preview: ENABLED", enabled: true, highlight: true },
-        { name: "Semester Calculator: ENABLED", enabled: true, highlight: true },
-        { name: "PYQ Analyzer: 4 uses/month", enabled: true, highlight: true },
-        { name: "ATS Resume Checker: 4 uses/month", enabled: true },
-        { name: "GitHub Intelligence: 4 uses/month", enabled: true },
-        { name: "Custom Avatar Change: ENABLED", enabled: true },
-        { name: "Plus Avatar Badge: ENABLED", enabled: true },
-        { name: "GPA & CGPA Calculator", enabled: true },
-        { name: "Weekly Challenges & Pulse", enabled: true },
-        { name: "Attendance Shield", enabled: true },
-        { name: "Upload Materials: UNLIMITED", enabled: true },
-        { name: "Exam Emergency Mode", enabled: false },
-        { name: "Internship DNA", enabled: false },
-        { name: "YouTube Study AI", enabled: false },
-      ],
-      cta: isContributorPlus
-        ? "Active via Contributor Benefit"
-        : plan === "plus"
-        ? "Current Plan"
-        : "Choose Plus",
-    },
-    {
-      id: "pro",
-      name: "Paperino Pro",
-      price: "₹59",
-      period: "per month",
-      badge: "MOST POPULAR",
-      popular: true,
-      tagline: "Unlimited downloads, Internship DNA, Exam Emergency, and 11 monthly power uses.",
-      features: [
-        { name: "Downloads: UNLIMITED", enabled: true, highlight: true },
-        { name: "Internship DNA: ENABLED", enabled: true, highlight: true },
-        { name: "YouTube Study AI: ENABLED", enabled: true, highlight: true },
-        { name: "Exam Emergency: 11 uses/month", enabled: true, highlight: true },
-        { name: "PYQ Analyzer: 11 uses/month", enabled: true, highlight: true },
-        { name: "ATS Resume Checker: 11 uses/month", enabled: true },
-        { name: "GitHub Intelligence: 11 uses/month", enabled: true },
-        { name: "Profile Frames: ENABLED", enabled: true },
-        { name: "Changeable Color Theme: ENABLED", enabled: true },
-        { name: "Pro Avatar Badge: ENABLED", enabled: true },
-        { name: "Everything included in Paperino Plus", enabled: true, highlight: true },
-        { name: "Profile Companions", enabled: false },
-        { name: "Premium Avatar Badges", enabled: false },
-      ],
-      cta: plan === "pro" ? "Current Plan" : "Choose Pro",
     },
     {
       id: "premium",
@@ -337,7 +282,7 @@ export default function PricingPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {plans.map((p) => {
             const isCurrent = plan === p.id;
             const isContribPlusCard = p.id === "plus" && isContributorPlus && plan === "plus";
@@ -527,7 +472,7 @@ export default function PricingPage() {
                 We work day and night to build and maintain Paperino for you. We constantly search for useful study materials, collect them, verify them, and organize them so that you can access the resources you need every day.
               </p>
               <p>
-                Plus at just ₹29, Pro at ₹59, and Premium at ₹99 - we’ve kept our plans student-friendly so that you can access more powerful features without spending too much.
+                Study materials and question papers are completely free and unlimited for every student, and Paperino Premium at just ₹99/month unlocks unlimited smart tools.
               </p>
               <p className="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-200 font-semibold">
                 And for our contributors: Share 10+ genuine and approved materials with the Paperino community and get the Plus plan Free.

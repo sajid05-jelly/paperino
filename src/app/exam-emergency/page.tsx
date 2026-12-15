@@ -25,7 +25,9 @@ import { useRouter } from "next/navigation";
 import { getCurrentMonthKey } from "@/lib/subscription";
 import { usePlanGate } from "@/context/PlanGateContext";
 
-export default function ExamEmergencyPage() {
+import PremiumAiGate from "@/components/PremiumAiGate";
+
+function ExamEmergencyPageInner() {
   const router = useRouter();
   const { showPlanGate } = usePlanGate();
   const { user, isAdmin, plan, canAccess } = useAuth();
@@ -619,5 +621,14 @@ export default function ExamEmergencyPage() {
 
       </div>
     </div>
+  );
+}
+
+
+export default function ExamEmergencyPage() {
+  return (
+    <PremiumAiGate toolName="Exam Emergency Mode">
+      <ExamEmergencyPageInner />
+    </PremiumAiGate>
   );
 }

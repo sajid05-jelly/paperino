@@ -5,7 +5,7 @@ import { db } from "@/lib/firebase";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import { Download, FileText, Loader2, Check, Award } from "lucide-react";
 
-import { triggerSecureDownload } from "@/lib/driveUtils";
+import { triggerSecureDownload, extractDriveFileId, getDriveViewUrl } from "@/lib/driveUtils";
 import { useToast } from "@/components/Toast";
 import { resolveContributorCreditName } from "@/lib/contributorAttribution";
 
@@ -109,14 +109,10 @@ export default function MaterialsList({ departmentId, semesterId, subjectId }: {
     <div className="space-y-3">
       {materials.map((mat) => {
         const creditName = resolveContributorCreditName(mat);
-        return (
-          <button
-            key={mat.id}
-            disabled={downloadingId === mat.id}
-            onClick={() => handleDownload(mat)}
-            title={downloadingId === mat.id ? "Downloading..." : downloadedId === mat.id ? "Downloaded" : `Download ${mat.title}`}
-            className="w-full flex items-center justify-between p-3 bg-black/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/10 group text-left disabled:opacity-75 disabled:cursor-not-allowed"
-          >
+        const driveId = extractDriveFileId(mat.fileId || "") || extractDriveFileId(mat.fileUrl || "");
+        const driveViewHref = driveId ? getDriveViewUrl(driveId) : "";
+        const rowContent = (
+          <>
             <div className="flex items-center gap-3 min-w-0 pr-2">
               <FileText className={`${getIconColor(mat.category)} shrink-0`} size={18} />
               <div className="min-w-0">
@@ -139,6 +135,39 @@ export default function MaterialsList({ departmentId, semesterId, subjectId }: {
           ) : (
             <Download size={16} className="text-gray-500 group-hover:text-white shrink-0" />
           )}
+          </>
+        );
+
+        if (driveViewHref) {
+          return (
+            <a
+              key={mat.id}
+              href={driveViewHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                setDownloadedId(mat.id);
+                setTimeout(() => {
+                  setDownloadedId(prev => (prev === mat.id ? null : prev));
+                }, 2500);
+              }}
+              title={`Open in Google Drive — ${mat.title}`}
+              className="w-full flex items-center justify-between p-3 bg-black/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/10 group text-left"
+            >
+              {rowContent}
+            </a>
+          );
+        }
+
+        return (
+          <button
+            key={mat.id}
+            disabled={downloadingId === mat.id}
+            onClick={() => handleDownload(mat)}
+            title={downloadingId === mat.id ? "Downloading..." : downloadedId === mat.id ? "Downloaded" : `Download ${mat.title}`}
+            className="w-full flex items-center justify-between p-3 bg-black/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/10 group text-left disabled:opacity-75 disabled:cursor-not-allowed"
+          >
+            {rowContent}
         </button>
         );
       })}

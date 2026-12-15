@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateChatResponse } from "@/services/groqService";
+import { requirePremiumForAi } from "@/lib/aiAuthGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,9 @@ function cleanCache() {
  * Body: { subject: string, topic: string, language: "tamil" | "english" | "both" }
  */
 export async function POST(req: NextRequest) {
+  const aiGate = await requirePremiumForAi(req);
+  if (!aiGate.ok) return aiGate.response;
+
   try {
     const body = await req.json();
     const { subject, topic, language } = body;

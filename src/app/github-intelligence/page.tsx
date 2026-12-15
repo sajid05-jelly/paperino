@@ -38,7 +38,9 @@ import AICreditsDisplay from "@/components/AICreditsDisplay";
 
 const AmbientOrbs = dynamic(() => import("@/components/AmbientOrbs"), { ssr: false });
 
-export default function GitHubIntelligencePage() {
+import PremiumAiGate from "@/components/PremiumAiGate";
+
+function GitHubIntelligencePageInner() {
   const { showLimitGate } = usePlanGate();
   const { user, loading: authLoading } = useAuth();
   const [username, setUsername] = useState("");
@@ -1807,5 +1809,14 @@ export default function GitHubIntelligencePage() {
         )}
       </div>
     </div>
+  );
+}
+
+
+export default function GitHubIntelligencePage() {
+  return (
+    <PremiumAiGate toolName="GitHub Intelligence">
+      <GitHubIntelligencePageInner />
+    </PremiumAiGate>
   );
 }

@@ -145,17 +145,7 @@ export default function UserAvatar({ avatarId, frameId = "none", companionId = "
           {renderIcon()}
         </AvatarFrameVisual>
 
-        {/* Plan Badge Overlay */}
-        {plan === "plus" && (
-          <div className="absolute -bottom-1 -right-1 z-[60] bg-gradient-to-r from-purple-600 to-pink-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-white/20 shadow-lg whitespace-nowrap scale-75 md:scale-90">
-            PLUS
-          </div>
-        )}
-        {plan === "pro" && (
-          <div className="absolute -bottom-1 -right-1 z-[60] bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-white/20 shadow-lg whitespace-nowrap scale-75 md:scale-90">
-            PRO
-          </div>
-        )}
+        {/* Plan Badge Overlay (Golden PREM badge for Premium users only) */}
         {plan === "premium" && (
           <div className="absolute -bottom-1 -right-1 z-[60] bg-gradient-to-r from-amber-500 to-yellow-400 text-black text-[9px] font-bold px-1.5 py-0.5 rounded border border-white/40 shadow-sm whitespace-nowrap scale-75 md:scale-90">
             PREM

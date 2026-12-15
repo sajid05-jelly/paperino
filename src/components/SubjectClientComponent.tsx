@@ -21,7 +21,7 @@ const DocPreviewViewer = dynamic(() => import("@/components/DocPreviewViewer"), 
   ),
   ssr: false
 });
-import { triggerSecureDownload } from "@/lib/driveUtils";
+import { triggerSecureDownload, extractDriveFileId, getDriveViewUrl } from "@/lib/driveUtils";
 import { useToast } from "@/components/Toast";
 import { usePlanGate } from "@/context/PlanGateContext";
 import { logFirestoreRead, logFirestoreCacheHit } from "@/lib/firestoreDiagnostics";
@@ -186,8 +186,13 @@ export default function SubjectClientComponent({
   };
 
   const handlePreviewClick = (mat: any) => {
+    const driveId = extractDriveFileId(mat.fileId || "") || extractDriveFileId(mat.fileUrl || "");
+    if (driveId) {
+      setPreviewMat(mat);
+      return;
+    }
     if (!canAccess("pdfPreview")) {
-      showPlanGate("In-browser PDF Preview", "plus", "PDF preview is a premium feature. Upgrade to Plus, Pro, or Premium to view materials instantly in your browser.");
+      showPlanGate("In-browser PDF Preview", "premium", "PDF preview is available with Paperino.");
       return;
     }
     setPreviewMat(mat);
@@ -643,6 +648,8 @@ export default function SubjectClientComponent({
 
   const renderMaterialRow = (mat: any) => {
     const creditName = resolveContributorCreditName(mat);
+    const driveId = extractDriveFileId(mat.fileId || "") || extractDriveFileId(mat.fileUrl || "");
+    const driveViewHref = driveId ? getDriveViewUrl(driveId) : "";
     return (
       <div key={mat.id} className="p-3 bg-white/[0.02] border border-white/5 hover:border-white/10 rounded-xl flex items-center justify-between transition-all group">
         <div className="min-w-0 pr-2">
@@ -672,31 +679,58 @@ export default function SubjectClientComponent({
           >
             <Eye size={14} />
           </button>
-          <button 
-            disabled={downloadingId === mat.id}
-            onClick={() => handleDownloadMaterial(mat)} 
-            className={`p-2.5 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
-              downloadedId === mat.id
-                ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                : "text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10"
-            }`}
-            title={
-              downloadingId === mat.id
-                ? "Downloading..."
-                : downloadedId === mat.id
-                ? "Downloaded"
-                : `Download ${subjectName} ${mat.title}`
-            }
-            aria-label={`Download ${subjectName} ${mat.title}`}
-          >
-            {downloadingId === mat.id ? (
-              <Loader2 size={14} className="text-purple-400 animate-spin" />
-            ) : downloadedId === mat.id ? (
-              <Check size={14} className="text-emerald-400" />
-            ) : (
-              <Download size={14} />
-            )}
-          </button>
+          {driveViewHref ? (
+            <a
+              href={driveViewHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                setDownloadedId(mat.id);
+                setTimeout(() => {
+                  setDownloadedId(prev => (prev === mat.id ? null : prev));
+                }, 2500);
+              }}
+              className={`p-2.5 rounded-xl transition-all border border-white/5 cursor-pointer inline-flex items-center justify-center ${
+                downloadedId === mat.id
+                  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                  : "text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10"
+              }`}
+              title={`Open in Google Drive — ${subjectName} ${mat.title}`}
+              aria-label={`Download ${subjectName} ${mat.title}`}
+            >
+              {downloadedId === mat.id ? (
+                <Check size={14} className="text-emerald-400" />
+              ) : (
+                <Download size={14} />
+              )}
+            </a>
+          ) : (
+            <button 
+              disabled={downloadingId === mat.id}
+              onClick={() => handleDownloadMaterial(mat)} 
+              className={`p-2.5 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
+                downloadedId === mat.id
+                  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                  : "text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10"
+              }`}
+              title={
+                downloadingId === mat.id
+                  ? "Downloading..."
+                  : downloadedId === mat.id
+                  ? "Downloaded"
+                  : `Download ${subjectName} ${mat.title}`
+              }
+              aria-label={`Download ${subjectName} ${mat.title}`}
+            >
+              {downloadingId === mat.id ? (
+                <Loader2 size={14} className="text-purple-400 animate-spin" />
+              ) : downloadedId === mat.id ? (
+                <Check size={14} className="text-emerald-400" />
+              ) : (
+                <Download size={14} />
+              )}
+            </button>
+          )}
         </div>
       </div>
     );
@@ -1075,30 +1109,63 @@ export default function SubjectClientComponent({
                 <p className="text-[11px] text-purple-300/70 font-mono truncate mt-0.5">{previewMat.fileName}</p>
               </div>
               <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0 relative z-30">
-                <button 
-                  disabled={downloadingId === previewMat.id}
-                  onClick={() => handleDownloadMaterial(previewMat)} 
-                  className={`p-2 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
-                    downloadedId === previewMat.id
-                      ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                      : "bg-white/5 hover:bg-white/10 text-gray-300 hover:text-purple-300"
-                  }`}
-                  title={
-                    downloadingId === previewMat.id
-                      ? "Downloading..."
-                      : downloadedId === previewMat.id
-                      ? "Downloaded"
-                      : "Download File"
+                {(() => {
+                  const previewDriveId = extractDriveFileId(previewMat.fileId || "") || extractDriveFileId(previewMat.fileUrl || "");
+                  const previewDriveHref = previewDriveId ? getDriveViewUrl(previewDriveId) : "";
+                  if (previewDriveHref) {
+                    return (
+                      <a
+                        href={previewDriveHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          setDownloadedId(previewMat.id);
+                          setTimeout(() => {
+                            setDownloadedId(prev => (prev === previewMat.id ? null : prev));
+                          }, 2500);
+                        }}
+                        className={`p-2 rounded-xl transition-all border border-white/5 cursor-pointer inline-flex items-center justify-center ${
+                          downloadedId === previewMat.id
+                            ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                            : "bg-white/5 hover:bg-white/10 text-gray-300 hover:text-purple-300"
+                        }`}
+                        title="Open in Google Drive"
+                      >
+                        {downloadedId === previewMat.id ? (
+                          <Check size={16} className="text-emerald-400" />
+                        ) : (
+                          <Download size={16} />
+                        )}
+                      </a>
+                    );
                   }
-                >
-                  {downloadingId === previewMat.id ? (
-                    <Loader2 size={16} className="text-purple-400 animate-spin" />
-                  ) : downloadedId === previewMat.id ? (
-                    <Check size={16} className="text-emerald-400" />
-                  ) : (
-                    <Download size={16} />
-                  )}
-                </button>
+                  return (
+                    <button 
+                      disabled={downloadingId === previewMat.id}
+                      onClick={() => handleDownloadMaterial(previewMat)} 
+                      className={`p-2 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
+                        downloadedId === previewMat.id
+                          ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                          : "bg-white/5 hover:bg-white/10 text-gray-300 hover:text-purple-300"
+                      }`}
+                      title={
+                        downloadingId === previewMat.id
+                          ? "Downloading..."
+                          : downloadedId === previewMat.id
+                          ? "Downloaded"
+                          : "Download File"
+                      }
+                    >
+                      {downloadingId === previewMat.id ? (
+                        <Loader2 size={16} className="text-purple-400 animate-spin" />
+                      ) : downloadedId === previewMat.id ? (
+                        <Check size={16} className="text-emerald-400" />
+                      ) : (
+                        <Download size={16} />
+                      )}
+                    </button>
+                  );
+                })()}
                 <button 
                   onClick={(e) => {
                     e.stopPropagation();

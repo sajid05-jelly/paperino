@@ -9,7 +9,9 @@ import AICreditsDisplay from "@/components/AICreditsDisplay";
 import { usePlanGate } from "@/context/PlanGateContext";
 import { TextWith3DIcons } from "@/components/Icon3D";
 
-export default function ATSAnalyzerPage() {
+import PremiumAiGate from "@/components/PremiumAiGate";
+
+function ATSAnalyzerPageInner() {
   const { showLimitGate } = usePlanGate();
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
@@ -690,5 +692,14 @@ export default function ATSAnalyzerPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+
+export default function ATSAnalyzerPage() {
+  return (
+    <PremiumAiGate toolName="ATS Resume Analyzer">
+      <ATSAnalyzerPageInner />
+    </PremiumAiGate>
   );
 }

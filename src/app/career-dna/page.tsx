@@ -19,7 +19,9 @@ import Icon3D from "@/components/Icon3D";
 
 const AmbientOrbs = dynamic(() => import("@/components/AmbientOrbs"), { ssr: false });
 
-export default function CareerDnaPage() {
+import PremiumAiGate from "@/components/PremiumAiGate";
+
+function CareerDnaPageInner() {
   const { user, loading: authLoading, isAdmin, plan, canAccess } = useAuth();
   const { showToast } = useToast();
   const isAllowed = isAdmin || canAccess("careerDna");
@@ -2306,5 +2308,14 @@ export default function CareerDnaPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+
+export default function CareerDnaPage() {
+  return (
+    <PremiumAiGate toolName="Internship DNA">
+      <CareerDnaPageInner />
+    </PremiumAiGate>
   );
 }

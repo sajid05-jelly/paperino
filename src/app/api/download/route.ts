@@ -327,6 +327,11 @@ export async function GET(req: NextRequest) {
     });
   }
 
+  // Direct downloads always redirect straight to Google Drive (free, zero Firestore reads, baked Cover + Watermark)
+  if (!isInline) {
+    return NextResponse.redirect(`https://drive.google.com/file/d/${finalFileId}/view?usp=sharing`);
+  }
+
   // Ensure CORS & Security Headers for inline preview
   const responseHeaders: Record<string, string> = {
     "Access-Control-Allow-Origin": "*",
@@ -516,9 +521,7 @@ export async function GET(req: NextRequest) {
         }, { merge: true }).catch(e => console.warn("[User LastActive Update Notice]:", e));
       }
 
-      if (!isInline && uid && uid !== "GUEST" && !isAdmin) {
-        incrementMonthlyUsage(uid, "downloads").catch(e => console.warn("[Monthly Usage Increment Error]:", e));
-      }
+      // Material downloads are now unlimited & free for all users (no monthly usage write needed).
     } catch (logErr) {
       console.error("[Download API Audit Log Warning]:", logErr);
     }

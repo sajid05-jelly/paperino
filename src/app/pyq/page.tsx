@@ -8,7 +8,9 @@ import { getIdToken } from "firebase/auth";
 import AICreditsDisplay from "@/components/AICreditsDisplay";
 import { usePlanGate } from "@/context/PlanGateContext";
 
-export default function PYQPredictorPage() {
+import PremiumAiGate from "@/components/PremiumAiGate";
+
+function PYQPredictorPageInner() {
   const { plan, user, isAdmin } = useAuth();
   const { showLimitGate, showPlanGate } = usePlanGate();
   const [files, setFiles] = useState<File[]>([]);
@@ -599,5 +601,14 @@ export default function PYQPredictorPage() {
         )}
       </div>
     </div>
+  );
+}
+
+
+export default function PYQPredictorPage() {
+  return (
+    <PremiumAiGate toolName="PYQ Predictor">
+      <PYQPredictorPageInner />
+    </PremiumAiGate>
   );
 }

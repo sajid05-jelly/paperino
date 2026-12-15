@@ -186,22 +186,11 @@ export default function AvatarStudioPage() {
               {user?.displayName || "Scholar"}
             </div>
             <div className="flex items-center justify-center gap-2 pt-1">
-              {plan === "premium" && (
+              {plan === "premium" ? (
                 <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-sm border border-yellow-300">
                   PREMIUM
                 </span>
-              )}
-              {plan === "pro" && (
-                <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-sm border border-cyan-400/40">
-                  PRO
-                </span>
-              )}
-              {plan === "plus" && (
-                <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-sm border border-purple-400/40">
-                  PLUS {isContributorPlus ? "(Contributor)" : ""}
-                </span>
-              )}
-              {plan === "free" && (
+              ) : (
                 <span className="text-[10px] font-semibold tracking-wider px-3 py-1 rounded-full bg-white/10 text-gray-300 border border-white/10">
                   FREE PLAN
                 </span>
