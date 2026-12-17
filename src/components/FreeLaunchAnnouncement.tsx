@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, X, CheckCircle2, ArrowRight } from "lucide-react";
+import { X } from "lucide-react";
 
 const STORAGE_KEY = "paperino_free_materials_announcement_v1";
 
 /**
- * Simple, dismissible launch announcement shown when students open Paperino,
- * highlighting ₹0 unlimited study materials with no login required.
+ * Minimal, founder-style notice shown when visitors open Paperino,
+ * with clean typographic highlights on the main student takeaways.
  */
 export default function FreeLaunchAnnouncement() {
   const pathname = usePathname();
@@ -38,50 +38,55 @@ export default function FreeLaunchAnnouncement() {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs animate-in fade-in duration-150"
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Free study materials announcement"
+      aria-label="Paperino free access notice"
     >
       <div
-        className="relative w-full max-w-md rounded-3xl border border-purple-500/35 bg-[#0e091b]/95 p-6 shadow-2xl shadow-purple-950/50 text-white animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-md rounded-2xl border border-zinc-800 bg-[#111114] p-6 shadow-2xl text-zinc-100"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={handleClose}
-          aria-label="Close announcement"
-          className="absolute top-4 right-4 p-1.5 rounded-full bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white transition-colors cursor-pointer"
+          aria-label="Close notice"
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors cursor-pointer"
         >
           <X size={16} />
         </button>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase tracking-widest mb-3">
-          <Sparkles size={12} />
-          <span>New Update • Now Live</span>
-        </div>
-
-        <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug mb-2">
-          All Study Materials Are Now <span className="text-emerald-400">₹0 Free</span>
-        </h2>
-
-        <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
-          No login. No subscription wall. Open any subject and view or download unlimited materials instantly via Google Drive.
+        <p className="text-xs font-medium text-zinc-400 mb-2">
+          Paperino Update
         </p>
 
-        <div className="space-y-2 mb-5 text-xs text-gray-200 bg-white/[0.03] border border-white/10 rounded-2xl p-3.5">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-            <span>Unlimited Notes, PYQs &amp; Important Guides — ₹0</span>
+        <h2 className="text-xl font-semibold tracking-tight text-white mb-3 pr-6 leading-snug">
+          Study materials are now{" "}
+          <span className="text-amber-300 underline decoration-amber-400/50 underline-offset-4">
+            free for everyone
+          </span>
+        </h2>
+
+        <p className="text-sm text-zinc-300 leading-relaxed mb-4">
+          All <strong className="text-white font-semibold">notes, previous year question papers, and exam guides</strong> can now be viewed and downloaded at{" "}
+          <strong className="text-white font-semibold">₹0 with no login required</strong>.
+        </p>
+
+        <div className="space-y-2 mb-6 rounded-xl bg-zinc-900/80 border border-zinc-800/90 p-3.5 text-xs sm:text-[13px] text-zinc-300">
+          <div className="flex items-start justify-between gap-3">
+            <span className="font-medium text-white">Notes, PYQs &amp; Guides</span>
+            <span className="shrink-0 font-semibold text-amber-300">Free (No Login)</span>
           </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-            <span>Free GPA / CGPA Calculators, Weekly Challenges &amp; Pulse</span>
+          <div className="h-px bg-zinc-800" />
+          <div className="flex items-start justify-between gap-3">
+            <span className="font-medium text-white">GPA/CGPA, Challenges &amp; Pulse</span>
+            <span className="shrink-0 font-semibold text-zinc-200">Free for all</span>
           </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 size={14} className="text-amber-400 shrink-0" />
-            <span>All AI Study &amp; Placement Tools in ₹99 Premium</span>
+          <div className="h-px bg-zinc-800" />
+          <div className="flex items-start justify-between gap-3">
+            <span className="font-medium text-zinc-300">AI Study &amp; Career Tools</span>
+            <span className="shrink-0 font-semibold text-zinc-200">₹99 Premium</span>
           </div>
         </div>
 
@@ -89,17 +94,16 @@ export default function FreeLaunchAnnouncement() {
           <Link
             href="/courses"
             onClick={handleClose}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white text-xs sm:text-sm font-bold transition-all"
+            className="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold transition-colors"
           >
-            <span>Explore Materials</span>
-            <ArrowRight size={15} />
+            Browse Materials
           </Link>
           <button
             type="button"
             onClick={handleClose}
-            className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white text-sm font-medium transition-colors cursor-pointer"
           >
-            Exit
+            Close
           </button>
         </div>
       </div>
