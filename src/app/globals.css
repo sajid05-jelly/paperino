@@ -1383,7 +1383,13 @@ html, body {
   border-color: rgba(196, 154, 124, 0.35);
 }
 
+:is(html.night-mode, html.dark, [data-theme="dark"]) .bg-\[\#142921\] {
+  background-color: #1A1411;
+  border-color: rgba(196, 154, 124, 0.24);
+}
+
 :is(html.night-mode, html.dark, [data-theme="dark"]) .hover\:bg-\[\#142921\]:hover,
+:is(html.night-mode, html.dark, [data-theme="dark"]) .hover\:bg-\[\#142921\]\/80:hover,
 :is(html.night-mode, html.dark, [data-theme="dark"]) .group:hover .group-hover\:bg-\[\#142921\] {
   background-color: #382821;
   border-color: rgba(196, 154, 124, 0.55);
@@ -1391,11 +1397,16 @@ html, body {
 
 /* Hairline Borders & Dividers: rgba(196, 154, 124, 0.2) */
 :is(html.night-mode, html.dark, [data-theme="dark"]) .border-\[\#E5E7EB\],
+:is(html.night-mode, html.dark, [data-theme="dark"]) .border-\[\#142921\],
 :is(html.night-mode, html.dark, [data-theme="dark"]) .border-gray-200,
 :is(html.night-mode, html.dark, [data-theme="dark"]) .border-gray-300,
 :is(html.night-mode, html.dark, [data-theme="dark"]) .border-emerald-200,
 :is(html.night-mode, html.dark, [data-theme="dark"]) .border-\[\#0F0F0F\]\/20 {
   border-color: rgba(196, 154, 124, 0.2);
+}
+
+:is(html.night-mode, html.dark, [data-theme="dark"]) .alpine-subject-root .bg-\[\#142921\]:hover {
+  border-color: rgba(227, 185, 43, 0.55);
 }
 
 :is(html.night-mode, html.dark, [data-theme="dark"]) .border-t-\[\#1E3A2F\] {
