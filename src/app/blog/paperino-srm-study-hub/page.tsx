@@ -3,9 +3,9 @@ import BlogArticleClient from "./BlogArticleClient";
 
 /* ─── SEO Metadata ─── */
 export const metadata: Metadata = {
-  title: "Paperino: Your All-in-One SRM Study Hub for Notes, PYQs, AI Tools and Smarter Learning",
+  title: "Paperino: Your All-in-One SRM Study Hub for Notes, PYQs, Study Tools and Smarter Learning",
   description:
-    "Discover how Paperino helps SRM students access semester-wise notes, PYQs, AI-powered exam tools, GPA calculators, YouTube Study and career guidance - all in one platform.",
+    "Discover how Paperino helps SRM students access semester-wise notes, PYQs, smart exam tools, GPA calculators, YouTube Study and career guidance - all in one platform.",
   keywords: [
     "Paperino",
     "SRM Study Hub",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "SRM previous year question papers",
     "SRM semester notes",
     "SRM exam preparation",
-    "AI study tools for students",
+    "exam study tools for students",
     "YouTube Study for engineering subjects",
     "GPA calculator SRM",
     "ATS resume analyzer",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     type: "article",
     locale: "en_IN",
     url: "https://www.paperino.site/blog/paperino-srm-study-hub",
-    title: "Paperino: Your All-in-One SRM Study Hub for Notes, PYQs, AI Tools and Smarter Learning",
+    title: "Paperino: Your All-in-One SRM Study Hub for Notes, PYQs, Study Tools and Smarter Learning",
     description:
-      "Discover how Paperino helps SRM students access semester-wise notes, PYQs, AI-powered exam tools, GPA calculators, YouTube Study and career guidance - all in one platform.",
+      "Discover how Paperino helps SRM students access semester-wise notes, PYQs, smart exam tools, GPA calculators, YouTube Study and career guidance - all in one platform.",
     siteName: "Paperino",
     images: [{ url: "/og-image.png?v=2", width: 1200, height: 630, alt: "Paperino – SRM Study Hub" }],
     publishedTime: "2026-10-10T00:00:00+05:30",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     tags: [
       "SRM study materials",
       "previous year questions",
-      "AI exam tools",
+      "smart exam tools",
       "GPA calculator",
       "YouTube Study",
       "career guidance",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Paperino: Your All-in-One SRM Study Hub",
     description:
-      "Semester-wise notes, PYQs, AI exam tools, GPA calculators, YouTube Study and career guidance for SRM students.",
+      "Semester-wise notes, PYQs, smart exam tools, GPA calculators, YouTube Study and career guidance for SRM students.",
     images: ["/og-image.png?v=2"],
   },
   robots: {

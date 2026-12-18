@@ -217,7 +217,7 @@ export default function SubjectRequestsAdminPage() {
       <div className="p-5 rounded-2xl bg-[#F0F4F2] border border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#F0F4F2] flex items-center justify-center text-[#1E3A2F] shrink-0">
-            <Sparkles size={20} />
+            <BookOpen size={20} />
           </div>
           <div>
             <h4 className="text-sm font-bold text-[#111827]">Unified Subject + Material Review Flow</h4>

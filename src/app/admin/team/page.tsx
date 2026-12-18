@@ -158,8 +158,8 @@ export default function AdminTeamPage() {
               <p className="text-3xl font-black text-[#111827]">{stats.totalPending}</p>
             </div>
 
-            <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-6 rounded-2xl border border-[#E5E7EB] bg-[#1E3A2F] to-transparent">
-              <Sparkles className="text-[#1E3A2F] mb-3" size={24} />
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-6 rounded-2xl border border-[#E5E7EB] bg-[#F0F4F2]/40">
+              <ShieldCheck className="text-[#1E3A2F] mb-3" size={24} />
               <p className="text-xs text-[#52525B] font-medium uppercase tracking-wider mb-1">Premium Accounts</p>
             </div>
           </div>

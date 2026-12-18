@@ -79,7 +79,7 @@ export default function AdminHeaderMessagePage() {
       }}>
         <div className="relative z-10 space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] text-xs font-bold uppercase tracking-wider">
-            <Sparkles size={14} className="text-[#1E3A2F]" /> Admin Controls
+            <MessageSquareText size={14} className="text-[#1E3A2F]" /> Admin Controls
           </div>
           <h1 className="text-3xl font-extrabold text-[#111827] tracking-tight">
             Paperino <span className="bg-[#1E3A2F] bg-clip-text text-transparent">Header Message</span>
@@ -136,7 +136,7 @@ export default function AdminHeaderMessagePage() {
                   </>
                 ) : (
                   <>
-                    <Sparkles size={16} />
+                    <CheckCircle2 size={16} />
                     <span>Save Tagline</span>
                   </>
                 )}

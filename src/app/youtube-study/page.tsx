@@ -221,8 +221,8 @@ function YouTubeStudyPageInner() {
   };
 
   const getRankIcon = (label: string) => {
-    if (label === "Best Match") return <Icon3D name="medal-gold" size={14} />;
-    if (label === "Highly Relevant") return <Icon3D name="medal-silver" size={14} />;
+    if (label === "Best Match") return <Award size={14} className="text-[#B8890D]" />;
+    if (label === "Highly Relevant") return <Award size={14} className="text-[#52525B]" />;
     return "✓";
   };
 

@@ -11,7 +11,7 @@ import {
   MonitorPlay,
   Shield,
   Gamepad2,
-  Zap,
+  Compass,
   Globe,
   FolderGit2,
   Briefcase,
@@ -19,7 +19,7 @@ import {
   Clock,
   ChevronRight,
   ArrowRight,
-  Sparkles,
+  Layers,
   Star,
   Users,
   Crown,
@@ -38,7 +38,7 @@ const TOC = [
   { id: "what-is-paperino", label: "What is Paperino?" },
   { id: "study-materials", label: "Study Materials & PYQs" },
   { id: "gpa-calculator", label: "GPA & CGPA Calculator" },
-  { id: "ai-tools", label: "AI-Powered Study Tools" },
+  { id: "ai-tools", label: "Smart Study Tools" },
   { id: "youtube-study", label: "YouTube Study" },
   { id: "labs", label: "Paperino Labs" },
   { id: "pulse", label: "Paperino Pulse" },
@@ -52,7 +52,7 @@ const TOC = [
 const TAGS = [
   "SRM Study Materials",
   "Previous Year Questions",
-  "AI Exam Tools",
+  "Smart Exam Tools",
   "GPA Calculator",
   "YouTube Study",
   "Career Guidance",
@@ -168,18 +168,18 @@ export default function BlogArticleClient() {
         {/* ─── HERO ─── */}
         <header className="mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs mb-6 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#1E3A2F]" />
+            <BookOpen className="w-3.5 h-3.5 text-[#1E3A2F]" />
             <span className="text-[10px] font-bold text-[#1E3A2F] uppercase tracking-[0.2em]">
               Platform Guide
             </span>
           </div>
 
           <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-[#111827] leading-tight mb-5 tracking-tight">
-            Paperino: SRM Study Hub &amp; Academic Platform for Notes, PYQs, AI Tools and Smarter Learning
+            Paperino: SRM Study Hub &amp; Academic Platform for Notes, PYQs, Study Tools and Smarter Learning
           </h1>
 
           <p className="text-[#52525B] text-base md:text-lg leading-relaxed max-w-3xl">
-            A comprehensive guide to every study resource, academic calculator, AI-powered tool, and
+            A comprehensive guide to every study resource, academic calculator, smart exam tool, and
             campus utility available on Paperino - built for SRM students, by SRM students.
           </p>
 
@@ -311,14 +311,14 @@ export default function BlogArticleClient() {
           </div>
         </Section>
 
-        <Section id="ai-tools" icon={<Zap size={20} className="text-[#D4AF37]" />} title="AI-Powered Study Tools">
+        <Section id="ai-tools" icon={<FileText size={20} className="text-[#B8890D]" />} title="Smart Study Tools">
           <p>
-            Paperino integrates AI capabilities to help students prepare more efficiently. These tools use large language models to analyze academic content and generate actionable insights.
+            Paperino includes automated study utilities built to help students prepare faster. These tools analyze syllabus papers, resumes, and study goals to generate structured exam insights.
           </p>
 
           <h3 className="text-base font-bold text-[#111827] mt-6 mb-2">PYQ Analyzer & Exam Predictor</h3>
           <p>
-            The PYQ Analyzer lets you upload multiple past question papers for a subject. It uses client-side OCR to extract text from scanned PDFs, then sends the content to an AI model that identifies recurring topics, frequently tested concepts, and potential high-weightage questions for upcoming exams.
+            The PYQ Analyzer lets you upload multiple past question papers for a subject. It extracts text from scanned PDFs and identifies recurring topics, frequently tested concepts, and high-weightage questions for upcoming exams.
           </p>
           <p>
             This is particularly useful when you have limited preparation time and need to prioritize which topics to study first. Available on Plus (4 uses/month), Pro (11 uses/month), and Premium (unlimited).
@@ -342,15 +342,15 @@ export default function BlogArticleClient() {
               href="/pyq"
               icon={<Search size={16} className="text-[#D4AF37]" />}
               title="PYQ Analyzer"
-              description="Upload past papers and let AI predict high-weightage topics for your next exam."
-              badge="AI"
+              description="Upload past papers to identify high-weightage topics for your next exam."
+              badge="PRO"
             />
             <FeatureCard
               href="/ats"
               icon={<Briefcase size={16} className="text-[#1E3A2F]" />}
               title="ATS Resume Analyzer"
               description="Check your resume against ATS standards and get actionable improvement tips."
-              badge="AI"
+              badge="TOOLS"
             />
           </div>
         </Section>
@@ -360,10 +360,10 @@ export default function BlogArticleClient() {
             YouTube Study is Paperino&apos;s integrated video learning feature. Instead of searching YouTube manually and getting distracted by unrelated recommendations, you can search for specific syllabus topics directly within Paperino.
           </p>
           <p>
-            The tool uses AI to understand your topic - even if you type in Tamil, Tanglish, or informal phrasing - and translates it into optimized YouTube search queries. It then ranks the results based on educational relevance, suitable video duration (prioritizing 5–30 minute lectures), language preference (Tamil or English), and content quality signals.
+            The search engine understands your syllabus topic - even if you type in Tamil, Tanglish, or informal phrasing - and maps it into clean study search queries. It ranks results by topic relevance, suitable lecture duration (prioritizing 5–30 minute explanations), language preference (Tamil or English), and clarity.
           </p>
           <p>
-            Each result card shows the video title, channel name, duration, detected language, and an AI relevance score. You can watch the selected video directly inside Paperino&apos;s embedded player without leaving the platform.
+            Each result card shows the video title, channel name, duration, detected language, and a relevance match score. You can watch the selected video directly inside Paperino&apos;s embedded player without leaving the platform.
           </p>
           <p>
             YouTube Study is available on Pro and Premium plans.
@@ -380,7 +380,7 @@ export default function BlogArticleClient() {
           </div>
         </Section>
 
-        <Section id="labs" icon={<Sparkles size={20} className="text-[#1E3A2F]" />} title="Paperino Labs - Campus Utilities & Career Tools">
+        <Section id="labs" icon={<Layers size={20} className="text-[#1E3A2F]" />} title="Paperino Labs - Campus Utilities & Career Tools">
           <p>
             Paperino Labs is a collection of specialized tools designed around the practical needs of university students. These go beyond study materials to address day-to-day campus life and career preparation.
           </p>
@@ -502,18 +502,12 @@ export default function BlogArticleClient() {
             Contributors can track their upload history, approval statuses, and earned benefits from their <Link href="/contributor" className="text-[#1E3A2F] hover:text-[#B8890D] underline underline-offset-2">Contributor Dashboard</Link>. Students can also suggest new subjects or courses they want to see on the platform.
           </p>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="mt-6">
             <FeatureCard
               href="/contributor/upload"
               icon={<Upload size={16} className="text-[#1E3A2F]" />}
               title="Upload Materials"
-              description="Share your notes, PYQs, and lab manuals with the community."
-            />
-            <FeatureCard
-              href="/team"
-              icon={<Users size={16} className="text-[#1E3A2F]" />}
-              title="Become a Contributor"
-              description="Learn how contributing helps you and earns free Plus access."
+              description="Share your notes, PYQs, and lab manuals with the community and earn free Plus access."
             />
           </div>
         </Section>
@@ -538,7 +532,7 @@ export default function BlogArticleClient() {
 
         <Section id="plans" icon={<Star size={20} className="text-[#1E3A2F]" />} title="Plans & Pricing">
           <p>
-            Paperino offers a generous free tier that covers essential academic tools. Paid plans access advanced AI features, higher usage limits, and profile customizations.
+            Paperino offers a generous free tier that covers essential academic tools. Paid plans unlock advanced study &amp; career utilities, higher usage limits, and profile customizations.
           </p>
 
           <div className="mt-4 overflow-x-auto">
@@ -587,14 +581,14 @@ export default function BlogArticleClient() {
             If you want to contribute, head to the <Link href="/contributor/upload" className="text-[#1E3A2F] hover:text-[#B8890D] underline underline-offset-2">upload page</Link> and start sharing your notes. Ten approved uploads access Plus for free.
           </p>
           <p>
-            For advanced AI tools like PYQ Analyzer, YouTube Study, and Internship DNA, check the <Link href="/pricing" className="text-[#1E3A2F] hover:text-[#B8890D] underline underline-offset-2">pricing page</Link> to find a plan that fits your needs. All paid plans are monthly subscriptions with no long-term commitment.
+            For premium utilities like PYQ Analyzer, YouTube Study, and Internship DNA, check the <Link href="/pricing" className="text-[#1E3A2F] hover:text-[#B8890D] underline underline-offset-2">pricing page</Link> to find a plan that fits your needs. All paid plans are monthly subscriptions with no long-term commitment.
           </p>
 
           {/* CTA */}
           <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
             <Link
               href="/courses"
-              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#1E3A2F] hover:bg-[#142921] text-[#111827] font-bold text-sm shadow-sm hover:shadow-sm transition-all"
+              className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#1E3A2F] hover:bg-[#142921] text-white font-bold text-sm shadow-sm hover:shadow-sm transition-all"
             >
               <BookOpen size={16} />
               Explore Study Materials
@@ -627,7 +621,7 @@ export default function BlogArticleClient() {
         {/* ─── AUTHOR ─── */}
         <div className="mt-10 p-6 rounded-2xl bg-[#FFFFFF] shadow-xs border border-[#E5E7EB]">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-[#111827] font-bold text-lg">S</div>
+            <div className="w-12 h-12 rounded-full bg-[#1E3A2F] flex items-center justify-center text-white font-bold text-lg">S</div>
             <div>
               <p className="text-sm font-bold text-[#111827]">S. Mohamed Sajid</p>
               <p className="text-xs text-[#52525B]">B.Tech Computer Science, SRM University • Lead Developer, Paperino</p>

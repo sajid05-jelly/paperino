@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Clock, Calendar, CheckCircle2, ShieldCheck, FileText, Zap } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, CheckCircle2, ShieldCheck, FileText, Target } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -63,13 +63,13 @@ export default function AtsGuidePage() {
           </ul>
 
           <h2 className="text-2xl font-bold text-[#111827] tracking-tight flex items-center gap-2 pt-4">
-            <Zap className="text-[#D4AF37]" size={22} />
+            <Target className="text-[#D4AF37]" size={22} />
             2. The Google X-Y-Z Formula for Project Bullet Points
           </h2>
           <p>
             Avoid passive project descriptions like <em>&quot;Built an e-commerce website using React&quot;</em>. Use Google&apos;s proven formula:
           </p>
-          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-5 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] my-4 text-sm font-mono text-emerald-300">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-5 rounded-2xl my-4 text-sm font-mono text-[#1E3A2F] font-semibold">
             &quot;Accomplished [X] as measured by [Y], by doing [Z]&quot;
           </div>
           <p>

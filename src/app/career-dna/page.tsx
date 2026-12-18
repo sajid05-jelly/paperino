@@ -1568,11 +1568,11 @@ function CareerDnaPageInner() {
                       "bg-rose-500/10 text-rose-600 border-rose-500/20"
                     }`}>
                       {analysis.readinessLevel === "High Ready" ? (
-                        <><Icon3D name="status-green" size={13} /><span>High Ready</span></>
+                        <><span className="w-2 h-2 rounded-full bg-emerald-600" /><span>High Ready</span></>
                       ) : analysis.readinessLevel === "Medium Ready" ? (
-                        <><Icon3D name="status-yellow" size={13} /><span>Medium Ready</span></>
+                        <><span className="w-2 h-2 rounded-full bg-amber-500" /><span>Medium Ready</span></>
                       ) : (
-                        <><Icon3D name="status-red" size={13} /><span>Beginner</span></>
+                        <><span className="w-2 h-2 rounded-full bg-rose-500" /><span>Beginner</span></>
                       )}
                     </span>
                   )}

@@ -434,7 +434,7 @@ function PYQPredictorPageInner() {
                 onClick={() => { setResult(null); setFiles([]); setSubject(""); }}
                 className="text-[#52525B] hover:text-[#B8890D] transition-all duration-200 flex items-center justify-center gap-2 text-sm bg-[#FAFAFA] backdrop-blur-md px-6 py-3 rounded-full hover:bg-[#F0F4F2] border border-[#E5E7EB] hover:border-[#E5E7EB] hover:shadow-sm"
               >
-                <Zap size={14} />
+                <FileSearch size={14} />
                 Analyze New Subject
               </button>
             </div>
@@ -450,8 +450,8 @@ function PYQPredictorPageInner() {
                   <div className="absolute inset-0 rounded-3xl border border-[#E5E7EB] group-hover:border-[rgba(var(--primary-rgb),0.15)] transition-colors duration-300" />
                   <div className="relative z-10 p-6">
                     <h3 className="text-xl font-bold text-[#111827] mb-6 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
-                      <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center">
-                        <Flame size={16} className="text-orange-400" />
+                      <div className="w-8 h-8 rounded-lg bg-[#F0F4F2] border border-[#E5E7EB] flex items-center justify-center">
+                        <Target size={16} className="text-[#B8890D]" />
                       </div>
                       <span>Unit Weightage Heatmap</span>
                     </h3>

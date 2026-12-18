@@ -1011,7 +1011,7 @@ export default function AdminAdsPage() {
                   <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-3 shadow-lg">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Sparkles size={15} className="text-[#1E3A2F]" />
+                        <ExternalLink size={15} className="text-[#1E3A2F]" />
                         <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">AD 03 Square Preview (1:1)</span>
                       </div>
                     </div>
@@ -1040,7 +1040,7 @@ export default function AdminAdsPage() {
                   <div className="p-4 rounded-2xl bg-[#FFFFFF]/60 border border-lime-500/30 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <Sparkles size={15} className="text-lime-400" />
+                        <ExternalLink size={15} className="text-[#1E3A2F]" />
                         <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">
                           AD 04 Hero Banner Preview (2.22:1 Mega Challenge Ratio)
                         </span>

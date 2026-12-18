@@ -663,7 +663,7 @@ export default function ContributorUploadPage() {
             <div className="space-y-3 pt-1">
               <div className="flex items-center gap-2.5 text-xs font-semibold text-fuchsia-300">
                 <div className="w-5 h-5 rounded-lg bg-fuchsia-500/15 border border-fuchsia-500/30 flex items-center justify-center text-fuchsia-400">
-                  <Zap size={12} />
+                  <CheckCircle2 size={12} />
                 </div>
                 Earn Contributor Points
               </div>
@@ -690,7 +690,7 @@ export default function ContributorUploadPage() {
             
             <div className="rounded-2xl bg-purple-500/15 border border-purple-500/30 p-3.5 space-y-2">
               <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Icon3D name="gift" size={14} />
+                <Gift size={14} className="text-[#D4AF37]" />
                 <span>Upload 10+ Materials = Plus Plan FREE!</span>
               </p>
               <p className="text-[11px] text-purple-200/80 leading-relaxed">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Bot, Save, AlertCircle, Activity, Power, ShieldCheck } from "lucide-react";
+import { FileSearch, Save, AlertCircle, Activity, Power, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 export default function ATSManagement() {
@@ -106,7 +106,7 @@ export default function ATSManagement() {
       <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-3xl border border-emerald-500/20 relative overflow-hidden shadow-sm">
         <div className="absolute -right-20 -top-20 w-64 h-64 bg-[#F0F4F2] blur-[80px] rounded-full pointer-events-none"></div>
         <h1 className="text-3xl font-bold text-[#111827] mb-2 flex items-center gap-3">
-          <Bot className="text-emerald-700" /> ATS Management
+          <FileSearch className="text-emerald-700" /> ATS Management
         </h1>
         <p className="text-[#1E3A2F]/60 max-w-2xl">
           Control public access to the AI Resume Analyzer and configure maintenance messages.

@@ -4,13 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   FolderGit2,
-  Zap,
+  Search,
   RefreshCw,
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
   ArrowRight,
-  Sparkles,
   ChevronRight,
   ExternalLink,
 } from "lucide-react";
@@ -152,7 +151,7 @@ export default function GitHubIntelligence({
                   </>
                 ) : (
                   <>
-                    <Zap size={13} className="text-amber-300" />
+                    <Search size={13} className="text-white" />
                     <span>{analysis ? "Re-Analyze" : "Analyze GitHub"}</span>
                   </>
                 )}

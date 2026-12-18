@@ -11,6 +11,8 @@ import {
   Code2,
   Star,
   ShieldCheck,
+  Briefcase,
+  Lock,
   TrendingUp,
   Award,
   Compass,
@@ -602,7 +604,7 @@ function GitHubIntelligencePageInner() {
                   </div>
 
                   <div className="p-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] text-[11px] text-[#52525B] leading-relaxed flex items-start gap-2">
-                    <Icon3D name="info" size={14} className="mt-0.5" />
+                    <AlertCircle size={14} className="mt-0.5 shrink-0 text-[#52525B]" />
                     <span><strong>Audit Policy:</strong> {(analysis.developerMetrics as any)?.transparencyAudit?.disclaimer || "Assessment is based on publicly accessible GitHub evidence. Repositories outside deep audit budget are marked 'Not Deep Audited' rather than excluded."}</span>
                   </div>
                 </div>
@@ -612,7 +614,7 @@ function GitHubIntelligencePageInner() {
               <div className="pt-6 border-t border-[#E5E7EB] space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E3A2F]">
-                    <Zap size={14} className="text-[#CA9A04] animate-pulse" />
+                    <TrendingUp size={14} className="text-[#B8890D]" />
                     <span>Evidence-Based Skill Matrix (10 Core Competencies)</span>
                   </div>
                   <span className="text-[10px] text-[#52525B] font-semibold">Strictly Verified from Code & Dependencies</span>
@@ -807,7 +809,7 @@ function GitHubIntelligencePageInner() {
                                 : "bg-gray-500/20 text-[#52525B] border border-gray-500/30"
                             }`}
                           >
-                            {selectedBadge.unlocked ? "✓ UNLOCKED" : <><Icon3D name="lock" size={12} /> LOCKED</>}
+                            {selectedBadge.unlocked ? "✓ UNLOCKED" : <><Lock size={12} /> LOCKED</>}
                           </span>
                         </div>
                         <p className="text-xs text-[#52525B] mt-1">{selectedBadge.description}</p>
@@ -878,7 +880,7 @@ function GitHubIntelligencePageInner() {
 
                 <div className="flex items-center gap-2 shrink-0">
                   <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F0F4F2] text-[#1E3A2F] border border-[#E5E7EB] inline-flex items-center gap-1.5">
-                    <Icon3D name="briefcase" size={14} />
+                    <Briefcase size={14} />
                     <span>{analysis.developerPersonality?.bestCareerPath || "Full Stack Product Engineer"}</span>
                   </span>
                 </div>
@@ -949,7 +951,7 @@ function GitHubIntelligencePageInner() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {(analysis.developerPersonality?.developerStyleTraits || []).map((trait: string, idx: number) => (
                     <div key={idx} className="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] flex items-start gap-2.5 text-[#111827] leading-relaxed font-medium">
-                      <Zap size={14} className="text-[#1E3A2F] shrink-0 mt-0.5" />
+                      <CheckCircle2 size={14} className="text-[#1E3A2F] shrink-0 mt-0.5" />
                       <span>{trait}</span>
                     </div>
                   ))}

@@ -234,7 +234,7 @@ export default function SystemControlPage() {
                   className="w-full bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl px-4 py-3 text-sm text-[#111827] focus:outline-none focus:border-[#1E3A2F] cursor-pointer"
                 >
                   <option value="bookStack">Book Stack Challenge </option>
-                  <option value="memoryMatch">Memory Match 🧠</option>
+                  <option value="memoryMatch">Memory Match</option>
                   <option value="quickQuiz">Quick Quiz Blitz </option>
                   <option value="colorTap">Color Tap Challenge </option>
                   <option value="none">None (Hide game console)</option>

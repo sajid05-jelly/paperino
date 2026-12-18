@@ -648,7 +648,7 @@ export default function AdminReviewsPage() {
               className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1E3A2F]/20 hover:bg-[#1E3A2F]/30 border border-[#E5E7EB] text-[#1E3A2F] text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
               title="Automatically update Google Drive public permissions for all uploaded materials"
             >
-              {repairingPermissions ? <Loader2 size={14} className="animate-spin text-[#1E3A2F]" /> : <Sparkles size={14} className="text-[#1E3A2F]" />}
+              {repairingPermissions ? <Loader2 size={14} className="animate-spin text-[#1E3A2F]" /> : <CheckCircle2 size={14} className="text-[#1E3A2F]" />}
               <span>Repair PDF Drive Permissions</span>
             </button>
           </div>
@@ -720,7 +720,7 @@ export default function AdminReviewsPage() {
                           )}
                           {mat.isNewSubjectRequest && (
                             <span className="text-[10px] uppercase tracking-wider font-extrabold text-[#1E3A2F] bg-[#F0F4F2] border border-[#1E3A2F]/30 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
-                              <Sparkles size={11} className="text-[#1E3A2F]" />
+                              <CheckCircle2 size={11} className="text-[#1E3A2F]" />
                               New Subject + Material
                             </span>
                           )}

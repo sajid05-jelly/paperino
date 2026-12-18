@@ -20,7 +20,6 @@ const AD_ELIGIBLE_EXACT = new Set([
   "/advertise",
   "/contact",
   "/developer",
-  "/team",
   "/privacy",
   "/terms",
   "/disclaimer",

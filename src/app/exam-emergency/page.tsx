@@ -457,7 +457,7 @@ function ExamEmergencyPageInner() {
                   </div>
                 ) : (
                   <div className="px-4 py-2 rounded-full bg-red-500/5 border border-red-500/20 text-red-700 font-bold text-xs shadow-sm flex items-center gap-1.5">
-                    <Zap size={14} className="text-red-600" />
+                    <Clock size={14} className="text-red-600" />
                     Limits Remaining: {getRemainingUses()}/{monthlyLimit}
                   </div>
                 )}
@@ -526,7 +526,7 @@ function ExamEmergencyPageInner() {
 
                 <div className="backdrop-blur-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#E5E7EB] hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
                   <h3 className="text-lg font-bold text-[#111827] mb-6 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
-                    <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-yellow-500/10 text-yellow-400 font-bold"><Zap size={16} /></span>
+                    <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-[#F0F4F2] text-[#B8890D] font-bold"><Award size={16} /></span>
                     Important Units
                   </h3>
                   <div className="space-y-4.5">

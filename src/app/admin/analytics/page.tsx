@@ -555,7 +555,7 @@ export default function AdminDashboard() {
             {/* Trending & Insights */}
             <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-3xl border border-[#E5E7EB]">
               <h3 className="text-xl font-bold text-[#111827] mb-6 flex items-center gap-2">
-                <Sparkles className="text-[#1E3A2F]" size={20}/> Platform Insights
+                <Activity className="text-[#1E3A2F]" size={20}/> Platform Insights
               </h3>
               
               <div className="space-y-4">
