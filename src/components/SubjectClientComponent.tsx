@@ -59,7 +59,7 @@ const setCachedContributorLevel = (uid: string, level: string) => {
   }
 };
 const subjectDataCache: Record<string, { materials: any[], sections?: string[], timestamp: number, fetched?: boolean }> = {};
-const CACHE_TTL_MS = 30 * 1000; // 30-second cache TTL to ensure newly uploaded materials appear promptly
+const CACHE_TTL_MS = 2 * 60 * 1000; // 2-minute fresh window; older caches still render immediately via SWR
 
 interface ServerOverview {
   subjectName: string;
@@ -245,15 +245,18 @@ export default function SubjectClientComponent({
     }
 
     const hasCachedContent = !!cachedData && Array.isArray(cachedData.materials) && cachedData.materials.length > 0;
-    if (!forceRefetch && !isAdmin && hasCachedContent && (now - cachedData.timestamp < CACHE_TTL_MS)) {
-      logFirestoreCacheHit(`SubjectClientComponent (${cacheKey})`, "Serving materials from session cache");
+    if (!forceRefetch && hasCachedContent) {
       setMaterials(cachedData.materials);
       if (Array.isArray(cachedData.sections)) {
         setSubjectSections(cachedData.sections);
       }
       setFetchError(null);
       setLoading(false);
-      return;
+
+      if (!isAdmin && (now - cachedData.timestamp < CACHE_TTL_MS)) {
+        logFirestoreCacheHit(`SubjectClientComponent (${cacheKey})`, "Serving materials from session cache");
+        return;
+      }
     }
 
     // Resolve all possible candidate IDs/slugs for this subject across static + comprehensive catalogs

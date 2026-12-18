@@ -24,21 +24,43 @@ interface MaterialRecord {
   [key: string]: unknown;
 }
 
-async function getMongoMaterials(departmentId: string, semId: string, candidateSubjectIds: Set<string>): Promise<MaterialRecord[]> {
-  try {
-    const mongoDb = await getMongoDb("paperino", 4500);
-    if (!mongoDb) return [];
-    const col = mongoDb.collection("materials");
-    const cleanSem = String(semId).replace(/^semester-/, "");
+const semesterMongoCache = new Map<string, { docs: any[]; timestamp: number }>();
+const SEMESTER_MONGO_CACHE_TTL = 2 * 60 * 1000;
 
-    const docs = await col.find({
-      $or: [
-        { semesterId: cleanSem },
-        { semesterId: `semester-${cleanSem}` },
-        { semesterId: parseInt(cleanSem, 10) }
-      ],
-      status: "approved"
-    }).toArray();
+async function getMongoMaterials(
+  departmentId: string,
+  semId: string,
+  candidateSubjectIds: Set<string>,
+  forceRefresh: boolean = false,
+  mongoTimeoutMs: number = 3500
+): Promise<MaterialRecord[]> {
+  try {
+    const cleanSem = String(semId).replace(/^semester-/, "").trim();
+    const cachedSem = !forceRefresh ? semesterMongoCache.get(cleanSem) : undefined;
+    let docs: any[];
+
+    if (cachedSem && Date.now() - cachedSem.timestamp < SEMESTER_MONGO_CACHE_TTL) {
+      docs = cachedSem.docs;
+    } else {
+      const mongoDb = await getMongoDb("paperino", mongoTimeoutMs);
+      if (!mongoDb) return [];
+      const col = mongoDb.collection("materials");
+      const numSem = parseInt(cleanSem, 10);
+
+      docs = await col.find(
+        {
+          $or: [
+            { semesterId: cleanSem },
+            { semesterId: `semester-${cleanSem}` },
+            ...(!isNaN(numSem) ? [{ semesterId: numSem }] : []),
+          ],
+          status: "approved",
+        },
+        { projection: { fileData: 0 } }
+      ).toArray();
+
+      semesterMongoCache.set(cleanSem, { docs, timestamp: Date.now() });
+    }
 
     return docs.filter((m: any) => {
       const matchDept = !departmentId || departmentId === "all" || isMatchingDepartment(departmentId, m.departmentId);
@@ -96,9 +118,10 @@ function getVerifiedFallbackMaterials(departmentId: string, semId: string, candi
   );
 }
 
-// Server-side in-memory cache for materials (5-minute TTL)
+// Server-side in-memory cache for materials (5-minute TTL for populated, 60s for empty)
 const materialsApiCache = new Map<string, { materials: MaterialRecord[]; timestamp: number }>();
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const EMPTY_CACHE_TTL_MS = 60 * 1000;
 const MATERIALS_EDGE_CACHE = "public, max-age=60, s-maxage=300, stale-while-revalidate=600";
 const MATERIALS_VERCEL_CDN_CACHE = "public, s-maxage=600, stale-while-revalidate=1800";
 
@@ -135,13 +158,14 @@ export async function GET(req: NextRequest) {
   try {
     if (!forceRefresh) {
       const cached = materialsApiCache.get(cacheKey);
-      if (cached && (now - cached.timestamp < CACHE_TTL_MS)) {
+      const ttl = cached && cached.materials.length === 0 ? EMPTY_CACHE_TTL_MS : CACHE_TTL_MS;
+      if (cached && (now - cached.timestamp < ttl)) {
         return NextResponse.json(
           { success: true, materials: cached.materials, count: cached.materials.length, source: "cache" },
           {
             headers: {
-              "Cache-Control": MATERIALS_EDGE_CACHE,
-              "Vercel-CDN-Cache-Control": MATERIALS_VERCEL_CDN_CACHE,
+              "Cache-Control": cached.materials.length > 0 ? MATERIALS_EDGE_CACHE : "public, max-age=30, s-maxage=60, stale-while-revalidate=120",
+              "Vercel-CDN-Cache-Control": cached.materials.length > 0 ? MATERIALS_VERCEL_CDN_CACHE : "public, s-maxage=60, stale-while-revalidate=120",
             },
           }
         );
@@ -149,11 +173,12 @@ export async function GET(req: NextRequest) {
     }
 
     const materials: MaterialRecord[] = [];
+    const mongoTimeout = verifiedList.length > 0 ? 3500 : 5000;
 
-    // PRIORITY 1: Check MongoDB Atlas with bounded timeout (enough headroom for cold SRV/TLS handshake)
+    // PRIORITY 1: Check MongoDB Atlas with semester cache + bounded timeout
     const mongoMaterials = await withTimeout(
-      getMongoMaterials(departmentId, semId, candidateSubjectIds),
-      8000,
+      getMongoMaterials(departmentId, semId, candidateSubjectIds, forceRefresh, mongoTimeout - 300),
+      mongoTimeout,
       []
     );
     if (mongoMaterials.length > 0) {
@@ -192,7 +217,7 @@ export async function GET(req: NextRequest) {
           });
         }
 
-        const snapshots = await withTimeout<any[] | null>(Promise.all(queries), 4500, null);
+        const snapshots = await withTimeout<any[] | null>(Promise.all(queries), verifiedList.length > 0 ? 2000 : 3000, null);
         const seenIds = new Set<string>();
 
         if (snapshots && Array.isArray(snapshots)) {
@@ -274,10 +299,8 @@ export async function GET(req: NextRequest) {
     // Sort newest first
     materials.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
 
-    // Cache non-empty results (never cache transient empty results from DB timeouts)
-    if (materials.length > 0) {
-      materialsApiCache.set(cacheKey, { materials, timestamp: now });
-    }
+    // Cache results (populated for 5m, empty for 60s so 0-material subjects don't repeat cold DB lookups)
+    materialsApiCache.set(cacheKey, { materials, timestamp: now });
 
     const availableSections = Array.from(
       new Set([
@@ -503,6 +526,10 @@ export async function POST(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Bust in-memory read caches so newly uploaded/approved materials appear immediately
+    materialsApiCache.clear();
+    semesterMongoCache.clear();
 
     // If this is a new subject request, register/establish the subject atomically across stores.
     // Never swallow total persistence failure and return success!

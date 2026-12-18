@@ -2,6 +2,8 @@
 
 import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { warmSubjectMaterials } from "@/lib/subjectPrefetch";
 import { 
   Search, 
   Plus, 
@@ -21,6 +23,7 @@ import PartnerSlot from "@/components/ads/PartnerSlot";
 import AlpineContourSvg from "@/components/AlpineContourSvg";
 
 export default function CoursesPage() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedUni, setSelectedUni] = useState<"srm" | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -319,8 +322,25 @@ export default function CoursesPage() {
 
               const deptName = deptMap[sub.departmentId] || (sub.departmentId === "btech" ? "B.Tech" : (sub.departmentId || "").toUpperCase());
 
+              const handleWarmSubject = () => {
+                router.prefetch(href);
+                warmSubjectMaterials({
+                  deptId: sub.departmentId || "btech",
+                  semId: sub.semesterId || "1",
+                  subjectId: sub.id,
+                });
+              };
+
               return (
-                <Link key={`${sub.departmentId}_${sub.semesterId}_${sub.id}_${index}`} href={href} prefetch={false} className="flex subject-card-contain">
+                <Link
+                  key={`${sub.departmentId}_${sub.semesterId}_${sub.id}_${index}`}
+                  href={href}
+                  prefetch={false}
+                  onMouseEnter={handleWarmSubject}
+                  onFocus={() => router.prefetch(href)}
+                  onTouchStart={handleWarmSubject}
+                  className="flex subject-card-contain"
+                >
                   <div className="p-6 rounded-2xl w-full border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] transition-all duration-200 group cursor-pointer relative overflow-hidden flex flex-col justify-between shadow-xs">
                     <div>
                       {/* Top Badges Row */}

@@ -2,7 +2,9 @@
 
 import React, { useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Book, ChevronRight } from "lucide-react";
+import { warmSubjectMaterials } from "@/lib/subjectPrefetch";
 import { getSubjectSeoPath } from "@/lib/seoUtils";
 import { useSubjects } from "@/context/SubjectsContext";
 import { UnifiedSubject } from "@/lib/unifiedSubjectData";
@@ -14,6 +16,7 @@ interface SemesterSubjectGridProps {
 }
 
 export default function SemesterSubjectGrid({ initialData, deptId, semId }: SemesterSubjectGridProps) {
+  const router = useRouter();
   const { subjects: clientSubjectsState, lazyLoadSubjects, departments } = useSubjects();
   const [clientLoaded, setClientLoaded] = React.useState(false);
   const currentDeptName = departments.find(d => d.id === deptId)?.name || (deptId === "btech" ? "B.Tech" : (deptId || "").toUpperCase());
@@ -68,11 +71,22 @@ export default function SemesterSubjectGrid({ initialData, deptId, semId }: Seme
       {displaySubjects.map((sub) => {
         // Format object correctly for getSubjectSeoPath
         const seoPath = getSubjectSeoPath(sub);
+        const handleWarm = () => {
+          router.prefetch(seoPath);
+          warmSubjectMaterials({
+            deptId: sub.departmentId || deptId || "btech",
+            semId: sub.semesterId || semId || "1",
+            subjectId: sub.id,
+          });
+        };
         return (
           <Link 
             key={sub.id} 
             href={seoPath}
             prefetch={false}
+            onMouseEnter={handleWarm}
+            onFocus={() => router.prefetch(seoPath)}
+            onTouchStart={handleWarm}
             className="p-6 rounded-2xl bg-[#FFFFFF] h-full block group cursor-pointer relative overflow-hidden border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 shadow-xs transition-all text-left no-underline"
           >
             <div className="flex items-center justify-between mb-4">

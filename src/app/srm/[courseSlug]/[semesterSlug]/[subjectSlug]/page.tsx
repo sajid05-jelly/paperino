@@ -133,7 +133,9 @@ export async function generateMetadata({
  * see real crawlable text without needing JavaScript interaction.
  */
 const serverMaterialsCache = new Map<string, { data: any[]; timestamp: number }>();
-const SERVER_MATS_CACHE_TTL = 60 * 1000; // 1-minute server cache TTL
+const SERVER_MATS_CACHE_TTL = 5 * 60 * 1000; // 5-minute server cache TTL
+const serverSemesterDocsCache = new Map<string, { docs: any[]; timestamp: number }>();
+const SERVER_SEM_CACHE_TTL = 2 * 60 * 1000; // 2-minute semester-wide MongoDB cache
 
 const fetchCachedServerMaterials = cache(async function fetchServerMaterials(
   deptId: string,
@@ -173,21 +175,32 @@ const fetchCachedServerMaterials = cache(async function fetchServerMaterials(
   try {
     const materials: any[] = [];
 
-    // Priority 1: MongoDB Atlas with bounded timeout (0 Firestore reads)
+    // Priority 1: MongoDB Atlas with semester cache + tight bounded timeout (0 Firestore reads)
+    const mongoTimeoutMs = verified.length > 0 ? 1200 : 2200;
     await withTimeout(
       (async () => {
         try {
-          const mongoDb = await getMongoDb("paperino", 4500);
-          if (!mongoDb) return;
-          const numSem = parseInt(cleanSemId, 10);
-          const docs = await mongoDb.collection("materials").find({
-            $or: [
-              { semesterId: cleanSemId },
-              { semesterId: `semester-${cleanSemId}` },
-              ...(!isNaN(numSem) ? [{ semesterId: numSem }] : []),
-            ],
-            status: "approved",
-          }).toArray();
+          let docs: any[] | null = null;
+          const semCached = serverSemesterDocsCache.get(cleanSemId);
+          if (semCached && Date.now() - semCached.timestamp < SERVER_SEM_CACHE_TTL) {
+            docs = semCached.docs;
+          } else {
+            const mongoDb = await getMongoDb("paperino", verified.length > 0 ? 1000 : 2000);
+            if (!mongoDb) return;
+            const numSem = parseInt(cleanSemId, 10);
+            docs = await mongoDb.collection("materials").find(
+              {
+                $or: [
+                  { semesterId: cleanSemId },
+                  { semesterId: `semester-${cleanSemId}` },
+                  ...(!isNaN(numSem) ? [{ semesterId: numSem }] : []),
+                ],
+                status: "approved",
+              },
+              { projection: { fileData: 0 } }
+            ).toArray();
+            serverSemesterDocsCache.set(cleanSemId, { docs, timestamp: Date.now() });
+          }
 
           for (const m of docs) {
             if (deptId && deptId !== "all" && !isMatchingDepartment(deptId, m.departmentId)) continue;
@@ -203,11 +216,11 @@ const fetchCachedServerMaterials = cache(async function fetchServerMaterials(
           }
         } catch {}
       })(),
-      4800,
+      mongoTimeoutMs,
       undefined
     );
 
-    // Priority 2: Fallback to Firestore only when MongoDB returned 0 docs and static store is empty (tight 1800ms race)
+    // Priority 2: Fallback to Firestore only when MongoDB returned 0 docs and static store is empty (tight 1200ms race)
     if (materials.length === 0 && verified.length === 0 && adminDb) {
       const numericSemId = parseInt(cleanSemId, 10);
       const queries: Promise<any>[] = [];
@@ -230,7 +243,7 @@ const fetchCachedServerMaterials = cache(async function fetchServerMaterials(
         }
       });
 
-      const snaps = await withTimeout<any[] | null>(Promise.all(queries), 1800, null);
+      const snaps = await withTimeout<any[] | null>(Promise.all(queries), 1200, null);
 
       if (snaps && Array.isArray(snaps)) {
         const seenIds = new Set<string>();
