@@ -40,11 +40,15 @@ export default function Home() {
       <section className="relative hero-grid pt-16 pb-16 sm:pt-24 sm:pb-20 px-4 sm:px-6 lg:px-8 w-full">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#EEF1EB]/60" />
         <div className="relative max-w-4xl mx-auto text-center">
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#52525B] mb-6">
-            <span className="bg-[linear-gradient(110deg,#9E7600_0%,#D4AF37_50%,#A67C00_100%)] bg-clip-text text-transparent">Paperino Academic Hub</span>
-            <span className="mx-2 text-[#E5E7EB]">·</span>
-            <span>Prepare for semester exams &amp; placements</span>
-          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#52525B] mb-6 leading-relaxed">
+            <span className="bg-[linear-gradient(110deg,#9E7600_0%,#D4AF37_50%,#A67C00_100%)] bg-clip-text text-transparent">
+              Paperino Academic Hub
+            </span>
+            <span className="hidden sm:inline text-[#9CA3AF]" aria-hidden="true">·</span>
+            <span className="text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.14em]">
+              Prepare for semester exams &amp; placements
+            </span>
+          </div>
 
           <h1 className="font-serif text-5xl sm:text-7xl lg:text-[84px] leading-[1.03] tracking-tight text-[#111827] mb-6">
             The Universe of <br />

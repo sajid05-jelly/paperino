@@ -7,6 +7,11 @@ export interface SubjectGuideInput {
   materials?: Array<{ title?: string; fileName?: string; category?: string }>;
 }
 
+export interface SubjectFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface SubjectGuideOutput {
   focusHeading: string;
   focusBody: string;
@@ -15,6 +20,10 @@ export interface SubjectGuideOutput {
   toolsHeading: string;
   guideLinks: { label: string; href: string }[];
   highlights: string[];
+  examSessions: string[];
+  unitLabels: string[];
+  coverageSummary: string;
+  faqs: SubjectFaqItem[];
 }
 
 type DomainKind =
@@ -146,7 +155,50 @@ export function buildSubjectStudyGuide(input: SubjectGuideInput): SubjectGuideOu
 
   const highlights: string[] = [];
   const seenTitles = new Set<string>();
+  const examSessionsSet = new Set<string>();
+  const unitLabelsSet = new Set<string>();
+  let notesCount = 0;
+  let pyqCount = 0;
+  let questionBankCount = 0;
+
   for (const m of materials) {
+    if (m.category === "pyq") pyqCount++;
+    else if (m.category === "questions") questionBankCount++;
+    else notesCount++;
+
+    const combinedText = `${m.title || ""} ${m.fileName || ""}`.trim();
+    if (!combinedText) continue;
+
+    // Extract month + year sessions (e.g. "Nov 2025", "May 2024") or standalone years
+    const sessionMatches = combinedText.matchAll(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s_-]*(20\d{2})\b/gi);
+    let matchedMonthYear = false;
+    for (const sm of sessionMatches) {
+      matchedMonthYear = true;
+      const monthNorm = sm[1].slice(0, 3).replace(/^(.)/, (c) => c.toUpperCase());
+      examSessionsSet.add(`${monthNorm} ${sm[2]}`);
+    }
+    if (!matchedMonthYear && m.category === "pyq") {
+      const yearMatches = combinedText.matchAll(/\b(2019|202[0-6])\b/g);
+      for (const ym of yearMatches) {
+        examSessionsSet.add(ym[1]);
+      }
+    }
+
+    // Extract unit/module coverage badges from uploaded file names
+    const unitMatches = combinedText.matchAll(/\b(?:unit|module)[\s_-]*([1-5])\b/gi);
+    for (const um of unitMatches) {
+      unitLabelsSet.add(`Unit ${um[1]}`);
+    }
+    if (/\ball[\s_-]*units\b|\bcomplete\s+notes\b|\bfull\s+notes\b/i.test(combinedText)) {
+      unitLabelsSet.add("All Units");
+    }
+    if (/\bct[\s_-]*[123]\b|\bcycle\s*test/i.test(combinedText)) {
+      unitLabelsSet.add("Cycle Test Prep");
+    }
+    if (/\blab\b|\bviva\b|\brecord\b/i.test(combinedText)) {
+      unitLabelsSet.add("Lab & Viva");
+    }
+
     const raw = (m.title || m.fileName || "").trim();
     if (!raw) continue;
     const key = raw.toLowerCase();
@@ -154,8 +206,49 @@ export function buildSubjectStudyGuide(input: SubjectGuideInput): SubjectGuideOu
     seenTitles.add(key);
     const cat = m.category === "pyq" ? "PYQ" : m.category === "questions" ? "Questions" : "Notes";
     highlights.push(`${cat}: ${raw}`);
-    if (highlights.length >= 5) break;
   }
+
+  const examSessions = Array.from(examSessionsSet).sort((a, b) => b.localeCompare(a)).slice(0, 8);
+  const unitLabels = Array.from(unitLabelsSet).sort().slice(0, 7);
+  const topHighlights = highlights.slice(0, 6);
+
+  const summaryParts: string[] = [];
+  if (materials.length > 0) {
+    const typeCounts: string[] = [];
+    if (notesCount > 0) typeCounts.push(`${notesCount} lecture note${notesCount === 1 ? "" : "s"}`);
+    if (pyqCount > 0) typeCounts.push(`${pyqCount} question paper${pyqCount === 1 ? "" : "s"}`);
+    if (questionBankCount > 0) typeCounts.push(`${questionBankCount} question bank${questionBankCount === 1 ? "" : "s"}`);
+    if (typeCounts.length > 0) {
+      summaryParts.push(`Includes ${typeCounts.join(", ")} for ${deptName} Semester ${semNum}.`);
+    }
+    if (examSessions.length > 0) {
+      summaryParts.push(`Covers past exam sessions: ${examSessions.join(", ")}.`);
+    }
+    if (unitLabels.length > 0) {
+      summaryParts.push(`Topic coverage spans ${unitLabels.join(", ")}.`);
+    }
+  } else {
+    summaryParts.push(`Repository ready for ${subjectName}${codeText} (${deptName}, Semester ${semNum}) community PDF uploads.`);
+  }
+  const coverageSummary = summaryParts.join(" ");
+
+  const faqs: SubjectFaqItem[] = [
+    {
+      question: `What ${subjectName}${codeText} materials are available here?`,
+      answer:
+        materials.length > 0
+          ? `This ${deptCode || deptName} Semester ${semNum} page currently hosts ${materials.length} verified PDFs (${notesCount} notes, ${pyqCount} previous year papers, and ${questionBankCount} key question sets)${examSessions.length > 0 ? `, including ${examSessions.slice(0, 4).join(", ")} exam papers` : ""}.`
+          : `Materials for ${subjectName}${codeText} are being added by ${deptCode || deptName} contributors. Students can upload notes or past papers directly above.`,
+    },
+    {
+      question: `How should I revise ${subjectName} for ${deptCode || deptName} Semester ${semNum} exams?`,
+      answer: `${focusBody} ${examBody}`,
+    },
+    {
+      question: `Are ${subjectName} notes and PYQs free to download without login?`,
+      answer: `Yes, all verified ${subjectName}${codeText} study notes and previous year question papers on Paperino can be viewed and downloaded for ₹0 with no sign-up required.`,
+    },
+  ];
 
   return {
     focusHeading,
@@ -164,6 +257,10 @@ export function buildSubjectStudyGuide(input: SubjectGuideInput): SubjectGuideOu
     examBody,
     toolsHeading: "Tools & Study Guides",
     guideLinks,
-    highlights,
+    highlights: topHighlights,
+    examSessions,
+    unitLabels,
+    coverageSummary,
+    faqs,
   };
 }

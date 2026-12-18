@@ -1,9 +1,8 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getStaticUnifiedData, getSubjectDetails } from "@/lib/unifiedSubjectData";
-import { getSubjectCanonicalUrl, generateSubjectJsonLd, getSubjectSeoPath } from "@/lib/seoUtils";
+import { getSubjectCanonicalUrl, getSubjectSeoPath } from "@/lib/seoUtils";
 import { SITE_CONFIG } from "@/lib/siteConfig";
-import SubjectClientComponent from "@/components/SubjectClientComponent";
 import { adminDb } from "@/lib/firebase-admin";
 import { getMongoDb } from "@/lib/mongodb";
 import { isMatchingDepartment } from "@/lib/subjects";
@@ -42,10 +41,9 @@ export async function generateMetadata({ params }: { params: Promise<{ deptId: s
     title,
     description,
     robots: {
-      index: true,
+      // Canonical URL lives at /srm/...; never index legacy duplicate route
+      index: false,
       follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
     },
     alternates: {
       canonical: canonicalUrl,
@@ -165,7 +163,7 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
             snap.docs.forEach((d: any) => {
               if (!seenIds.has(d.id)) {
                 seenIds.add(d.id);
-                const data = docData(d);
+                const data = d.data();
                 const isApproved = data.status === "approved" || (!data.status && !data.rejectedAt);
                 const matchesDept = isMatchingDepartment(deptId, data.departmentId);
 
@@ -194,60 +192,21 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
   }
 }
 
-function docData(d: any) {
-  return d.data();
-}
-
 export default async function SubjectPage({ params }: { params: Promise<{ deptId: string, semId: string, subjectId: string }> }) {
   const { deptId, semId, subjectId } = await params;
-  // Avoid reading headers() so Vercel Edge ISR (revalidate = 86400) remains active
-  const isCrawler = false;
 
-  const { subjects, departments } = getStaticUnifiedData(deptId, semId);
-  
+  const { subjects } = getStaticUnifiedData(deptId, semId);
   const foundSubject = subjects.find(s => s.departmentId === deptId && String(s.semesterId) === String(semId) && s.id === subjectId);
-  const { subjectName, subjectCode, deptName, deptCode } = await getSubjectDetails(deptId, semId, subjectId);
+  const { subjectName, subjectCode } = await getSubjectDetails(deptId, semId, subjectId);
 
-  const canonicalUrl = foundSubject ? getSubjectCanonicalUrl(foundSubject) : getSubjectCanonicalUrl({ id: subjectId, name: subjectName, code: subjectCode, departmentId: deptId, semesterId: semId });
-
-  const serverMaterials = await fetchServerMaterials(deptId, semId, subjectId, isCrawler);
+  const serverMaterials = await fetchServerMaterials(deptId, semId, subjectId, false);
   if (!foundSubject && serverMaterials.length === 0) {
     notFound();
   }
-  const pyqs = serverMaterials.filter((m: any) => m.category === "pyq");
-  const notes = serverMaterials.filter((m: any) => m.category === "notes");
-  const questions = serverMaterials.filter((m: any) => m.category === "questions");
 
-  const jsonLd = generateSubjectJsonLd({
-    subjectName,
-    subjectCode,
-    deptName,
-    semId: String(semId),
-    canonicalUrl,
-    materialsCount: serverMaterials.length,
-  });
-
-  const serverOverview = {
-    subjectName,
-    subjectCode,
-    deptName,
-    deptCode,
-    semId: String(semId),
-    universityName: SITE_CONFIG.universityName,
-    materialsCount: serverMaterials.length,
-    notesCount: notes.length,
-    pyqsCount: pyqs.length,
-    questionsCount: questions.length,
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      <SubjectClientComponent params={params} serverOverview={serverOverview} initialMaterials={serverMaterials} />
-    </>
+  permanentRedirect(
+    getSubjectSeoPath(
+      foundSubject || { id: subjectId, name: subjectName, code: subjectCode, departmentId: deptId, semesterId: semId }
+    )
   );
 }

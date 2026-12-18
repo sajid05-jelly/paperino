@@ -815,6 +815,33 @@ export default function SubjectClientComponent({
 
                   return (
                     <>
+                      {guide.coverageSummary && (
+                        <p className="mt-3 text-xs text-white/85 leading-relaxed">
+                          {guide.coverageSummary}
+                        </p>
+                      )}
+
+                      {(guide.examSessions.length > 0 || guide.unitLabels.length > 0) && (
+                        <div className="flex flex-wrap gap-1.5 mt-3">
+                          {guide.examSessions.map((session) => (
+                            <span
+                              key={session}
+                              className="text-[10px] font-medium px-2 py-0.5 rounded bg-white/10 text-white border border-white/15"
+                            >
+                              {session} PYQ
+                            </span>
+                          ))}
+                          {guide.unitLabels.map((unit) => (
+                            <span
+                              key={unit}
+                              className="text-[10px] font-medium px-2 py-0.5 rounded bg-[#142921] text-white/90 border border-white/15"
+                            >
+                              {unit}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-white/15 text-xs text-white/80">
                         <div>
                           <h2 className="text-white font-semibold mb-1">{guide.focusHeading}</h2>
@@ -851,6 +878,22 @@ export default function SubjectClientComponent({
                               <li key={idx} className="truncate">• {item}</li>
                             ))}
                           </ul>
+                        </div>
+                      )}
+
+                      {guide.faqs.length > 0 && (
+                        <div className="mt-4 pt-4 border-t border-white/15 space-y-2.5">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-white/90">
+                            Frequently Asked Questions
+                          </p>
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            {guide.faqs.map((faq, idx) => (
+                              <div key={idx} className="rounded-lg bg-black/15 border border-white/10 p-3">
+                                <h3 className="text-white font-semibold mb-1 leading-snug">{faq.question}</h3>
+                                <p className="text-white/75 leading-relaxed">{faq.answer}</p>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </>

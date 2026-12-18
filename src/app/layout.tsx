@@ -10,6 +10,7 @@ import { SubjectsProvider } from "@/context/SubjectsContext";
 import { AdsProvider } from "@/context/AdsContext";
 import { PlanGateProvider } from "@/context/PlanGateContext";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import AdSenseLoader from "@/components/AdSenseLoader";
 import RouteTracker from "@/components/RouteTracker";
 import { ToastProvider } from "@/components/Toast";
 import MaintenanceBanner from "@/components/MaintenanceBanner";
@@ -134,13 +135,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#FAFAFA" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        {/* Google AdSense verification & Auto Ads script in <head> */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7388792038614675"
-          crossOrigin="anonymous"
-          suppressHydrationWarning
-        />
+        {/* AdSense account meta tag emitted via metadata.other; Auto Ads loaded strictly on content routes via AdSenseLoader */}
         <script
           id="paperino-theme-init"
           suppressHydrationWarning
@@ -161,8 +156,9 @@ export default function RootLayout({
         {/* Global Minimal Architectural Editorial Canvas */}
         <div aria-hidden="true" className="paperino-minimal-backdrop fixed inset-0 pointer-events-none z-0" />
 
-        {/* GA4 - loads after hydration, never blocks render */}
+        {/* GA4 & guarded AdSense - load after hydration on eligible content routes only */}
         <GoogleAnalytics />
+        <AdSenseLoader />
         <ErrorSniffer />
         <BlaRuntimeDefense />
 

@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import { getStaticUnifiedData } from '@/lib/unifiedSubjectData';
 import { getSubjectSeoPath } from '@/lib/seoUtils';
+import { resolveCandidateSubjectIds, filterVerifiedMaterials } from '@/lib/materialMatcher';
+import verifiedMaterialsData from '@/data/verified_materials.json';
 import { SITE_CONFIG, getAbsoluteUrl } from '@/lib/siteConfig';
 import { NEW_BLOG_ARTICLES } from '@/lib/blogArticlesData';
 
@@ -148,11 +150,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return new Date();
   };
 
-  // Dynamically generate ALL Canonical Subject URLs (only valid 200 OK canonical /srm/... routes)
+  // Dynamically generate ALL Canonical Subject URLs that have verified study materials (avoiding Thin Content in sitemap)
   const subjectPages: MetadataRoute.Sitemap = [];
   const subjectUrlSet = new Set<string>();
 
   subjects.forEach((s) => {
+    const candidateIds = resolveCandidateSubjectIds({
+      departmentId: s.departmentId,
+      semId: String(s.semesterId),
+      subjectId: s.id,
+      aliases: s.code ? [s.code] : [],
+    });
+    const matchedMaterials = filterVerifiedMaterials(verifiedMaterialsData as any[], {
+      departmentId: s.departmentId,
+      semId: String(s.semesterId),
+      candidateSubjectIds: candidateIds,
+    });
+    if (matchedMaterials.length === 0) return;
+
     const lastMod = parseLastModified(s.updatedAt || s.createdAt);
     const seoUrl = getAbsoluteUrl(getSubjectSeoPath(s));
 

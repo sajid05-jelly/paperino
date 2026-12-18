@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getStaticUnifiedData } from "@/lib/unifiedSubjectData";
@@ -76,15 +77,30 @@ export async function generateMetadata({
   const description = `Access ${finalSubject.name}${codeDisplay} study materials, notes, previous year question papers (PYQs), important questions, and academic resources for ${SITE_CONFIG.universityShortName} ${deptCode}${semLabelDesc} students on ${SITE_CONFIG.siteName}.`;
   const canonicalUrl = getSubjectCanonicalUrl(finalSubject);
 
+  const serverMaterials = await fetchCachedServerMaterials(
+    subject ? subject.departmentId : courseSlug,
+    subject ? subject.semesterId : semId,
+    subject ? subject.id : subjectSlug,
+    subjectSlug,
+    false
+  );
+  const hasMaterials = serverMaterials.length > 0;
+
   return {
     title,
     description,
-    robots: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    robots: hasMaterials
+      ? {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        }
+      : {
+          // Prevent Thin Content indexing when a subject has zero approved materials yet
+          index: false,
+          follow: Boolean(subject),
+        },
     alternates: {
       canonical: canonicalUrl,
     },
@@ -119,7 +135,13 @@ export async function generateMetadata({
 const serverMaterialsCache = new Map<string, { data: any[]; timestamp: number }>();
 const SERVER_MATS_CACHE_TTL = 60 * 1000; // 1-minute server cache TTL
 
-async function fetchServerMaterials(deptId: string, semId: string, subjectId: string, subjectSlug?: string, isCrawler: boolean = false) {
+const fetchCachedServerMaterials = cache(async function fetchServerMaterials(
+  deptId: string,
+  semId: string,
+  subjectId: string,
+  subjectSlug?: string,
+  isCrawler: boolean = false
+) {
   const cleanSemId = String(semId).replace(/^semester-/, "").trim();
   const candidateIds = resolveCandidateSubjectIds({
     departmentId: deptId,
@@ -245,7 +267,7 @@ async function fetchServerMaterials(deptId: string, semId: string, subjectId: st
     if (verified.length > 0) return verified;
     return cached ? cached.data : [];
   }
-}
+});
 
 export default async function SubjectSeoPage({
   params,
@@ -262,7 +284,7 @@ export default async function SubjectSeoPage({
   const { subjects, departments } = getStaticUnifiedData(courseSlug, semId);
   let subject = matchSubjectBySlug(courseSlug, semId, subjectSlug, subjects);
 
-  const serverMaterials = await fetchServerMaterials(
+  const serverMaterials = await fetchCachedServerMaterials(
     subject ? subject.departmentId : courseSlug,
     subject ? subject.semesterId : semId,
     subject ? subject.id : subjectSlug,
