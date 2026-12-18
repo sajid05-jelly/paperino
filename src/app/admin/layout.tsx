@@ -5,9 +5,9 @@ import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { 
-  Upload, Activity, Bot, FileText,
+  Upload, Activity, Compass, FileText,
   ShieldCheck, ShieldAlert, MessageSquare, Plus, BookOpen, Radio, 
-  BrainCircuit, Wrench, ChevronDown, Sparkles, Gamepad2, FlaskConical, Megaphone
+  Wrench, ChevronDown, Gamepad2, FlaskConical, Megaphone
 } from "lucide-react";
 import { useBadges } from "@/context/BadgeContext";
 
@@ -53,78 +53,79 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }, [user, isAdmin, isLeadAdmin, loading, pathname, router]);
 
   if (loading || !user || !isAdmin) {
-    return <div className="flex items-center justify-center min-h-[50vh] text-white font-semibold">Loading Admin Dashboard...</div>;
+    return <div className="flex items-center justify-center min-h-[50vh] bg-transparent text-[#52525B] font-medium">Loading Admin Dashboard...</div>;
   }
 
   // Prevent flash of protected content for non-lead admin on lead-admin routes
   if (!isLeadAdmin && LEAD_ADMIN_ONLY_PATHS.some(path => pathname?.startsWith(path))) {
-    return <div className="flex items-center justify-center min-h-[50vh] text-white font-semibold">Redirecting...</div>;
+    return <div className="flex items-center justify-center min-h-[50vh] bg-transparent text-[#52525B] font-medium">Redirecting...</div>;
   }
 
   return (
-    <div className="flex flex-col md:flex-row w-full max-w-7xl mx-auto px-6 py-8 gap-8">
+    <div className="w-full min-h-[calc(100vh-80px)] bg-transparent text-[#111827]">
+    <div className="flex flex-col md:flex-row w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 gap-8">
       {/* Admin Sidebar */}
       <div className="w-full md:w-64 flex-shrink-0">
-        <div className="glass-panel p-6 rounded-2xl md:sticky top-24">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-white">Admin Panel</h2>
+        <div className="bg-[#FFFFFF] border border-[#E5E7EB] p-5 rounded-2xl md:sticky top-24 shadow-xs">
+          <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#E5E7EB]">
+            <h2 className="font-serif text-2xl text-[#111827]">Admin Panel</h2>
             {isLeadAdmin ? (
-              <span className="text-[10px] font-bold text-purple-300 bg-purple-500/20 border border-purple-500/40 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-semibold bg-[#F0F4F2] text-[#1E3A2F] border border-[#D4AF37]/40 px-2.5 py-0.5 rounded-full">
                 Lead Admin
               </span>
             ) : (
-              <span className="text-[10px] font-bold text-gray-300 bg-white/10 border border-white/10 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-semibold text-[#52525B] bg-[#FAFAFA] border border-[#E5E7EB] px-2.5 py-0.5 rounded-full">
                 Admin
               </span>
             )}
           </div>
 
-          <nav className="flex flex-col gap-2">
-            <Link href="/admin/upload" className="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors">
-              <Upload size={20} />
+          <nav className="flex flex-col gap-1.5 text-sm font-medium">
+            <Link href="/admin/upload" className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-colors ${pathname === "/admin/upload" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold border border-[#1E3A2F]/15" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"}`}>
+              <Upload size={18} />
               Upload Material
             </Link>
 
             {isLeadAdmin && (
-              <Link href="/admin/analytics" className="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors">
-                <Activity size={20} className="text-violet-400" />
+              <Link href="/admin/analytics" className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-colors ${pathname === "/admin/analytics" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold border border-[#1E3A2F]/15" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"}`}>
+                <Activity size={18} className="text-[#D4AF37]" />
                 Analytics Dashboard
               </Link>
             )}
 
-            <div className="h-px w-full bg-white/10 my-2"></div>
+            <div className="h-px w-full bg-[#E5E7EB] my-2"></div>
             
             <Link 
               href="/admin/subjects" 
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-colors ${
                 pathname === "/admin/subjects" 
-                  ? "bg-purple-600/20 text-purple-300 font-semibold border border-purple-500/30" 
-                  : "text-gray-300 hover:text-white hover:bg-white/10"
+                  ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold border border-[#1E3A2F]/15" 
+                  : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"
               }`}
             >
-              <BookOpen size={20} />
+              <BookOpen size={18} />
               Manage Subjects
             </Link>
 
             <Link 
               href="/admin/materials" 
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-colors ${
                 pathname === "/admin/materials" 
-                  ? "bg-purple-600/20 text-purple-300 font-semibold border border-purple-500/30" 
-                  : "text-gray-300 hover:text-white hover:bg-white/10"
+                  ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold border border-[#1E3A2F]/15" 
+                  : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"
               }`}
             >
-              <FileText size={20} />
+              <FileText size={18} />
               Manage Materials
             </Link>
 
-            <Link href="/admin/reviews" className="flex items-center justify-between px-4 py-3 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors font-medium border border-rose-500/20">
+            <Link href="/admin/reviews" className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg transition-colors ${pathname === "/admin/reviews" ? "bg-rose-50 text-rose-700 font-semibold border border-rose-200" : "text-rose-700 hover:bg-rose-50 border border-transparent"}`}>
               <span className="flex items-center gap-3">
-                <ShieldAlert size={20} />
+                <ShieldAlert size={18} />
                 <span>Pending Reviews</span>
               </span>
               {adminPendingReviewsCount > 0 && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-1.5 text-[10px] font-black text-white shadow-sm">
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-rose-600 px-1.5 text-[10px] font-bold text-white">
                   {adminPendingReviewsCount >= 10 ? "10+" : adminPendingReviewsCount}
                 </span>
               )}
@@ -133,34 +134,34 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             {/* ── System Control Expandable Group (LEAD ADMIN ONLY) ───────────────────────────── */}
             {isLeadAdmin && (
               <>
-                <div className="h-px w-full bg-white/10 my-2"></div>
+                <div className="h-px w-full bg-[#E5E7EB] my-2"></div>
 
                 <div className="space-y-1">
                   <button
                     onClick={() => setIsSystemControlOpen(!isSystemControlOpen)}
-                    className={`flex items-center justify-between w-full px-4 py-3 rounded-lg transition-all font-medium border cursor-pointer ${
+                    className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg transition-all font-medium border cursor-pointer ${
                       isSystemPath 
-                        ? "bg-red-500/15 border-red-500/40 text-red-300 shadow-sm" 
-                        : "text-red-400 hover:text-red-300 hover:bg-red-500/10 border-red-500/20"
+                        ? "bg-[#F0F4F2] border-[#1E3A2F]/20 text-[#1E3A2F] font-semibold" 
+                        : "text-[#111827] hover:bg-[#FAFAFA] border-[#E5E7EB]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Wrench size={20} />
+                      <Wrench size={18} className="text-[#1E3A2F]" />
                       <span>System Control</span>
                     </div>
-                    <ChevronDown size={16} className={`transition-transform duration-200 ${isSystemControlOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown size={15} className={`transition-transform duration-200 text-[#52525B] ${isSystemControlOpen ? "rotate-180" : ""}`} />
                   </button>
 
                   {isSystemControlOpen && (
-                    <div className="pl-4 space-y-1.5 pt-1 border-l-2 border-red-500/30 ml-4 animate-in fade-in duration-200">
+                    <div className="pl-3 space-y-1 pt-1 border-l-2 border-[#E5E7EB] ml-3.5 animate-in fade-in duration-200">
                       {/* 1. Maintenance */}
                       <Link 
                         href="/admin/system" 
                         className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                          pathname === "/admin/system" ? "bg-red-500/20 text-red-300 font-bold border border-red-500/30" : "text-gray-400 hover:text-white hover:bg-white/5"
+                          pathname === "/admin/system" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"
                         }`}
                       >
-                        <Wrench size={15} className="text-red-400 shrink-0" />
+                        <Wrench size={14} className="text-[#1E3A2F] shrink-0" />
                         <span>Maintenance</span>
                       </Link>
 
@@ -168,10 +169,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <Link 
                         href="/admin/header-message" 
                         className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                          pathname === "/admin/header-message" ? "bg-violet-500/20 text-violet-300 font-bold border border-violet-500/30" : "text-gray-400 hover:text-white hover:bg-white/5"
+                          pathname === "/admin/header-message" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"
                         }`}
                       >
-                        <Sparkles size={15} className="text-violet-400 shrink-0" />
+                        <MessageSquare size={14} className="text-[#1E3A2F] shrink-0" />
                         <span>Paperino Header Message</span>
                       </Link>
 
@@ -179,10 +180,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <Link 
                         href="/admin/ats" 
                         className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                          pathname === "/admin/ats" ? "bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30" : "text-gray-400 hover:text-white hover:bg-white/5"
+                          pathname === "/admin/ats" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"
                         }`}
                       >
-                        <Bot size={15} className="text-emerald-400 shrink-0" />
+                        <FileText size={14} className="text-[#1E3A2F] shrink-0" />
                         <span>ATS Management</span>
                       </Link>
 
@@ -190,10 +191,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <Link 
                         href="/admin/career-dna" 
                         className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                          pathname === "/admin/career-dna" ? "bg-purple-500/20 text-purple-300 font-bold border border-purple-500/30" : "text-gray-400 hover:text-white hover:bg-white/5"
+                          pathname === "/admin/career-dna" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"
                         }`}
                       >
-                        <BrainCircuit size={15} className="text-purple-400 shrink-0" />
+                        <Compass size={14} className="text-[#1E3A2F] shrink-0" />
                         <span>Internship DNA Admin</span>
                       </Link>
 
@@ -201,10 +202,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       <Link 
                         href="/admin/system/challenges" 
                         className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                          pathname === "/admin/system/challenges" ? "bg-violet-500/20 text-violet-300 font-bold border border-violet-500/30" : "text-gray-400 hover:text-white hover:bg-white/5"
+                          pathname === "/admin/system/challenges" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"
                         }`}
                       >
-                        <Gamepad2 size={15} className="text-violet-400 shrink-0" />
+                        <Gamepad2 size={14} className="text-[#1E3A2F] shrink-0" />
                         <span>Challenges Control</span>
                       </Link>
                     </div>
@@ -213,40 +214,37 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </>
             )}
 
-            <div className="h-px w-full bg-white/10 my-2"></div>
+            <div className="h-px w-full bg-[#E5E7EB] my-2"></div>
 
-            <Link href="/admin/subject-requests" className="flex items-center justify-between px-4 py-3 rounded-lg text-amber-400 hover:text-amber-300 hover:bg-amber-500/10 transition-colors font-medium border border-amber-500/20">
+            <Link href="/admin/subject-requests" className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg transition-colors ${pathname === "/admin/subject-requests" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold border border-[#1E3A2F]/15" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"}`}>
               <span className="flex items-center gap-3">
-                <BookOpen size={20} />
+                <BookOpen size={18} className="text-[#D4AF37]" />
                 <span>Subject Requests</span>
               </span>
               {adminSubjectRequestsCount > 0 && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-1.5 text-[10px] font-black text-white shadow-sm">
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#1E3A2F] px-1.5 text-[10px] font-bold text-white">
                   {adminSubjectRequestsCount >= 10 ? "10+" : adminSubjectRequestsCount}
                 </span>
               )}
             </Link>
 
-
-
-
-            <Link href="/admin/pulse" className="flex items-center gap-3 px-4 py-3 rounded-lg text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 transition-colors font-medium border border-cyan-500/20">
-              <Radio size={20} />
+            <Link href="/admin/pulse" className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-colors ${pathname === "/admin/pulse" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold border border-[#1E3A2F]/15" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"}`}>
+              <Radio size={18} className="text-[#1E3A2F]" />
               Manage Pulse Updates
             </Link>
 
-            <div className="h-px w-full bg-white/10 my-2"></div>
+            <div className="h-px w-full bg-[#E5E7EB] my-2"></div>
 
             {/* ── Paperino Ads Management ── */}
             <Link 
               href="/admin/ads" 
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors font-medium border ${
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-colors ${
                 pathname === "/admin/ads" 
-                  ? "bg-purple-600/20 text-purple-300 font-semibold border-purple-500/40 shadow-sm" 
-                  : "text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 border-purple-500/20"
+                  ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold border border-[#1E3A2F]/15" 
+                  : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"
               }`}
             >
-              <Megaphone size={20} />
+              <Megaphone size={18} className="text-[#D4AF37]" />
               <span>Paperino Ads</span>
             </Link>
 
@@ -258,6 +256,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="flex-1 min-w-0 w-full max-w-full">
         {children}
       </div>
+    </div>
     </div>
   );
 }

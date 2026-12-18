@@ -63,7 +63,7 @@ export const PLAN_LIMITS: Record<PlanType, PlanLimits> = {
     githubIntelligence: 0,
     pdfPreview: true,
     careerDna: false,
-    semesterCalculator: false,
+    semesterCalculator: true,
     avatarChange: false,
     plusAvatarBadge: false,
     changeableColorTheme: false,

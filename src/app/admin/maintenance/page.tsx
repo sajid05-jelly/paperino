@@ -61,7 +61,7 @@ export default function MaintenanceAdminPage() {
   /* ── Loading / unauthorised guard ────────────────────────────────────── */
   if (loading || !user || !isAdmin) {
     return (
-      <div className="flex items-center justify-center min-h-[50vh] text-gray-400 gap-2">
+      <div className="flex items-center justify-center min-h-[50vh] text-[#52525B] gap-2">
         <Loader2 size={18} className="animate-spin" />
         <span>Loading…</span>
       </div>
@@ -75,11 +75,11 @@ export default function MaintenanceAdminPage() {
       {/* ── Page header ───────────────────────────────────────────────── */}
       <div className="flex items-center gap-3 mb-2">
         <div className="p-2 rounded-xl bg-amber-500/20 border border-amber-500/30">
-          <Wrench size={22} className="text-amber-400" />
+          <Wrench size={22} className="text-[#B8890D]" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-white">Maintenance Mode</h1>
-          <p className="text-gray-400 text-sm">Control the site-wide maintenance banner</p>
+          <h1 className="text-xl font-bold text-[#111827]">Maintenance Mode</h1>
+          <p className="text-[#52525B] text-sm">Control the site-wide maintenance banner</p>
         </div>
       </div>
 
@@ -88,8 +88,8 @@ export default function MaintenanceAdminPage() {
         <span
           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
             isActive
-              ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
-              : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+              ? 'bg-amber-500/20 border-amber-500/40 text-[#9E7600]'
+              : 'bg-[#F0F4F2] border-emerald-500/40 text-[#1E3A2F]'
           }`}
         >
           <span
@@ -102,13 +102,13 @@ export default function MaintenanceAdminPage() {
       </div>
 
       {/* ── Glass card ────────────────────────────────────────────────── */}
-      <div className="glass-panel rounded-2xl p-6 space-y-6">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs rounded-2xl p-6 space-y-6">
 
         {/* Active toggle */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-white font-semibold text-sm">Enable Maintenance Banner</p>
-            <p className="text-gray-400 text-xs mt-0.5">
+            <p className="text-[#111827] font-semibold text-sm">Enable Maintenance Banner</p>
+            <p className="text-[#52525B] text-xs mt-0.5">
               Shows a dismissible banner at the top of every page for all visitors.
             </p>
           </div>
@@ -126,7 +126,7 @@ export default function MaintenanceAdminPage() {
                 className={`w-11 h-6 rounded-full transition-colors duration-300 border ${
                   isActive
                     ? 'bg-amber-500/80 border-amber-400/60'
-                    : 'bg-white/10 border-white/20'
+                    : 'bg-[#F0F4F2] border-[#E5E7EB]'
                 } peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-amber-400/40`}
               />
               <div
@@ -139,11 +139,11 @@ export default function MaintenanceAdminPage() {
         </div>
 
         {/* Divider */}
-        <div className="h-px w-full bg-white/10" />
+        <div className="h-px w-full bg-[#F0F4F2]" />
 
         {/* Message textarea */}
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-gray-300">
+          <label className="block text-sm font-medium text-[#52525B]">
             Banner Message
           </label>
           <textarea
@@ -151,29 +151,29 @@ export default function MaintenanceAdminPage() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Scheduled maintenance message…"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-gray-200 placeholder-gray-500
+            className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-3 text-sm text-[#111827] placeholder-gray-500
                        focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50
                        resize-none transition-colors"
           />
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-[#52525B]">
             Leave blank to use the default message. This updates live - no refresh needed.
           </p>
         </div>
 
         {/* Divider */}
-        <div className="h-px w-full bg-white/10" />
+        <div className="h-px w-full bg-[#F0F4F2]" />
 
         {/* Preview */}
         {isActive && (
           <div className="rounded-xl overflow-hidden border border-amber-500/30">
             <div className="bg-gradient-to-r from-amber-500/90 to-orange-500/90 px-4 py-2.5 flex items-center gap-2">
-              <Wrench size={13} className="text-white flex-shrink-0" />
-              <AlertTriangle size={13} className="text-white/80 flex-shrink-0" />
-              <p className="text-white text-xs font-medium truncate">
+              <Wrench size={13} className="text-[#111827] flex-shrink-0" />
+              <AlertTriangle size={13} className="text-[#52525B] flex-shrink-0" />
+              <p className="text-[#111827] text-xs font-medium truncate">
                 {message || 'We are currently performing scheduled maintenance. Some features may be temporarily unavailable.'}
               </p>
             </div>
-            <p className="text-xs text-gray-500 px-3 py-1.5 bg-white/5">
+            <p className="text-xs text-[#52525B] px-3 py-1.5 bg-[#FAFAFA]">
               ↑ Live preview of the banner
             </p>
           </div>
@@ -186,8 +186,8 @@ export default function MaintenanceAdminPage() {
             disabled={saving}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
               saving
-                ? 'bg-white/10 text-gray-400 cursor-not-allowed'
-                : 'bg-violet-600 hover:bg-violet-500 text-white shadow-lg shadow-violet-900/40 hover:shadow-violet-700/40'
+                ? 'bg-[#F0F4F2] text-[#52525B] cursor-not-allowed'
+                : 'bg-[#1E3A2F] hover:bg-[#142921] text-white shadow-lg shadow-violet-900/40 hover:shadow-violet-700/40'
             }`}
           >
             {saving ? (
@@ -199,7 +199,7 @@ export default function MaintenanceAdminPage() {
           </button>
 
           {saveSuccess && (
-            <span className="flex items-center gap-1.5 text-emerald-400 text-sm font-medium">
+            <span className="flex items-center gap-1.5 text-emerald-700 text-sm font-medium">
               <CheckCircle2 size={15} />
               Saved successfully
             </span>
@@ -208,13 +208,13 @@ export default function MaintenanceAdminPage() {
       </div>
 
       {/* ── Info card ─────────────────────────────────────────────────── */}
-      <div className="glass-panel rounded-2xl p-5 border border-violet-500/20 space-y-2">
-        <p className="text-xs font-semibold text-violet-300 uppercase tracking-wider">Firestore Reference</p>
-        <p className="text-xs text-gray-400 font-mono">
-          Collection: <span className="text-gray-200">settings</span> / Document: <span className="text-gray-200">maintenance</span>
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs rounded-2xl p-5 border border-[#E5E7EB] space-y-2">
+        <p className="text-xs font-semibold text-[#1E3A2F] uppercase tracking-wider">Firestore Reference</p>
+        <p className="text-xs text-[#52525B] font-mono">
+          Collection: <span className="text-[#111827]">settings</span> / Document: <span className="text-[#111827]">maintenance</span>
         </p>
-        <p className="text-xs text-gray-500">
-          Fields: <code className="text-gray-300">isActive</code> (boolean) · <code className="text-gray-300">message</code> (string) · <code className="text-gray-300">updatedAt</code> (timestamp)
+        <p className="text-xs text-[#52525B]">
+          Fields: <code className="text-[#52525B]">isActive</code> (boolean) · <code className="text-[#52525B]">message</code> (string) · <code className="text-[#52525B]">updatedAt</code> (timestamp)
         </p>
       </div>
     </div>

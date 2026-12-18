@@ -76,7 +76,7 @@ const VideoThumbnail = ({ video }: { video: VideoResult }) => {
           onError={handleError}
         />
       ) : (
-        <div className="flex flex-col items-center justify-center text-gray-600">
+        <div className="flex flex-col items-center justify-center text-[#52525B]">
           <MonitorPlay size={32} className="mb-2 opacity-50" />
           <span className="text-[10px] font-bold">NO THUMBNAIL</span>
         </div>
@@ -158,7 +158,7 @@ function YouTubeStudyPageInner() {
 
   const handleSearch = useCallback(async () => {
     if (!isAdmin && !canAccess("youtubeStudy")) {
-      showPlanGate("YouTube Study AI", "pro", "Access the AI-powered YouTube Study search.");
+      showPlanGate("YouTube Study", "pro", "Access the Smart YouTube Study search.");
       return;
     }
 
@@ -216,7 +216,7 @@ function YouTubeStudyPageInner() {
 
   const getRankColor = (label: string) => {
     if (label === "Best Match") return "from-amber-500 to-yellow-400";
-    if (label === "Highly Relevant") return "from-violet-500 to-purple-400";
+    if (label === "Highly Relevant") return "from-[#1E3A2F] to-[#1E3A2F]";
     return "from-cyan-500 to-blue-400";
   };
 
@@ -229,15 +229,15 @@ function YouTubeStudyPageInner() {
   // Player modal
   if (activeVideo) {
     return (
-      <div className="w-full min-h-screen bg-gradient-to-b from-[rgba(var(--primary-rgb),0.15)] via-[var(--background)] to-[var(--background)] text-white relative overflow-hidden">
-        <AmbientOrbs />
+      <div className="w-full min-h-screen bg-transparent text-[#111827] text-[#111827] relative overflow-hidden">
+        
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.007)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.007)_1px,transparent_1px)] bg-[size:45px_45px]" />
 
         <div className="relative z-10 w-full max-w-5xl mx-auto px-4 py-8">
           {/* Back button */}
           <button
             onClick={() => setActiveVideo(null)}
-            className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-6 text-sm font-semibold group"
+            className="flex items-center gap-2 text-[#52525B] hover:text-[#B8890D] transition-colors mb-6 text-sm font-semibold group"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
             Back to results
@@ -245,29 +245,29 @@ function YouTubeStudyPageInner() {
 
           {/* Video title */}
           <div className="mb-6">
-            <p className="text-xs font-bold text-violet-400 uppercase tracking-wider mb-1">
+            <p className="text-xs font-bold text-[#1E3A2F] uppercase tracking-wider mb-1">
               {getSelectedSubjectName()}
             </p>
-            <h1 className="text-xl md:text-2xl font-bold text-white leading-tight">
+            <h1 className="text-xl md:text-2xl font-bold text-[#111827] leading-tight">
               {activeVideo.title}
             </h1>
-            <p className="text-sm text-gray-400 mt-1">{activeVideo.channelTitle}</p>
+            <p className="text-sm text-[#52525B] mt-1">{activeVideo.channelTitle}</p>
           </div>
 
           {/* YouTube Player */}
-          <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-sm bg-black/50">
+          <div className="relative w-full rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-sm bg-[#FAFAFA]">
             {activeVideo.embeddable === false ? (
-              <div className="flex flex-col items-center justify-center p-12 text-center border border-white/5 rounded-2xl bg-black" style={{ minHeight: "400px" }}>
-                <MonitorPlay size={48} className="text-gray-500 mb-4" />
-                <h3 className="text-lg font-bold text-gray-300 mb-2">This video can&apos;t be played inside Paperino.</h3>
-                <p className="text-sm text-gray-500 max-w-md mb-6">
+              <div className="flex flex-col items-center justify-center p-12 text-center border border-[#E5E7EB] rounded-2xl bg-black" style={{ minHeight: "400px" }}>
+                <MonitorPlay size={48} className="text-[#52525B] mb-4" />
+                <h3 className="text-lg font-bold text-[#52525B] mb-2">This video can&apos;t be played inside Paperino.</h3>
+                <p className="text-sm text-[#52525B] max-w-md mb-6">
                   The creator has disabled embedding for this video. You can still watch it directly on YouTube.
                 </p>
                 <a
                   href={`https://www.youtube.com/watch?v=${activeVideo.videoId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition-all shadow-sm hover:shadow-sm"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition-all shadow-sm hover:shadow-sm"
                 >
                   <MonitorPlay size={16} />
                   Open on YouTube
@@ -279,7 +279,7 @@ function YouTubeStudyPageInner() {
                 {!iframeLoaded && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80">
                     <Loader2 size={32} className="text-red-500 animate-spin mb-3" />
-                    <p className="text-gray-400 text-sm animate-pulse font-medium">Loading player...</p>
+                    <p className="text-[#52525B] text-sm animate-pulse font-medium">Loading player...</p>
                   </div>
                 )}
                 <iframe
@@ -300,7 +300,7 @@ function YouTubeStudyPageInner() {
               href={`https://www.youtube.com/watch?v=${activeVideo.videoId}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600/20 border border-red-500/30 text-red-300 text-sm font-bold hover:bg-red-600/30 transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600/20 border border-red-500/30 text-red-700 text-sm font-bold hover:bg-red-600/30 transition-all"
             >
               <MonitorPlay size={16} />
               Open on YouTube
@@ -308,7 +308,7 @@ function YouTubeStudyPageInner() {
             </a>
             <button
               onClick={() => setActiveVideo(null)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-sm font-bold hover:bg-white/10 transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] text-sm font-bold hover:bg-[#F0F4F2] transition-all"
             >
               <X size={14} />
               Close Player
@@ -318,15 +318,15 @@ function YouTubeStudyPageInner() {
           {/* Video info */}
           <div className="mt-6 flex flex-wrap gap-3">
             {activeVideo.durationFormatted && (
-              <span className="flex items-center gap-1.5 text-xs text-gray-400 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+              <span className="flex items-center gap-1.5 text-xs text-[#52525B] bg-[#FAFAFA] px-3 py-1.5 rounded-full border border-[#E5E7EB]">
                 <Clock size={12} /> {activeVideo.durationFormatted}
               </span>
             )}
-            <span className="flex items-center gap-1.5 text-xs text-gray-400 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+            <span className="flex items-center gap-1.5 text-xs text-[#52525B] bg-[#FAFAFA] px-3 py-1.5 rounded-full border border-[#E5E7EB]">
               <Globe size={12} /> {activeVideo.detectedLanguage}
             </span>
             {activeVideo.reasons.length > 0 && (
-              <span className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">
+              <span className="flex items-center gap-1.5 text-xs text-emerald-700 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">
                 <CheckCircle2 size={12} /> {activeVideo.reasons[0]}
               </span>
             )}
@@ -337,16 +337,13 @@ function YouTubeStudyPageInner() {
   }
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-b from-[rgba(var(--primary-rgb),0.15)] via-[var(--background)] to-[var(--background)] text-white py-8 relative overflow-hidden">
-      <AmbientOrbs />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.007)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.007)_1px,transparent_1px)] bg-[size:45px_45px]" />
-
+    <div className="w-full min-h-screen bg-transparent text-[#111827] py-10 relative overflow-hidden">
       <div className="relative z-10 w-full max-w-4xl mx-auto px-4">
         {featureEnabled === false && (
-          <div className="mb-8 p-6 backdrop-blur-md bg-rose-500/10 border border-rose-500/30 rounded-2xl flex flex-col items-center justify-center text-center">
-            <MonitorPlay size={40} className="text-rose-400 mb-3" />
-            <h2 className="text-xl font-bold text-rose-200 mb-2">Feature Disabled</h2>
-            <p className="text-rose-200/70 text-sm max-w-md">
+          <div className="mb-8 p-6 bg-rose-50 border border-rose-200 rounded-2xl flex flex-col items-center justify-center text-center">
+            <MonitorPlay size={40} className="text-rose-600 mb-3" />
+            <h2 className="text-xl font-bold text-rose-900 mb-2">Feature Disabled</h2>
+            <p className="text-rose-700 text-sm max-w-md">
               YouTube Study is currently disabled by the administrators. Please check back later or explore other Paperino Labs features.
             </p>
           </div>
@@ -356,52 +353,55 @@ function YouTubeStudyPageInner() {
           <>
             {/* Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-red-500/30 bg-red-500/10 text-red-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4">
-            <MonitorPlay size={14} className="text-red-400" />
-            <span>Paperino Labs</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-[#FFFFFF] text-[#52525B] text-xs font-medium mb-4 shadow-xs">
+            <MonitorPlay size={14} className="text-[#D4AF37]" />
+            <span>Paperino Labs · Video Lectures</span>
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold text-zinc-100  mb-3 tracking-tight">
-            YouTube Study
+          <h1 className="font-serif text-4xl md:text-5xl text-[#111827] mb-3 tracking-tight">
+            YouTube{" "}
+            <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">
+              Study
+            </span>
           </h1>
-          <p className="text-gray-400 text-sm md:text-base max-w-xl mx-auto">
+          <p className="text-[#52525B] text-sm md:text-base max-w-xl mx-auto">
             Tell us what you want to learn. We&apos;ll find the right video.
           </p>
         </div>
 
         {/* Search Form */}
-        <div className="backdrop-blur-3xl bg-white/[0.03] border border-white/10 rounded-3xl p-6 md:p-8 shadow-sm mb-8">
+        <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-6 md:p-8 shadow-xs mb-8">
 
           {/* Subject Select */}
           <div className="mb-5">
-            <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-[#52525B] uppercase tracking-wider mb-2">
               Subject
             </label>
             <div className="relative" ref={dropdownRef}>
               <button
                 type="button"
                 onClick={() => setIsSubjectDropdownOpen(!isSubjectDropdownOpen)}
-                className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-left hover:border-violet-500/40 focus:border-violet-500/50 focus:outline-none transition-colors"
+                className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-sm text-left hover:border-[#1E3A2F] focus:border-[#1E3A2F] focus:outline-none transition-colors"
               >
-                <span className={getSelectedSubjectName() ? "text-white" : "text-gray-500"}>
+                <span className={getSelectedSubjectName() ? "text-[#111827]" : "text-[#52525B]"}>
                   {getSelectedSubjectName() || "Select a subject..."}
                 </span>
                 <ChevronDown
                   size={16}
-                  className={`text-gray-500 transition-transform duration-200 ${isSubjectDropdownOpen ? "rotate-180" : ""}`}
+                  className={`text-[#52525B] transition-transform duration-200 ${isSubjectDropdownOpen ? "rotate-180" : ""}`}
                 />
               </button>
 
               {isSubjectDropdownOpen && (
-                <div className="absolute z-50 w-full mt-2 bg-[#0d0820]/98 backdrop-blur-2xl border border-violet-500/20 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] max-h-72 overflow-hidden">
-                  <div className="p-2 border-b border-white/5">
+                <div className="absolute z-50 w-full mt-2 bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] max-h-72 overflow-hidden">
+                  <div className="p-2 border-b border-[#E5E7EB]">
                     <div className="relative">
-                      <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+                      <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#52525B]" />
                       <input
                         type="text"
                         placeholder="Search subjects..."
                         value={subjectSearch}
                         onChange={(e) => setSubjectSearch(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-violet-500/40"
+                        className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] text-sm text-[#111827] placeholder:text-[#52525B] focus:outline-none focus:border-[#1E3A2F]"
                         autoFocus
                       />
                     </div>
@@ -418,7 +418,7 @@ function YouTubeStudyPageInner() {
                         const input = document.getElementById("custom-subject-input");
                         if (input) input.focus();
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-violet-300 hover:bg-violet-500/10 transition-colors"
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#1E3A2F] hover:bg-[#F0F4F2] transition-colors"
                     >
                       <span>Type a custom subject...</span>
                     </button>
@@ -433,8 +433,8 @@ function YouTubeStudyPageInner() {
                         }}
                         className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
                           subject === s.id
-                            ? "bg-violet-500/15 text-violet-300 font-semibold"
-                            : "text-gray-300 hover:bg-white/5 hover:text-white"
+                            ? "bg-violet-500/15 text-[#1E3A2F] font-semibold"
+                            : "text-[#52525B] hover:bg-[#FAFAFA] hover:text-[#B8890D]"
                         }`}
                       >
                         {s.name}
@@ -456,14 +456,14 @@ function YouTubeStudyPageInner() {
                   setCustomSubject(e.target.value);
                   setSubject("");
                 }}
-                className="w-full mt-2 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-violet-500/40 transition-colors"
+                className="w-full mt-2 px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-sm text-[#111827] placeholder:text-[#52525B] focus:outline-none focus:border-[#1E3A2F] transition-colors"
               />
             )}
           </div>
 
           {/* Topic Input */}
           <div className="mb-5">
-            <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-[#52525B] uppercase tracking-wider mb-2">
               What do you want to learn?
             </label>
             <input
@@ -475,16 +475,16 @@ function YouTubeStudyPageInner() {
                 if (e.key === "Enter" && !loading) handleSearch();
               }}
               maxLength={200}
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-violet-500/40 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-sm text-[#111827] placeholder:text-[#52525B] focus:outline-none focus:border-[#1E3A2F] transition-colors"
             />
-            <p className="text-[10px] text-gray-600 mt-1">
+            <p className="text-[10px] text-[#52525B] mt-1">
               You can type in English, Tamil, or Tanglish - we&apos;ll understand the intent.
             </p>
           </div>
 
           {/* Language Selection */}
           <div className="mb-6">
-            <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-[#52525B] uppercase tracking-wider mb-2">
               Language Preference
             </label>
             <div className="flex gap-2">
@@ -494,8 +494,8 @@ function YouTubeStudyPageInner() {
                   onClick={() => setLanguage(lang_option)}
                   className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all capitalize ${
                     language === lang_option
-                      ? "bg-violet-500/20 border border-violet-500/40 text-violet-300 shadow-sm"
-                      : "bg-white/[0.04] border border-white/10 text-gray-400 hover:text-white hover:border-white/20"
+                      ? "bg-violet-500/20 border border-[#1E3A2F] text-[#1E3A2F] shadow-sm"
+                      : "bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] hover:text-[#B8890D] hover:border-white/20"
                   }`}
                 >
                   <Globe size={12} />
@@ -509,7 +509,7 @@ function YouTubeStudyPageInner() {
           <button
             onClick={handleSearch}
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm shadow-sm hover:shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-[#111827] font-bold text-sm shadow-sm hover:shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>
@@ -529,18 +529,18 @@ function YouTubeStudyPageInner() {
         {loading && (
           <div className="flex flex-col items-center justify-center py-16">
             <div className="relative">
-              <div className="w-16 h-16 rounded-full border-2 border-violet-500/20 border-t-violet-500 animate-spin" />
-              <MonitorPlay size={20} className="absolute inset-0 m-auto text-red-400" />
+              <div className="w-16 h-16 rounded-full border-2 border-[#E5E7EB] border-t-violet-500 animate-spin" />
+              <MonitorPlay size={20} className="absolute inset-0 m-auto text-red-600" />
             </div>
-            <p className="text-gray-400 text-sm mt-4 animate-pulse">Searching for the best study videos...</p>
+            <p className="text-[#52525B] text-sm mt-4 animate-pulse">Searching for the best study videos...</p>
           </div>
         )}
 
         {!loading && error && hasSearched && (
-          <div className="backdrop-blur-3xl bg-white/[0.03] border border-white/10 rounded-2xl p-8 text-center">
-            <BookOpen size={40} className="mx-auto text-gray-600 mb-4" />
-            <p className="text-gray-400 text-sm">{error}</p>
-            <p className="text-gray-600 text-xs mt-2">Try a different topic or language.</p>
+          <div className="backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-8 text-center">
+            <BookOpen size={40} className="mx-auto text-[#52525B] mb-4" />
+            <p className="text-[#52525B] text-sm">{error}</p>
+            <p className="text-[#52525B] text-xs mt-2">Try a different topic or language.</p>
           </div>
         )}
 
@@ -549,10 +549,10 @@ function YouTubeStudyPageInner() {
             {/* Results header */}
             <div className="flex items-center justify-between px-1">
               <div>
-                <h2 className="text-lg font-bold text-white">
+                <h2 className="text-lg font-bold text-[#111827]">
                   Results for &quot;{normalizedTopic}&quot;
                 </h2>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-[#52525B] mt-0.5">
                   {videos.length} video{videos.length !== 1 ? "s" : ""} found
                 </p>
               </div>
@@ -563,7 +563,7 @@ function YouTubeStudyPageInner() {
               {videos.map((video, idx) => (
                 <div
                   key={video.videoId}
-                  className="group backdrop-blur-3xl bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden hover:border-violet-500/30 transition-all duration-300 hover:shadow-sm"
+                  className="group backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl overflow-hidden hover:border-[#E5E7EB] transition-all duration-300 hover:shadow-sm"
                 >
                   {/* Thumbnail */}
                   <div className="relative cursor-pointer" onClick={() => setActiveVideo(video)}>
@@ -572,17 +572,17 @@ function YouTubeStudyPageInner() {
                     {/* Play overlay */}
                     <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                       <div className="w-14 h-14 rounded-full bg-red-600/90 flex items-center justify-center shadow-lg">
-                        <Play size={24} className="text-white ml-1" fill="white" />
+                        <Play size={24} className="text-[#111827] ml-1" fill="white" />
                       </div>
                     </div>
                     {/* Rank badge */}
-                    <div className={`absolute top-2 left-2 flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r ${getRankColor(video.rankLabel)} text-white text-[10px] font-bold shadow-lg`}>
+                    <div className={`absolute top-2 left-2 flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r ${getRankColor(video.rankLabel)} text-[#111827] text-[10px] font-bold shadow-lg`}>
                       <span>{getRankIcon(video.rankLabel)}</span>
                       <span>{video.rankLabel}</span>
                     </div>
                     {/* Duration */}
                     {video.durationFormatted && (
-                      <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-white text-[10px] font-bold">
+                      <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[#111827] text-[10px] font-bold">
                         {video.durationFormatted}
                       </div>
                     )}
@@ -591,20 +591,20 @@ function YouTubeStudyPageInner() {
                   {/* Info */}
                   <div className="p-4">
                     <h3
-                      className="text-sm font-bold text-white line-clamp-2 mb-1.5 cursor-pointer hover:text-violet-300 transition-colors"
+                      className="text-sm font-bold text-[#111827] line-clamp-2 mb-1.5 cursor-pointer hover:text-[#1E3A2F] transition-colors"
                       onClick={() => setActiveVideo(video)}
                     >
                       {video.title}
                     </h3>
-                    <p className="text-xs text-gray-500 mb-3">{video.channelTitle}</p>
+                    <p className="text-xs text-[#52525B] mb-3">{video.channelTitle}</p>
 
                     {/* Tags */}
                     <div className="flex flex-wrap gap-1.5 mb-3">
-                      <span className="flex items-center gap-1 text-[10px] text-gray-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/5">
+                      <span className="flex items-center gap-1 text-[10px] text-[#52525B] bg-[#FAFAFA] px-2 py-0.5 rounded-full border border-[#E5E7EB]">
                         <Globe size={10} /> {video.detectedLanguage}
                       </span>
                       {video.durationFormatted && (
-                        <span className="flex items-center gap-1 text-[10px] text-gray-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/5">
+                        <span className="flex items-center gap-1 text-[10px] text-[#52525B] bg-[#FAFAFA] px-2 py-0.5 rounded-full border border-[#E5E7EB]">
                           <Clock size={10} /> {video.durationFormatted}
                         </span>
                       )}
@@ -613,13 +613,13 @@ function YouTubeStudyPageInner() {
                     {/* Why recommended */}
                     {video.reasons.length > 0 && (
                       <details className="group/details">
-                        <summary className="flex items-center gap-1 text-[10px] text-violet-400 cursor-pointer hover:text-violet-300 transition-colors">
+                        <summary className="flex items-center gap-1 text-[10px] text-[#1E3A2F] cursor-pointer hover:text-[#1E3A2F] transition-colors">
                           <Info size={10} />
                           Why recommended?
                         </summary>
                         <div className="mt-2 space-y-1 pl-3.5">
                           {video.reasons.map((reason, ri) => (
-                            <div key={ri} className="flex items-center gap-1.5 text-[10px] text-emerald-400/80">
+                            <div key={ri} className="flex items-center gap-1.5 text-[10px] text-emerald-700/80">
                               <CheckCircle2 size={10} className="shrink-0" />
                               <span>{reason}</span>
                             </div>
@@ -631,7 +631,7 @@ function YouTubeStudyPageInner() {
                     {/* Watch button */}
                     <button
                       onClick={() => setActiveVideo(video)}
-                      className="w-full flex items-center justify-center gap-2 mt-3 px-4 py-2.5 rounded-xl bg-red-600/15 border border-red-500/25 text-red-300 text-xs font-bold hover:bg-red-600/25 hover:border-red-500/40 transition-all"
+                      className="w-full flex items-center justify-center gap-2 mt-3 px-4 py-2.5 rounded-xl bg-red-600/15 border border-red-500/25 text-red-700 text-xs font-bold hover:bg-red-600/25 hover:border-red-500/40 transition-all"
                     >
                       <Play size={14} fill="currentColor" />
                       Watch Video
@@ -645,12 +645,12 @@ function YouTubeStudyPageInner() {
 
         {/* Initial state */}
         {!loading && !hasSearched && (
-          <div className="backdrop-blur-3xl bg-white/[0.03] border border-white/10 rounded-2xl p-10 text-center">
+          <div className="backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-10 text-center">
             <div className="w-16 h-16 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto mb-4">
-              <MonitorPlay size={28} className="text-red-400" />
+              <MonitorPlay size={28} className="text-red-600" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">Search for a topic you want to learn</h3>
-            <p className="text-gray-500 text-sm max-w-md mx-auto">
+            <h3 className="text-lg font-bold text-[#111827] mb-2">Search for a topic you want to learn</h3>
+            <p className="text-[#52525B] text-sm max-w-md mx-auto">
               Select a subject, type the topic, choose your language, and we&apos;ll find the best YouTube study videos for you.
             </p>
             <div className="flex flex-wrap justify-center gap-2 mt-6">
@@ -658,7 +658,7 @@ function YouTubeStudyPageInner() {
                 <button
                   key={ex}
                   onClick={() => setTopic(ex)}
-                  className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] text-gray-400 hover:text-white hover:border-violet-500/30 transition-all"
+                  className="px-3 py-1.5 rounded-full bg-[#FAFAFA] border border-[#E5E7EB] text-[10px] text-[#52525B] hover:text-[#B8890D] hover:border-[#E5E7EB] transition-all"
                 >
                   {ex}
                 </button>
@@ -676,7 +676,7 @@ function YouTubeStudyPageInner() {
 
 export default function YouTubeStudyPage() {
   return (
-    <PremiumAiGate toolName="YouTube Study AI">
+    <PremiumAiGate toolName="YouTube Study">
       <YouTubeStudyPageInner />
     </PremiumAiGate>
   );

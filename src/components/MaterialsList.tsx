@@ -82,13 +82,13 @@ export default function MaterialsList({ departmentId, semesterId, subjectId }: {
     fetchMaterials();
   }, [departmentId, semesterId, subjectId]);
 
-  if (loading) return <div className="text-gray-400 text-sm py-4">Loading materials...</div>;
-  if (materials.length === 0) return <div className="text-gray-500 text-sm py-4">No materials uploaded yet.</div>;
+  if (loading) return <div className="text-[#52525B] text-sm py-4">Loading materials...</div>;
+  if (materials.length === 0) return <div className="text-[#52525B] text-sm py-4">No materials uploaded yet.</div>;
 
   const getIconColor = (category: string) => {
-    if (category === "notes") return "text-purple-400";
-    if (category === "pyq") return "text-blue-400";
-    return "text-emerald-400";
+    if (category === "notes") return "text-[#1E3A2F]";
+    if (category === "pyq") return "text-[#1E3A2F]";
+    return "text-[#1E3A2F]";
   };
 
   const handleDownload = async (mat: Material) => {
@@ -116,24 +116,24 @@ export default function MaterialsList({ departmentId, semesterId, subjectId }: {
             <div className="flex items-center gap-3 min-w-0 pr-2">
               <FileText className={`${getIconColor(mat.category)} shrink-0`} size={18} />
               <div className="min-w-0">
-                <span className="text-sm text-gray-200 block truncate">{mat.title}</span>
+                <span className="text-sm text-[#0F0F0F] font-medium block truncate">{mat.title}</span>
                 {creditName && (
-                  <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full max-w-full truncate">
-                    <Award size={10} className="shrink-0 text-emerald-400" />
+                  <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-[#0F0F0F] bg-[#D4AF37]/25 border border-[#0F0F0F]/25 px-2 py-0.5 rounded-full max-w-full truncate">
+                    <Award size={10} className="shrink-0 text-[#1A3A2A]" />
                     <span className="truncate">Contributed by {creditName}</span>
                   </span>
                 )}
               </div>
             </div>
           {downloadingId === mat.id ? (
-            <Loader2 size={16} className="text-purple-400 animate-spin" />
+            <Loader2 size={16} className="text-[#1A3A2A] animate-spin" />
           ) : downloadedId === mat.id ? (
-            <div className="flex items-center gap-1 text-emerald-400 font-medium text-xs">
+            <div className="flex items-center gap-1 text-[#1A3A2A] font-bold text-xs">
               <Check size={16} />
               <span>Downloaded</span>
             </div>
           ) : (
-            <Download size={16} className="text-gray-500 group-hover:text-white shrink-0" />
+            <Download size={16} className="text-[#52525B] group-hover:text-[#0F0F0F] shrink-0" />
           )}
           </>
         );
@@ -152,7 +152,7 @@ export default function MaterialsList({ departmentId, semesterId, subjectId }: {
                 }, 2500);
               }}
               title={`Open in Google Drive — ${mat.title}`}
-              className="w-full flex items-center justify-between p-3 bg-black/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/10 group text-left"
+              className="w-full flex items-center justify-between p-3 bg-[#FFFFFF] rounded-lg hover:bg-[#1A3A2A]/5 transition-colors cursor-pointer border border-[#0F0F0F]/20 hover:border-[#0F0F0F] group text-left"
             >
               {rowContent}
             </a>
@@ -165,7 +165,7 @@ export default function MaterialsList({ departmentId, semesterId, subjectId }: {
             disabled={downloadingId === mat.id}
             onClick={() => handleDownload(mat)}
             title={downloadingId === mat.id ? "Downloading..." : downloadedId === mat.id ? "Downloaded" : `Download ${mat.title}`}
-            className="w-full flex items-center justify-between p-3 bg-black/30 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/10 group text-left disabled:opacity-75 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-between p-3 bg-[#FFFFFF] rounded-lg hover:bg-[#1A3A2A]/5 transition-colors cursor-pointer border border-[#0F0F0F]/20 hover:border-[#0F0F0F] group text-left disabled:opacity-75 disabled:cursor-not-allowed"
           >
             {rowContent}
         </button>

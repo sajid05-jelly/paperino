@@ -3,6 +3,7 @@
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import AlpineContourSvg from "@/components/AlpineContourSvg";
 
 export default function LoginPage() {
   const { user, isAdmin, loginWithGoogle, loading } = useAuth();
@@ -21,16 +22,14 @@ export default function LoginPage() {
   if (loading) return null; // Or a loading spinner
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] px-6">
-      <div className="glass-panel p-8 rounded-2xl max-w-md w-full text-center relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full blur-[50px] opacity-20"></div>
-        
-        <h1 className="text-3xl font-bold text-white mb-2 relative z-10">Welcome Back</h1>
-        <p className="text-gray-400 mb-8 relative z-10">Sign in to access your materials.</p>
+    <div className="flex flex-col items-center justify-center min-h-[75vh] px-6 bg-transparent text-[#111827]">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] p-8 sm:p-10 rounded-2xl max-w-md w-full text-center relative overflow-hidden shadow-sm">
+        <h1 className="font-serif text-4xl text-[#111827] mb-2 relative z-10">Welcome Back</h1>
+        <p className="text-[#52525B] text-sm mb-8 relative z-10">Sign in to access your study materials and tools.</p>
         
         <button 
           onClick={loginWithGoogle}
-          className="w-full flex items-center justify-center gap-3 bg-white text-black py-3.5 px-6 rounded-2xl font-bold hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98] transition-all relative z-10 shadow-[0_4px_20px_rgba(255,255,255,0.1)] cursor-pointer"
+          className="w-full flex items-center justify-center gap-3 bg-[#1E3A2F] hover:bg-[#142921] text-white py-3.5 px-6 rounded-lg font-medium active:scale-[0.98] transition-colors relative z-10 shadow-xs cursor-pointer"
         >
           <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>

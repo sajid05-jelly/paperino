@@ -2,7 +2,7 @@
 
 import { useEffect, useCallback } from "react";
 import { usePlanGate, RequiredPlan } from "@/context/PlanGateContext";
-import { Crown, X, Lock, ArrowRight } from "lucide-react";
+import { BadgeIndianRupee, X, Lock, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 const PLAN_CONFIG: Record<RequiredPlan, {
@@ -78,12 +78,12 @@ export default function PlanUpgradeModal() {
 
       {/* Modal */}
       <div
-        className={`relative w-full max-w-[380px] rounded-2xl border ${type === 'limit_reached' ? limitBorder : config.border} bg-[#0d0820]/95 backdrop-blur-xl ${type === 'limit_reached' ? limitGlow : config.glow} animate-[modalIn_0.25s_ease-out]`}
+        className="relative w-full max-w-[380px] rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] shadow-lg animate-[modalIn_0.2s_ease-out]"
       >
         {/* Close Button */}
         <button
           onClick={closePlanGate}
-          className="absolute top-3 right-3 p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-all z-10"
+          className="absolute top-3 right-3 p-1.5 rounded-full bg-[#FAFAFA] hover:bg-[#E5E7EB]/50 text-[#52525B] hover:text-[#111827] transition-all z-10 cursor-pointer"
           aria-label="Close"
         >
           <X size={16} />
@@ -92,40 +92,40 @@ export default function PlanUpgradeModal() {
         {/* Content */}
         <div className="px-6 pt-7 pb-6 text-center">
           {/* Lock Icon */}
-          <div className={`inline-flex items-center justify-center w-14 h-14 rounded-full ${type === 'limit_reached' ? limitIconBg : config.iconBg} mb-4`}>
-            <Lock size={24} className={`bg-gradient-to-r ${type === 'limit_reached' ? limitGradient : config.gradient} bg-clip-text text-transparent`} style={{ color: type === 'limit_reached' ? "#ef4444" : requiredPlan === "plus" ? "#a855f7" : requiredPlan === "pro" ? "#3b82f6" : "#f59e0b" }} />
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#F0F4F2] border border-[#1E3A2F]/15 mb-4">
+            <Lock size={22} className="text-[#1E3A2F]" />
           </div>
 
           {/* Header */}
           {type === "limit_reached" ? (
             <>
               <div className="mb-2">
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r ${limitGradient} text-white text-xs font-bold uppercase tracking-wider shadow-sm`}>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F4F2] border border-[#1E3A2F]/15 text-[#1E3A2F] text-xs font-semibold uppercase tracking-wider">
                   {displayPlanName} PLAN LIMIT REACHED
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-white mt-3 mb-2">
+              <h3 className="font-serif text-2xl text-[#111827] mt-3 mb-2">
                 Monthly Limit Exhausted
               </h3>
-              <p className="text-sm text-gray-400 leading-relaxed mb-6">
+              <p className="text-sm text-[#52525B] leading-relaxed mb-6">
                 You've used all {limit} {featureName} uses available on the {displayPlanName} plan this month. Upgrade your plan to continue using this feature.
               </p>
             </>
           ) : (
             <>
               <div className="mb-2">
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r ${config.gradient} text-white text-xs font-bold shadow-sm`}>
-                  <Crown size={12} />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F4F2] border border-[#1E3A2F]/15 text-[#1E3A2F] text-xs font-semibold">
+                  <BadgeIndianRupee size={13} className="text-[#B8890D]" />
                   Paperino {config.label}
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-white mt-3 mb-1">
+              <h3 className="font-serif text-2xl text-[#111827] mt-3 mb-1">
                 {featureName}
               </h3>
-              <p className="text-sm text-gray-400 leading-relaxed mb-1">
+              <p className="text-sm text-[#52525B] leading-relaxed mb-1">
                 {description || `${featureName} is a ${config.label}-tier feature.`}
               </p>
-              <p className="text-sm text-gray-500 mb-6">
+              <p className="text-sm text-[#52525B] mb-6">
                 {config.accessText}
               </p>
             </>
@@ -135,14 +135,14 @@ export default function PlanUpgradeModal() {
           <div className="flex gap-3">
             <button
               onClick={closePlanGate}
-              className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-gray-300 hover:text-white font-medium transition-all"
+              className="flex-1 px-4 py-2.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FAFAFA] border border-[#E5E7EB] text-sm text-[#111827] font-medium transition-all cursor-pointer"
             >
               Maybe Later
             </button>
             <Link
               href="/pricing"
               onClick={closePlanGate}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r ${type === 'limit_reached' ? limitGradient : config.gradient} text-white text-sm font-bold hover:opacity-90 transition-all shadow-md`}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1E3A2F] hover:bg-[#142921] text-white text-sm font-medium transition-all shadow-xs"
             >
               View Plans
               <ArrowRight size={14} />

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getStaticUnifiedData, getSubjectDetails } from "@/lib/unifiedSubjectData";
 import { getSubjectCanonicalUrl, generateSubjectJsonLd, getSubjectSeoPath } from "@/lib/seoUtils";
 import { SITE_CONFIG } from "@/lib/siteConfig";
@@ -210,6 +211,9 @@ export default async function SubjectPage({ params }: { params: Promise<{ deptId
   const canonicalUrl = foundSubject ? getSubjectCanonicalUrl(foundSubject) : getSubjectCanonicalUrl({ id: subjectId, name: subjectName, code: subjectCode, departmentId: deptId, semesterId: semId });
 
   const serverMaterials = await fetchServerMaterials(deptId, semId, subjectId, isCrawler);
+  if (!foundSubject && serverMaterials.length === 0) {
+    notFound();
+  }
   const pyqs = serverMaterials.filter((m: any) => m.category === "pyq");
   const notes = serverMaterials.filter((m: any) => m.category === "notes");
   const questions = serverMaterials.filter((m: any) => m.category === "questions");

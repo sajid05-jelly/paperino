@@ -517,12 +517,12 @@ export default function AdminAdsPage() {
   });
 
   if (!user || !isAdmin) {
-    return <div className="p-8 text-center text-white">Unauthorized access.</div>;
+    return <div className="p-8 text-center text-[#111827]">Unauthorized access.</div>;
   }
 
   if (loading) {
     return (
-      <div className="p-16 text-center text-gray-400 flex flex-col items-center justify-center gap-3">
+      <div className="p-16 text-center text-[#52525B] flex flex-col items-center justify-center gap-3">
         <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
         <span className="text-xs uppercase tracking-wider font-semibold">Loading Paperino Ads...</span>
       </div>
@@ -532,14 +532,14 @@ export default function AdminAdsPage() {
   return (
     <div className="space-y-6 w-full max-w-6xl mx-auto pb-16">
       {/* ── Header & Kill Switch ── */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-5 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-xl">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-5 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] backdrop-blur-xl">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300">
+          <div className="w-11 h-11 rounded-xl bg-[#1E3A2F] border border-[#D4AF37]/40 flex items-center justify-center text-[#F7D959]">
             <Megaphone size={22} />
           </div>
           <div>
-            <h1 className="text-xl font-black text-white tracking-tight">Paperino Ads</h1>
-            <p className="text-[11px] text-gray-400">
+            <h1 className="text-xl font-black text-[#111827] tracking-tight">Paperino Ads</h1>
+            <p className="text-[11px] text-[#52525B]">
               {campaigns.length} campaigns · {activeCampaigns.length} active
             </p>
           </div>
@@ -548,7 +548,7 @@ export default function AdminAdsPage() {
         <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
           <div className="flex items-center gap-2">
             <span className={`w-2 h-2 rounded-full ${globalConfig?.enabled ? "bg-emerald-400 animate-pulse" : "bg-red-400"}`} />
-            <span className={`text-xs font-bold ${globalConfig?.enabled ? "text-emerald-300" : "text-red-400"}`}>
+            <span className={`text-xs font-bold ${globalConfig?.enabled ? "text-[#1E3A2F]" : "text-red-600"}`}>
               {globalConfig?.enabled ? "LIVE" : "OFF"}
             </span>
           </div>
@@ -558,8 +558,8 @@ export default function AdminAdsPage() {
             type="button"
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               globalConfig?.enabled
-                ? "bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40"
-                : "bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40"
+                ? "bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200"
+                : "bg-[#F0F4F2] hover:bg-emerald-500/30 text-[#1E3A2F] border border-emerald-500/40"
             }`}
           >
             {globalConfig?.enabled ? "Kill All Ads" : "Enable Ads"}
@@ -567,7 +567,7 @@ export default function AdminAdsPage() {
 
           <button
             onClick={() => openCreateModal()}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-bold shadow-lg active:scale-95 transition-all cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E3A2F]  text-white text-xs font-bold shadow-lg active:scale-95 transition-all cursor-pointer"
           >
             <Plus size={16} />
             <span>New Ad</span>
@@ -580,15 +580,15 @@ export default function AdminAdsPage() {
         <div
           className={`p-3 rounded-xl border flex items-center justify-between text-xs font-semibold ${
             feedback.type === "success"
-              ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
-              : "bg-red-500/15 border-red-500/30 text-red-300"
+              ? "bg-[#F0F4F2] border-emerald-500/30 text-[#1E3A2F]"
+              : "bg-red-500/15 border-red-200 text-red-700"
           }`}
         >
           <div className="flex items-center gap-2">
             {feedback.type === "success" ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />}
             <span>{feedback.message}</span>
           </div>
-          <button onClick={() => setFeedback(null)} className="text-gray-400 hover:text-white p-1">
+          <button onClick={() => setFeedback(null)} className="text-[#52525B] hover:text-[#111827] p-1">
             <X size={14} />
           </button>
         </div>
@@ -596,9 +596,9 @@ export default function AdminAdsPage() {
 
       {/* ── System Off Notice ── */}
       {!globalConfig?.enabled && (
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-medium">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-[#9E7600] text-xs font-medium">
           <div className="flex items-center gap-2">
-            <AlertCircle size={16} className="text-amber-400 shrink-0" />
+            <AlertCircle size={16} className="text-[#B8890D] shrink-0" />
             <span>
               <strong>Paperino Ads system is currently OFF globally.</strong> Published campaigns are paused and hidden on the website until you enable the system.
             </span>
@@ -606,7 +606,7 @@ export default function AdminAdsPage() {
           <button
             type="button"
             onClick={toggleGlobalKillSwitch}
-            className="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition-all shrink-0 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#F0F4F2] hover:bg-emerald-500/30 text-[#1E3A2F] border border-emerald-500/40 text-xs font-bold transition-all shrink-0 cursor-pointer"
           >
             Enable Ads Now
           </button>
@@ -626,21 +626,21 @@ export default function AdminAdsPage() {
           return (
             <div
               key={slot.id}
-              className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 flex flex-col justify-between hover:border-purple-500/30 transition-all"
+              className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 flex flex-col justify-between hover:border-[#E5E7EB] transition-all"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div>
-                    <span className="text-[9px] font-black uppercase tracking-wider text-purple-400">{slot.id}</span>
-                    <h3 className="text-sm font-bold text-white">{slot.name}</h3>
+                    <span className="text-[9px] font-black uppercase tracking-wider text-[#1E3A2F]">{slot.id}</span>
+                    <h3 className="text-sm font-bold text-[#111827]">{slot.name}</h3>
                   </div>
                   <span
                     className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${
                       !activeNow
-                        ? "bg-white/5 text-gray-500 border-white/10"
+                        ? "bg-[#FAFAFA] text-[#52525B] border-[#E5E7EB]"
                         : globalConfig?.enabled
-                        ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
-                        : "bg-amber-500/20 text-amber-300 border-amber-500/30"
+                        ? "bg-[#F0F4F2] text-[#1E3A2F] border-emerald-500/30"
+                        : "bg-amber-500/20 text-[#9E7600] border-amber-500/30"
                     }`}
                   >
                     {!activeNow
@@ -651,10 +651,10 @@ export default function AdminAdsPage() {
                   </span>
                 </div>
 
-                <p className="text-[11px] text-gray-400 mb-3">{slot.locationDescription}</p>
+                <p className="text-[11px] text-[#52525B] mb-3">{slot.locationDescription}</p>
 
                 {/* Creative Preview */}
-                <div className={`w-full rounded-xl bg-black/40 border border-white/10 overflow-hidden flex items-center justify-center mb-3 ${
+                <div className={`w-full rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] overflow-hidden flex items-center justify-center mb-3 ${
                   slot.id === "study_materials"
                     ? "w-28 h-28 aspect-square mx-auto p-0"
                     : slot.id === "weekly_challenges"
@@ -669,7 +669,7 @@ export default function AdminAdsPage() {
                           <img src={activeNow.videoPosterUrl} alt="Poster" className="w-full h-full object-cover opacity-60" />
                         )}
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <Video size={24} className="text-white drop-shadow-md" />
+                          <Video size={24} className="text-[#111827] drop-shadow-md" />
                         </div>
                       </div>
                     ) : (
@@ -686,14 +686,14 @@ export default function AdminAdsPage() {
                     )
                   ) : (
                     <div className="text-center p-4">
-                      <ImageIcon size={20} className="mx-auto text-gray-600 mb-1" />
-                      <span className="text-[10px] text-gray-500 block">No ad assigned</span>
+                      <ImageIcon size={20} className="mx-auto text-[#52525B] mb-1" />
+                      <span className="text-[10px] text-[#52525B] block">No ad assigned</span>
                     </div>
                   )}
                 </div>
 
 
-                <div className="flex justify-between text-[10px] text-gray-500 mb-3">
+                <div className="flex justify-between text-[10px] text-[#52525B] mb-3">
                   <span>{slot.recommendedRatio}</span>
                   <span className="uppercase font-bold">{slot.supportedMedia.join(" & ")}</span>
                 </div>
@@ -702,7 +702,7 @@ export default function AdminAdsPage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => openCreateModal(slot.id)}
-                  className="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xs font-bold border border-white/10 transition-colors cursor-pointer text-center"
+                  className="flex-1 py-2 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F4F2] text-[#111827] text-xs font-bold border border-[#E5E7EB] transition-colors cursor-pointer text-center"
                 >
                   {activeNow ? "Replace" : "+ Assign"}
                 </button>
@@ -711,14 +711,14 @@ export default function AdminAdsPage() {
                     <button
                       onClick={() => openEditModal(activeNow)}
                       title="Edit Campaign"
-                      className="p-2 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/20 transition-colors cursor-pointer"
+                      className="p-2 rounded-xl bg-[#F0F4F2] hover:bg-[#F0F4F2] text-[#1E3A2F] border border-[#E5E7EB] transition-colors cursor-pointer"
                     >
                       <Edit size={14} />
                     </button>
                     <button
                       onClick={() => handleDeleteCampaign(activeNow.id, activeNow.title)}
                       title="Remove Ad from Slot"
-                      className="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 transition-colors cursor-pointer hover:scale-105 active:scale-95 transition-all"
+                      className="p-2 rounded-xl bg-red-50 hover:bg-red-500/20 text-red-600 border border-red-500/20 transition-colors cursor-pointer hover:scale-105 active:scale-95 transition-all"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -732,13 +732,13 @@ export default function AdminAdsPage() {
 
       {/* ── All Campaigns List ── */}
       {campaigns.length > 0 && (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
-          <div className="p-4 border-b border-white/10">
-            <h2 className="text-sm font-bold text-white">All Campaigns ({campaigns.length})</h2>
+        <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] overflow-hidden">
+          <div className="p-4 border-b border-[#E5E7EB]">
+            <h2 className="text-sm font-bold text-[#111827]">All Campaigns ({campaigns.length})</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-white/5 border-b border-white/10 text-gray-400 uppercase font-black tracking-wider">
+              <thead className="bg-[#FAFAFA] border-b border-[#E5E7EB] text-[#52525B] uppercase font-black tracking-wider">
                 <tr>
                   <th className="p-3">Brand & Title</th>
                   <th className="p-3">Placement</th>
@@ -750,62 +750,62 @@ export default function AdminAdsPage() {
               </thead>
               <tbody className="divide-y divide-white/5">
                 {campaigns.map((c) => (
-                  <tr key={c.id} className="hover:bg-white/[0.02] transition-colors">
+                  <tr key={c.id} className="hover:bg-[#FFFFFF] transition-colors">
                     <td className="p-3">
-                      <div className="font-bold text-white text-sm">{c.brandName}</div>
-                      <div className="text-gray-400">{c.title}</div>
+                      <div className="font-bold text-[#111827] text-sm">{c.brandName}</div>
+                      <div className="text-[#52525B]">{c.title}</div>
                       <a
                         href={c.destinationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[10px] text-purple-400 hover:text-purple-300 mt-0.5"
+                        className="inline-flex items-center gap-1 text-[10px] text-[#1E3A2F] hover:text-[#1E3A2F] mt-0.5"
                       >
                         <span className="max-w-[120px] truncate">{c.destinationUrl}</span>
                         <ExternalLink size={9} />
                       </a>
                     </td>
-                    <td className="p-3 text-gray-300 font-mono text-[10px]">{c.placementId}</td>
-                    <td className="p-3 text-gray-300">
+                    <td className="p-3 text-[#52525B] font-mono text-[10px]">{c.placementId}</td>
+                    <td className="p-3 text-[#52525B]">
                       <div className="text-[10px]">{new Date(c.startAt).toLocaleDateString("en-IN")}</div>
-                      <div className="text-gray-500 text-[10px]">{new Date(c.expiresAt).toLocaleDateString("en-IN")}</div>
+                      <div className="text-[#52525B] text-[10px]">{new Date(c.expiresAt).toLocaleDateString("en-IN")}</div>
                     </td>
                     <td className="p-3">
                       <span
                         className={`uppercase text-[9px] font-black px-2 py-0.5 rounded-full border ${
                           c.status === "published"
-                            ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
+                            ? "bg-[#F0F4F2] text-[#1E3A2F] border-emerald-500/30"
                             : c.status === "disabled"
-                            ? "bg-red-500/20 text-red-300 border-red-500/30"
-                            : "bg-white/10 text-gray-400 border-white/10"
+                            ? "bg-red-500/20 text-red-700 border-red-200"
+                            : "bg-[#F0F4F2] text-[#52525B] border-[#E5E7EB]"
                         }`}
                       >
                         {c.status}
                       </span>
                     </td>
                     <td className="p-3">
-                      <div className="text-white font-semibold">{(c.impressions || 0).toLocaleString()} <span className="text-[9px] text-gray-500">imp</span></div>
-                      <div className="text-teal-400 text-[10px]">{(c.clicks || 0).toLocaleString()} <span className="text-gray-500">clicks</span></div>
+                      <div className="text-[#111827] font-semibold">{(c.impressions || 0).toLocaleString()} <span className="text-[9px] text-[#52525B]">imp</span></div>
+                      <div className="text-teal-400 text-[10px]">{(c.clicks || 0).toLocaleString()} <span className="text-[#52525B]">clicks</span></div>
                     </td>
                     <td className="p-3 text-right">
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => toggleCampaignStatus(c)}
                           title={c.status === "published" ? "Pause" : "Activate"}
-                          className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-colors"
+                          className="p-1.5 rounded-lg bg-[#FAFAFA] hover:bg-[#F0F4F2] text-[#52525B] hover:text-[#111827] transition-colors"
                         >
                           {c.status === "published" ? <Pause size={13} /> : <Play size={13} />}
                         </button>
                         <button
                           onClick={() => openEditModal(c)}
                           title="Edit"
-                          className="p-1.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 transition-colors"
+                          className="p-1.5 rounded-lg bg-[#F0F4F2] hover:bg-[#F0F4F2] text-[#1E3A2F] transition-colors"
                         >
                           <Edit size={13} />
                         </button>
                         <button
                           onClick={() => handleDeleteCampaign(c.id, c.title)}
                           title="Delete"
-                          className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-colors"
+                          className="p-1.5 rounded-lg bg-red-50 hover:bg-red-500/20 text-red-600 transition-colors"
                         >
                           <Trash2 size={13} />
                         </button>
@@ -822,17 +822,17 @@ export default function AdminAdsPage() {
       {/* ── CREATE / EDIT MODAL ── */}
       {isModalOpen && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={() => setIsModalOpen(false)}></div>
+          <div className="absolute inset-0 bg-[#FFFFFF] backdrop-blur-md" onClick={() => setIsModalOpen(false)}></div>
 
-          <div className="relative w-full max-w-2xl max-h-[90vh] bg-[#0c0817] border border-white/10 rounded-3xl shadow-2xl overflow-y-auto p-6 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-5">
+          <div className="relative w-full max-w-2xl max-h-[90vh] bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl shadow-2xl overflow-y-auto p-6 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB] mb-5">
               <div>
-                <h2 className="text-lg font-black text-white">
+                <h2 className="text-lg font-black text-[#111827]">
                   {editingCampaign ? "Edit Ad" : "New Advertisement"}
                 </h2>
-                <p className="text-[11px] text-gray-400 mt-0.5">Fill in details and upload your creative media.</p>
+                <p className="text-[11px] text-[#52525B] mt-0.5">Fill in details and upload your creative media.</p>
               </div>
-              <button onClick={() => setIsModalOpen(false)} className="p-2 text-gray-400 hover:text-white rounded-full hover:bg-white/10">
+              <button onClick={() => setIsModalOpen(false)} className="p-2 text-[#52525B] hover:text-[#111827] rounded-full hover:bg-[#F0F4F2]">
                 <X size={18} />
               </button>
             </div>
@@ -840,12 +840,12 @@ export default function AdminAdsPage() {
             <form onSubmit={handleSaveCampaign} className="space-y-5 text-xs">
               {/* Modal Inline Error Alert */}
               {modalError && (
-                <div className="p-3.5 rounded-xl border border-red-500/30 bg-red-500/15 text-red-300 flex items-center justify-between text-xs font-semibold">
+                <div className="p-3.5 rounded-xl border border-red-200 bg-red-500/15 text-red-700 flex items-center justify-between text-xs font-semibold">
                   <div className="flex items-center gap-2">
-                    <AlertCircle size={16} className="shrink-0 text-red-400" />
+                    <AlertCircle size={16} className="shrink-0 text-red-600" />
                     <span>{modalError}</span>
                   </div>
-                  <button type="button" onClick={() => setModalError(null)} className="p-1 text-red-400 hover:text-white">
+                  <button type="button" onClick={() => setModalError(null)} className="p-1 text-red-600 hover:text-[#111827]">
                     <X size={14} />
                   </button>
                 </div>
@@ -854,7 +854,7 @@ export default function AdminAdsPage() {
               {/* Brand & Title */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor={brandInputId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
+                  <label htmlFor={brandInputId} className="block text-[#52525B] font-bold mb-1.5 uppercase tracking-wider text-[10px]">
                     Brand / Company *
                   </label>
                   <input
@@ -864,11 +864,11 @@ export default function AdminAdsPage() {
                     value={formBrand}
                     onChange={(e) => setFormBrand(e.target.value)}
                     placeholder="e.g. Acme Edutech"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-[#111827] outline-none focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label htmlFor={titleInputId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
+                  <label htmlFor={titleInputId} className="block text-[#52525B] font-bold mb-1.5 uppercase tracking-wider text-[10px]">
                     Campaign Title *
                   </label>
                   <input
@@ -878,7 +878,7 @@ export default function AdminAdsPage() {
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
                     placeholder="e.g. Winter Internship Drive"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-[#111827] outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
@@ -886,7 +886,7 @@ export default function AdminAdsPage() {
               {/* Placement & Media Type */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor={placementSelectId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
+                  <label htmlFor={placementSelectId} className="block text-[#52525B] font-bold mb-1.5 uppercase tracking-wider text-[10px]">
                     Placement *
                   </label>
                   <select
@@ -899,17 +899,17 @@ export default function AdminAdsPage() {
                         setFormMediaType("image");
                       }
                     }}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500 cursor-pointer"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-[#111827] outline-none focus:border-purple-500 cursor-pointer"
                   >
                     {Object.values(AD_PLACEMENTS).map((p) => (
-                      <option key={p.id} value={p.id} className="bg-gray-900 text-white">
+                      <option key={p.id} value={p.id} className="bg-[#FFFFFF] text-[#111827]">
                         {p.name}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label htmlFor={mediaTypeSelectId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
+                  <label htmlFor={mediaTypeSelectId} className="block text-[#52525B] font-bold mb-1.5 uppercase tracking-wider text-[10px]">
                     Media Format * {formPlacement === "study_materials" ? "(1:1 Square Image Only)" : formPlacement === "weekly_challenges" ? "(4:1 Banner Image Only)" : ""}
                   </label>
                   <select
@@ -917,9 +917,9 @@ export default function AdminAdsPage() {
                     value={formMediaType}
                     disabled={formPlacement === "study_materials" || formPlacement === "weekly_challenges"}
                     onChange={(e) => setFormMediaType(e.target.value as "image" | "video")}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500 cursor-pointer disabled:opacity-60"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-[#111827] outline-none focus:border-purple-500 cursor-pointer disabled:opacity-60"
                   >
-                    <option value="image" className="bg-gray-900 text-white">
+                    <option value="image" className="bg-[#FFFFFF] text-[#111827]">
                       {formPlacement === "study_materials"
                         ? "Image (True 1:1 Square Required)"
                         : formPlacement === "weekly_challenges"
@@ -927,7 +927,7 @@ export default function AdminAdsPage() {
                         : "Image (WebP / PNG / JPEG)"}
                     </option>
                     {formPlacement !== "study_materials" && formPlacement !== "weekly_challenges" && (
-                      <option value="video" className="bg-gray-900 text-white">Video (MP4 ≤ 30s)</option>
+                      <option value="video" className="bg-[#FFFFFF] text-[#111827]">Video (MP4 ≤ 30s)</option>
                     )}
                   </select>
                 </div>
@@ -935,7 +935,7 @@ export default function AdminAdsPage() {
 
               {/* ── Creative Upload - Drag & Drop Zone ── */}
               <div className="space-y-3">
-                <span className="text-gray-400 font-bold uppercase tracking-wider text-[10px]">Upload Creative *</span>
+                <span className="text-[#52525B] font-bold uppercase tracking-wider text-[10px]">Upload Creative *</span>
                 
                 {/* Desktop Creative - Drag & Drop */}
                 <div
@@ -945,10 +945,10 @@ export default function AdminAdsPage() {
                   onClick={() => desktopInputRef.current?.click()}
                   className={`relative border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all ${
                     draggingDesktop
-                      ? "border-purple-400 bg-purple-500/10"
+                      ? "border-[#1E3A2F] bg-[#F0F4F2]"
                       : formDesktopUrl
                       ? "border-emerald-500/40 bg-emerald-500/5"
-                      : "border-white/15 hover:border-purple-500/40 hover:bg-white/[0.02]"
+                      : "border-[#E5E7EB] hover:border-[#1E3A2F]/30 hover:bg-[#FFFFFF]"
                   }`}
                 >
                   <input
@@ -963,19 +963,19 @@ export default function AdminAdsPage() {
                   {uploadingDesktop ? (
                     <div className="flex flex-col items-center gap-2">
                       <div className="w-6 h-6 border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
-                      <span className="text-purple-300 text-xs">Uploading...</span>
+                      <span className="text-[#1E3A2F] text-xs">Uploading...</span>
                     </div>
                   ) : formDesktopUrl ? (
                     <div className="flex flex-col items-center gap-2">
-                      <CheckCircle2 size={24} className="text-emerald-400" />
-                      <span className="text-emerald-300 font-semibold text-xs">{desktopFileName || "Creative uploaded"}</span>
-                      <span className="text-gray-500 text-[10px]">Click or drag to replace</span>
+                      <CheckCircle2 size={24} className="text-emerald-700" />
+                      <span className="text-[#1E3A2F] font-semibold text-xs">{desktopFileName || "Creative uploaded"}</span>
+                      <span className="text-[#52525B] text-[10px]">Click or drag to replace</span>
                     </div>
                   ) : (
                     <div className="flex flex-col items-center gap-2">
-                      <FileUp size={28} className="text-gray-500" />
-                      <span className="text-gray-300 font-semibold">Click or drag & drop file</span>
-                      <span className="text-gray-500 text-[10px]">
+                      <FileUp size={28} className="text-[#52525B]" />
+                      <span className="text-[#52525B] font-semibold">Click or drag & drop file</span>
+                      <span className="text-[#52525B] text-[10px]">
                         {formMediaType === "video" ? "MP4 (Max 3MB)" : "WebP, PNG, JPEG (Max 2MB)"}
                       </span>
                     </div>
@@ -983,13 +983,13 @@ export default function AdminAdsPage() {
                 </div>
 
                 {/* Direct URL display & fallback */}
-                <div className="flex items-center justify-between text-[11px] text-gray-400 px-1">
+                <div className="flex items-center justify-between text-[11px] text-[#52525B] px-1">
                   {formDesktopUrl ? (
-                    <span className="truncate max-w-[260px] font-mono text-[10px] text-purple-300" title={formDesktopUrl}>
+                    <span className="truncate max-w-[260px] font-mono text-[10px] text-[#1E3A2F]" title={formDesktopUrl}>
                       {formDesktopUrl}
                     </span>
                   ) : (
-                    <span className="text-[10px] text-gray-500">Auto-stored on Cloudinary CDN</span>
+                    <span className="text-[10px] text-[#52525B]">Auto-stored on Cloudinary CDN</span>
                   )}
                   <button
                     type="button"
@@ -1000,7 +1000,7 @@ export default function AdminAdsPage() {
                         setDesktopFileName("Direct URL linked");
                       }
                     }}
-                    className="text-purple-400 hover:text-purple-300 underline text-[10px] cursor-pointer"
+                    className="text-[#1E3A2F] hover:text-[#1E3A2F] underline text-[10px] cursor-pointer"
                   >
                     {formDesktopUrl ? "Change URL" : "Or paste URL"}
                   </button>
@@ -1008,28 +1008,28 @@ export default function AdminAdsPage() {
 
                 {/* AD 03 1:1 Square Placement Preview */}
                 {formPlacement === "study_materials" && formDesktopUrl && (
-                  <div className="p-4 rounded-2xl bg-[#140b27] border border-purple-500/30 space-y-3 shadow-lg">
+                  <div className="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-3 shadow-lg">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Sparkles size={15} className="text-purple-400" />
-                        <span className="text-xs font-bold text-white uppercase tracking-wider">AD 03 Square Preview (1:1)</span>
+                        <Sparkles size={15} className="text-[#1E3A2F]" />
+                        <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">AD 03 Square Preview (1:1)</span>
                       </div>
                     </div>
 
                     {/* Live Square Preview Box matching PartnerSlot */}
-                    <div className="w-40 h-40 aspect-square mx-auto rounded-2xl border border-purple-500/40 overflow-hidden relative shadow-sm bg-[#0d071a]">
+                    <div className="w-40 h-40 aspect-square mx-auto rounded-2xl border border-[#1E3A2F]/30 overflow-hidden relative shadow-sm bg-[#FFFFFF]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={formDesktopUrl}
                         alt="AD 03 Square Placement Preview"
                         className="w-full h-full object-cover block"
                       />
-                      <div className="absolute top-2 right-2 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[9px] uppercase tracking-wider font-extrabold text-gray-300 pointer-events-none">
+                      <div className="absolute top-2 right-2 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FAFAFA] backdrop-blur-md border border-[#E5E7EB] text-[9px] uppercase tracking-wider font-extrabold text-[#52525B] pointer-events-none">
                         <span>Sponsored</span>
-                        <ExternalLink size={9} className="text-gray-400" />
+                        <ExternalLink size={9} className="text-[#52525B]" />
                       </div>
                     </div>
-                    <p className="text-[10px] text-gray-400 text-center">
+                    <p className="text-[10px] text-[#52525B] text-center">
                       Edge-to-edge 1:1 square fit with zero distortion, zero letterboxing, and zero empty padding.
                     </p>
                   </div>
@@ -1037,11 +1037,11 @@ export default function AdminAdsPage() {
 
                 {/* AD 04: Weekly Challenges Banner Preview */}
                 {formPlacement === "weekly_challenges" && formDesktopUrl && (
-                  <div className="p-4 rounded-2xl bg-[#0a180d]/60 border border-lime-500/30 space-y-3">
+                  <div className="p-4 rounded-2xl bg-[#FFFFFF]/60 border border-lime-500/30 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Sparkles size={15} className="text-lime-400" />
-                        <span className="text-xs font-bold text-white uppercase tracking-wider">
+                        <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">
                           AD 04 Hero Banner Preview (2.22:1 Mega Challenge Ratio)
                         </span>
                       </div>
@@ -1058,12 +1058,12 @@ export default function AdminAdsPage() {
                         alt="AD 04 Weekly Challenges Placement Preview"
                         className="w-full h-full block object-cover"
                       />
-                      <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[9px] uppercase tracking-wider font-extrabold text-gray-300 pointer-events-none">
+                      <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FAFAFA] backdrop-blur-md border border-[#E5E7EB] text-[9px] uppercase tracking-wider font-extrabold text-[#52525B] pointer-events-none">
                         <span>Sponsored</span>
-                        <ExternalLink size={9} className="text-gray-400" />
+                        <ExternalLink size={9} className="text-[#52525B]" />
                       </div>
                     </div>
-                    <p className="text-[10px] text-gray-400 text-center">
+                    <p className="text-[10px] text-[#52525B] text-center">
                       Exact 2.22:1 aspect ratio (1024x460 / 1200x540) matching the Mega Weekly Challenge hero banner.
                     </p>
                   </div>
@@ -1077,10 +1077,10 @@ export default function AdminAdsPage() {
                   onClick={() => mobileInputRef.current?.click()}
                   className={`relative border border-dashed rounded-xl p-4 text-center cursor-pointer transition-all ${
                     draggingMobile
-                      ? "border-purple-400 bg-purple-500/10"
+                      ? "border-[#1E3A2F] bg-[#F0F4F2]"
                       : formMobileUrl
                       ? "border-emerald-500/30 bg-emerald-500/5"
-                      : "border-white/10 hover:border-white/20"
+                      : "border-[#E5E7EB] hover:border-[#E5E7EB]"
                   }`}
                 >
                   <input
@@ -1095,13 +1095,13 @@ export default function AdminAdsPage() {
                   {uploadingMobile ? (
                     <div className="flex items-center justify-center gap-2">
                       <div className="w-4 h-4 border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
-                      <span className="text-purple-300 text-[11px]">Uploading mobile variant...</span>
+                      <span className="text-[#1E3A2F] text-[11px]">Uploading mobile variant...</span>
                     </div>
                   ) : formMobileUrl ? (
                     <div className="flex items-center justify-between px-2">
                       <div className="flex items-center gap-2 truncate">
-                        <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                        <span className="text-emerald-300 text-[11px] truncate">{mobileFileName || "Mobile variant uploaded"}</span>
+                        <CheckCircle2 size={14} className="text-emerald-700 shrink-0" />
+                        <span className="text-[#1E3A2F] text-[11px] truncate">{mobileFileName || "Mobile variant uploaded"}</span>
                       </div>
                       <button
                         type="button"
@@ -1110,13 +1110,13 @@ export default function AdminAdsPage() {
                           setFormMobileUrl("");
                           setMobileFileName(null);
                         }}
-                        className="text-[10px] text-red-400 hover:text-red-300 px-2 py-0.5 rounded border border-red-500/30 hover:bg-red-500/10 cursor-pointer ml-2 shrink-0"
+                        className="text-[10px] text-red-600 hover:text-red-700 px-2 py-0.5 rounded border border-red-200 hover:bg-red-50 cursor-pointer ml-2 shrink-0"
                       >
                         Remove
                       </button>
                     </div>
                   ) : (
-                    <div className="flex items-center justify-center gap-2 text-gray-500">
+                    <div className="flex items-center justify-center gap-2 text-[#52525B]">
                       <Upload size={14} />
                       <span className="text-[11px]">Optional: Upload mobile variant (uses desktop if omitted)</span>
                     </div>
@@ -1131,7 +1131,7 @@ export default function AdminAdsPage() {
                     className={`border border-dashed rounded-xl p-4 text-center cursor-pointer transition-all ${
                       formPosterUrl
                         ? "border-emerald-500/30 bg-emerald-500/5"
-                        : "border-white/10 hover:border-white/20"
+                        : "border-[#E5E7EB] hover:border-[#E5E7EB]"
                     }`}
                   >
                     <input
@@ -1145,13 +1145,13 @@ export default function AdminAdsPage() {
                     {uploadingPoster ? (
                       <div className="flex items-center justify-center gap-2">
                         <div className="w-4 h-4 border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
-                        <span className="text-purple-300 text-[11px]">Uploading poster...</span>
+                        <span className="text-[#1E3A2F] text-[11px]">Uploading poster...</span>
                       </div>
                     ) : formPosterUrl ? (
                       <div className="flex items-center justify-between px-2">
                         <div className="flex items-center gap-2 truncate">
-                          <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                          <span className="text-emerald-300 text-[11px] truncate">Video poster uploaded</span>
+                          <CheckCircle2 size={14} className="text-emerald-700 shrink-0" />
+                          <span className="text-[#1E3A2F] text-[11px] truncate">Video poster uploaded</span>
                         </div>
                         <button
                           type="button"
@@ -1159,13 +1159,13 @@ export default function AdminAdsPage() {
                             e.stopPropagation();
                             setFormPosterUrl("");
                           }}
-                          className="text-[10px] text-red-400 hover:text-red-300 px-2 py-0.5 rounded border border-red-500/30 hover:bg-red-500/10 cursor-pointer ml-2 shrink-0"
+                          className="text-[10px] text-red-600 hover:text-red-700 px-2 py-0.5 rounded border border-red-200 hover:bg-red-50 cursor-pointer ml-2 shrink-0"
                         >
                           Remove
                         </button>
                       </div>
                     ) : (
-                      <div className="flex items-center justify-center gap-2 text-gray-500">
+                      <div className="flex items-center justify-center gap-2 text-[#52525B]">
                         <ImageIcon size={14} />
                         <span className="text-[11px]">Upload video poster image *</span>
                       </div>
@@ -1176,10 +1176,10 @@ export default function AdminAdsPage() {
                 {uploadFeedback && (
                   <p className={`text-[11px] p-2 rounded-lg border ${
                     uploadFeedback.startsWith("✓")
-                      ? "text-emerald-300 bg-emerald-500/10 border-emerald-500/20"
+                      ? "text-[#1E3A2F] bg-emerald-500/10 border-emerald-500/20"
                       : uploadFeedback.startsWith("⚠")
-                      ? "text-amber-300 bg-amber-500/10 border-amber-500/20"
-                      : "text-red-300 bg-red-500/10 border-red-500/20"
+                      ? "text-[#9E7600] bg-amber-500/10 border-amber-500/20"
+                      : "text-red-700 bg-red-50 border-red-500/20"
                   }`}>
                     {uploadFeedback}
                   </p>
@@ -1189,7 +1189,7 @@ export default function AdminAdsPage() {
               {/* Destination URL & Alt Text */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor={destUrlInputId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
+                  <label htmlFor={destUrlInputId} className="block text-[#52525B] font-bold mb-1.5 uppercase tracking-wider text-[10px]">
                     Destination URL *
                   </label>
                   <input
@@ -1199,11 +1199,11 @@ export default function AdminAdsPage() {
                     value={formDestUrl}
                     onChange={(e) => setFormDestUrl(e.target.value)}
                     placeholder="https://brand.com/apply"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none font-mono text-xs focus:border-purple-500"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-[#111827] outline-none font-mono text-xs focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label htmlFor={altDescInputId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
+                  <label htmlFor={altDescInputId} className="block text-[#52525B] font-bold mb-1.5 uppercase tracking-wider text-[10px]">
                     Alt Text (Optional)
                   </label>
                   <input
@@ -1212,7 +1212,7 @@ export default function AdminAdsPage() {
                     value={formAlt}
                     onChange={(e) => setFormAlt(e.target.value)}
                     placeholder="e.g. Register for Summer Hackathon"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-[#111827] outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
@@ -1220,7 +1220,7 @@ export default function AdminAdsPage() {
               {/* Schedule & Priority */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label htmlFor={startAtInputId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
+                  <label htmlFor={startAtInputId} className="block text-[#52525B] font-bold mb-1.5 uppercase tracking-wider text-[10px]">
                     Start Date *
                   </label>
                   <input
@@ -1229,11 +1229,11 @@ export default function AdminAdsPage() {
                     type="datetime-local"
                     value={formStart}
                     onChange={(e) => setFormStart(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-[#111827] outline-none focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label htmlFor={expireAtInputId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
+                  <label htmlFor={expireAtInputId} className="block text-[#52525B] font-bold mb-1.5 uppercase tracking-wider text-[10px]">
                     Expiry Date *
                   </label>
                   <input
@@ -1242,11 +1242,11 @@ export default function AdminAdsPage() {
                     type="datetime-local"
                     value={formExpire}
                     onChange={(e) => setFormExpire(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-[#111827] outline-none focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label htmlFor={priorityInputId} className="block text-gray-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">
+                  <label htmlFor={priorityInputId} className="block text-[#52525B] font-bold mb-1.5 uppercase tracking-wider text-[10px]">
                     Priority (1-100)
                   </label>
                   <input
@@ -1256,24 +1256,24 @@ export default function AdminAdsPage() {
                     max="100"
                     value={formPriority}
                     onChange={(e) => setFormPriority(Number(e.target.value))}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white outline-none focus:border-purple-500"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-[#111827] outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
               {/* Submit */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E5E7EB]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl text-[#52525B] hover:text-[#111827] hover:bg-[#FAFAFA] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving || !formDesktopUrl}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold shadow-lg transition-all cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-[#1E3A2F]  text-white font-bold shadow-lg transition-all cursor-pointer disabled:opacity-50"
                 >
                   {saving ? "Saving..." : editingCampaign ? "Update Campaign" : "Publish Campaign"}
                 </button>

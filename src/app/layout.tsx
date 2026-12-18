@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/context/AuthContext";
-import { ThemeProvider } from "@/context/ThemeContext";
 import { NotificationProvider } from "@/context/NotificationContext";
 import { BadgeProvider } from "@/context/BadgeContext";
 import { SubjectsProvider } from "@/context/SubjectsContext";
@@ -24,8 +23,17 @@ import DeferredFloatingWidgets from "@/components/DeferredFloatingWidgets";
 
 const PlanUpgradeModal = dynamic(() => import("@/components/PlanUpgradeModal"));
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
@@ -38,10 +46,10 @@ const geistMono = Geist_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#05030a' },
-    { media: '(prefers-color-scheme: dark)', color: '#05030a' },
+    { media: '(prefers-color-scheme: light)', color: '#FAFAFA' },
+    { media: '(prefers-color-scheme: dark)', color: '#FAFAFA' },
   ],
-  colorScheme: 'dark',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -120,12 +128,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`} suppressHydrationWarning style={{ overflowX: 'clip', maxWidth: '100%', width: '100%' }}>
+    <html lang="en" className={`${inter.variable} ${plusJakarta.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning style={{ overflowX: 'clip', maxWidth: '100%', width: '100%' }}>
       <head suppressHydrationWarning>
-        <meta name="color-scheme" content="dark" />
-        <meta name="theme-color" content="#05030a" />
+        <meta name="color-scheme" content="light" />
+        <meta name="theme-color" content="#FAFAFA" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         {/* Google AdSense verification & Auto Ads script in <head> */}
         <script
           async
@@ -139,18 +147,19 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: `
             (function() {
               try {
-                document.documentElement.classList.add('dark');
-                try { localStorage.removeItem('paperino_skin'); } catch (e) {}
-                var theme = localStorage.getItem('paperino-theme') || 'cosmic-violet';
-                if (theme && theme !== 'cosmic-violet') {
-                  document.documentElement.setAttribute('data-theme', theme);
-                }
+                document.documentElement.classList.remove('dark');
+                document.documentElement.removeAttribute('data-theme');
+                var night = localStorage.getItem('paperino_night_mode') === '1';
+                document.documentElement.classList.toggle('night-mode', night);
+                try { localStorage.removeItem('paperino_skin'); localStorage.removeItem('paperino-theme'); } catch (e) {}
               } catch (e) {}
             })();
           ` }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--background)] text-gray-200 overflow-x-hidden w-full max-w-full" suppressHydrationWarning style={{ overflowX: 'clip' }}>
+      <body className="min-h-full flex flex-col font-sans bg-[#EEF1EB] text-[#111827] selection:bg-[#F0F4F2] selection:text-[#1E3A2F] overflow-x-hidden w-full max-w-full" suppressHydrationWarning style={{ overflowX: 'clip' }}>
+        {/* Global Minimal Architectural Editorial Canvas */}
+        <div aria-hidden="true" className="paperino-minimal-backdrop fixed inset-0 pointer-events-none z-0" />
 
         {/* GA4 - loads after hydration, never blocks render */}
         <GoogleAnalytics />
@@ -158,7 +167,6 @@ export default function RootLayout({
         <BlaRuntimeDefense />
 
         <ToastProvider>
-          <ThemeProvider>
             <AuthProvider>
               <PlanGateProvider>
               <NotificationProvider>
@@ -194,12 +202,10 @@ export default function RootLayout({
               </NotificationProvider>
               </PlanGateProvider>
             </AuthProvider>
-          </ThemeProvider>
         </ToastProvider>
 
       </body>
     </html>
   );
 }
-
 

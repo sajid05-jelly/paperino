@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
 import { collection, query, orderBy, onSnapshot, getDocs, Timestamp, doc, deleteDoc, limit } from "firebase/firestore";
 import {
-  Radio, Pin, ShieldCheck, Clock, Trash2, Share2, Bookmark, FileText,
+  Newspaper, Pin, ShieldCheck, Clock, Trash2, Share2, Bookmark, FileText,
   Download, ExternalLink, MapPin, Building2, Monitor, CalendarDays, Users,
   ClipboardList, Banknote, BookOpen,
 } from "lucide-react";
@@ -282,17 +282,10 @@ export default function PulsePage() {
   });
 
   // ─── SHARED CARD SHELL PROPS ───────────────────────────────────────────────────
-  const getCardStyle = (pinned: boolean) => ({
-    background: pinned
-      ? "linear-gradient(145deg, rgba(88,28,220,0.14) 0%, rgba(67,56,202,0.1) 50%, rgba(37,99,235,0.07) 100%)"
-      : "rgba(255,255,255,0.032)",
-    border: pinned ? "1px solid rgba(139,92,246,0.42)" : "1px solid rgba(255,255,255,0.07)",
-    backdropFilter: "blur(28px)",
-    WebkitBackdropFilter: "blur(28px)",
-    boxShadow: pinned
-      ? "0 0 45px rgba(109,40,217,0.18), 0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.07)"
-      : "0 2px 20px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.04)",
-  });
+  const getCardClass = (pinned: boolean) =>
+    pinned
+      ? "pulse-card pulse-card-pinned bg-[#142921] border border-white/30 shadow-[0_8px_28px_rgba(30,58,47,0.22)]"
+      : "pulse-card bg-[#1E3A2F] border border-white/15 hover:border-white/35 shadow-[0_2px_12px_rgba(17,24,39,0.08)] hover:-translate-y-0.5";
 
   // ─── SHARED BADGE ROW ─────────────────────────────────────────────────────────
   const BadgeRow = ({ update, pinned }: { update: PulseUpdate; pinned: boolean }) => {
@@ -386,45 +379,36 @@ export default function PulsePage() {
 
     return !isLoggedOut ? (
       <div className="flex items-center justify-between gap-2 pt-4 mt-auto"
-        style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+        style={{ borderTop: "1px solid rgba(255,255,255,0.12)" }}>
         {targetUrl ? (
           <a href={targetUrl} target="_blank" rel="noopener noreferrer"
             onClick={e => e.stopPropagation()}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-all duration-300 cursor-pointer"
-            style={{
-              background: "linear-gradient(135deg, rgba(109,40,217,0.88) 0%, rgba(79,70,229,0.88) 100%)",
-              border: "1px solid rgba(167,139,250,0.42)",
-              color: "#fff",
-              boxShadow: "0 0 20px rgba(109,40,217,0.35), inset 0 1px 0 rgba(255,255,255,0.12)",
-              backdropFilter: "blur(8px)",
-            }}>
+            className="pulse-apply-btn flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer bg-[#FFFFFF] hover:bg-[#F0F4F2] text-[#1E3A2F]">
             {getApplyButtonText(update)}
             <ExternalLink size={12} className="shrink-0" />
           </a>
         ) : (
-          <button disabled className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-gray-500 bg-white/5 border border-white/10 opacity-60 cursor-not-allowed">
+          <button disabled className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-semibold text-white/50 bg-white/10 border border-white/15 opacity-60 cursor-not-allowed">
             Registration link unavailable
           </button>
         )}
         <div className="flex items-center gap-1.5 shrink-0">
           <button onClick={e => { e.stopPropagation(); handleShare(update); }}
-            className="p-2.5 rounded-xl text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
-            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(148,163,184,0.85)" }}>
+            className="p-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer bg-white/10 hover:bg-white/20 border border-white/15 text-white/85">
             <Share2 size={13} />
           </button>
           <button onClick={e => { e.stopPropagation(); toggleBookmark(update.id); }}
-            className="p-2.5 rounded-xl text-xs font-semibold flex items-center gap-1 transition-all duration-300 cursor-pointer"
+            className="p-2.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all duration-200 cursor-pointer"
             style={isBookmarked(update.id) ? {
-              background: "rgba(109,40,217,0.22)",
-              border: "1px solid rgba(139,92,246,0.48)",
-              color: "#c4b5fd",
-              boxShadow: "0 0 14px rgba(109,40,217,0.28)",
+              background: "#FFFFFF",
+              border: "1px solid #FFFFFF",
+              color: "#1E3A2F",
             } : {
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              color: "rgba(148,163,184,0.85)",
+              background: "rgba(255,255,255,0.1)",
+              border: "1px solid rgba(255,255,255,0.15)",
+              color: "rgba(255,255,255,0.85)",
             }}>
-            <Bookmark size={13} style={isBookmarked(update.id) ? { fill: "#a78bfa", color: "#a78bfa" } : {}} />
+            <Bookmark size={13} style={isBookmarked(update.id) ? { fill: "#1E3A2F", color: "#1E3A2F" } : {}} />
           </button>
         </div>
       </div>
@@ -435,11 +419,11 @@ export default function PulsePage() {
   const MetaRow = ({ icon, label, value }: { icon: React.ReactNode; label: string; value?: string | null }) => {
     if (!value) return null;
     return (
-      <div className="flex items-start gap-2.5 py-2" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-        <div className="shrink-0 mt-0.5" style={{ color: "#8b5cf6" }}>{icon}</div>
+      <div className="flex items-start gap-2.5 py-2" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        <div className="shrink-0 mt-0.5 text-[#F0F4F2]/80">{icon}</div>
         <div className="flex flex-col min-w-0">
-          <span className="text-[10px] uppercase tracking-widest font-semibold" style={{ color: "rgba(148,163,184,0.55)" }}>{label}</span>
-          <span className="text-sm font-medium text-white/90 leading-snug break-words">{value}</span>
+          <span className="text-[10px] uppercase tracking-widest font-semibold text-white/60">{label}</span>
+          <span className="text-sm font-medium text-white leading-snug break-words">{value}</span>
         </div>
       </div>
     );
@@ -458,24 +442,8 @@ export default function PulsePage() {
       <article
         key={update.id}
         onClick={() => isLoggedOut && router.push("/login")}
-        className={`group relative rounded-3xl transition-all duration-500 overflow-hidden animate-in slide-in-from-bottom-4 fade-in fill-mode-both flex flex-col w-full max-w-full${isLoggedOut ? " cursor-pointer" : ""}`}
-        style={{ animationDelay: `${idx * 55}ms`, ...getCardStyle(pinned) }}
-        onMouseEnter={e => {
-          if (!pinned) {
-            const el = e.currentTarget as HTMLElement;
-            el.style.border = "1px solid rgba(139,92,246,0.28)";
-            el.style.boxShadow = "0 0 40px rgba(109,40,217,0.14), 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06)";
-            el.style.transform = "translateY(-2px)";
-          }
-        }}
-        onMouseLeave={e => {
-          if (!pinned) {
-            const el = e.currentTarget as HTMLElement;
-            el.style.border = "1px solid rgba(255,255,255,0.07)";
-            el.style.boxShadow = "0 2px 20px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.04)";
-            el.style.transform = "translateY(0)";
-          }
-        }}
+        className={`group relative rounded-3xl transition-all duration-300 overflow-hidden animate-in slide-in-from-bottom-4 fade-in fill-mode-both flex flex-col w-full max-w-full ${getCardClass(pinned)}${isLoggedOut ? " cursor-pointer" : ""}`}
+        style={{ animationDelay: `${idx * 55}ms` }}
       >
         {/* Shimmer overlay */}
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-3xl"
@@ -576,24 +544,8 @@ export default function PulsePage() {
       <article
         key={update.id}
         onClick={() => isLoggedOut && router.push("/login")}
-        className={`group relative rounded-3xl transition-all duration-500 overflow-hidden animate-in slide-in-from-bottom-4 fade-in fill-mode-both flex flex-col w-full max-w-full${isLoggedOut ? " cursor-pointer" : ""}`}
-        style={{ animationDelay: `${idx * 55}ms`, ...getCardStyle(pinned) }}
-        onMouseEnter={e => {
-          if (!pinned) {
-            const el = e.currentTarget as HTMLElement;
-            el.style.border = "1px solid rgba(139,92,246,0.28)";
-            el.style.boxShadow = "0 0 40px rgba(109,40,217,0.14), 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06)";
-            el.style.transform = "translateY(-2px)";
-          }
-        }}
-        onMouseLeave={e => {
-          if (!pinned) {
-            const el = e.currentTarget as HTMLElement;
-            el.style.border = "1px solid rgba(255,255,255,0.07)";
-            el.style.boxShadow = "0 2px 20px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.04)";
-            el.style.transform = "translateY(0)";
-          }
-        }}
+        className={`group relative rounded-3xl transition-all duration-300 overflow-hidden animate-in slide-in-from-bottom-4 fade-in fill-mode-both flex flex-col w-full max-w-full ${getCardClass(pinned)}${isLoggedOut ? " cursor-pointer" : ""}`}
+        style={{ animationDelay: `${idx * 55}ms` }}
       >
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none rounded-3xl"
           style={{ background: "linear-gradient(135deg, rgba(109,40,217,0.05) 0%, rgba(79,70,229,0.03) 50%, rgba(37,99,235,0.05) 100%)" }} />
@@ -664,51 +616,21 @@ export default function PulsePage() {
 
   // ─── RENDER ───────────────────────────────────────────────────────────────────
   return (
-    <div
-      className="min-h-screen text-white relative overflow-x-hidden"
-      style={{
-        background: "radial-gradient(ellipse 120% 60% at 50% -5%, rgba(88,28,220,0.22) 0%, transparent 55%), radial-gradient(ellipse 70% 50% at 90% 20%, rgba(37,99,235,0.1) 0%, transparent 50%), #050310",
-        fontFamily: "'Inter', 'Outfit', system-ui, sans-serif",
-      }}
-    >
-      {/* ── AMBIENT ORBS ── */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
-        <div className="absolute -top-60 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] rounded-full"
-          style={{ background: "radial-gradient(ellipse, rgba(109,40,217,0.35) 0%, rgba(79,70,229,0.15) 45%, transparent 70%)", filter: "blur(70px)", opacity: 0.4 }} />
-        <div className="absolute top-[40%] -right-48 w-[600px] h-[600px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.25) 0%, transparent 65%)", filter: "blur(90px)", opacity: 0.25 }} />
-        <div className="absolute bottom-[20%] -left-32 w-[500px] h-[500px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(139,92,246,0.2) 0%, transparent 65%)", filter: "blur(80px)", opacity: 0.2 }} />
-      </div>
-
+    <div className="min-h-screen bg-transparent text-[#111827] relative overflow-x-hidden">
       {/* ── PAGE WRAPPER ── */}
       <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-10 overflow-hidden">
 
         {/* ── HERO HEADER ── */}
-        <header className="text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold tracking-widest uppercase"
-            style={{
-              background: "rgba(109,40,217,0.1)",
-              border: "1px solid rgba(139,92,246,0.28)",
-              color: "#c4b5fd",
-              backdropFilter: "blur(14px)",
-              boxShadow: "0 0 24px rgba(139,92,246,0.18), inset 0 1px 0 rgba(255,255,255,0.06)",
-            }}>
-            <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" style={{ boxShadow: "0 0 8px rgba(167,139,250,0.9)" }} />
-            <Radio size={12} className="text-violet-400" />
-            <span>Paperino Live</span>
-          </div>
+        <header className="text-center space-y-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] bg-[linear-gradient(110deg,#9E7600_0%,#D4AF37_50%,#A67C00_100%)] bg-clip-text text-transparent">
+            Paperino Updates
+          </p>
 
-          <h1 className="font-black leading-none"
-            style={{ fontSize: "clamp(2.5rem, 7vw, 4.5rem)", letterSpacing: "-0.035em", fontFamily: "'Outfit', 'Inter', sans-serif" }}>
-            <span className="text-white">Paperino </span>
-            <span style={{
-              background: "linear-gradient(135deg, #a78bfa 0%, #818cf8 45%, #60a5fa 100%)",
-              WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
-            }}>Pulse</span>
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#111827]">
+            Paperino <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">Pulse</span>
           </h1>
 
-          <p style={{ color: "rgba(148,163,184,0.85)", fontSize: "1rem", lineHeight: "1.75", fontFamily: "'Inter', sans-serif", maxWidth: "520px", margin: "0 auto" }}>
+          <p className="text-sm sm:text-base text-[#52525B] max-w-lg mx-auto leading-relaxed">
             Stay updated with internships, hackathons, workshops, and platform announcements curated for our community.
           </p>
         </header>
@@ -720,23 +642,15 @@ export default function PulsePage() {
             const unreadCount = categoryPulseUnreadCounts[cat] || 0;
             return (
               <button key={cat} onClick={() => setActiveCategory(cat)}
-                className="relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 whitespace-nowrap cursor-pointer shrink-0"
-                style={active ? {
-                  background: "linear-gradient(135deg, rgba(109,40,217,0.85) 0%, rgba(79,70,229,0.85) 100%)",
-                  border: "1px solid rgba(167,139,250,0.45)",
-                  color: "#fff",
-                  boxShadow: "0 0 22px rgba(139,92,246,0.45), inset 0 1px 0 rgba(255,255,255,0.1)",
-                  backdropFilter: "blur(10px)",
-                } : {
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  color: "rgba(148,163,184,0.85)",
-                  backdropFilter: "blur(8px)",
-                }}>
+                className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 whitespace-nowrap cursor-pointer shrink-0 border ${
+                  active
+                    ? "bg-[#1E3A2F] border-[#1E3A2F] text-white shadow-sm"
+                    : "bg-[#FFFFFF] border-[#E5E7EB] text-[#52525B] hover:border-[#1E3A2F] hover:text-[#111827]"
+                }`}>
                 <span>{cat}</span>
                 {unreadCount > 0 && (
-                  <span className={`flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-extrabold ${
-                    active ? "bg-white text-purple-950" : "bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-sm"
+                  <span className={`flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold ${
+                    active ? "bg-white text-[#1E3A2F]" : "bg-[#1E3A2F] text-white"
                   }`}>
                     {unreadCount}
                   </span>
@@ -754,47 +668,45 @@ export default function PulsePage() {
           {loading ? (
             <>
               <div className="col-span-full grid grid-cols-1 md:grid-cols-3 gap-4 mb-2">
-                <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.07]">
-                  <h2 className="text-sm font-bold text-white mb-1.5">Internships &amp; Placements</h2>
-                  <p className="text-xs text-gray-400 leading-relaxed">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs">
+                  <h2 className="text-sm font-semibold text-[#111827] mb-1.5">Internships &amp; Placements</h2>
+                  <p className="text-xs text-[#52525B] leading-relaxed">
                     Verified off-campus internship openings, SRM campus placement notices, role eligibility criteria, and direct application deadlines.
                   </p>
                 </div>
-                <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.07]">
-                  <h2 className="text-sm font-bold text-white mb-1.5">Hackathons &amp; Workshops</h2>
-                  <p className="text-xs text-gray-400 leading-relaxed">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs">
+                  <h2 className="text-sm font-semibold text-[#111827] mb-1.5">Hackathons &amp; Workshops</h2>
+                  <p className="text-xs text-[#52525B] leading-relaxed">
                     Curated technical hackathons, hands-on coding bootcamps, team size details, registration links, and campus tech fests.
                   </p>
                 </div>
-                <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.07]">
-                  <h2 className="text-sm font-bold text-white mb-1.5">Verified Academic Updates</h2>
-                  <p className="text-xs text-gray-400 leading-relaxed">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs">
+                  <h2 className="text-sm font-semibold text-[#111827] mb-1.5">Verified Academic Updates</h2>
+                  <p className="text-xs text-[#52525B] leading-relaxed">
                     Important university announcements, scholarship calls, and curated career opportunities refreshed automatically for students.
                   </p>
                 </div>
               </div>
               {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="rounded-3xl p-6 animate-pulse space-y-4"
-                style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)", backdropFilter: "blur(20px)" }}>
+              <div key={i} className="rounded-2xl p-6 animate-pulse space-y-4 bg-[#FFFFFF] border border-[#E5E7EB]">
                 <div className="flex gap-2">
-                  <div className="h-5 w-20 rounded-full" style={{ background: "rgba(255,255,255,0.07)" }} />
-                  <div className="h-5 w-28 rounded-full" style={{ background: "rgba(255,255,255,0.05)" }} />
+                  <div className="h-5 w-20 rounded-full bg-[#F0F4F2]" />
+                  <div className="h-5 w-28 rounded-full bg-[#F0F4F2]" />
                 </div>
-                <div className="h-6 w-3/4 rounded-xl" style={{ background: "rgba(255,255,255,0.06)" }} />
+                <div className="h-6 w-3/4 rounded-xl bg-[#F0F4F2]" />
                 <div className="space-y-2 pt-2">
                   {[1, 0.85, 0.7, 0.9, 0.75].map((w, j) => (
-                    <div key={j} className="h-3.5 rounded-lg" style={{ width: `${w * 100}%`, background: "rgba(255,255,255,0.04)" }} />
+                    <div key={j} className="h-3.5 rounded-lg bg-[#FAFAFA]" style={{ width: `${w * 100}%` }} />
                   ))}
                 </div>
               </div>
               ))}
             </>
           ) : filteredUpdates.length === 0 ? (
-            <div className="col-span-full text-center py-24 rounded-3xl"
-              style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", backdropFilter: "blur(20px)" }}>
-              <Radio className="mx-auto h-12 w-12 mb-4" style={{ color: "#7c3aed", opacity: 0.4 }} />
-              <h3 className="text-xl font-bold text-white mb-2">No updates found</h3>
-              <p className="text-sm" style={{ color: "rgba(148,163,184,0.65)" }}>
+            <div className="col-span-full text-center py-24 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]">
+              <Newspaper className="mx-auto h-12 w-12 mb-4 text-[#1E3A2F]/40" />
+              <h3 className="font-serif text-2xl font-normal text-[#111827] mb-2">No updates found</h3>
+              <p className="text-sm text-[#52525B]">
                 Check back later for new {activeCategory !== "All" ? activeCategory.toLowerCase() : "opportunities and announcements"}.
               </p>
             </div>
@@ -812,32 +724,19 @@ export default function PulsePage() {
 
       {/* ── DELETE MODAL ── */}
       {deleteConfirmId && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-md"
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm"
           onClick={() => setDeleteConfirmId(null)}>
-          <div className="max-w-md w-full mx-4 p-7 rounded-3xl animate-in fade-in zoom-in-95"
-            onClick={e => e.stopPropagation()}
-            style={{
-              background: "rgba(10,5,24,0.97)",
-              border: "1px solid rgba(244,63,94,0.32)",
-              backdropFilter: "blur(28px)",
-              boxShadow: "0 0 55px rgba(244,63,94,0.18), 0 24px 64px rgba(0,0,0,0.65)",
-            }}>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>Delete Announcement</h3>
-            <p className="text-sm mb-7" style={{ color: "rgba(148,163,184,0.8)" }}>Are you sure you want to permanently delete this post?</p>
+          <div className="max-w-md w-full mx-4 p-7 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-xl animate-in fade-in zoom-in-95"
+            onClick={e => e.stopPropagation()}>
+            <h3 className="font-serif text-2xl font-normal text-[#111827] mb-2">Delete Announcement</h3>
+            <p className="text-sm text-[#52525B] mb-7">Are you sure you want to permanently delete this post?</p>
             <div className="flex justify-end gap-3">
               <button onClick={() => setDeleteConfirmId(null)}
-                className="px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer transition-all"
-                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.09)", color: "#cbd5e1" }}>
+                className="px-5 py-2.5 rounded-lg text-sm font-semibold cursor-pointer transition-all bg-[#FAFAFA] border border-[#E5E7EB] text-[#111827] hover:bg-[#F0F4F2]">
                 Cancel
               </button>
               <button onClick={() => handleDelete(deleteConfirmId)}
-                className="px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer transition-all"
-                style={{
-                  background: "linear-gradient(135deg, #be123c, #dc2626)",
-                  border: "1px solid rgba(244,63,94,0.5)",
-                  color: "#fff",
-                  boxShadow: "0 0 22px rgba(244,63,94,0.32)",
-                }}>
+                className="px-5 py-2.5 rounded-lg text-sm font-semibold cursor-pointer transition-all bg-red-600 hover:bg-red-700 text-white">
                 Delete
               </button>
             </div>

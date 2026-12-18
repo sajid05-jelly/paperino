@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Upload, FileText, Activity, AlertTriangle, Loader2, BrainCircuit, Target, Repeat, Flame, X, Zap, Lock } from "lucide-react";
+import { Upload, FileText, Activity, AlertTriangle, Loader2, FileSearch, Target, Repeat, Flame, X, Zap, Lock } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { auth } from "@/lib/firebase";
 import { getIdToken } from "firebase/auth";
@@ -38,48 +38,48 @@ function PYQPredictorPageInner() {
 
   if (!isAdmin && plan === "free") {
     return (
-      <div className="w-full min-h-screen relative flex flex-col items-center justify-center overflow-hidden bg-[#050308] py-16 px-6">
+      <div className="w-full min-h-screen relative flex flex-col items-center justify-center overflow-hidden bg-transparent text-[#111827] py-16 px-6">
         {/* Background Gradients */}
-        <div style={{ position: "absolute", top: "-10%", left: "-5%", width: "600px", height: "600px", background: "radial-gradient(circle, rgba(109,40,217,0.14) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(60px)" }} />
+        <div style={{ position: "absolute", top: "-10%", left: "-5%", width: "600px", height: "600px", background: "radial-gradient(circle, rgba(30,58,47,0.06) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(60px)" }} />
         <div style={{ position: "absolute", top: "40%", right: "-10%", width: "500px", height: "500px", background: "radial-gradient(circle, rgba(76,29,149,0.10) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(80px)" }} />
         
         <div className="relative z-10 max-w-4xl w-full space-y-10 animate-in fade-in slide-in-from-bottom-5 duration-700">
           <div className="text-center max-w-xl mx-auto">
-            <div className="mx-auto w-20 h-20 bg-violet-900/40 rounded-full flex items-center justify-center mb-6 border border-violet-500/30">
-              <Lock className="w-10 h-10 text-violet-400" />
+            <div className="mx-auto w-20 h-20 bg-[#F0F4F2] rounded-full flex items-center justify-center mb-6 border border-[#E5E7EB]">
+              <Lock className="w-10 h-10 text-[#1E3A2F]" />
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">AI Previous Year Question Paper (PYQ) Analyzer</h1>
-            <p className="text-gray-300 mb-6 text-base sm:text-lg leading-relaxed">
-              Upload up to 5 past university question papers (PDFs) and get AI-powered topic clustering, repeated question detection, module weightage analysis, and focused exam revision priorities.
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#111827] mb-4">Previous Year Question Paper (PYQ) Analyzer</h1>
+            <p className="text-[#52525B] mb-6 text-base sm:text-lg leading-relaxed">
+              Upload up to 5 past university question papers (PDFs) and get Smart topic clustering, repeated question detection, module weightage analysis, and focused exam revision priorities.
             </p>
-            <p className="text-sm text-violet-300/80 mb-6">Interactive AI upload &amp; analysis is available on Paperino Plus and above.</p>
+            <p className="text-sm text-[#52525B] mb-6">Interactive upload &amp; pattern analysis is available on Paperino Plus and above.</p>
             <button 
               onClick={() => showPlanGate("PYQ Analyzer", "plus", "Upgrade to Plus to access PYQ Analyzer.")}
-              className="px-8 py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 rounded-xl font-bold text-white shadow-sm transition-all hover:scale-105 cursor-pointer"
+              className="px-8 py-3.5 bg-[#1E3A2F]  rounded-xl font-bold text-white shadow-sm transition-all hover:scale-105 cursor-pointer"
             >
               Upgrade Plan
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-              <Repeat className="w-6 h-6 text-violet-400 mb-3" />
-              <h2 className="text-base font-bold text-white mb-2">Repeated Question Detection</h2>
-              <p className="text-xs text-gray-400 leading-relaxed">
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]">
+              <Repeat className="w-6 h-6 text-[#1E3A2F] mb-3" />
+              <h2 className="text-base font-bold text-[#111827] mb-2">Repeated Question Detection</h2>
+              <p className="text-xs text-[#52525B] leading-relaxed">
                 Cross-compares multiple semesters of SRM question papers to highlight high-frequency 8-mark and 15-mark concepts.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-              <Target className="w-6 h-6 text-fuchsia-400 mb-3" />
-              <h2 className="text-base font-bold text-white mb-2">Unit Weightage Breakdown</h2>
-              <p className="text-xs text-gray-400 leading-relaxed">
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]">
+              <Target className="w-6 h-6 text-[#1E3A2F] mb-3" />
+              <h2 className="text-base font-bold text-[#111827] mb-2">Unit Weightage Breakdown</h2>
+              <p className="text-xs text-[#52525B] leading-relaxed">
                 Breaks down question distribution unit by unit so you can prioritize high-scoring derivations and core theory first.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-              <BrainCircuit className="w-6 h-6 text-cyan-400 mb-3" />
-              <h2 className="text-base font-bold text-white mb-2">OCR Support for Scanned PDFs</h2>
-              <p className="text-xs text-gray-400 leading-relaxed">
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]">
+              <FileSearch className="w-6 h-6 text-[#1E3A2F] mb-3" />
+              <h2 className="text-base font-bold text-[#111827] mb-2">OCR Support for Scanned PDFs</h2>
+              <p className="text-xs text-[#52525B] leading-relaxed">
                 Extracts text cleanly from both typed and scanned exam PDFs before running structured exam pattern analysis.
               </p>
             </div>
@@ -247,79 +247,50 @@ function PYQPredictorPageInner() {
   };
 
   const getHeatmapTextColor = (score: number) => {
-    if (score >= 80) return "text-red-400";
+    if (score >= 80) return "text-red-600";
     if (score >= 60) return "text-orange-400";
     if (score >= 40) return "text-yellow-400";
-    return "text-[rgb(var(--accent-rgb))]";
+    return "text-[#1E3A2F]";
   };
 
   return (
-    <div className="w-full min-h-screen relative overflow-hidden" style={{ background: "radial-gradient(ellipse 80% 60% at 20% -10%, rgba(109,40,217,0.22) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(76,29,149,0.20) 0%, transparent 60%), linear-gradient(160deg, #07030f 0%, #0a041a 35%, #060210 65%, #050308 100%)" }}>
-      {/* Premium ambient glow orbs */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div style={{ position: "absolute", top: "-10%", left: "-5%", width: "600px", height: "600px", background: "radial-gradient(circle, rgba(109,40,217,0.14) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(60px)" }} />
-        <div style={{ position: "absolute", top: "40%", right: "-10%", width: "500px", height: "500px", background: "radial-gradient(circle, rgba(76,29,149,0.10) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(80px)" }} />
-        <div style={{ position: "absolute", bottom: "10%", left: "30%", width: "400px", height: "400px", background: "radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%)", borderRadius: "50%", filter: "blur(60px)" }} />
-      </div>
-
+    <div className="w-full min-h-screen relative overflow-hidden bg-transparent text-[#111827]">
       {/* ── Main Content ── */}
       <div className="relative z-10">
         {!result ? (
-          <div className="max-w-4xl mx-auto px-6 py-12 md:py-20 animate-in fade-in slide-in-from-bottom-10 duration-700">
+          <div className="max-w-4xl mx-auto px-6 py-12 md:py-20 animate-in fade-in slide-in-from-bottom-10 duration-500">
             
             {/* ── Hero Section ── */}
-            <div className="text-center mb-14">
-              {/* Pulsing AI Orb */}
-              <div className="flex justify-center mb-8">
-                <div className="relative">
-                  <div className="absolute inset-0 rounded-full bg-violet-600/30 blur-[30px] animate-pulse" />
-                  <div className="absolute -inset-3 rounded-full bg-violet-500/15 blur-[20px] animate-pulse [animation-delay:1s]" />
-                  <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-violet-600/40 via-purple-700/30 to-indigo-600/30 backdrop-blur-xl border border-violet-500/30 flex items-center justify-center shadow-sm">
-                    <BrainCircuit size={36} className="text-violet-300 drop-shadow-sm animate-pulse" />
-                  </div>
-                </div>
-              </div>
+            <div className="text-center mb-12">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#52525B] mb-3.5">
+                Paperino Labs · Question Pattern Analyzer
+              </p>
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-white via-violet-300 to-purple-400 bg-clip-text text-transparent mb-5 leading-tight tracking-tight drop-shadow-sm">
-                AI Powered Exam Intelligence
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#111827] mb-4 leading-tight tracking-tight">
+                Previous Year Exam{" "}
+                <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">
+                  Pattern Analyzer
+                </span>
               </h1>
-              <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto mb-6 leading-relaxed">
+              <p className="text-[#52525B] text-base md:text-lg max-w-2xl mx-auto mb-5 leading-relaxed">
                 Predict important units, repeated questions, and high-probability exam topics using previous year papers.
               </p>
 
-              {/* Credits in Glowing Glass Pill */}
-              <div className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-violet-500/10 backdrop-blur-xl border border-violet-500/25 shadow-sm">
-                <AICreditsDisplay tool="pyq" />
-              </div>
+              <AICreditsDisplay tool="pyq" />
             </div>
 
-            {/* ── Upload Card - Premium AI Research Console ── */}
-            <div className={`relative rounded-3xl overflow-hidden transition-all duration-500 ${loading ? 'shadow-sm border-violet-500/40' : ''}`}>
-              {/* Card Background */}
-              <div className="absolute inset-0 backdrop-blur-xl" style={{ background: "linear-gradient(135deg, rgba(88,28,135,0.22) 0%, rgba(49,10,101,0.28) 50%, rgba(17,5,40,0.6) 100%)" }} />
-              <div className="absolute inset-0 bg-gradient-to-br from-violet-600/[0.06] via-transparent to-purple-900/[0.08]" />
-              {/* Animated Glow Blob Inside Card */}
-              <div className="absolute -top-20 -left-20 w-72 h-72 bg-violet-600/[0.12] blur-[100px] rounded-full pointer-events-none" />
-              <div className="absolute -bottom-16 -right-16 w-56 h-56 bg-purple-500/[0.08] blur-[80px] rounded-full pointer-events-none" />
-              {/* Card Border */}
-              <div className="absolute inset-0 rounded-3xl border border-violet-500/25 pointer-events-none" />
-              {loading && <div className="absolute inset-0 rounded-3xl border border-violet-400/50 animate-pulse pointer-events-none" />}
-
-              <div className="relative z-10 p-8 md:p-10">
-                {/* Console Header */}
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-2.5 h-2.5 rounded-full bg-violet-500" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-purple-600/70" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-indigo-500/50" />
-                  </div>
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-violet-400 font-semibold ml-2">AI Research Console</span>
+            {/* ── Upload Card ── */}
+            <div className={`relative rounded-2xl overflow-hidden transition-all duration-300 bg-[#FFFFFF] border shadow-xs ${loading ? 'border-[#1E3A2F]' : 'border-[#E5E7EB]'}`}>
+              <div className="relative z-10 p-6 md:p-10">
+                <div className="flex items-center gap-2.5 mb-7 pb-4 border-b border-[#E5E7EB]">
+                  <FileText size={16} className="text-[#1E3A2F]" />
+                  <span className="text-xs uppercase tracking-[0.14em] text-[#1E3A2F] font-semibold">Paper Analysis Console</span>
                 </div>
 
                 {/* Subject Input */}
                 <div className="mb-8">
-                  <label className="block text-sm font-semibold text-violet-300 mb-3 flex items-center gap-2">
-                    <Zap size={14} className="text-violet-400" />
+                  <label className="block text-sm font-semibold text-[#1E3A2F] mb-3 flex items-center gap-2">
+                    <FileText size={14} className="text-[#1E3A2F]" />
                     Subject Name
                   </label>
                   <input 
@@ -327,23 +298,23 @@ function PYQPredictorPageInner() {
                     placeholder="e.g. Data Structures, Computer Networks"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full bg-black/50 border border-violet-500/20 rounded-2xl p-4 text-white outline-none focus:border-violet-500/60 focus:shadow-sm transition-all duration-300 backdrop-blur-md placeholder:text-gray-600 hover:border-violet-500/35 text-[15px]"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-2xl p-4 text-[#111827] outline-none focus:border-[#1E3A2F] focus:shadow-sm transition-all duration-300 backdrop-blur-md placeholder:text-[#52525B] hover:border-[#1E3A2F] text-[15px]"
                   />
                 </div>
 
                 {/* Upload Zone */}
                 <div className="mb-8">
-                  <label className="block text-sm font-semibold text-violet-300 mb-3 flex items-center justify-between">
+                  <label className="block text-sm font-semibold text-[#1E3A2F] mb-3 flex items-center justify-between">
                     <span className="flex items-center gap-2">
-                      <Upload size={14} className="text-violet-400" />
+                      <Upload size={14} className="text-[#1E3A2F]" />
                       Upload PYQs (Max 5 PDFs)
                     </span>
-                    <span className="text-xs text-gray-500 bg-white/[0.04] px-2.5 py-1 rounded-full border border-white/[0.06]">{files.length}/5 files selected</span>
+                    <span className="text-xs text-[#52525B] bg-[#FAFAFA] px-2.5 py-1 rounded-full border border-[#E5E7EB]">{files.length}/5 files selected</span>
                   </label>
                   <div 
                     className={`border-2 border-dashed rounded-2xl p-6 md:p-10 text-center transition-all duration-300 cursor-pointer backdrop-blur-sm ${
-                      isDragging ? 'border-violet-500/60 bg-violet-500/[0.08] shadow-[inset_0_0_40px_rgba(139,92,246,0.08)]' : 
-                      'border-violet-500/[0.18] hover:border-violet-500/40 hover:bg-violet-500/[0.04]'
+                      isDragging ? 'border-violet-500/60 bg-[#F0F4F2] shadow-[inset_0_0_40px_rgba(212,175,55,0.12)]' : 
+                      'border-[#E5E7EB] hover:border-[#1E3A2F] hover:bg-[#FAFAFA]'
                     }`}
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
@@ -363,11 +334,11 @@ function PYQPredictorPageInner() {
                     />
                     
                     <div className="flex flex-col items-center">
-                      <div className="w-16 h-16 rounded-full bg-violet-600/15 border border-violet-500/25 flex items-center justify-center text-violet-400 mb-4 shadow-sm">
+                      <div className="w-16 h-16 rounded-full bg-[#1E3A2F]/15 border border-[#E5E7EB] flex items-center justify-center text-[#1E3A2F] mb-4 shadow-sm">
                         <Upload size={28} />
                       </div>
-                      <p className="text-white font-semibold mb-1">Drag & Drop your PDFs here</p>
-                      <p className="text-gray-400 text-sm">Or click to browse files</p>
+                      <p className="text-[#111827] font-semibold mb-1">Drag & Drop your PDFs here</p>
+                      <p className="text-[#52525B] text-sm">Or click to browse files</p>
                     </div>
                   </div>
 
@@ -375,16 +346,16 @@ function PYQPredictorPageInner() {
                   {files.length > 0 && (
                     <div className="mt-4 space-y-2">
                       {files.map((f, idx) => (
-                        <div key={idx} className="flex items-center justify-between bg-white/[0.025] border border-[rgba(var(--primary-rgb),0.1)] p-3.5 rounded-xl backdrop-blur-md hover:bg-white/[0.04] transition-all duration-200 group">
+                        <div key={idx} className="flex items-center justify-between bg-[#FFFFFF] border border-[rgba(var(--primary-rgb),0.1)] p-3.5 rounded-xl backdrop-blur-md hover:bg-[#FAFAFA] transition-all duration-200 group">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-[rgba(var(--primary-rgb),0.1)] flex items-center justify-center">
-                              <FileText size={16} className="text-[rgb(var(--primary-rgb))]" />
+                            <div className="w-8 h-8 rounded-lg bg-[#F0F4F2] flex items-center justify-center">
+                              <FileText size={16} className="text-[#1E3A2F]" />
                             </div>
-                            <span className="text-sm text-gray-300 truncate max-w-[200px] sm:max-w-xs">{f.name}</span>
+                            <span className="text-sm text-[#52525B] truncate max-w-[200px] sm:max-w-xs">{f.name}</span>
                           </div>
                           <button 
                             onClick={() => removeFile(idx)}
-                            className="text-gray-600 hover:text-red-400 transition-colors p-1 rounded-lg hover:bg-red-500/10"
+                            className="text-[#52525B] hover:text-red-600 transition-colors p-1 rounded-lg hover:bg-red-500/10"
                           >
                             <X size={16} />
                           </button>
@@ -394,7 +365,7 @@ function PYQPredictorPageInner() {
                   )}
 
                   {error && (
-                    <div className="mt-4 flex items-center gap-2.5 text-red-400 text-sm bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3">
+                    <div className="mt-4 flex items-center gap-2.5 text-red-600 text-sm bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3">
                       <AlertTriangle size={16} className="shrink-0" /> {error}
                     </div>
                   )}
@@ -404,15 +375,15 @@ function PYQPredictorPageInner() {
                 <button 
                   onClick={() => analyzePYQs()}
                   disabled={files.length === 0 || !subject || loading}
-                  className="w-full group relative disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-sm active:scale-[0.98]"
-                  style={{ background: "linear-gradient(135deg, #7c3aed 0%, #6d28d9 50%, #5b21b6 100%)" }}
+                  className="w-full group relative disabled:opacity-40 disabled:cursor-not-allowed text-[#111827] font-bold py-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-sm active:scale-[0.98]"
+                  style={{}}
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out" />
                   {loading ? (
                     <>
                       <Loader2 className="animate-spin relative z-10" size={20} />
                       <span className="relative z-10">
-                        {ocrActive ? "Extracting text using OCR..." : "AI is cross-referencing papers..."}
+                        {ocrActive ? "Extracting text using OCR..." : "Cross-referencing question papers..."}
                       </span>
                     </>
                   ) : (
@@ -447,21 +418,21 @@ function PYQPredictorPageInner() {
                 <div className="flex items-center gap-3 mb-2">
                   <div className="relative">
                     <div className="absolute inset-0 rounded-xl bg-[rgba(var(--primary-rgb),0.2)] blur-[10px]" />
-                    <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[rgba(var(--primary-rgb),0.2)] to-[rgba(var(--accent-rgb),0.2)] backdrop-blur-xl border border-[rgba(var(--primary-rgb),0.2)] flex items-center justify-center">
-                      <BrainCircuit size={20} className="text-[rgb(var(--primary-rgb))]" />
+                    <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[rgba(var(--primary-rgb),0.2)] to-[rgba(var(--accent-rgb),0.2)] backdrop-blur-xl border border-[#E5E7EB] flex items-center justify-center">
+                      <FileSearch size={20} className="text-[#1E3A2F]" />
                     </div>
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-white via-[rgb(var(--primary-rgb))] to-[rgb(var(--accent-rgb))] bg-clip-text text-transparent">
                     Exam Prediction Analysis
                   </h2>
                 </div>
-                <p className="text-gray-400 mt-2 ml-[52px]">
-                  Subject: <strong className="text-[rgb(var(--primary-rgb))]">{subject}</strong> • Scanned <strong className="text-white">{files.length}</strong> PYQ Papers
+                <p className="text-[#52525B] mt-2 ml-[52px]">
+                  Subject: <strong className="text-[#1E3A2F]">{subject}</strong> • Scanned <strong className="text-[#111827]">{files.length}</strong> PYQ Papers
                 </p>
               </div>
               <button 
                 onClick={() => { setResult(null); setFiles([]); setSubject(""); }}
-                className="text-gray-400 hover:text-white transition-all duration-200 flex items-center justify-center gap-2 text-sm bg-white/[0.04] backdrop-blur-md px-6 py-3 rounded-full hover:bg-[rgba(var(--primary-rgb),0.1)] border border-white/[0.06] hover:border-[rgba(var(--primary-rgb),0.2)] hover:shadow-sm"
+                className="text-[#52525B] hover:text-[#B8890D] transition-all duration-200 flex items-center justify-center gap-2 text-sm bg-[#FAFAFA] backdrop-blur-md px-6 py-3 rounded-full hover:bg-[#F0F4F2] border border-[#E5E7EB] hover:border-[#E5E7EB] hover:shadow-sm"
               >
                 <Zap size={14} />
                 Analyze New Subject
@@ -475,10 +446,10 @@ function PYQPredictorPageInner() {
                 
                 {/* Unit Heatmap */}
                 <div className="relative group rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-sm">
-                  <div className="absolute inset-0 bg-white/[0.03] backdrop-blur-xl" />
-                  <div className="absolute inset-0 rounded-3xl border border-white/[0.06] group-hover:border-[rgba(var(--primary-rgb),0.15)] transition-colors duration-300" />
+                  <div className="absolute inset-0 bg-[#FFFFFF] backdrop-blur-xl" />
+                  <div className="absolute inset-0 rounded-3xl border border-[#E5E7EB] group-hover:border-[rgba(var(--primary-rgb),0.15)] transition-colors duration-300" />
                   <div className="relative z-10 p-6">
-                    <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
+                    <h3 className="text-xl font-bold text-[#111827] mb-6 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
                       <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center">
                         <Flame size={16} className="text-orange-400" />
                       </div>
@@ -488,12 +459,12 @@ function PYQPredictorPageInner() {
                       {result.unitWeightage?.sort((a:any,b:any) => b.score - a.score).map((unit: any, i: number) => (
                         <div key={i}>
                           <div className="flex justify-between mb-1.5">
-                            <span className="text-sm font-medium text-gray-300">{unit.unit}</span>
+                            <span className="text-sm font-medium text-[#52525B]">{unit.unit}</span>
                             <span className={`text-sm font-bold ${getHeatmapTextColor(unit.score)}`}>
                               {unit.score}%
                             </span>
                           </div>
-                          <div className="w-full bg-white/[0.04] h-2.5 rounded-full overflow-hidden shadow-inner">
+                          <div className="w-full bg-[#FAFAFA] h-2.5 rounded-full overflow-hidden shadow-inner">
                             <div 
                               className={`h-full rounded-full transition-all duration-1000 ${getHeatmapColor(unit.score)}`} 
                               style={{ width: `${unit.score}%` }}
@@ -507,20 +478,20 @@ function PYQPredictorPageInner() {
 
                 {/* Important Topics */}
                 <div className="relative group rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-sm">
-                  <div className="absolute inset-0 bg-white/[0.03] backdrop-blur-xl" />
-                  <div className="absolute inset-0 rounded-3xl border border-white/[0.06] group-hover:border-[rgba(var(--primary-rgb),0.15)] transition-colors duration-300" />
+                  <div className="absolute inset-0 bg-[#FFFFFF] backdrop-blur-xl" />
+                  <div className="absolute inset-0 rounded-3xl border border-[#E5E7EB] group-hover:border-[rgba(var(--primary-rgb),0.15)] transition-colors duration-300" />
                   <div className="relative z-10 p-6">
-                    <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
-                      <div className="w-8 h-8 rounded-lg bg-[rgba(var(--primary-rgb),0.1)] flex items-center justify-center">
-                        <Target size={16} className="text-[rgb(var(--primary-rgb))]" />
+                    <h3 className="text-xl font-bold text-[#111827] mb-6 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
+                      <div className="w-8 h-8 rounded-lg bg-[#F0F4F2] flex items-center justify-center">
+                        <Target size={16} className="text-[#1E3A2F]" />
                       </div>
                       <span>Critical Topics</span>
                     </h3>
                     <div className="space-y-3">
                       {result.importantTopics?.map((topic: any, i: number) => (
                         <div key={i} className="p-4 bg-[rgba(var(--primary-rgb),0.05)] border border-[rgba(var(--primary-rgb),0.15)] rounded-xl hover:bg-[rgba(var(--primary-rgb),0.08)] hover:border-[rgba(var(--primary-rgb),0.25)] transition-all duration-200">
-                          <h4 className="font-bold text-[rgb(var(--primary-rgb))] mb-1.5 text-sm">{topic.topic}</h4>
-                          <p className="text-xs text-gray-400 leading-relaxed">{topic.reason}</p>
+                          <h4 className="font-bold text-[#1E3A2F] mb-1.5 text-sm">{topic.topic}</h4>
+                          <p className="text-xs text-[#52525B] leading-relaxed">{topic.reason}</p>
                         </div>
                       ))}
                     </div>
@@ -534,25 +505,25 @@ function PYQPredictorPageInner() {
                 
                 {/* Most Important Questions */}
                 <div className="relative group rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-sm">
-                  <div className="absolute inset-0 bg-white/[0.03] backdrop-blur-xl" />
-                  <div className="absolute inset-0 rounded-3xl border border-white/[0.06] group-hover:border-rose-500/15 transition-colors duration-300" />
+                  <div className="absolute inset-0 bg-[#FFFFFF] backdrop-blur-xl" />
+                  <div className="absolute inset-0 rounded-3xl border border-[#E5E7EB] group-hover:border-rose-500/15 transition-colors duration-300" />
                   <div className="relative z-10 p-8">
-                    <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
+                    <h3 className="text-2xl font-bold text-[#111827] mb-6 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
                       <div className="w-9 h-9 rounded-lg bg-rose-500/10 flex items-center justify-center">
-                        <Repeat size={18} className="text-rose-400" />
+                        <Repeat size={18} className="text-rose-600" />
                       </div>
                       <span>Most Important Questions</span>
                     </h3>
                     <div className="space-y-4">
                       {result.importantQuestions?.sort((a:any,b:any) => b.score - a.score).map((q: any, i: number) => (
-                        <div key={i} className="p-5 bg-white/[0.02] border border-white/[0.06] rounded-2xl hover:border-rose-500/25 hover:bg-rose-500/[0.03] transition-all duration-200 group/item">
+                        <div key={i} className="p-5 bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl hover:border-rose-500/25 hover:bg-rose-500/[0.03] transition-all duration-200 group/item">
                           <div className="flex justify-between items-start gap-4 mb-3">
-                            <p className="text-gray-200 font-medium leading-relaxed group-hover/item:text-white transition-colors">{q.questionText}</p>
-                            <span className="shrink-0 bg-rose-500/15 text-rose-300 px-3 py-1 rounded-full text-xs font-bold border border-rose-500/20 whitespace-nowrap shadow-sm">
+                            <p className="text-[#111827] font-medium leading-relaxed group-hover/item:text-[#111827] transition-colors">{q.questionText}</p>
+                            <span className="shrink-0 bg-rose-500/15 text-rose-700 px-3 py-1 rounded-full text-xs font-bold border border-rose-500/20 whitespace-nowrap shadow-sm">
                               Score: {q.score}/100
                             </span>
                           </div>
-                          <div className="flex items-center gap-2 text-xs text-rose-400/70 bg-rose-500/[0.04] px-3 py-2 rounded-lg w-fit">
+                          <div className="flex items-center gap-2 text-xs text-rose-600/70 bg-rose-500/[0.04] px-3 py-2 rounded-lg w-fit">
                             <Activity size={14} /> {q.reason}
                           </div>
                         </div>
@@ -563,30 +534,30 @@ function PYQPredictorPageInner() {
 
                 {/* High Probability Expected */}
                 <div className="relative group rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-sm">
-                  <div className="absolute inset-0 bg-white/[0.03] backdrop-blur-xl" />
-                  <div className="absolute inset-0 rounded-3xl border border-white/[0.06] group-hover:border-emerald-500/15 transition-colors duration-300" />
+                  <div className="absolute inset-0 bg-[#FFFFFF] backdrop-blur-xl" />
+                  <div className="absolute inset-0 rounded-3xl border border-[#E5E7EB] group-hover:border-emerald-500/15 transition-colors duration-300" />
                   <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-500/8 blur-[60px] rounded-full pointer-events-none" />
                   <div className="relative z-10 p-8">
-                    <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
+                    <h3 className="text-2xl font-bold text-[#111827] mb-6 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
                       <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center shadow-sm">
-                        <Target size={18} className="text-emerald-400" />
+                        <Target size={18} className="text-emerald-700" />
                       </div>
                       <span>Predicted for Next Exam</span>
                     </h3>
                     <div className="space-y-4">
                       {result.predictedQuestions?.sort((a:any,b:any) => b.score - a.score).map((q: any, i: number) => (
                         <div key={i} className="flex gap-4 p-5 bg-emerald-500/[0.04] border border-emerald-500/15 rounded-2xl hover:bg-emerald-500/[0.07] hover:border-emerald-400/25 transition-all duration-200 items-start">
-                          <div className="w-8 h-8 rounded-full bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5 shadow-sm border border-emerald-500/20">
+                          <div className="w-8 h-8 rounded-full bg-emerald-500/15 flex items-center justify-center text-emerald-700 shrink-0 mt-0.5 shadow-sm border border-emerald-500/20">
                             <span className="text-sm font-bold">{i+1}</span>
                           </div>
                           <div className="flex-1">
                             <div className="flex justify-between items-start gap-4 mb-2">
-                              <p className="text-gray-200 font-medium leading-relaxed">{q.questionText}</p>
-                              <span className="shrink-0 text-emerald-400 text-xs font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/15 shadow-sm">
+                              <p className="text-[#111827] font-medium leading-relaxed">{q.questionText}</p>
+                              <span className="shrink-0 text-emerald-700 text-xs font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/15 shadow-sm">
                                 Score: {q.score}
                               </span>
                             </div>
-                            <p className="text-emerald-300/60 text-xs">{q.reason}</p>
+                            <p className="text-[#1E3A2F]/60 text-xs">{q.reason}</p>
                           </div>
                         </div>
                       ))}

@@ -616,27 +616,27 @@ export default function AdminReviewsPage() {
       <div className="w-full space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
-              <ShieldAlert className="text-amber-400" /> Pending Upload Reviews
+            <h1 className="text-3xl font-bold text-[#111827] mb-2 flex items-center gap-3">
+              <ShieldAlert className="text-[#B8890D]" /> Pending Upload Reviews
             </h1>
-            <p className="text-gray-400">Review and moderate study materials submitted by contributors.</p>
+            <p className="text-[#52525B]">Review and moderate study materials submitted by contributors.</p>
           </div>
           <div className="flex items-center gap-3 flex-wrap">
             {activeTab === "pending" && filteredMaterials.length > 0 && (
               <button
                 disabled={approvingAll || actionLoading !== null}
                 onClick={handleApproveAll}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F0F4F2] hover:bg-emerald-500/30 border border-emerald-500/40 text-[#1E3A2F] text-xs font-bold transition-all cursor-pointer disabled:opacity-50 shadow-sm"
                 title="Approve and publish all pending materials at once"
               >
                 {approvingAll ? (
                   <>
-                    <Loader2 size={14} className="animate-spin text-emerald-400" />
+                    <Loader2 size={14} className="animate-spin text-emerald-700" />
                     <span>Approving All ({approveProgress.done}/{approveProgress.total})...</span>
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 size={14} className="text-emerald-400" />
+                    <CheckCircle2 size={14} className="text-emerald-700" />
                     <span>Approve All ({filteredMaterials.length})</span>
                   </>
                 )}
@@ -645,10 +645,10 @@ export default function AdminReviewsPage() {
             <button
               disabled={repairingPermissions}
               onClick={handleRepairAllPermissions}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/30 text-purple-300 text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1E3A2F]/20 hover:bg-[#1E3A2F]/30 border border-[#E5E7EB] text-[#1E3A2F] text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
               title="Automatically update Google Drive public permissions for all uploaded materials"
             >
-              {repairingPermissions ? <Loader2 size={14} className="animate-spin text-purple-400" /> : <Sparkles size={14} className="text-purple-400" />}
+              {repairingPermissions ? <Loader2 size={14} className="animate-spin text-[#1E3A2F]" /> : <Sparkles size={14} className="text-[#1E3A2F]" />}
               <span>Repair PDF Drive Permissions</span>
             </button>
           </div>
@@ -658,13 +658,13 @@ export default function AdminReviewsPage() {
         <div className="flex gap-3 mb-6">
           <button 
             onClick={() => setActiveTab("pending")} 
-            className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${activeTab === "pending" ? "bg-amber-500/10 border-amber-500/30 text-amber-400" : "bg-white/5 border-transparent text-gray-400 hover:text-white"}`}
+            className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${activeTab === "pending" ? "bg-amber-500/10 border-amber-500/30 text-[#B8890D]" : "bg-[#FAFAFA] border-transparent text-[#52525B] hover:text-[#111827]"}`}
           >
             Pending Requests ({materials.filter(m => !m.status || m.status === "pending").length})
           </button>
           <button 
             onClick={() => setActiveTab("rejected")} 
-            className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${activeTab === "rejected" ? "bg-red-500/10 border-red-500/30 text-red-400" : "bg-white/5 border-transparent text-gray-400 hover:text-white"}`}
+            className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${activeTab === "rejected" ? "bg-red-50 border-red-200 text-red-600" : "bg-[#FAFAFA] border-transparent text-[#52525B] hover:text-[#111827]"}`}
           >
             Rejected Queue ({materials.filter(m => m.status === "rejected").length})
           </button>
@@ -672,18 +672,18 @@ export default function AdminReviewsPage() {
 
         {loading ? (
           <div className="flex justify-center py-12">
-            <Loader2 className="animate-spin text-amber-400" size={40} />
+            <Loader2 className="animate-spin text-[#B8890D]" size={40} />
           </div>
         ) : (
-          <div className="glass-panel p-6 rounded-3xl border border-white/5">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-6 rounded-3xl border border-[#E5E7EB]">
             <div className="flex items-center gap-3 mb-6">
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="text-xl font-bold text-[#111827]">
                 {activeTab === "pending" && "Materials Awaiting Approval"}
                 {activeTab === "rejected" && "Rejected Materials (Deletes in 7 days)"}
               </h2>
               <span className={`px-3 py-1 text-xs font-bold rounded-full ${
-                activeTab === "pending" ? "bg-amber-500/20 text-amber-400" :
-                "bg-red-500/20 text-red-400"
+                activeTab === "pending" ? "bg-amber-500/20 text-[#B8890D]" :
+                "bg-red-500/20 text-red-600"
               }`}>
                 {filteredMaterials.length} Items
               </span>
@@ -691,75 +691,75 @@ export default function AdminReviewsPage() {
 
             {/* ── Tab: Materials pending or rejected ── */}
             {filteredMaterials.length === 0 ? (
-                <div className="text-center py-16 px-4 bg-white/[0.02] rounded-2xl border border-white/5 border-dashed">
-                  <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle2 className="text-emerald-400" size={32} />
+                <div className="text-center py-16 px-4 bg-[#FFFFFF] rounded-2xl border border-[#E5E7EB] border-dashed">
+                  <div className="w-16 h-16 bg-[#FAFAFA] rounded-full flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle2 className="text-emerald-700" size={32} />
                   </div>
-                  <p className="text-lg font-medium text-white mb-1">All clean!</p>
-                  <p className="text-gray-500">There are no materials in this queue.</p>
+                  <p className="text-lg font-medium text-[#111827] mb-1">All clean!</p>
+                  <p className="text-[#52525B]">There are no materials in this queue.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {filteredMaterials.map(mat => (
                     <div
                       key={mat.id}
-                      className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-amber-500/30 transition-colors flex flex-col xl:flex-row gap-6"
+                      className="p-5 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] hover:border-amber-500/30 transition-colors flex flex-col xl:flex-row gap-6"
                     >
                       {/* Left: Material Info */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-3 flex-wrap">
                           {mat.status === "rejected" && (
-                            <span className="text-[10px] uppercase tracking-wider font-bold text-red-400 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/20">
+                            <span className="text-[10px] uppercase tracking-wider font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-500/20">
                               Rejected
                             </span>
                           )}
                           {(!mat.status || mat.status === "pending") && (
-                            <span className="text-[10px] uppercase tracking-wider font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                            <span className="text-[10px] uppercase tracking-wider font-bold text-[#B8890D] bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                               Needs Review
                             </span>
                           )}
                           {mat.isNewSubjectRequest && (
-                            <span className="text-[10px] uppercase tracking-wider font-extrabold text-fuchsia-300 bg-fuchsia-500/20 border border-fuchsia-500/40 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
-                              <Sparkles size={11} className="text-fuchsia-400" />
+                            <span className="text-[10px] uppercase tracking-wider font-extrabold text-[#1E3A2F] bg-[#F0F4F2] border border-[#1E3A2F]/30 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+                              <Sparkles size={11} className="text-[#1E3A2F]" />
                               New Subject + Material
                             </span>
                           )}
-                          <span className="text-[10px] uppercase tracking-wider font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
+                          <span className="text-[10px] uppercase tracking-wider font-bold text-[#1E3A2F] bg-[#F0F4F2] px-2 py-0.5 rounded">
                             Sem {mat.semesterId}
                           </span>
-                          <span className="text-[10px] uppercase tracking-wider font-bold text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">
+                          <span className="text-[10px] uppercase tracking-wider font-bold text-[#1E3A2F] bg-[#F0F4F2] px-2 py-0.5 rounded">
                             {mat.subjectId}
                           </span>
-                          <span className="text-[10px] uppercase tracking-wider text-gray-400 border border-white/10 px-2 py-0.5 rounded">
+                          <span className="text-[10px] uppercase tracking-wider text-[#52525B] border border-[#E5E7EB] px-2 py-0.5 rounded">
                             {mat.category}
                           </span>
                         </div>
 
-                        <h4 className="text-white font-bold text-xl leading-tight mb-2 truncate" title={mat.title || mat.fileName}>
+                        <h4 className="text-[#111827] font-bold text-xl leading-tight mb-2 truncate" title={mat.title || mat.fileName}>
                           {mat.isNewSubjectRequest && mat.subjectName ? `${mat.subjectName}${mat.subjectCode ? ` (${mat.subjectCode})` : ""} - ` : ""}
                           {mat.title || mat.fileName || "Untitled Material"}
                         </h4>
 
-                        <div className="flex flex-wrap items-center gap-4 text-xs text-gray-400 bg-black/40 p-3 rounded-xl border border-white/5">
+                        <div className="flex flex-wrap items-center gap-4 text-xs text-[#52525B] bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E7EB]">
                           <div className="flex items-center gap-1.5">
-                            <FileText size={14} className="text-gray-500" />
+                            <FileText size={14} className="text-[#52525B]" />
                             Uploaded: {new Date(mat.createdAt).toLocaleString()}
                           </div>
                           {mat.rejectedAt && (
                             <>
-                              <div className="w-px h-4 bg-white/10 hidden sm:block" />
-                              <div className="flex items-center gap-1.5 text-red-400 font-medium">
+                              <div className="w-px h-4 bg-[#F0F4F2] hidden sm:block" />
+                              <div className="flex items-center gap-1.5 text-red-600 font-medium">
                                 <AlertOctagon size={14} />
                                 Rejected: {new Date(mat.rejectedAt).toLocaleDateString()}
                               </div>
                             </>
                           )}
-                          <div className="w-px h-4 bg-white/10 hidden sm:block" />
+                          <div className="w-px h-4 bg-[#F0F4F2] hidden sm:block" />
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="w-4 h-4 rounded-full bg-indigo-500/20 flex items-center justify-center text-[8px] font-bold text-indigo-400">
                               {mat.uploaderName?.charAt(0).toUpperCase() || "?"}
                             </span>
-                            By: <span className="text-white font-medium">{mat.uploaderName || "Unknown Contributor"}</span>
+                            By: <span className="text-[#111827] font-medium">{mat.uploaderName || "Unknown Contributor"}</span>
                             {mat.uploaderEmail && (
                               <a 
                                 href={`mailto:${mat.uploaderEmail}`} 
@@ -779,21 +779,21 @@ export default function AdminReviewsPage() {
                           onClick={() => handleDownloadMaterial(mat)}
                           disabled={downloadingId === mat.id}
                           title="Download Material"
-                          className="px-3.5 py-2 rounded-xl bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 transition-colors border border-violet-500/25 flex items-center justify-center gap-1.5 text-xs font-semibold shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="px-3.5 py-2 rounded-xl bg-[#F0F4F2] hover:bg-[#F0F4F2] text-[#1E3A2F] transition-colors border border-[#E5E7EB] flex items-center justify-center gap-1.5 text-xs font-semibold shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {downloadingId === mat.id ? (
                             <>
-                              <Loader2 size={14} className="animate-spin text-violet-400" />
+                              <Loader2 size={14} className="animate-spin text-[#1E3A2F]" />
                               <span>Downloading...</span>
                             </>
                           ) : downloadedId === mat.id ? (
                             <>
-                              <CheckCircle2 size={14} className="text-emerald-400" />
-                              <span className="text-emerald-300">Downloaded</span>
+                              <CheckCircle2 size={14} className="text-emerald-700" />
+                              <span className="text-[#1E3A2F]">Downloaded</span>
                             </>
                           ) : (
                             <>
-                              <Download size={14} className="text-violet-400" />
+                              <Download size={14} className="text-[#1E3A2F]" />
                               <span>Download</span>
                             </>
                           )}
@@ -803,7 +803,7 @@ export default function AdminReviewsPage() {
                           <button
                             onClick={() => handleApprove(mat.id)}
                             disabled={actionLoading === mat.id}
-                            className="flex-1 xl:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-sm transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
+                            className="flex-1 xl:flex-none px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow-sm transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
                           >
                             {actionLoading === mat.id
                               ? <Loader2 size={16} className="animate-spin" />
@@ -814,7 +814,7 @@ export default function AdminReviewsPage() {
                           <button
                             onClick={() => handleRestore(mat.id)}
                             disabled={actionLoading === mat.id}
-                            className="flex-1 xl:flex-none px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-sm transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
+                            className="flex-1 xl:flex-none px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-[#111827] font-bold shadow-sm transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
                           >
                             {actionLoading === mat.id
                               ? <Loader2 size={16} className="animate-spin" />
@@ -835,7 +835,7 @@ export default function AdminReviewsPage() {
                             <button
                               onClick={() => setDeleteConfirmMat(mat)}
                               disabled={actionLoading === mat.id}
-                              className="flex-1 xl:flex-none px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-colors border border-rose-500/20 flex items-center justify-center gap-1.5 text-xs font-medium cursor-pointer"
+                              className="flex-1 xl:flex-none px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-100 text-rose-700 transition-colors border border-rose-500/20 flex items-center justify-center gap-1.5 text-xs font-medium cursor-pointer"
                             >
                               <Trash2 size={14} /> Delete
                             </button>
@@ -846,7 +846,7 @@ export default function AdminReviewsPage() {
                               onClick={() => handleBlockUser(mat.uploaderId!)}
                               disabled={actionLoading !== null}
                               title="Block this contributor from Paperino"
-                              className="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-colors border border-rose-500/20 flex items-center justify-center cursor-pointer"
+                              className="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-100 text-rose-700 transition-colors border border-rose-500/20 flex items-center justify-center cursor-pointer"
                             >
                               <Ban size={14} />
                             </button>
@@ -860,7 +860,7 @@ export default function AdminReviewsPage() {
                       <button
                         onClick={() => fetchMaterials(false)}
                         disabled={loadingMore}
-                        className="px-6 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-all text-xs font-semibold flex items-center gap-2 border border-white/5 cursor-pointer"
+                        className="px-6 py-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F4F2] text-[#52525B] hover:text-[#111827] transition-all text-xs font-semibold flex items-center gap-2 border border-[#E5E7EB] cursor-pointer"
                       >
                         {loadingMore ? <Loader2 size={12} className="animate-spin" /> : null}
                         Load More Materials
@@ -875,37 +875,37 @@ export default function AdminReviewsPage() {
 
       {/* Delete Confirmation Modal */}
       {deleteConfirmMat && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setDeleteConfirmMat(null)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#FFFFFF] backdrop-blur-sm" onClick={() => setDeleteConfirmMat(null)}>
           <div 
-            className="bg-[#160d21]/95 backdrop-blur-xl border border-red-500/30 rounded-2xl p-6 max-w-md w-full mx-4 shadow-sm"
+            className="bg-[#FFFFFF]/95 backdrop-blur-xl border border-red-200 rounded-2xl p-6 max-w-md w-full mx-4 shadow-sm"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/20">
-                <Trash2 size={20} className="text-red-400" />
+              <div className="p-2.5 rounded-xl bg-red-50 border border-red-500/20">
+                <Trash2 size={20} className="text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Permanently Delete File?</h3>
-                <p className="text-xs text-gray-400">This will remove it from drive & database forever</p>
+                <h3 className="text-lg font-bold text-[#111827]">Permanently Delete File?</h3>
+                <p className="text-xs text-[#52525B]">This will remove it from drive & database forever</p>
               </div>
             </div>
 
             <div className="bg-red-500/5 border border-red-500/10 rounded-xl p-4 mb-5">
-              <p className="text-sm text-gray-300">
-                Are you sure you want to permanently delete <span className="text-red-400 font-semibold">&quot;{deleteConfirmMat.title || deleteConfirmMat.fileName}&quot;</span>?
+              <p className="text-sm text-[#52525B]">
+                Are you sure you want to permanently delete <span className="text-red-600 font-semibold">&quot;{deleteConfirmMat.title || deleteConfirmMat.fileName}&quot;</span>?
               </p>
             </div>
 
             <div className="flex gap-3 justify-end">
               <button 
                 onClick={() => setDeleteConfirmMat(null)}
-                className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-gray-400 hover:text-white transition-all text-xs font-semibold"
+                className="px-4 py-2 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl text-[#52525B] hover:text-[#111827] transition-all text-xs font-semibold"
               >
                 Cancel
               </button>
               <button 
                 onClick={handlePermanentDelete}
-                className="px-4 py-2 bg-red-500/20 border border-red-500/30 rounded-xl text-red-400 hover:bg-red-500/30 transition-all text-xs font-bold flex items-center gap-1.5"
+                className="px-4 py-2 bg-red-500/20 border border-red-200 rounded-xl text-red-600 hover:bg-red-500/30 transition-all text-xs font-bold flex items-center gap-1.5"
               >
                 <Trash2 size={13} /> Delete Forever
               </button>

@@ -119,8 +119,8 @@ export default function SystemControlPage() {
   if (loading) {
     return (
       <div className="h-64 flex flex-col items-center justify-center space-y-4">
-        <div className="w-12 h-12 border-4 border-violet-500/30 border-t-violet-400 rounded-full animate-spin"></div>
-        <p className="text-violet-400 animate-pulse">Syncing environment control...</p>
+        <div className="w-12 h-12 border-4 border-[#E5E7EB] border-t-[#1E3A2F] rounded-full animate-spin"></div>
+        <p className="text-[#1E3A2F] animate-pulse">Syncing environment control...</p>
       </div>
     );
   }
@@ -129,13 +129,13 @@ export default function SystemControlPage() {
     <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
       
       {/* Header Panel */}
-      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 relative overflow-hidden shadow-sm">
-        <div className="absolute -right-20 -top-20 w-64 h-64 bg-violet-500/20 blur-[80px] rounded-full pointer-events-none"></div>
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-3xl border border-[#E5E7EB] relative overflow-hidden shadow-sm">
+        <div className="absolute -right-20 -top-20 w-64 h-64 bg-[#F0F4F2] blur-[80px] rounded-full pointer-events-none"></div>
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
-            <Wrench className="text-violet-400 animate-pulse" /> System Control Panel
+          <h1 className="font-serif text-3xl sm:text-4xl text-[#111827] mb-2 flex items-center gap-3">
+            <span className="w-10 h-10 rounded-xl bg-[#1E3A2F] text-[#F7D959] inline-flex items-center justify-center"><Wrench size={20} /></span> System Control Panel
           </h1>
-          <p className="text-violet-200/60 max-w-2xl">
+          <p className="text-[#52525B] max-w-2xl">
             Configure global website parameters, enable maintenance mode, custom messaging, and select interactive minigames for SRM students.
           </p>
         </div>
@@ -145,23 +145,23 @@ export default function SystemControlPage() {
         
         {/* Left Side: Setup Fields */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6">
-            <h2 className="text-xl font-semibold text-white flex items-center gap-2 mb-2">
-              <Power className="text-violet-400" /> Website Maintenance settings
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-3xl border border-[#E5E7EB] space-y-6">
+            <h2 className="text-xl font-semibold text-[#111827] flex items-center gap-2 mb-2">
+              <Power className="text-[#1E3A2F]" /> Website Maintenance settings
             </h2>
 
             {/* Toggle Status Card */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-black/40 border border-white/5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB]">
               <div>
-                <h3 className="text-lg font-medium text-white mb-1 flex items-center gap-2">
+                <h3 className="text-lg font-medium text-[#111827] mb-1 flex items-center gap-2">
                   <span>Maintenance Mode:</span>
                   {maintenance ? (
-                    <span className="inline-flex items-center gap-1.5 text-emerald-400"><Icon3D name="status-green" size={14} /> ACTIVE</span>
+                    <span className="inline-flex items-center gap-1.5 text-emerald-700"><Icon3D name="status-green" size={14} /> ACTIVE</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-rose-400"><Icon3D name="status-red" size={14} /> INACTIVE</span>
+                    <span className="inline-flex items-center gap-1.5 text-rose-700"><Icon3D name="status-red" size={14} /> INACTIVE</span>
                   )}
                 </h3>
-                <p className="text-sm text-gray-400 leading-relaxed">
+                <p className="text-sm text-[#52525B] leading-relaxed">
                   {maintenance 
                     ? "Redirecting all visitors to maintenance screen. Admins bypass normally."
                     : "Website is active and accessible by everyone."}
@@ -170,7 +170,7 @@ export default function SystemControlPage() {
               <div className="flex justify-end w-full sm:w-auto shrink-0">
                 <button 
                   onClick={handleToggleClick}
-                  className={`relative inline-flex h-8 w-16 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${maintenance ? 'bg-violet-600' : 'bg-white/10 border border-white/10'}`}
+                  className={`relative inline-flex h-8 w-16 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${maintenance ? 'bg-[#1E3A2F]' : 'bg-[#F0F4F2] border border-[#E5E7EB]'}`}
                 >
                   <span className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${maintenance ? 'translate-x-9' : 'translate-x-1'}`} />
                 </button>
@@ -178,48 +178,48 @@ export default function SystemControlPage() {
             </div>
 
             {/* Maintenance text configurations */}
-            <div className="space-y-4 pt-4 border-t border-white/5">
+            <div className="space-y-4 pt-4 border-t border-[#E5E7EB]">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Maintenance Title</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">Maintenance Title</label>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-3 text-sm text-[#111827] focus:outline-none focus:border-[#1E3A2F] transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Estimated Return Time</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">Estimated Return Time</label>
                   <input
                     type="text"
                     value={estimatedReturn}
                     onChange={(e) => setEstimatedReturn(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-500/50 transition-colors"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-3 text-sm text-[#111827] focus:outline-none focus:border-[#1E3A2F] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Custom Subtitle Message</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">Custom Subtitle Message</label>
                 <textarea
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-500/50 transition-colors resize-none"
+                  className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-3 text-sm text-[#111827] focus:outline-none focus:border-[#1E3A2F] transition-colors resize-none"
                   placeholder="e.g. Upgrading our servers..."
                 />
               </div>
 
               {/* Progress Bar Toggle */}
-              <div className="flex items-center justify-between p-4 rounded-xl bg-white/[0.02] border border-white/5">
+              <div className="flex items-center justify-between p-4 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB]">
                 <div>
-                  <h4 className="text-sm font-semibold text-white">Show Progress Bar</h4>
-                  <p className="text-xs text-gray-500">Displays a space-themed animated loading bar set to 85%.</p>
+                  <h4 className="text-sm font-semibold text-[#111827]">Show Progress Bar</h4>
+                  <p className="text-xs text-[#52525B]">Displays a space-themed animated loading bar set to 85%.</p>
                 </div>
                 <button
                   onClick={() => setShowProgress(!showProgress)}
-                  className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${showProgress ? 'bg-violet-600' : 'bg-white/10'}`}
+                  className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${showProgress ? 'bg-[#1E3A2F]' : 'bg-[#F0F4F2]'}`}
                 >
                   <span className={`inline-block h-4.5 w-4.5 transform rounded-full bg-white transition-transform ${showProgress ? 'translate-x-6.5' : 'translate-x-1'}`} />
                 </button>
@@ -227,11 +227,11 @@ export default function SystemControlPage() {
 
               {/* Game selection */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Interactive Minigame</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">Interactive Minigame</label>
                 <select
                   value={game}
                   onChange={(e) => setGame(e.target.value)}
-                  className="w-full bg-[#110f1c] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-500/50 cursor-pointer"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl px-4 py-3 text-sm text-[#111827] focus:outline-none focus:border-[#1E3A2F] cursor-pointer"
                 >
                   <option value="bookStack">Book Stack Challenge </option>
                   <option value="memoryMatch">Memory Match 🧠</option>
@@ -242,14 +242,14 @@ export default function SystemControlPage() {
               </div>
 
               {/* YouTube Study Feature Toggle */}
-              <div className="flex items-center justify-between p-4 mt-6 rounded-xl bg-white/[0.02] border border-white/5">
+              <div className="flex items-center justify-between p-4 mt-6 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB]">
                 <div>
-                  <h4 className="text-sm font-semibold text-white">YouTube Study Feature</h4>
-                  <p className="text-xs text-gray-500">Enable or disable the YouTube Study feature for all students.</p>
+                  <h4 className="text-sm font-semibold text-[#111827]">YouTube Study Feature</h4>
+                  <p className="text-xs text-[#52525B]">Enable or disable the YouTube Study feature for all students.</p>
                 </div>
                 <button
                   onClick={() => setYoutubeStudy(!youtubeStudy)}
-                  className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${youtubeStudy ? 'bg-violet-600' : 'bg-white/10'}`}
+                  className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors focus:outline-none cursor-pointer ${youtubeStudy ? 'bg-[#1E3A2F]' : 'bg-[#F0F4F2]'}`}
                 >
                   <span className={`inline-block h-4.5 w-4.5 transform rounded-full bg-white transition-transform ${youtubeStudy ? 'translate-x-6.5' : 'translate-x-1'}`} />
                 </button>
@@ -257,22 +257,22 @@ export default function SystemControlPage() {
             </div>
 
             {error && (
-              <div className="p-4 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-xl text-sm flex items-center gap-2">
+              <div className="p-4 bg-rose-500/10 border border-rose-500/20 text-rose-700 rounded-xl text-sm flex items-center gap-2">
                 <AlertCircle size={16} /> {error}
               </div>
             )}
 
             {/* Save Button Row */}
-            <div className="flex items-center justify-end gap-4 pt-6 border-t border-white/5">
+            <div className="flex items-center justify-end gap-4 pt-6 border-t border-[#E5E7EB]">
               {success && (
-                <span className="text-emerald-400 text-xs font-semibold flex items-center gap-1 animate-in fade-in duration-300">
+                <span className="text-emerald-700 text-xs font-semibold flex items-center gap-1 animate-in fade-in duration-300">
                   <CheckCircle2 size={14} /> Site Configuration saved!
                 </span>
               )}
               <button
                 onClick={() => handleSave()}
                 disabled={saving}
-                className="flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-violet-900/30"
+                className="flex items-center gap-2 bg-[#1E3A2F] hover:bg-[#142921] text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-violet-900/30"
               >
                 {saving ? (
                   <Loader2 size={14} className="animate-spin" />
@@ -287,14 +287,14 @@ export default function SystemControlPage() {
 
         {/* Right Side: Information / Bypass Notice */}
         <div className="space-y-6">
-          <div className="glass-panel p-6 rounded-3xl border border-white/10 space-y-4 relative overflow-hidden">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-6 rounded-3xl border border-[#E5E7EB] space-y-4 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-4 opacity-5">
               <ShieldAlert size={100} />
             </div>
-            <h3 className="text-lg font-semibold text-white relative z-10">Bypass Security</h3>
+            <h3 className="text-lg font-semibold text-[#111827] relative z-10">Bypass Security</h3>
             
-            <div className="p-4 rounded-xl bg-violet-500/10 border border-violet-500/20 text-xs text-violet-200/80 leading-relaxed">
-              <p className="font-bold text-violet-300 mb-1 flex items-center gap-1"><AlertCircle size={12} /> Admin Exemption</p>
+            <div className="p-4 rounded-xl bg-[#F0F4F2] border border-[#E5E7EB] text-xs text-[#52525B] leading-relaxed">
+              <p className="font-bold text-[#1E3A2F] mb-1 flex items-center gap-1"><AlertCircle size={12} /> Admin Exemption</p>
               Admins and Contributors always bypass the maintenance screen. Even if maintenance is active, you can safely navigate, test layouts, manage courses and view statistics.
             </div>
           </div>
@@ -304,30 +304,30 @@ export default function SystemControlPage() {
 
       {/* ⚠ Toggle ON Confirmation Modal */}
       {showConfirmModal && (
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-md rounded-2xl border border-white/10 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.6)]" style={{ background: "rgba(12,8,24,0.98)", backdropFilter: "blur(20px)" }}>
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="relative w-full max-w-md rounded-2xl border border-[#E5E7EB] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.6)]" style={{}}>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-rose-500/20 flex items-center justify-center shrink-0">
-                <ShieldAlert size={22} className="text-rose-400" />
+              <div className="w-12 h-12 rounded-xl bg-rose-100 flex items-center justify-center shrink-0">
+                <ShieldAlert size={22} className="text-rose-700" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Enable Maintenance?</h3>
-                <p className="text-gray-400 text-xs">Action requires confirmation</p>
+                <h3 className="text-lg font-bold text-[#111827]">Enable Maintenance?</h3>
+                <p className="text-[#52525B] text-xs">Action requires confirmation</p>
               </div>
             </div>
-            <p className="text-gray-300 text-sm mb-6 leading-relaxed">
-              Are you sure you want to enable Maintenance Mode? This will <span className="text-white font-bold">redirect all non-admin visitors</span> to the maintenance screen instantly.
+            <p className="text-[#52525B] text-sm mb-6 leading-relaxed">
+              Are you sure you want to enable Maintenance Mode? This will <span className="text-[#111827] font-bold">redirect all non-admin visitors</span> to the maintenance screen instantly.
             </p>
             <div className="flex items-center justify-end gap-3">
               <button
                 onClick={() => setShowConfirmModal(false)}
-                className="px-4 py-2 rounded-xl text-sm text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl text-sm text-[#52525B] hover:text-[#111827] hover:bg-[#F0F4F2] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={confirmToggleOn}
-                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-lg shadow-rose-900/30"
+                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-lg shadow-rose-900/30"
               >
                 Enable Maintenance Mode
               </button>

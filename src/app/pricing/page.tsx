@@ -10,7 +10,6 @@ import {
   ShieldCheck, 
   Crown, 
   Zap, 
-  Gift, 
   ArrowRight,
   HelpCircle,
   Clock,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 import { PlanType } from "@/lib/subscription";
 import { isSpecialOfferActive, getOfferRemainingTime, PREMIUM_OFFER } from "@/lib/premiumOffer";
+import AlpineContourSvg from "@/components/AlpineContourSvg";
 
 interface PlanItem {
   id: PlanType;
@@ -232,35 +232,29 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#06030e] text-white pt-24 pb-20 px-4 sm:px-6 relative overflow-hidden selection:bg-purple-500/30">
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-15%] left-[20%] w-[800px] h-[800px] bg-purple-600/10 rounded-full blur-[140px]" />
-        <div className="absolute bottom-[-10%] right-[10%] w-[700px] h-[700px] bg-pink-600/10 rounded-full blur-[140px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:50px_50px]" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto space-y-16">
+    <div className="min-h-screen bg-transparent text-[#111827] pt-16 pb-20 px-4 sm:px-6 relative overflow-hidden">
+      <div className="relative z-10 max-w-6xl mx-auto space-y-14">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-300 text-xs font-bold shadow-md">
-            <span>Transparent, Student-Friendly Plans</span>
-          </div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] bg-[linear-gradient(110deg,#9E7600_0%,#D4AF37_50%,#A67C00_100%)] bg-clip-text text-transparent">
+            Transparent, Student-Friendly Plans
+          </p>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-zinc-100  tracking-tight">
-            Student Plans Built for Semester Exams &amp; Placements
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-[#111827] tracking-tight leading-tight">
+            Student Plans Built for <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">Semester Exams &amp; Placements</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
-            Choose a plan that fits your semester. Free forever for essential tools, or upgrade for higher limits, career tools, and emergency exam assistance.
+          <p className="text-sm sm:text-base text-[#52525B] leading-relaxed max-w-xl mx-auto">
+            Choose a plan that fits your semester. Free forever for essential tools, or upgrade for unlimited AI tools and emergency exam assistance.
           </p>
 
           {user && (
             <div className="pt-2">
-              <span className="text-xs text-gray-400 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full inline-flex items-center gap-2">
-                <span>Signed in as <strong className="text-white">{user.email}</strong></span>
-                <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                <span className="capitalize text-purple-300 font-bold">Current Plan: {plan === "free" ? "Free" : `Paperino ${plan.toUpperCase()}`}</span>
+              <span className="text-xs text-[#52525B] bg-[#FFFFFF] border border-[#E5E7EB] px-4 py-1.5 rounded-full inline-flex items-center gap-2 shadow-xs">
+                <span>Signed in as <strong className="text-[#111827]">{user.email}</strong></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E3A2F]" />
+                <span className="capitalize text-[#1E3A2F] font-semibold">Current Plan: {plan === "free" ? "Free" : `Paperino ${plan.toUpperCase()}`}</span>
                 {isContributorPlus && (
-                  <span className="text-emerald-400 font-semibold">(Free Plus Contributor)</span>
+                  <span className="text-[#1E3A2F] font-semibold">(Free Plus Contributor)</span>
                 )}
               </span>
             </div>
@@ -268,14 +262,14 @@ export default function PricingPage() {
         </div>
 
         {billingNotice && (
-          <div className="max-w-2xl mx-auto p-4 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-200 text-sm text-center shadow-lg animate-in fade-in duration-300 flex items-center justify-between gap-4">
+          <div className="max-w-2xl mx-auto p-4 rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/20 text-[#1E3A2F] text-sm text-center shadow-xs animate-in fade-in duration-200 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 mx-auto">
-              <Clock size={16} className="text-purple-400 shrink-0" />
+              <Clock size={16} className="text-[#1E3A2F] shrink-0" />
               <span>{billingNotice}</span>
             </div>
             <button
               onClick={() => setBillingNotice(null)}
-              className="text-gray-400 hover:text-white text-xs font-bold px-2 py-1 bg-white/5 rounded-lg"
+              className="text-[#52525B] hover:text-[#111827] text-xs font-semibold px-2 py-1 bg-[#FFFFFF] rounded-md border border-[#E5E7EB]"
             >
               ✕
             </button>
@@ -287,30 +281,21 @@ export default function PricingPage() {
             const isCurrent = plan === p.id;
             const isContribPlusCard = p.id === "plus" && isContributorPlus && plan === "plus";
             const isSpecialOffer = p.id === "premium" && offerActive;
+            const isPremiumCard = p.id === "premium";
 
             return (
               <div
                 key={p.id}
-                className={`relative rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 ${
-                  isSpecialOffer
-                    ? "bg-gradient-to-b from-[#241316] via-[#170c24] to-[#0c0817] border-2 border-amber-400/80 shadow-sm ring-1 ring-amber-400/40 lg:-translate-y-3"
-                    : p.popular
-                    ? "bg-gradient-to-b from-[#180f2d] to-[#0c0817] border-2 border-purple-500/50 shadow-sm lg:-translate-y-2"
-                    : "bg-[#0c0817]/90 border border-white/10 hover:border-white/20 hover:shadow-sm"
+                className={`relative rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 overflow-hidden ${
+                  isPremiumCard
+                    ? "bg-[#1E3A2F] text-white border border-[#142921] shadow-md"
+                    : "bg-[#FFFFFF] text-[#111827] border border-[#E5E7EB] hover:border-gray-300 shadow-xs"
                 }`}
               >
                 {p.badge && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-max max-w-[95%]">
+                  <div className="relative z-10 mb-4 flex justify-start">
                     <span
-                      className={`text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md flex items-center gap-1.5 ${
-                        isSpecialOffer
-                          ? "bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white border border-amber-300/40 shadow-sm animate-pulse"
-                          : isContribPlusCard
-                          ? "bg-emerald-500 text-black font-bold"
-                          : p.popular
-                          ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white"
-                          : "bg-white/10 text-purple-300 border border-purple-500/30"
-                      }`}
+                      className="text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full flex items-center gap-1.5 bg-[#FFFFFF]/15 text-white border border-white/20"
                     >
                       {isSpecialOffer ? (
                         <span>SPECIAL OFFER – 48 HOURS ONLY</span>
@@ -321,55 +306,55 @@ export default function PricingPage() {
                   </div>
                 )}
 
-                <div>
+                <div className="relative z-10">
                   <div className="mb-4">
-                    <h3 className="text-xl font-bold text-white mb-1 flex items-center justify-between">
+                    <h3 className={`text-xl font-semibold mb-1 flex items-center justify-between ${isPremiumCard ? "text-white" : "text-[#111827]"}`}>
                       <span>{p.name}</span>
                       {isSpecialOffer && (
-                        <span className="text-[10px] font-extrabold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/20">
+                        <span className="text-[10px] font-semibold text-[#1E3A2F] bg-[#FFFFFF] px-2 py-0.5 rounded-full">
                           48H ONLY
                         </span>
                       )}
                     </h3>
-                    <p className="text-xs text-gray-400 min-h-[32px] leading-relaxed">{p.tagline}</p>
+                    <p className={`text-xs min-h-[32px] leading-relaxed ${isPremiumCard ? "text-white/80" : "text-[#52525B]"}`}>{p.tagline}</p>
                   </div>
 
                   {isSpecialOffer ? (
-                    <div className="mb-6 pb-6 border-b border-white/10">
+                    <div className="mb-6 pb-6 border-b border-white/15">
                       <div className="flex items-baseline gap-2">
-                        <span className="text-4xl sm:text-5xl font-black text-zinc-100  tracking-tight">
+                        <span className="font-serif text-5xl text-white tracking-tight">
                           ₹79
                         </span>
-                        <span className="text-lg text-gray-500 line-through font-semibold">
+                        <span className="text-lg text-white/50 line-through font-normal">
                           ₹99
                         </span>
-                        <span className="text-xs text-gray-400 font-medium">/{p.period}</span>
+                        <span className="text-xs text-white/75 font-medium">/{p.period}</span>
                       </div>
                       <div className="mt-2 flex items-center gap-1.5">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wide border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full bg-white/15 text-white text-[10px] font-semibold uppercase tracking-wide border border-white/20">
                           Save ₹20 (20% OFF)
                         </span>
                       </div>
 
                       {/* Live Countdown Timer */}
-                      <div className="mt-3.5 p-2.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-rose-500/10 border border-amber-500/30 flex items-center justify-between">
-                        <div className="flex items-center gap-1.5 text-amber-300 text-[11px] font-bold">
-                          <Clock size={13} className="text-amber-400 animate-pulse shrink-0" />
+                      <div className="mt-3.5 p-2.5 rounded-xl bg-[#142921] border border-white/15 flex items-center justify-between">
+                        <div className="flex items-center gap-1.5 text-white/90 text-[11px] font-medium">
+                          <Clock size={13} className="text-white/80 shrink-0" />
                           <span>Ends in:</span>
                         </div>
-                        <div className="flex items-center gap-1 font-mono text-xs font-black text-amber-200">
-                          <span className="bg-black/50 px-1.5 py-0.5 rounded border border-amber-500/20">{String(remaining.hours).padStart(2, "0")}h</span>
-                          <span className="text-amber-400">:</span>
-                          <span className="bg-black/50 px-1.5 py-0.5 rounded border border-amber-500/20">{String(remaining.minutes).padStart(2, "0")}m</span>
-                          <span className="text-amber-400">:</span>
-                          <span className="bg-black/50 px-1.5 py-0.5 rounded border border-amber-500/20">{String(remaining.seconds).padStart(2, "0")}s</span>
+                        <div className="flex items-center gap-1 font-mono text-xs font-semibold text-white">
+                          <span className="bg-[#1E3A2F] px-1.5 py-0.5 rounded border border-white/15">{String(remaining.hours).padStart(2, "0")}h</span>
+                          <span>:</span>
+                          <span className="bg-[#1E3A2F] px-1.5 py-0.5 rounded border border-white/15">{String(remaining.minutes).padStart(2, "0")}m</span>
+                          <span>:</span>
+                          <span className="bg-[#1E3A2F] px-1.5 py-0.5 rounded border border-white/15">{String(remaining.seconds).padStart(2, "0")}s</span>
                         </div>
                       </div>
                     </div>
                   ) : (
-                    <div className="mb-6 flex items-baseline gap-1.5 pb-6 border-b border-white/10">
-                      <span className="text-4xl font-black text-white tracking-tight">{p.price}</span>
-                      <span className="text-xs text-gray-400 font-medium">/{p.period}</span>
+                    <div className={`mb-6 flex items-baseline gap-1.5 pb-6 border-b ${isPremiumCard ? "border-white/15" : "border-[#E5E7EB]"}`}>
+                      <span className={`font-serif text-5xl tracking-tight ${isPremiumCard ? "text-white" : "text-[#111827]"}`}>{p.price}</span>
+                      <span className={`text-xs font-medium ${isPremiumCard ? "text-white/75" : "text-[#52525B]"}`}>/{p.period}</span>
                     </div>
                   )}
 
@@ -380,23 +365,27 @@ export default function PricingPage() {
                         className={`flex items-start gap-2.5 ${
                           feat.enabled
                             ? feat.highlight
-                              ? isSpecialOffer
-                                ? "text-amber-200 font-semibold"
-                                : "text-purple-200 font-semibold"
-                              : "text-gray-300"
-                            : "text-gray-600 line-through"
+                              ? isPremiumCard
+                                ? "text-white font-semibold"
+                                : "text-[#1E3A2F] font-semibold"
+                              : isPremiumCard
+                                ? "text-white/90"
+                                : "text-[#111827]"
+                            : isPremiumCard
+                              ? "text-white/40 line-through"
+                              : "text-[#52525B]/60 line-through"
                         }`}
                       >
                         {feat.enabled ? (
                           <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                            isSpecialOffer
-                              ? "bg-amber-500/20 text-amber-400"
-                              : "bg-purple-500/20 text-purple-400"
+                            isPremiumCard
+                              ? "bg-white/20 text-white"
+                              : "bg-[#F0F4F2] text-[#1E3A2F]"
                           }`}>
                             <Check size={11} strokeWidth={3} />
                           </div>
                         ) : (
-                          <div className="w-4 h-4 rounded-full bg-white/5 text-gray-600 flex items-center justify-center shrink-0 mt-0.5">
+                          <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${isPremiumCard ? "bg-white/10 text-white/40" : "bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B]/60"}`}>
                             <X size={11} />
                           </div>
                         )}
@@ -406,18 +395,18 @@ export default function PricingPage() {
                   </ul>
                 </div>
 
-                <div>
+                <div className="relative z-10">
                   <button
                     onClick={() => handlePlanClick(p)}
                     disabled={isCurrent || p.id === "free" || isLoadingPlan !== null}
-                    className={`w-full py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+                    className={`w-full py-3 px-4 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-2 ${
                       isCurrent || p.id === "free" || isLoadingPlan !== null
-                        ? "bg-white/10 text-gray-400 cursor-default border border-white/10"
-                        : isSpecialOffer
-                        ? "bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-black shadow-sm hover:scale-[1.02] cursor-pointer"
-                        : p.popular
-                        ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-sm hover:scale-[1.02] cursor-pointer"
-                        : "bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20 cursor-pointer"
+                        ? isPremiumCard
+                          ? "bg-white/15 text-white/80 cursor-default border border-white/20"
+                          : "bg-[#FAFAFA] text-[#52525B] cursor-default border border-[#E5E7EB]"
+                        : isPremiumCard
+                        ? "bg-[#FFFFFF] hover:bg-[#F0F4F2] text-[#1E3A2F] shadow-xs cursor-pointer"
+                        : "bg-[#1E3A2F] hover:bg-[#142921] text-white cursor-pointer"
                     }`}
                   >
                     {isLoadingPlan === p.id ? (
@@ -427,12 +416,12 @@ export default function PricingPage() {
                       </>
                     ) : isContribPlusCard ? (
                       <>
-                        <Gift size={14} className="text-emerald-400" />
+                        <ShieldCheck size={14} className="text-white" />
                         <span>Active (Contributor)</span>
                       </>
                     ) : isCurrent ? (
                       <>
-                        <ShieldCheck size={14} className="text-purple-400" />
+                        <ShieldCheck size={14} className={isPremiumCard ? "text-white" : "text-[#1E3A2F]"} />
                         <span>Current Plan</span>
                       </>
                     ) : p.id === "free" ? (
@@ -451,20 +440,17 @@ export default function PricingPage() {
         </div>
 
         {/* ── CONTRIBUTOR BENEFIT & HEARTFELT MESSAGE CARD ── */}
-        <div className="relative rounded-[2.5rem] p-8 sm:p-12 overflow-hidden border border-purple-500/25 bg-gradient-to-br from-[#120a22]/90 via-[#0d0718]/90 to-[#07040d]/90 shadow-sm">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-purple-500/10 rounded-full blur-[80px] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-pink-500/10 rounded-full blur-[80px] pointer-events-none" />
-
+        <div className="relative rounded-2xl p-8 sm:p-12 overflow-hidden border border-[#E5E7EB] bg-[#FFFFFF] shadow-xs">
           <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center mx-auto text-pink-400 shadow-md">
-              <Heart size={26} className="fill-pink-500/30" />
+            <div className="w-11 h-11 rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/15 flex items-center justify-center mx-auto text-[#1E3A2F]">
+              <Heart size={20} />
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#111827] tracking-tight">
               A Personal Note from the Paperino Team
             </h2>
 
-            <div className="space-y-4 text-sm sm:text-base text-gray-300 leading-relaxed font-normal text-left sm:text-center">
+            <div className="space-y-4 text-sm sm:text-base text-[#52525B] leading-relaxed font-normal text-left sm:text-center">
               <p>
                 “Please don’t think of Paperino as just another paid platform.
               </p>
@@ -474,27 +460,27 @@ export default function PricingPage() {
               <p>
                 Study materials and question papers are completely free and unlimited for every student, and Paperino Premium at just ₹99/month unlocks unlimited smart tools.
               </p>
-              <p className="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-200 font-semibold">
+              <p className="p-4 rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/15 text-[#1E3A2F] font-medium">
                 And for our contributors: Share 10+ genuine and approved materials with the Paperino community and get the Plus plan Free.
               </p>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-[#52525B]">
                 Fake or low-quality materials won’t count - only genuine, useful contributions will qualify.
               </p>
-              <p className="font-bold text-zinc-100  text-base sm:text-lg pt-2">
-                Study. Share. Grow. - Paperino”
+              <p className="font-serif italic text-[#1E3A2F] text-lg sm:text-xl pt-2">
+                Study. Share. Grow. — Paperino
               </p>
             </div>
 
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <Link
                 href="/contributor/upload"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 transition-all"
+                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#1E3A2F] hover:bg-[#142921] text-white font-medium text-xs shadow-xs flex items-center justify-center gap-2 transition-colors"
               >
-                <Gift size={15} /> Upload Materials & Earn Free Plus
+                <span>Upload Materials &amp; Earn Free Plus</span>
               </Link>
               <Link
                 href="/contributor"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white font-medium text-xs transition-all text-center"
+                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#FFFFFF] hover:bg-[#FAFAFA] border border-[#E5E7EB] text-[#111827] font-medium text-xs transition-colors text-center shadow-xs"
               >
                 View My Contributions ({uploads} Approved)
               </Link>

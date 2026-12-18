@@ -278,22 +278,22 @@ export default function AdminPulsePage() {
     }
   };
 
-  if (loading) return <div className="text-white">Loading Pulse Updates...</div>;
+  if (loading) return <div className="text-[#111827]">Loading Pulse Updates...</div>;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-            <Radio className="text-cyan-400" size={32} />
+          <h1 className="text-3xl font-bold text-[#111827] flex items-center gap-3">
+            <Radio className="text-[#1E3A2F]" size={32} />
             Manage Pulse Updates
           </h1>
-          <p className="text-gray-400 mt-2">Create and manage internal news, announcements, and opportunities.</p>
+          <p className="text-[#52525B] mt-2">Create and manage internal news, announcements, and opportunities.</p>
         </div>
         <div className="flex items-center gap-3">
           <button 
             onClick={openModalForCreate}
-            className="flex items-center gap-2 px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-xl font-bold transition-colors shadow-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-[#111827] rounded-xl font-bold transition-colors shadow-sm"
           >
             <Plus size={20} /> New Update
           </button>
@@ -306,12 +306,12 @@ export default function AdminPulsePage() {
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Icon3D name="pin" size={16} />
-              <h3 className="text-base font-bold text-white tracking-wide">Knowafest Auto-Sync Engine</h3>
-              <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              <h3 className="text-base font-bold text-[#111827] tracking-wide">Knowafest Auto-Sync Engine</h3>
+              <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest bg-amber-500/20 text-[#9E7600] border border-amber-500/40">
                 Active (Every 6h)
               </span>
             </div>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-[#52525B]">
               Backend scraper extracts and normalizes events directly from Knowafest into Paperino Pulse.
             </p>
           </div>
@@ -327,45 +327,45 @@ export default function AdminPulsePage() {
         </div>
 
         {/* ── Pipeline Diagnostics Bar ── */}
-        <div className="pt-3 border-t border-white/10 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3 text-xs w-full max-w-full box-border">
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">HTTP Status</span>
-            <span className={`font-mono font-bold text-sm ${syncInfo.httpStatus === 200 ? "text-emerald-400" : "text-amber-400"}`}>
+        <div className="pt-3 border-t border-[#E5E7EB] grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3 text-xs w-full max-w-full box-border">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">HTTP Status</span>
+            <span className={`font-mono font-bold text-sm ${syncInfo.httpStatus === 200 ? "text-emerald-700" : "text-[#B8890D]"}`}>
               {syncInfo.httpStatus || 200} OK
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Cards Found</span>
-            <span className="font-mono font-bold text-sm text-purple-300">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Cards Found</span>
+            <span className="font-mono font-bold text-sm text-[#1E3A2F]">
               {syncInfo.foundCardsCount || 0}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Extracted</span>
-            <span className="font-mono font-bold text-sm text-cyan-300">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Extracted</span>
+            <span className="font-mono font-bold text-sm text-[#1E3A2F]">
               {syncInfo.eventsExtractedCount || 0}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Imported</span>
-            <span className="font-mono font-bold text-sm text-emerald-400">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Imported</span>
+            <span className="font-mono font-bold text-sm text-emerald-700">
               {syncInfo.eventsImported || 0}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Updated</span>
-            <span className="font-mono font-bold text-sm text-blue-300">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Updated</span>
+            <span className="font-mono font-bold text-sm text-[#1E3A2F]">
               {syncInfo.eventsUpdated || 0}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Skipped / Exists</span>
-            <span className="font-mono font-bold text-sm text-amber-300">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Skipped / Exists</span>
+            <span className="font-mono font-bold text-sm text-[#9E7600]">
               {syncInfo.eventsSkipped || 0}
             </span>
           </div>
@@ -373,8 +373,8 @@ export default function AdminPulsePage() {
 
         {/* Failed selector or critical error diagnostic box */}
         {((syncInfo.failedSelectorReason || syncInfo.error) && syncInfo.eventsExtractedCount === 0) && (
-          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2">
-            <AlertCircle size={15} className="shrink-0 mt-0.5 text-rose-400" />
+          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+            <AlertCircle size={15} className="shrink-0 mt-0.5 text-rose-700" />
             <div>
               <strong className="block font-semibold">Sync Diagnostic Warning:</strong>
               <span>{syncInfo.failedSelectorReason || syncInfo.error}</span>
@@ -384,8 +384,8 @@ export default function AdminPulsePage() {
 
         {/* Extracted Titles Preview */}
         {syncInfo.extractedTitles && syncInfo.extractedTitles.length > 0 && (
-          <div className="text-[11px] text-gray-400 pt-1">
-            <span className="font-semibold text-gray-300">Recently Extracted Event Titles:</span>{" "}
+          <div className="text-[11px] text-[#52525B] pt-1">
+            <span className="font-semibold text-[#52525B]">Recently Extracted Event Titles:</span>{" "}
             {syncInfo.extractedTitles.slice(0, 4).join(" • ")}
             {syncInfo.extractedTitles.length > 4 ? ` (+${syncInfo.extractedTitles.length - 4} more)` : ""}
           </div>
@@ -393,17 +393,17 @@ export default function AdminPulsePage() {
       </div>
 
       {/* ── Multi-Source Hackathon Discovery Engine ── */}
-      <div className="rounded-2xl p-5 border border-cyan-500/30 bg-gradient-to-r from-cyan-950/20 via-black/40 to-blue-950/20 backdrop-blur-xl shadow-sm flex flex-col gap-4 w-full max-w-full box-border">
+      <div className="rounded-2xl p-5 border border-[#E5E7EB] bg-gradient-to-r from-cyan-950/20 via-black/40 to-blue-950/20 backdrop-blur-xl shadow-sm flex flex-col gap-4 w-full max-w-full box-border">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Icon3D name="bolt" size={16} />
-              <h3 className="text-base font-bold text-white tracking-wide">Multi-Source Hackathon Engine</h3>
-              <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+              <h3 className="text-base font-bold text-[#111827] tracking-wide">Multi-Source Hackathon Engine</h3>
+              <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest bg-[#F0F4F2] text-[#1E3A2F] border border-[#1E3A2F]/30">
                 Active • Devfolio • Devpost • MLH • HackerEarth
               </span>
             </div>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-[#52525B]">
               Aggregates live hackathons across India & international ecosystems with prize pools, format detection, and duplicate prevention.
             </p>
           </div>
@@ -419,45 +419,45 @@ export default function AdminPulsePage() {
         </div>
 
         {/* ── Hackathon Diagnostics Bar ── */}
-        <div className="pt-3 border-t border-white/10 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3 text-xs w-full max-w-full box-border">
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Sources Checked</span>
-            <span className="font-mono font-bold text-sm text-cyan-300">
+        <div className="pt-3 border-t border-[#E5E7EB] grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3 text-xs w-full max-w-full box-border">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Sources Checked</span>
+            <span className="font-mono font-bold text-sm text-[#1E3A2F]">
               {syncInfo.hackathons?.sourcesChecked?.length || 4} Active
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Total Discovered</span>
-            <span className="font-mono font-bold text-sm text-purple-300">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Total Discovered</span>
+            <span className="font-mono font-bold text-sm text-[#1E3A2F]">
               {syncInfo.hackathons?.totalDiscovered || 0}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Active Upcoming</span>
-            <span className="font-mono font-bold text-sm text-emerald-400">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Active Upcoming</span>
+            <span className="font-mono font-bold text-sm text-emerald-700">
               {syncInfo.hackathons?.validActive || 0}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Imported to Pulse</span>
-            <span className="font-mono font-bold text-sm text-emerald-300">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Imported to Pulse</span>
+            <span className="font-mono font-bold text-sm text-[#1E3A2F]">
               {syncInfo.hackathons?.imported || 0}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Updated / Synced</span>
-            <span className="font-mono font-bold text-sm text-blue-300">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Updated / Synced</span>
+            <span className="font-mono font-bold text-sm text-[#1E3A2F]">
               {syncInfo.hackathons?.updated || 0}
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/5 space-y-0.5 w-full box-border">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold block">Expired / Skipped</span>
-            <span className="font-mono font-bold text-sm text-amber-300">
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-0.5 w-full box-border">
+            <span className="text-[10px] text-[#52525B] uppercase font-semibold block">Expired / Skipped</span>
+            <span className="font-mono font-bold text-sm text-[#9E7600]">
               {syncInfo.hackathons?.expiredSkipped || 0}
             </span>
           </div>
@@ -465,44 +465,44 @@ export default function AdminPulsePage() {
 
         {/* Sample Hackathon Titles Preview */}
         {syncInfo.hackathons?.sampleTitles && syncInfo.hackathons.sampleTitles.length > 0 && (
-          <div className="text-[11px] text-gray-400 pt-1">
-            <span className="font-semibold text-gray-300">Discovered Hackathons:</span>{" "}
+          <div className="text-[11px] text-[#52525B] pt-1">
+            <span className="font-semibold text-[#52525B]">Discovered Hackathons:</span>{" "}
             {syncInfo.hackathons.sampleTitles.slice(0, 5).join(" • ")}
             {syncInfo.hackathons.sampleTitles.length > 5 ? ` (+${syncInfo.hackathons.sampleTitles.length - 5} more)` : ""}
           </div>
         )}
       </div>
 
-      <div className="glass-panel p-6 rounded-2xl">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-6 rounded-2xl">
         <div className="space-y-4">
           {updates.length === 0 ? (
-            <div className="text-center py-10 text-gray-500">No updates found. Create one!</div>
+            <div className="text-center py-10 text-[#52525B]">No updates found. Create one!</div>
           ) : (
             updates.map((update) => (
-              <div key={update.id} className={`p-4 rounded-xl border flex items-start justify-between gap-4 transition-colors ${update.isPinned ? 'bg-cyan-500/10 border-cyan-500/30' : 'bg-white/5 border-white/10 hover:bg-white/10'}`}>
+              <div key={update.id} className={`p-4 rounded-xl border flex items-start justify-between gap-4 transition-colors ${update.isPinned ? 'bg-[#F0F4F2] border-[#E5E7EB]' : 'bg-[#FAFAFA] border-[#E5E7EB] hover:bg-[#F0F4F2]'}`}>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-black/40 text-gray-300">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FAFAFA] text-[#52525B]">
                       {update.category}
                     </span>
                     {update.isPinned && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 flex items-center gap-1 border border-amber-500/30">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-[#B8890D] flex items-center gap-1 border border-amber-500/30">
                         <Pin size={10} /> PINNED
                       </span>
                     )}
                     {update.priority === "important" && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-500/20 text-red-400 flex items-center gap-1 border border-red-500/30">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-500/20 text-red-600 flex items-center gap-1 border border-red-200">
                         <AlertCircle size={10} /> IMPORTANT
                       </span>
                     )}
                   </div>
-                  <h3 className="text-lg font-bold text-white truncate">{update.title}</h3>
-                  <p className="text-sm text-gray-400 line-clamp-2 mt-1">{update.description}</p>
+                  <h3 className="text-lg font-bold text-[#111827] truncate">{update.title}</h3>
+                  <p className="text-sm text-[#52525B] line-clamp-2 mt-1">{update.description}</p>
                   
-                  <div className="flex items-center gap-4 mt-3 text-xs text-gray-500">
+                  <div className="flex items-center gap-4 mt-3 text-xs text-[#52525B]">
                     <span>{formatPulseDate(update.createdAt)}</span>
                     {update.link && (
-                      <a href={update.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-cyan-400 hover:text-cyan-300">
+                      <a href={update.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[#1E3A2F] hover:text-[#1E3A2F]">
                         <LinkIcon size={12} /> External Link
                       </a>
                     )}
@@ -512,20 +512,20 @@ export default function AdminPulsePage() {
                 <div className="flex items-center gap-2 shrink-0">
                   <button 
                     onClick={() => togglePin(update)}
-                    className={`p-2 rounded-lg transition-colors ${update.isPinned ? 'bg-amber-500/20 text-amber-400 hover:bg-amber-500/30' : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10'}`}
+                    className={`p-2 rounded-lg transition-colors ${update.isPinned ? 'bg-amber-500/20 text-[#B8890D] hover:bg-amber-500/30' : 'bg-[#FAFAFA] text-[#52525B] hover:text-[#111827] hover:bg-[#F0F4F2]'}`}
                     title={update.isPinned ? "Unpin Post" : "Pin Post"}
                   >
                     {update.isPinned ? <PinOff size={18} /> : <Pin size={18} />}
                   </button>
                   <button 
                     onClick={() => openModalForEdit(update)}
-                    className="p-2 rounded-lg bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                    className="p-2 rounded-lg bg-[#FAFAFA] text-[#52525B] hover:text-[#111827] hover:bg-[#F0F4F2] transition-colors"
                   >
                     <Edit size={18} />
                   </button>
                   <button 
                     onClick={() => handleDelete(update.id)}
-                    className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors"
+                    className="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-500/20 transition-colors"
                   >
                     <Trash2 size={18} />
                   </button>
@@ -539,41 +539,41 @@ export default function AdminPulsePage() {
       {/* Create / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsModalOpen(false)}></div>
-          <div className="relative w-full max-w-2xl bg-[#0f0c1b] border border-white/10 rounded-2xl shadow-2xl p-6 animate-in zoom-in-95 duration-200">
-            <h2 className="text-xl font-bold text-white mb-6">
+          <div className="absolute inset-0 bg-[#FAFAFA] backdrop-blur-sm" onClick={() => setIsModalOpen(false)}></div>
+          <div className="relative w-full max-w-2xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl shadow-2xl p-6 animate-in zoom-in-95 duration-200">
+            <h2 className="text-xl font-bold text-[#111827] mb-6">
               {editingId ? "Edit Update" : "Create New Update"}
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-400 mb-1">Title *</label>
+                <label className="block text-sm font-medium text-[#52525B] mb-1">Title *</label>
                 <input 
                   type="text" 
                   value={title} 
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500/50"
+                  className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-2.5 text-[#111827] focus:outline-none focus:border-[#1E3A2F]"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-400 mb-1">Category *</label>
+                  <label className="block text-sm font-medium text-[#52525B] mb-1">Category *</label>
                   <select 
                     value={category} 
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500/50 appearance-none"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-2.5 text-[#111827] focus:outline-none focus:border-[#1E3A2F] appearance-none"
                   >
                     {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-400 mb-1">Priority</label>
+                  <label className="block text-sm font-medium text-[#52525B] mb-1">Priority</label>
                   <select 
                     value={priority} 
                     onChange={(e) => setPriority(e.target.value as any)}
-                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500/50 appearance-none"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-2.5 text-[#111827] focus:outline-none focus:border-[#1E3A2F] appearance-none"
                   >
                     <option value="normal">Normal</option>
                     <option value="important">Important</option>
@@ -583,34 +583,34 @@ export default function AdminPulsePage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-400 mb-1">Description *</label>
+                <label className="block text-sm font-medium text-[#52525B] mb-1">Description *</label>
                 <textarea 
                   value={description} 
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full h-32 bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500/50 resize-none"
+                  className="w-full h-32 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-2.5 text-[#111827] focus:outline-none focus:border-[#1E3A2F] resize-none"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-400 mb-1">External Link (Optional)</label>
+                <label className="block text-sm font-medium text-[#52525B] mb-1">External Link (Optional)</label>
                 <input 
                   type="url" 
                   value={link} 
                   onChange={(e) => setLink(e.target.value)}
                   placeholder="https://..."
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500/50"
+                  className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-2.5 text-[#111827] focus:outline-none focus:border-[#1E3A2F]"
                 />
               </div>
 
               {["Hackathons", "Placements", "Internships"].includes(category) && (
                 <div className="grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-2 duration-200">
                   <div>
-                    <label className="block text-sm font-medium text-gray-400 mb-1">Mode</label>
+                    <label className="block text-sm font-medium text-[#52525B] mb-1">Mode</label>
                     <select 
                       value={mode} 
                       onChange={(e) => setMode(e.target.value)}
-                      className="w-full bg-[#161224] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500/50"
+                      className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-2.5 text-[#111827] focus:outline-none focus:border-[#1E3A2F]"
                     >
                       <option value="Offline">Offline</option>
                       <option value="Hybrid">Hybrid</option>
@@ -618,29 +618,29 @@ export default function AdminPulsePage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-400 mb-1">Location / College</label>
+                    <label className="block text-sm font-medium text-[#52525B] mb-1">Location / College</label>
                     <input 
                       type="text" 
                       value={location} 
                       onChange={(e) => setLocation(e.target.value)}
                       placeholder="e.g. Chennai"
-                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500/50"
+                      className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-2.5 text-[#111827] focus:outline-none focus:border-[#1E3A2F]"
                     />
                   </div>
                 </div>
               )}
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
+              <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E7EB]">
                 <button 
                   type="button" 
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl font-bold text-gray-400 hover:text-white transition-colors"
+                  className="px-5 py-2.5 rounded-xl font-bold text-[#52525B] hover:text-[#111827] transition-colors"
                 >
                   Cancel
                 </button>
                 <button 
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl font-bold bg-cyan-500 hover:bg-cyan-600 text-white transition-colors shadow-sm"
+                  className="px-5 py-2.5 rounded-xl font-bold bg-cyan-500 hover:bg-cyan-600 text-[#111827] transition-colors shadow-sm"
                 >
                   {editingId ? "Save Changes" : "Publish Update"}
                 </button>

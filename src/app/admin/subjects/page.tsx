@@ -200,13 +200,13 @@ export default function AdminSubjectsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel p-6 rounded-2xl border border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-6 rounded-2xl border border-[#E5E7EB]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <BookOpen className="text-purple-400" size={24} />
-            <h1 className="text-2xl font-bold text-white tracking-tight">Manage Subjects</h1>
+            <BookOpen className="text-[#1E3A2F]" size={24} />
+            <h1 className="text-2xl font-bold text-[#111827] tracking-tight">Manage Subjects</h1>
           </div>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-[#52525B]">
             View, search, edit, or permanently remove subjects and all their study materials.
           </p>
         </div>
@@ -215,16 +215,16 @@ export default function AdminSubjectsPage() {
           <button
             onClick={handleManualRefresh}
             disabled={isRefreshing}
-            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white font-medium text-sm transition-all cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F4F2] border border-[#E5E7EB] text-[#52525B] hover:text-[#111827] font-medium text-sm transition-all cursor-pointer disabled:opacity-50"
             title="Refresh subjects directory from database"
           >
-            <RefreshCw size={15} className={isRefreshing ? "animate-spin text-purple-400" : ""} />
+            <RefreshCw size={15} className={isRefreshing ? "animate-spin text-[#1E3A2F]" : ""} />
             <span>Refresh</span>
           </button>
 
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-sm cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E3A2F] hover:bg-[#142921] text-white font-semibold text-sm transition-all shadow-sm cursor-pointer"
           >
             <Plus size={16} />
             <span>Add New Subject</span>
@@ -233,20 +233,20 @@ export default function AdminSubjectsPage() {
       </div>
 
       {/* Elongated Real-Time Search Bar */}
-      <div className="glass-panel p-4 rounded-2xl border border-white/10 space-y-3">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-4 rounded-2xl border border-[#E5E7EB] space-y-3">
         <div className="relative w-full">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#52525B]" size={20} />
           <input
             type="text"
             placeholder="Search subjects by name or subject code (e.g. Data Structures, 21CSC201J)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 pr-12 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 text-sm md:text-base focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/50 transition-all"
+            className="w-full pl-12 pr-12 py-3.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl text-[#111827] placeholder-gray-500 text-sm md:text-base focus:outline-none focus:border-[#1E3A2F] focus:ring-1 focus:ring-purple-500/50 transition-all"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors cursor-pointer"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#52525B] hover:text-[#111827] transition-colors cursor-pointer"
               title="Clear search"
             >
               <X size={18} />
@@ -254,14 +254,14 @@ export default function AdminSubjectsPage() {
           )}
         </div>
 
-        <div className="flex items-center justify-between text-xs text-gray-400 px-1">
+        <div className="flex items-center justify-between text-xs text-[#52525B] px-1">
           <span>
-            Showing <strong className="text-white">{filteredSubjects.length}</strong> of <strong className="text-white">{allSubjectsList.length}</strong> subjects
+            Showing <strong className="text-[#111827]">{filteredSubjects.length}</strong> of <strong className="text-[#111827]">{allSubjectsList.length}</strong> subjects
           </span>
           {searchQuery && (
             <button 
               onClick={() => setSearchQuery("")}
-              className="text-purple-400 hover:text-purple-300 transition-colors cursor-pointer"
+              className="text-[#1E3A2F] hover:text-[#1E3A2F] transition-colors cursor-pointer"
             >
               Reset filter
             </button>
@@ -272,15 +272,15 @@ export default function AdminSubjectsPage() {
       {/* Subjects List */}
       <div className="space-y-3">
         {subjectsLoading ? (
-          <div className="glass-panel p-12 text-center rounded-2xl border border-white/10">
-            <Loader2 className="animate-spin mx-auto text-purple-400 mb-3" size={32} />
-            <p className="text-gray-400 text-sm">Loading subjects directory...</p>
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-12 text-center rounded-2xl border border-[#E5E7EB]">
+            <Loader2 className="animate-spin mx-auto text-[#1E3A2F] mb-3" size={32} />
+            <p className="text-[#52525B] text-sm">Loading subjects directory...</p>
           </div>
         ) : filteredSubjects.length === 0 ? (
-          <div className="glass-panel p-12 text-center rounded-2xl border border-white/10">
-            <BookOpen className="mx-auto text-gray-600 mb-3" size={36} />
-            <h3 className="text-white font-semibold mb-1">No subjects found</h3>
-            <p className="text-gray-400 text-xs max-w-md mx-auto">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-12 text-center rounded-2xl border border-[#E5E7EB]">
+            <BookOpen className="mx-auto text-[#52525B] mb-3" size={36} />
+            <h3 className="text-[#111827] font-semibold mb-1">No subjects found</h3>
+            <p className="text-[#52525B] text-xs max-w-md mx-auto">
               {searchQuery 
                 ? `No subjects match "${searchQuery}". Check spelling or add a new subject.`
                 : "No subjects are currently configured."}
@@ -297,42 +297,42 @@ export default function AdminSubjectsPage() {
               return (
                 <div
                   key={`${sub.departmentId}_${sub.semesterId}_${sub.id}`}
-                  className="glass-panel p-5 rounded-2xl border border-white/10 flex flex-col justify-between hover:border-purple-500/30 transition-all duration-200 group"
+                  className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-5 rounded-2xl border border-[#E5E7EB] flex flex-col justify-between hover:border-[#E5E7EB] transition-all duration-200 group"
                 >
                   <div>
                     {/* Top Row: Code Badge + Material Count */}
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       {sub.code ? (
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 rounded-full">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E3A2F] bg-[#F0F4F2] border border-[#E5E7EB] px-2.5 py-0.5 rounded-full">
                           {sub.code}
                         </span>
                       ) : (
-                        <span className="text-[10px] text-gray-500 italic">No Code</span>
+                        <span className="text-[10px] text-[#52525B] italic">No Code</span>
                       )}
 
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-gray-400 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">
-                        <FileText size={11} className="text-purple-400" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#52525B] bg-[#FAFAFA] border border-[#E5E7EB] px-2 py-0.5 rounded-full">
+                        <FileText size={11} className="text-[#1E3A2F]" />
                         <span>{loadingCounts ? "..." : `${matCount} materials`}</span>
                       </span>
                     </div>
 
                     {/* Subject Name */}
-                    <h3 className="text-base font-bold text-white group-hover:text-purple-200 transition-colors line-clamp-2 mb-1">
+                    <h3 className="text-base font-bold text-[#111827] group-hover:text-[#111827] transition-colors line-clamp-2 mb-1">
                       {sub.name}
                     </h3>
 
                     {/* Subject ID slug */}
-                    <p className="text-[11px] text-gray-500 font-mono truncate">
+                    <p className="text-[11px] text-[#52525B] font-mono truncate">
                       ID: {sub.id}
                     </p>
                   </div>
 
                   {/* Actions Bar */}
-                  <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between gap-2">
+                  <div className="pt-4 mt-4 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
                     <Link
                       href={subjectPageUrl}
                       target="_blank"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl border border-white/5 transition-all"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#52525B] hover:text-[#111827] bg-[#FAFAFA] hover:bg-[#F0F4F2] px-3 py-1.5 rounded-xl border border-[#E5E7EB] transition-all"
                     >
                       <span>View</span>
                       <ExternalLink size={12} />
@@ -341,7 +341,7 @@ export default function AdminSubjectsPage() {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => handleOpenEdit(sub)}
-                        className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
+                        className="p-2 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F4F2] text-[#52525B] hover:text-[#111827] border border-[#E5E7EB] transition-colors cursor-pointer"
                         title="Edit Subject Name / Code"
                       >
                         <Edit2 size={15} />
@@ -349,7 +349,7 @@ export default function AdminSubjectsPage() {
 
                       <button
                         onClick={() => setSubjectToDelete(sub)}
-                        className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 hover:text-rose-300 border border-rose-500/20 transition-colors cursor-pointer"
+                        className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-100 text-rose-700 hover:text-rose-700 border border-rose-500/20 transition-colors cursor-pointer"
                         title="Delete Entire Subject"
                       >
                         <Trash2 size={15} />
@@ -365,23 +365,23 @@ export default function AdminSubjectsPage() {
 
       {/* Delete Confirmation Modal */}
       {subjectToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#120d1d] border border-rose-500/30 p-6 rounded-3xl max-w-md w-full shadow-sm animate-in zoom-in-95 duration-200">
-            <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-[#FFFFFF] border border-rose-200 p-6 rounded-3xl max-w-md w-full shadow-sm animate-in zoom-in-95 duration-200">
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-200 flex items-center justify-center text-rose-700 mb-4">
               <AlertTriangle size={24} />
             </div>
 
-            <h3 className="text-xl font-bold text-white mb-2">Permanently Delete Subject?</h3>
+            <h3 className="text-xl font-bold text-[#111827] mb-2">Permanently Delete Subject?</h3>
             
-            <p className="text-sm text-gray-300 mb-4 leading-relaxed">
-              Are you sure you want to completely remove <strong className="text-white">"{subjectToDelete.name}"</strong>?
+            <p className="text-sm text-[#52525B] mb-4 leading-relaxed">
+              Are you sure you want to completely remove <strong className="text-[#111827]">"{subjectToDelete.name}"</strong>?
             </p>
 
-            <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl p-3.5 mb-6 text-xs text-rose-300 space-y-1">
+            <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl p-3.5 mb-6 text-xs text-rose-700 space-y-1">
               <p className="font-semibold flex items-center gap-1.5">
                 <Trash2 size={13} /> This action cannot be undone!
               </p>
-              <p className="text-rose-300/80">
+              <p className="text-rose-700/80">
                 The subject will be completely removed from the entire platform, and all attached study materials (notes, PYQs, and question banks) will be permanently deleted.
               </p>
             </div>
@@ -391,7 +391,7 @@ export default function AdminSubjectsPage() {
                 type="button"
                 onClick={() => setSubjectToDelete(null)}
                 disabled={isDeleting}
-                className="px-4 py-2.5 rounded-xl border border-white/10 text-gray-300 hover:text-white hover:bg-white/5 text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl border border-[#E5E7EB] text-[#52525B] hover:text-[#111827] hover:bg-[#FAFAFA] text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -400,7 +400,7 @@ export default function AdminSubjectsPage() {
                 type="button"
                 onClick={handleConfirmDelete}
                 disabled={isDeleting}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-[#111827] text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50"
               >
                 {isDeleting ? (
                   <>
@@ -421,16 +421,16 @@ export default function AdminSubjectsPage() {
 
       {/* Edit Subject Modal */}
       {subjectToEdit && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#120d1d] border border-white/15 p-6 rounded-3xl max-w-md w-full shadow-2xl animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] p-6 rounded-3xl max-w-md w-full shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <Edit2 size={20} className="text-purple-400" />
+              <h3 className="text-xl font-bold text-[#111827] flex items-center gap-2">
+                <Edit2 size={20} className="text-[#1E3A2F]" />
                 Edit Subject Details
               </h3>
               <button
                 onClick={() => setSubjectToEdit(null)}
-                className="text-gray-400 hover:text-white transition-colors cursor-pointer"
+                className="text-[#52525B] hover:text-[#111827] transition-colors cursor-pointer"
               >
                 <X size={20} />
               </button>
@@ -438,7 +438,7 @@ export default function AdminSubjectsPage() {
 
             <div className="space-y-4 mb-6">
               <div>
-                <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-[#52525B] uppercase tracking-wider mb-2">
                   Subject Name *
                 </label>
                 <input
@@ -446,12 +446,12 @@ export default function AdminSubjectsPage() {
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
                   placeholder="e.g. Data Structures and Algorithms"
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-purple-500 transition-all"
+                  className="w-full px-4 py-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl text-[#111827] text-sm focus:outline-none focus:border-purple-500 transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-[#52525B] uppercase tracking-wider mb-2">
                   Subject Code (optional)
                 </label>
                 <input
@@ -459,13 +459,13 @@ export default function AdminSubjectsPage() {
                   value={editCode}
                   onChange={(e) => setEditCode(e.target.value)}
                   placeholder="e.g. 21CSC201J"
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-purple-500 transition-all"
+                  className="w-full px-4 py-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl text-[#111827] text-sm focus:outline-none focus:border-purple-500 transition-all"
                 />
               </div>
 
-              <div className="text-[11px] text-gray-400 bg-white/5 p-3 rounded-xl border border-white/5">
+              <div className="text-[11px] text-[#52525B] bg-[#FAFAFA] p-3 rounded-xl border border-[#E5E7EB]">
                 <span>Subject ID: </span>
-                <span className="font-mono text-purple-300">{subjectToEdit.id}</span>
+                <span className="font-mono text-[#1E3A2F]">{subjectToEdit.id}</span>
               </div>
             </div>
 
@@ -474,7 +474,7 @@ export default function AdminSubjectsPage() {
                 type="button"
                 onClick={() => setSubjectToEdit(null)}
                 disabled={isSavingEdit}
-                className="px-4 py-2.5 rounded-xl border border-white/10 text-gray-300 hover:text-white hover:bg-white/5 text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl border border-[#E5E7EB] text-[#52525B] hover:text-[#111827] hover:bg-[#FAFAFA] text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -483,7 +483,7 @@ export default function AdminSubjectsPage() {
                 type="button"
                 onClick={handleSaveEdit}
                 disabled={isSavingEdit || !editName.trim()}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E3A2F] hover:bg-[#142921] text-white text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50"
               >
                 {isSavingEdit ? (
                   <>

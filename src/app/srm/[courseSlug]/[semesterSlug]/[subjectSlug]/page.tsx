@@ -262,8 +262,19 @@ export default async function SubjectSeoPage({
   const { subjects, departments } = getStaticUnifiedData(courseSlug, semId);
   let subject = matchSubjectBySlug(courseSlug, semId, subjectSlug, subjects);
 
-  // Fallback: If the subject isn't in the static cache, we construct a "shell" subject from the URL parameters. 
-  // The client-side SubjectClientComponent will hydrate the real data from its own Context.
+  const serverMaterials = await fetchServerMaterials(
+    subject ? subject.departmentId : courseSlug,
+    subject ? subject.semesterId : semId,
+    subject ? subject.id : subjectSlug,
+    subjectSlug,
+    isCrawler
+  );
+
+  // Prevent Soft-404s: return genuine HTTP 404 when slug is neither in static catalog nor backed by DB materials
+  if (!subject && serverMaterials.length === 0) {
+    notFound();
+  }
+
   let validSubject = subject;
   if (!validSubject) {
     const titleCaseName = subjectSlug
@@ -280,7 +291,7 @@ export default async function SubjectSeoPage({
     } as any;
   }
   
-  // Safe cast since we guaranteed it exists
+  // Safe cast since we guaranteed it exists or has approved materials
   const finalSubject = validSubject!;
 
   const deptObj = departments.find(d => d.id === finalSubject.departmentId);
@@ -288,8 +299,6 @@ export default async function SubjectSeoPage({
   const deptCode = deptObj ? deptObj.code : (finalSubject.departmentId === "btech" ? "B.Tech" : finalSubject.departmentId.toUpperCase());
   const canonicalUrl = getSubjectCanonicalUrl(finalSubject);
 
-  // Fetch materials server-side (Zero reads for crawlers)
-  const serverMaterials = await fetchServerMaterials(finalSubject.departmentId, finalSubject.semesterId, finalSubject.id, subjectSlug, isCrawler);
   const pyqs = serverMaterials.filter((m: any) => m.category === "pyq");
   const notes = serverMaterials.filter((m: any) => m.category === "notes");
   const questions = serverMaterials.filter((m: any) => m.category === "questions");

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Users, FileText, BrainCircuit, FileSearch, Sparkles, Activity, Target, Download, AlertCircle, GraduationCap, Bell, Trash2, Loader2, X, CheckCircle2, RefreshCw } from "lucide-react";
+import { Users, FileText, Compass, FileSearch, Sparkles, Activity, Target, Download, AlertCircle, GraduationCap, Bell, Trash2, Loader2, X, CheckCircle2, RefreshCw } from "lucide-react";
 import { collection, query, where, getCountFromServer, getDoc, doc, orderBy, limit, getDocs, writeBatch, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/context/AuthContext";
@@ -308,29 +308,31 @@ export default function AdminDashboard() {
     <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
       
       {/* Header */}
-      <div className="glass-panel p-8 rounded-3xl border border-violet-500/20 relative overflow-hidden shadow-sm">
-        <div className="absolute -right-20 -top-20 w-64 h-64 bg-violet-500/20 blur-[80px] rounded-full pointer-events-none"></div>
+      <div className="bg-[#1E3A2F] border border-[#142921] text-white p-7 sm:p-8 rounded-2xl relative overflow-hidden shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
-              <Activity className="text-violet-400" /> Platform Analytics
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#F7D959] bg-white/10 border border-[#D4AF37]/40 px-3 py-1 rounded-full mb-3">
+              Admin Overview
+            </span>
+            <h1 className="font-serif text-3xl sm:text-4xl text-white mb-2 flex items-center gap-3">
+              <Activity className="text-[#F7D959]" /> Platform Analytics
             </h1>
-            <p className="text-violet-200/60 max-w-2xl">
-              Real-time engagement metrics tracking student engagement, AI usage, and material distribution across the Paperino platform.
+            <p className="text-white/80 text-sm max-w-2xl">
+              Real-time engagement metrics tracking student engagement, tool usage, and material distribution across Paperino.
             </p>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={() => fetchStats(true)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-all text-sm font-bold shrink-0 flex items-center gap-1.5"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-white/20 text-[#1E3A2F] hover:bg-[#F0F4F2] transition-all text-xs font-bold shrink-0 cursor-pointer"
             >
               <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Refresh
             </button>
             <button
               onClick={() => setShowClearModal(true)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 hover:bg-rose-500/20 hover:border-rose-500/30 transition-all text-sm font-bold shrink-0 group"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-all text-xs font-bold shrink-0 group cursor-pointer"
             >
-              <Bell size={16} className="group-hover:animate-pulse" />
+              <Bell size={15} />
               Clear All Notifications
             </button>
           </div>
@@ -339,13 +341,13 @@ export default function AdminDashboard() {
 
       {isQuotaExceeded && (
         <>
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm flex items-center gap-3 shadow-sm">
+          <div className="p-4 rounded-2xl bg-[#FEFCE8] border border-[#D4AF37]/40 text-[#9E7600] text-sm flex items-center gap-3 shadow-sm">
             <AlertCircle size={20} className="shrink-0" />
             <div>
               Analytics are temporarily running in offline mode because today's Firebase free usage limit has been reached. Core Paperino features continue to work normally.
             </div>
           </div>
-          <div className="fixed bottom-6 left-6 z-[9999] flex items-center gap-2 px-4 py-2 bg-amber-500/20 border border-amber-500/30 text-amber-300 rounded-full text-xs font-bold shadow-sm backdrop-blur-md animate-in slide-in-from-bottom-5">
+          <div className="fixed bottom-6 left-6 z-[9999] flex items-center gap-2 px-4 py-2 bg-[#FEFCE8] border border-[#D4AF37]/40 text-[#9E7600] rounded-full text-xs font-bold shadow-sm backdrop-blur-md animate-in slide-in-from-bottom-5">
             <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
             <span>Service Notice: Offline Mode</span>
           </div>
@@ -355,11 +357,11 @@ export default function AdminDashboard() {
       {/* Clear All Notifications Confirmation Modal */}
       {showClearModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => { if (!clearingNotifs) { setShowClearModal(false); setClearResult(null); } }} />
-          <div className="relative w-full max-w-md rounded-2xl border border-white/10 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.6)] animate-in fade-in zoom-in-95 duration-200" style={{ background: "rgba(12,8,24,0.97)", backdropFilter: "blur(20px)" }}>
+          <div className="absolute inset-0 bg-[#FAFAFA] backdrop-blur-sm" onClick={() => { if (!clearingNotifs) { setShowClearModal(false); setClearResult(null); } }} />
+          <div className="relative w-full max-w-md rounded-2xl border border-[#E5E7EB] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.6)] animate-in fade-in zoom-in-95 duration-200" style={{}}>
             <button
               onClick={() => { if (!clearingNotifs) { setShowClearModal(false); setClearResult(null); } }}
-              className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/10 transition-colors"
+              className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-[#52525B] hover:text-[#111827] hover:bg-[#F0F4F2] transition-colors"
             >
               <X size={16} />
             </button>
@@ -368,48 +370,48 @@ export default function AdminDashboard() {
               <div className="flex flex-col items-center text-center py-4 animate-in fade-in duration-300">
                 {clearResult.type === "success" ? (
                   <>
-                    <div className="w-14 h-14 rounded-full bg-emerald-500/20 flex items-center justify-center mb-4">
-                      <CheckCircle2 size={28} className="text-emerald-400" />
+                    <div className="w-14 h-14 rounded-full bg-[#F0F4F2] flex items-center justify-center mb-4">
+                      <CheckCircle2 size={28} className="text-emerald-700" />
                     </div>
-                    <p className="text-white font-bold text-lg mb-1">Done!</p>
-                    <p className="text-gray-400 text-sm">{clearResult.message}</p>
+                    <p className="text-[#111827] font-bold text-lg mb-1">Done!</p>
+                    <p className="text-[#52525B] text-sm">{clearResult.message}</p>
                   </>
                 ) : (
                   <>
-                    <div className="w-14 h-14 rounded-full bg-rose-500/20 flex items-center justify-center mb-4">
-                      <AlertCircle size={28} className="text-rose-400" />
+                    <div className="w-14 h-14 rounded-full bg-rose-100 flex items-center justify-center mb-4">
+                      <AlertCircle size={28} className="text-rose-700" />
                     </div>
-                    <p className="text-white font-bold text-lg mb-1">Error</p>
-                    <p className="text-gray-400 text-sm">{clearResult.message}</p>
+                    <p className="text-[#111827] font-bold text-lg mb-1">Error</p>
+                    <p className="text-[#52525B] text-sm">{clearResult.message}</p>
                   </>
                 )}
               </div>
             ) : (
               <>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-rose-500/20 flex items-center justify-center shrink-0">
-                    <Trash2 size={22} className="text-rose-400" />
+                  <div className="w-12 h-12 rounded-xl bg-rose-100 flex items-center justify-center shrink-0">
+                    <Trash2 size={22} className="text-rose-700" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white">Clear All Notifications</h3>
-                    <p className="text-gray-400 text-xs">This action cannot be undone</p>
+                    <h3 className="text-lg font-bold text-[#111827]">Clear All Notifications</h3>
+                    <p className="text-[#52525B] text-xs">This action cannot be undone</p>
                   </div>
                 </div>
-                <p className="text-gray-300 text-sm mb-6 leading-relaxed">
-                  This will permanently delete <span className="text-white font-bold">all notification documents</span> from Firestore for every user on the platform.
+                <p className="text-[#52525B] text-sm mb-6 leading-relaxed">
+                  This will permanently delete <span className="text-[#111827] font-bold">all notification documents</span> from Firestore for every user on the platform.
                 </p>
                 <div className="flex items-center justify-end gap-3">
                   <button
                     onClick={() => setShowClearModal(false)}
                     disabled={clearingNotifs}
-                    className="px-4 py-2 rounded-xl text-sm text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                    className="px-4 py-2 rounded-xl text-sm text-[#52525B] hover:text-[#111827] hover:bg-[#F0F4F2] transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleClearAllNotifications}
                     disabled={clearingNotifs}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/30 text-rose-400 hover:bg-rose-500/30 transition-all text-sm font-bold disabled:opacity-50"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-100 border border-rose-200 text-rose-700 hover:bg-rose-500/30 transition-all text-sm font-bold disabled:opacity-50"
                   >
                     {clearingNotifs ? (
                       <><Loader2 size={14} className="animate-spin" /> Clearing...</>
@@ -426,17 +428,17 @@ export default function AdminDashboard() {
 
       {loading ? (
         <div className="h-64 flex flex-col items-center justify-center space-y-4">
-          <div className="w-12 h-12 border-4 border-violet-500/30 border-t-violet-400 rounded-full animate-spin"></div>
-          <p className="text-violet-400 animate-pulse">Syncing with Firebase...</p>
+          <div className="w-12 h-12 border-4 border-[#E5E7EB] border-t-[#1E3A2F] rounded-full animate-spin"></div>
+          <p className="text-[#1E3A2F] animate-pulse">Syncing with Firebase...</p>
         </div>
       ) : (
         <>
           {error && (
-            <div className="glass-panel p-4 rounded-xl border border-red-500/30 bg-red-500/10 flex items-center gap-3 text-red-400 mb-6 animate-in slide-in-from-top-2">
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-4 rounded-xl border border-red-200 bg-red-50 flex items-center gap-3 text-red-600 mb-6 animate-in slide-in-from-top-2">
               <AlertCircle size={20} className="shrink-0" />
               <div>
                 <span className="font-bold block">Error Loading Dashboard</span>
-                <span className="text-sm text-red-300">{error}</span>
+                <span className="text-sm text-red-700">{error}</span>
               </div>
             </div>
           )}
@@ -445,73 +447,73 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* Stat Card 1 */}
-            <div className="vision-glass p-6 rounded-3xl relative overflow-hidden group vision-hover">
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] border-t-4 border-t-[#1E3A2F] hover:border-[#1E3A2F] p-6 rounded-2xl relative overflow-hidden group shadow-xs transition-all">
               <div className="flex justify-between items-start mb-4">
-                <div className="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[#F0F4F2] flex items-center justify-center text-[#1E3A2F] group-hover:scale-110 transition-transform shadow-sm">
                   <Users size={24} />
                 </div>
                 {stats.newUsersToday > 0 && (
-                  <span className="text-[11px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/25 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-semibold text-[#1E3A2F] bg-[#F0F4F2] border border-[#1E3A2F]/20 px-2.5 py-0.5 rounded-full">
                     +{stats.newUsersToday} today
                   </span>
                 )}
               </div>
-              <h3 className="text-gray-400 text-sm font-medium mb-1">Total Registered Users</h3>
-              <p className="text-3xl font-bold text-white">{stats.totalUsers.toLocaleString()}</p>
+              <h3 className="text-[#52525B] text-sm font-medium mb-1">Total Registered Users</h3>
+              <p className="text-3xl font-bold text-[#111827]">{stats.totalUsers.toLocaleString()}</p>
             </div>
 
             {/* Stat Card 2 */}
-            <div className="vision-glass p-6 rounded-3xl relative overflow-hidden group vision-hover">
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] border-t-4 border-t-[#1E3A2F] hover:border-[#1E3A2F] p-6 rounded-2xl relative overflow-hidden group shadow-xs transition-all">
               <div className="flex justify-between items-start mb-4">
-                <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[#F0F4F2] flex items-center justify-center text-[#1E3A2F] group-hover:scale-110 transition-transform shadow-sm">
                   <Activity size={24} />
                 </div>
                 {stats.liveActiveNow > 0 && (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-cyan-300 bg-cyan-500/15 border border-cyan-500/25 px-2.5 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1E3A2F] bg-[#F0F4F2] border border-[#E5E7EB] px-2.5 py-0.5 rounded-full">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     Live: {stats.liveActiveNow}
                   </span>
                 )}
               </div>
-              <h3 className="text-gray-400 text-sm font-medium mb-1">Daily Active Users</h3>
-              <p className="text-3xl font-bold text-white">{stats.dailyActive.toLocaleString()}</p>
-              <p className="text-[11px] text-gray-500 mt-1">Resets daily at 12:00 AM IST</p>
+              <h3 className="text-[#52525B] text-sm font-medium mb-1">Daily Active Users</h3>
+              <p className="text-3xl font-bold text-[#111827]">{stats.dailyActive.toLocaleString()}</p>
+              <p className="text-[11px] text-[#52525B] mt-1">Resets daily at 12:00 AM IST</p>
             </div>
 
             {/* Stat Card 4 */}
-            <div className="vision-glass p-6 rounded-3xl relative overflow-hidden group vision-hover">
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] border-t-4 border-t-[#1E3A2F] hover:border-[#1E3A2F] p-6 rounded-2xl relative overflow-hidden group shadow-xs transition-all">
               <div className="flex justify-between items-start mb-4">
-                <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-[#F0F4F2] flex items-center justify-center text-[#1E3A2F] group-hover:scale-110 transition-transform shadow-sm">
                   <FileSearch size={24} />
                 </div>
               </div>
-              <h3 className="text-gray-400 text-sm font-medium mb-1">ATS Resumes Analyzed</h3>
-              <p className="text-3xl font-bold text-white">{stats.atsUsage.toLocaleString()}</p>
+              <h3 className="text-[#52525B] text-sm font-medium mb-1">ATS Resumes Analyzed</h3>
+              <p className="text-3xl font-bold text-[#111827]">{stats.atsUsage.toLocaleString()}</p>
             </div>
 
           </div>
 
           {/* Course Management Analytics Grid */}
-          <div className="glass-panel p-6 rounded-3xl border border-white/5 relative overflow-hidden">
-            <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <GraduationCap className="text-purple-400" size={20} /> Course Management Analytics
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-6 rounded-3xl border border-[#E5E7EB] relative overflow-hidden">
+            <h2 className="text-xl font-bold text-[#111827] mb-6 flex items-center gap-2">
+              <GraduationCap className="text-[#1E3A2F]" size={20} /> Course Management Analytics
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="vision-glass p-5 rounded-2xl relative overflow-hidden group">
-                <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Total Departments</h3>
-                <p className="text-3xl font-bold text-white">{stats.totalDepts.toLocaleString()}</p>
+              <div className="bg-[#FFFFFF] border border-[#E5E7EB] border-t-4 border-t-[#1E3A2F] p-5 rounded-2xl">
+                <h3 className="text-[#52525B] text-xs font-semibold uppercase tracking-wider mb-1">Total Departments</h3>
+                <p className="font-serif text-3xl text-[#111827]">{stats.totalDepts.toLocaleString()}</p>
               </div>
-              <div className="vision-glass p-5 rounded-2xl relative overflow-hidden group">
-                <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Pending Requests</h3>
-                <p className="text-3xl font-bold text-amber-400">{stats.pendingDepts.toLocaleString()}</p>
+              <div className="bg-[#FFFFFF] border border-[#E5E7EB] border-t-4 border-t-[#D4AF37] p-5 rounded-2xl">
+                <h3 className="text-[#52525B] text-xs font-semibold uppercase tracking-wider mb-1">Pending Requests</h3>
+                <p className="font-serif text-3xl text-[#B8890D]">{stats.pendingDepts.toLocaleString()}</p>
               </div>
-              <div className="vision-glass p-5 rounded-2xl relative overflow-hidden group">
-                <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Approved Depts</h3>
-                <p className="text-3xl font-bold text-emerald-400">{stats.approvedDepts.toLocaleString()}</p>
+              <div className="bg-[#FFFFFF] border border-[#E5E7EB] border-t-4 border-t-[#1E3A2F] p-5 rounded-2xl">
+                <h3 className="text-[#52525B] text-xs font-semibold uppercase tracking-wider mb-1">Approved Depts</h3>
+                <p className="font-serif text-3xl text-[#1E3A2F]">{stats.approvedDepts.toLocaleString()}</p>
               </div>
-              <div className="vision-glass p-5 rounded-2xl relative overflow-hidden group">
-                <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Total Active Subjects</h3>
-                <p className="text-3xl font-bold text-white">{stats.totalSubjects.toLocaleString()}</p>
+              <div className="bg-[#FFFFFF] border border-[#E5E7EB] border-t-4 border-t-[#D4AF37] p-5 rounded-2xl">
+                <h3 className="text-[#52525B] text-xs font-semibold uppercase tracking-wider mb-1">Total Active Subjects</h3>
+                <p className="font-serif text-3xl text-[#111827]">{stats.totalSubjects.toLocaleString()}</p>
               </div>
             </div>
           </div>
@@ -520,18 +522,18 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             
             {/* Materials Distribution */}
-            <div className="glass-panel p-8 rounded-3xl border border-white/5">
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-3xl border border-[#E5E7EB]">
               <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                  <FileText className="text-violet-400" size={20}/> Content Distribution
+                <h3 className="text-xl font-bold text-[#111827] flex items-center gap-2">
+                  <FileText className="text-[#1E3A2F]" size={20}/> Content Distribution
                 </h3>
-                <span className="text-xs bg-white/10 px-3 py-1 rounded-full text-gray-300">Total: {stats.totalMaterials}</span>
+                <span className="text-xs bg-[#F0F4F2] px-3 py-1 rounded-full text-[#52525B]">Total: {stats.totalMaterials}</span>
               </div>
               
               <div className="space-y-5">
                 {[
-                  { label: "Question Papers (PYQs)", value: materialCounts.pyqs, color: "bg-fuchsia-500", shadow: "shadow-sm" },
-                  { label: "Handwritten Notes", value: materialCounts.notes, color: "bg-violet-500", shadow: "shadow-sm" },
+                  { label: "Question Papers (PYQs)", value: materialCounts.pyqs, color: "bg-[#D4AF37]", shadow: "shadow-sm" },
+                  { label: "Handwritten Notes", value: materialCounts.notes, color: "bg-[#1E3A2F]", shadow: "shadow-sm" },
                   { label: "Important Questions", value: materialCounts.questions, color: "bg-emerald-500", shadow: "shadow-sm" },
                   { label: "Lab Manuals", value: materialCounts.manuals, color: "bg-cyan-500", shadow: "shadow-sm" },
                   { label: "Syllabus PDFs", value: materialCounts.syllabus, color: "bg-blue-500", shadow: "shadow-sm" },
@@ -539,10 +541,10 @@ export default function AdminDashboard() {
                 ].map((item, i) => (
                   <div key={i}>
                     <div className="flex justify-between text-sm mb-2">
-                      <span className="text-gray-300">{item.label}</span>
-                      <span className="text-white font-medium">{item.value}</span>
+                      <span className="text-[#52525B]">{item.label}</span>
+                      <span className="text-[#111827] font-medium">{item.value}</span>
                     </div>
-                    <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-[#FAFAFA] h-2 rounded-full overflow-hidden">
                       <div className={`h-full rounded-full ${item.color} ${item.shadow}`} style={{ width: `${stats.totalMaterials > 0 ? (item.value / stats.totalMaterials) * 100 : 0}%` }}></div>
                     </div>
                   </div>
@@ -551,50 +553,50 @@ export default function AdminDashboard() {
             </div>
 
             {/* Trending & Insights */}
-            <div className="glass-panel p-8 rounded-3xl border border-white/5">
-              <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                <Sparkles className="text-fuchsia-400" size={20}/> Platform Insights
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-3xl border border-[#E5E7EB]">
+              <h3 className="text-xl font-bold text-[#111827] mb-6 flex items-center gap-2">
+                <Sparkles className="text-[#1E3A2F]" size={20}/> Platform Insights
               </h3>
               
               <div className="space-y-4">
-                <div className="flex items-center gap-4 p-4 bg-white/[0.02] border border-white/5 rounded-2xl hover:bg-white/[0.04] transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-4 p-4 bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl hover:bg-[#FAFAFA] transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-[#F0F4F2] text-emerald-700 flex items-center justify-center shrink-0">
                     <Target size={20} />
                   </div>
                   <div>
-                    <h4 className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1">Most Visited Subject</h4>
+                    <h4 className="text-[#52525B] text-xs font-medium uppercase tracking-wider mb-1">Most Visited Subject</h4>
                     {stats.mostVisited === "N/A" ? (
-                      <p className="text-gray-500 text-sm italic">N/A</p>
+                      <p className="text-[#52525B] text-sm italic">N/A</p>
                     ) : (
-                      <p className="text-white font-bold">{stats.mostVisited}</p>
+                      <p className="text-[#111827] font-bold">{stats.mostVisited}</p>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 p-4 bg-white/[0.02] border border-white/5 rounded-2xl hover:bg-white/[0.04] transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-4 p-4 bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl hover:bg-[#FAFAFA] transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-[#F0F4F2] text-[#1E3A2F] flex items-center justify-center shrink-0">
                     <Users size={20} />
                   </div>
                   <div>
-                    <h4 className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1">Top Department</h4>
+                    <h4 className="text-[#52525B] text-xs font-medium uppercase tracking-wider mb-1">Top Department</h4>
                     {stats.topDepartment === "N/A" ? (
-                      <p className="text-gray-500 text-sm italic">N/A</p>
+                      <p className="text-[#52525B] text-sm italic">N/A</p>
                     ) : (
-                      <p className="text-white font-bold">{stats.topDepartment}</p>
+                      <p className="text-[#111827] font-bold">{stats.topDepartment}</p>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 p-4 bg-white/[0.02] border border-white/5 rounded-2xl hover:bg-white/[0.04] transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-4 p-4 bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl hover:bg-[#FAFAFA] transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
                     <Download size={20} />
                   </div>
                   <div>
-                    <h4 className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1">Highest Downloaded File</h4>
+                    <h4 className="text-[#52525B] text-xs font-medium uppercase tracking-wider mb-1">Highest Downloaded File</h4>
                     {stats.highestDownloadedFile === "N/A" ? (
-                      <p className="text-gray-500 text-sm italic">N/A</p>
+                      <p className="text-[#52525B] text-sm italic">N/A</p>
                     ) : (
-                      <p className="text-white font-bold">{stats.highestDownloadedFile}</p>
+                      <p className="text-[#111827] font-bold">{stats.highestDownloadedFile}</p>
                     )}
                   </div>
                 </div>

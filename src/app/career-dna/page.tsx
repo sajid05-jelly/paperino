@@ -9,7 +9,7 @@ import { useToast } from "@/components/Toast";
 import {
   GraduationCap, Briefcase, Award, Code, CheckCircle, AlertTriangle, HelpCircle,
   TrendingUp, RefreshCw, Layers, Send, Upload, Trash2, ArrowRight,
-  Shield, Bell, BrainCircuit, Globe, Edit2, CheckSquare, Square, User, X, ExternalLink, Lock
+  Shield, Bell, Compass, Globe, Edit2, CheckSquare, Square, User, X, ExternalLink, Lock
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { CareerDnaProfile, CareerOpportunity } from "@/types/careerDna";
@@ -181,7 +181,7 @@ function CareerDnaPageInner() {
         if (err.name === 'AbortError') {
           showToast("Sync request timed out. Please check your connection and try again.", "error");
         } else {
-          showToast(err.message || "AI Analysis failed", "error");
+          showToast(err.message || "Analysis failed", "error");
         }
       }
     } finally {
@@ -245,7 +245,7 @@ function CareerDnaPageInner() {
   // Dynamic Live Update Career Progress calculation
   const progressMetrics = useMemo(() => {
     const checklist = [
-      { label: "Resume Uploaded", checked: !!formData.resumeText, value: 20, missingMsg: "Upload a resume for better AI recommendations." },
+      { label: "Resume Uploaded", checked: !!formData.resumeText, value: 20, missingMsg: "Upload a resume for better career recommendations." },
       { label: "LinkedIn Added", checked: !!formData.linkedin && formData.linkedin.startsWith("http"), value: 15, missingMsg: "Improve your LinkedIn profile." },
       { label: "GitHub Added", checked: !!formData.github && formData.github.startsWith("http"), value: 15, missingMsg: "Upload your GitHub profile." },
       { label: "Portfolio Website Added", checked: !!formData.portfolio && formData.portfolio.startsWith("http"), value: 15, missingMsg: "Build a portfolio website." },
@@ -335,7 +335,7 @@ function CareerDnaPageInner() {
         throw new Error(data.error || "Failed to extract text from resume");
       }
 
-      showToast("ATS extraction complete. Running deep semantic AI parsing...", "info");
+      showToast("ATS extraction complete. Running semantic resume parsing...", "info");
 
       // Phase 2: Call AI Career DNA parser
       const aiRes = await fetch("/api/ats", {
@@ -353,7 +353,7 @@ function CareerDnaPageInner() {
 
       const aiData = await aiRes.json();
       if (!aiRes.ok) {
-        throw new Error(aiData.error || "AI failed to analyze resume context");
+        throw new Error(aiData.error || "Failed to analyze resume context");
       }
 
       // Map structured AI data to form pickers
@@ -505,46 +505,46 @@ function CareerDnaPageInner() {
 
   if (authLoading || (loading && user) || !user) {
     return (
-      <div className="min-h-[85vh] flex flex-col items-center justify-center p-6 bg-[#05030a] text-white relative py-16">
-        <AmbientOrbs />
+      <div className="min-h-[85vh] flex flex-col items-center justify-center p-6 bg-transparent text-[#111827] text-[#111827] relative py-16">
+        
         <div className="max-w-4xl w-full relative z-10 space-y-8">
-          <div className="liquid-glass p-8 max-w-xl mx-auto text-center rounded-[2.5rem] border border-white/10 bg-[#0f0a1a]/60 backdrop-blur-2xl shadow-2xl">
-            <BrainCircuit size={48} className="text-purple-400 mx-auto mb-5" />
-            <h1 className="text-3xl font-bold text-white mb-3">AI Internship DNA &amp; Career Readiness</h1>
-            <p className="text-gray-300 mb-6 text-sm leading-relaxed">
+          <div className="shadow-xs p-8 max-w-xl mx-auto text-center rounded-[2.5rem] border border-[#E5E7EB] bg-[#FFFFFF] shadow-2xl">
+            <Compass size={48} className="text-[#1E3A2F] mx-auto mb-5" />
+            <h1 className="text-3xl font-bold text-[#111827] mb-3">Internship DNA &amp; Career Readiness</h1>
+            <p className="text-[#52525B] mb-6 text-sm leading-relaxed">
               Paperino Internship DNA analyzes your programming languages, frameworks, projects, CGPA, resume, and public GitHub profile to calculate your internship readiness score and tailored skill roadmap.
             </p>
             {authLoading || (loading && user) ? (
-              <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-200 text-xs font-semibold">
+              <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] text-xs font-semibold">
                 <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-purple-400" />
                 <span>Checking session...</span>
               </div>
             ) : (
-              <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-sm transition-all">
+              <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E3A2F] text-white font-semibold hover:shadow-sm transition-all">
                 Login / Signup <ArrowRight size={18} />
               </Link>
             )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-              <Code className="w-6 h-6 text-purple-400 mb-3" />
-              <h2 className="text-base font-bold text-white mb-2">Skill &amp; Stack Profiling</h2>
-              <p className="text-xs text-gray-400 leading-relaxed">
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]">
+              <Code className="w-6 h-6 text-[#1E3A2F] mb-3" />
+              <h2 className="text-base font-bold text-[#111827] mb-2">Skill &amp; Stack Profiling</h2>
+              <p className="text-xs text-[#52525B] leading-relaxed">
                 Maps your languages, frameworks, developer tools, and academic coursework against current software engineering internship tracks.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-              <Briefcase className="w-6 h-6 text-fuchsia-400 mb-3" />
-              <h2 className="text-base font-bold text-white mb-2">Role &amp; Opportunity Matching</h2>
-              <p className="text-xs text-gray-400 leading-relaxed">
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]">
+              <Briefcase className="w-6 h-6 text-[#1E3A2F] mb-3" />
+              <h2 className="text-base font-bold text-[#111827] mb-2">Role &amp; Opportunity Matching</h2>
+              <p className="text-xs text-[#52525B] leading-relaxed">
                 Identifies high-match, medium-match, and stretch internship roles along with concrete skill gaps to bridge before placements.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-              <Award className="w-6 h-6 text-cyan-400 mb-3" />
-              <h2 className="text-base font-bold text-white mb-2">GitHub &amp; Resume Evidence</h2>
-              <p className="text-xs text-gray-400 leading-relaxed">
+            <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]">
+              <Award className="w-6 h-6 text-[#1E3A2F] mb-3" />
+              <h2 className="text-base font-bold text-[#111827] mb-2">GitHub &amp; Resume Evidence</h2>
+              <p className="text-xs text-[#52525B] leading-relaxed">
                 Combines resume parsing with GitHub Intelligence metrics so your readiness rating reflects verified engineering depth.
               </p>
             </div>
@@ -556,13 +556,13 @@ function CareerDnaPageInner() {
 
   if (!careerDnaEnabled && !isAdmin) {
     return (
-      <div className="min-h-[85vh] flex flex-col items-center justify-center text-center p-6 bg-[#05030a] text-white relative">
-        <AmbientOrbs />
-        <div className="liquid-glass p-8 max-w-xl rounded-[2.5rem] border border-purple-500/20 bg-[#0f0a1a]/60 backdrop-blur-2xl relative z-10 shadow-2xl space-y-6">
-          <BrainCircuit size={56} className="text-purple-400 mx-auto animate-pulse" />
-          <h2 className="text-2xl font-extrabold text-white">Internship DNA 2.0</h2>
-          <p className="text-sm text-gray-300">Internship DNA is temporarily paused for maintenance. Please check back shortly.</p>
-          <Link href="/courses" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-gray-200 hover:bg-white/10 text-sm font-medium">
+      <div className="min-h-[85vh] flex flex-col items-center justify-center text-center p-6 bg-transparent text-[#111827] text-[#111827] relative">
+        
+        <div className="shadow-xs p-8 max-w-xl rounded-[2.5rem] border border-[#E5E7EB] bg-[#FFFFFF] relative z-10 shadow-2xl space-y-6">
+          <Compass size={56} className="text-[#1E3A2F] mx-auto animate-pulse" />
+          <h2 className="text-2xl font-extrabold text-[#111827]">Internship DNA 2.0</h2>
+          <p className="text-sm text-[#52525B]">Internship DNA is temporarily paused for maintenance. Please check back shortly.</p>
+          <Link href="/courses" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FAFAFA] border border-[#E5E7EB] text-[#111827] hover:bg-[#F0F4F2] text-sm font-medium">
             Browse Study Materials <ArrowRight size={16} />
           </Link>
         </div>
@@ -576,7 +576,7 @@ function CareerDnaPageInner() {
   }) || [];
 
   return (
-    <div className="flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-12 relative min-h-screen text-white">
+    <div className="flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-12 relative min-h-screen text-[#111827]">
       {/* ── JSON-LD STRUCTURED DATA FOR SEO ── */}
       <script
         type="application/ld+json"
@@ -664,26 +664,16 @@ function CareerDnaPageInner() {
         }}
       />
 
-      <title>Internship DNA – Student Internship Profile & Skill Analysis | Paperino</title>
-      <meta name="description" content="Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations." />
-      <link rel="canonical" href="https://www.paperino.site/career-dna" />
-      <meta property="og:title" content="Internship DNA – Student Internship Profile & Skill Analysis | Paperino" />
-      <meta property="og:description" content="Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations." />
-      <meta property="og:url" content="https://www.paperino.site/career-dna" />
-      <meta property="og:type" content="website" />
-      <meta property="og:image" content="https://www.paperino.site/og-image.png" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Internship DNA – Student Internship Profile & Skill Analysis | Paperino" />
-      <meta name="twitter:description" content="Build your Internship DNA with Paperino. Analyze your skills, resume, projects, GitHub profile and internship readiness to discover strengths, gaps and personalized growth recommendations." />
-
-      <AmbientOrbs />
-
-      <header className="w-full mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10 border-b border-white/[0.06] pb-8">
+      <header className="w-full mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10 border-b border-[#E5E7EB] pb-8">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100  flex items-center gap-3">
-            Discover Your Internship DNA <span className="text-sm font-semibold tracking-wider text-purple-400 bg-purple-500/10 border border-purple-500/30 px-3 py-1 rounded-full uppercase">AI Mentor</span>
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#111827] flex flex-wrap items-center gap-3">
+            Discover Your Internship{" "}
+            <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">
+              DNA
+            </span>
+            <span className="text-xs font-sans font-semibold tracking-wider text-[#1E3A2F] bg-[#F0F4F2] border border-[#1E3A2F]/15 px-3 py-1 rounded-full uppercase">Career Guide</span>
           </h1>
-          <p className="text-gray-300 text-sm mt-2 max-w-2xl leading-relaxed">
+          <p className="text-[#52525B] text-sm mt-2 max-w-2xl leading-relaxed">
             Paperino Internship DNA combines information about your skills, projects, resume and developer profile to create a structured view of your internship readiness. It helps students understand their strengths, identify skill gaps and discover areas they can improve before applying for verified internships.
           </p>
         </div>
@@ -693,7 +683,7 @@ function CareerDnaPageInner() {
             {!isEditing && (
               <button
                 onClick={() => setShowProfileModal(true)}
-                className="px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 hover:text-white hover:bg-purple-500/20 transition text-xs font-semibold cursor-pointer flex items-center gap-2 shadow-sm"
+                className="px-4 py-2 rounded-full border border-[#E5E7EB] bg-[#F0F4F2] text-[#1E3A2F] hover:text-[#B8890D] hover:bg-[#F0F4F2] transition text-xs font-semibold cursor-pointer flex items-center gap-2 shadow-sm"
               >
                 <User size={12} />
                 View DNA Profile
@@ -704,7 +694,7 @@ function CareerDnaPageInner() {
                 setIsEditing(!isEditing);
                 setActiveStep(1);
               }}
-              className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-gray-300 hover:text-white hover:bg-white/10 transition text-xs font-semibold cursor-pointer flex items-center gap-2"
+              className="px-4 py-2 rounded-full border border-[#E5E7EB] bg-[#FAFAFA] text-[#52525B] hover:text-[#B8890D] hover:bg-[#F0F4F2] transition text-xs font-semibold cursor-pointer flex items-center gap-2"
             >
               <Edit2 size={12} />
               {isEditing ? "View Matches" : "Edit Profile"}
@@ -715,18 +705,18 @@ function CareerDnaPageInner() {
 
       <div className="w-full relative z-10">
         {!isAllowed ? (
-          <div className="backdrop-blur-3xl bg-white/[0.04] border border-purple-500/25 rounded-3xl p-12 text-center max-w-xl mx-auto space-y-5 shadow-sm my-12">
-            <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mx-auto text-purple-400">
+          <div className="backdrop-blur-3xl bg-[#FAFAFA] border border-[#E5E7EB] rounded-3xl p-12 text-center max-w-xl mx-auto space-y-5 shadow-sm my-12">
+            <div className="w-16 h-16 rounded-2xl bg-[#F0F4F2] border border-[#E5E7EB] flex items-center justify-center mx-auto text-[#1E3A2F]">
               <Lock size={32} />
             </div>
-            <h3 className="text-2xl font-bold text-white">Internship DNA is Locked</h3>
-            <p className="text-sm text-gray-400 max-w-md mx-auto leading-relaxed">
+            <h3 className="text-2xl font-bold text-[#111827]">Internship DNA is Locked</h3>
+            <p className="text-sm text-[#52525B] max-w-md mx-auto leading-relaxed">
               Paperino Internship DNA is available on Paperino Pro and Premium plans. Upgrade to build your verified tech profile, match with live internship opportunities, and analyze engineering readiness.
             </p>
             <div className="pt-2">
               <Link
                 href="/pricing"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-lg transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#1E3A2F]  text-white font-bold text-xs shadow-lg transition-all"
               >
                 Access with Pro (₹59/mo)
               </Link>
@@ -737,16 +727,16 @@ function CareerDnaPageInner() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-20">
             
             {/* Form Editor column */}
-            <div className="lg:col-span-2 bg-[#0c0916]/80 border border-white/10 rounded-[2.5rem] p-4 sm:p-10 shadow-2xl relative overflow-hidden">
-              <div className="flex justify-between items-start gap-3 sm:items-center mb-8 border-b border-white/[0.05] pb-6">
+            <div className="lg:col-span-2 bg-[#FFFFFF] border border-[#E5E7EB] border-t-4 border-t-[#1E3A2F] rounded-2xl p-6 sm:p-8 shadow-xs relative overflow-hidden">
+              <div className="flex justify-between items-start gap-3 sm:items-center mb-8 border-b border-[#E5E7EB] pb-5">
                 <div>
-                  <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                    <GraduationCap className="text-purple-400 shrink-0" />
+                  <h2 className="text-lg sm:text-xl font-bold text-[#111827] flex items-center gap-2">
+                    <GraduationCap className="text-[#1E3A2F] shrink-0" />
                     <span>{profile ? "Edit Internship DNA Profile" : "Onboard Internship DNA"}</span>
                   </h2>
-                  <p className="text-xs text-gray-500 mt-0.5">Fill out your profile details below.</p>
+                  <p className="text-xs text-[#52525B] mt-0.5">Fill out your profile details below.</p>
                 </div>
-                <div className="text-xs sm:text-sm font-medium text-purple-400 bg-purple-500/10 px-2.5 sm:px-3 py-1 rounded-full border border-purple-500/20 whitespace-nowrap shrink-0">
+                <div className="text-xs sm:text-sm font-medium text-[#1E3A2F] bg-[#F0F4F2] px-2.5 sm:px-3 py-1 rounded-full border border-[#E5E7EB] whitespace-nowrap shrink-0">
                   Step {formatSerial(activeStep)} of {formatSerial(4)}
                 </div>
               </div>
@@ -754,9 +744,9 @@ function CareerDnaPageInner() {
               <div className="space-y-6">
                 {activeStep === 1 && (
                   <div className="space-y-4 animate-in fade-in duration-200">
-                    <h3 className="text-sm font-bold text-purple-300 uppercase tracking-wider mb-2">Personal & Basic Details</h3>
+                    <h3 className="text-sm font-bold text-[#1E3A2F] uppercase tracking-wider mb-2">Personal & Basic Details</h3>
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1.5 font-medium">Full Name</label>
+                      <label className="block text-xs text-[#52525B] mb-1.5 font-medium">Full Name</label>
                       <input
                         type="text"
                         required
@@ -765,11 +755,11 @@ function CareerDnaPageInner() {
                         onChange={e => setFormData({ ...formData, fullName: e.target.value })}
                         onBlur={e => setFormData({ ...formData, fullName: toProperCase(e.target.value) })}
                         placeholder="e.g. Sajid Mohamed"
-                        className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                        className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1.5 font-medium">College Name</label>
+                      <label className="block text-xs text-[#52525B] mb-1.5 font-medium">College Name</label>
                       <input
                         type="text"
                         required
@@ -777,12 +767,12 @@ function CareerDnaPageInner() {
                         value={formData.college}
                         onChange={e => setFormData({ ...formData, college: e.target.value })}
                         placeholder="e.g. SRM University"
-                        className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                        className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                       />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div className="sm:col-span-1">
-                        <label className="block text-xs text-gray-400 mb-1.5 font-medium">Department</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-medium">Department</label>
                         <input
                           type="text"
                           required
@@ -790,23 +780,23 @@ function CareerDnaPageInner() {
                           value={formData.department}
                           onChange={e => setFormData({ ...formData, department: e.target.value })}
                           placeholder="e.g. CSE, ECE"
-                          className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1.5 font-medium">Current Year</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-medium">Current Year</label>
                         <select
                           value={formData.currentYear}
                           onChange={e => setFormData({ ...formData, currentYear: Number(e.target.value) })}
-                          className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                         >
                           {[1, 2, 3, 4].map(y => (
-                            <option key={y} value={y} className="bg-[#0c0916]">Year {y}</option>
+                            <option key={y} value={y} className="bg-[#FFFFFF]">Year {y}</option>
                           ))}
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1.5 font-medium">Graduation Year</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-medium">Graduation Year</label>
                         <input
                           type="number"
                           required
@@ -816,7 +806,7 @@ function CareerDnaPageInner() {
                             e.target.value = clean;
                             setFormData({ ...formData, graduationYear: Number(clean) || 0 });
                           }}
-                          className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                         />
                       </div>
                     </div>
@@ -825,9 +815,9 @@ function CareerDnaPageInner() {
 
                 {activeStep === 2 && (
                   <div className="space-y-4 animate-in fade-in duration-200">
-                    <h3 className="text-sm font-bold text-purple-300 uppercase tracking-wider mb-2">Career Goals</h3>
+                    <h3 className="text-sm font-bold text-[#1E3A2F] uppercase tracking-wider mb-2">Career Goals</h3>
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1.5 font-medium">Dream Role</label>
+                      <label className="block text-xs text-[#52525B] mb-1.5 font-medium">Dream Role</label>
                       <input
                         type="text"
                         required
@@ -835,21 +825,21 @@ function CareerDnaPageInner() {
                         value={formData.dreamRole}
                         onChange={e => setFormData({ ...formData, dreamRole: e.target.value })}
                         placeholder="e.g. Software Engineer"
-                        className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                        className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                       />
                     </div>
                     <div className="grid grid-cols-1 gap-4">
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1.5 font-medium">Core Goal</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-medium">Core Goal</label>
                         <select
                           id="careerGoal"
                           value={formData.goal}
                           onChange={e => setFormData({ ...formData, goal: e.target.value as any })}
-                          className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                         >
-                          <option value="internship" className="bg-[#0c0916]">Internship Opportunities</option>
-                          <option value="placement" className="bg-[#0c0916]">Full-time Placement</option>
-                          <option value="higher_studies" className="bg-[#0c0916]">Higher Studies / Research</option>
+                          <option value="internship" className="bg-[#FFFFFF]">Internship Opportunities</option>
+                          <option value="placement" className="bg-[#FFFFFF]">Full-time Placement</option>
+                          <option value="higher_studies" className="bg-[#FFFFFF]">Higher Studies / Research</option>
                         </select>
                       </div>
                     </div>
@@ -858,12 +848,12 @@ function CareerDnaPageInner() {
 
                 {activeStep === 3 && (
                   <div className="space-y-4 animate-in fade-in duration-200">
-                    <h3 className="text-sm font-bold text-purple-300 uppercase tracking-wider mb-2">Academic Profile</h3>
+                    <h3 className="text-sm font-bold text-[#1E3A2F] uppercase tracking-wider mb-2">Academic Profile</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <div className="flex justify-between items-center mb-1.5">
-                          <label className="block text-xs text-gray-400 font-medium">Current CGPA</label>
-                          <Link href="/gpa" target="_blank" className="text-[10px] text-purple-400 hover:underline">Open GPA Calculator</Link>
+                          <label className="block text-xs text-[#52525B] font-medium">Current CGPA</label>
+                          <Link href="/gpa" target="_blank" className="text-[10px] text-[#1E3A2F] hover:underline">Open GPA Calculator</Link>
                         </div>
                         <input
                           type="number"
@@ -879,11 +869,11 @@ function CareerDnaPageInner() {
                             setFormData({ ...formData, cgpa: Number(clean) || 0 });
                           }}
                           placeholder="e.g. 8.5"
-                          className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1.5 font-medium">Active Backlogs</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-medium">Active Backlogs</label>
                         <input
                           type="number"
                           required
@@ -893,13 +883,13 @@ function CareerDnaPageInner() {
                             e.target.value = clean;
                             setFormData({ ...formData, activeBacklogs: Number(clean) || 0 });
                           }}
-                          className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                         />
                       </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1.5 font-medium">10th Class Percentage / Grade</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-medium">10th Class Percentage / Grade</label>
                         <input
                           type="number"
                           step="0.1"
@@ -912,11 +902,11 @@ function CareerDnaPageInner() {
                             e.target.value = clean;
                             setFormData({ ...formData, tenthPercentage: Number(clean) || 0 });
                           }}
-                          className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1.5 font-medium">12th Class Percentage / Grade</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-medium">12th Class Percentage / Grade</label>
                         <input
                           type="number"
                           step="0.1"
@@ -929,7 +919,7 @@ function CareerDnaPageInner() {
                             e.target.value = clean;
                             setFormData({ ...formData, twelfthPercentage: Number(clean) || 0 });
                           }}
-                          className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-sm text-white"
+                          className="w-full px-4 py-3 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-sm text-[#111827]"
                         />
                       </div>
                     </div>
@@ -938,21 +928,21 @@ function CareerDnaPageInner() {
 
                 {activeStep === 4 && (
                   <div id="skillsSection" className="space-y-4 animate-in fade-in duration-200">
-                    <h3 className="text-sm font-bold text-purple-300 uppercase tracking-wider mb-2">Technical Profile & Links</h3>
+                    <h3 className="text-sm font-bold text-[#1E3A2F] uppercase tracking-wider mb-2">Technical Profile & Links</h3>
                     
                     {/* Resume Upload parsing section */}
-                    <div className="p-4 rounded-2xl border border-dashed border-white/10 bg-white/[0.02]">
+                    <div className="p-4 rounded-2xl border border-dashed border-[#E5E7EB] bg-[#FFFFFF]">
                       <div className="flex justify-between items-center mb-2">
-                        <span className="text-xs font-semibold text-white">Upload Resume (Optional)</span>
-                        {uploadingResume && <span className="text-[10px] text-purple-400 animate-pulse">ATS Parsing...</span>}
+                        <span className="text-xs font-semibold text-[#111827]">Upload Resume (Optional)</span>
+                        {uploadingResume && <span className="text-[10px] text-[#1E3A2F] animate-pulse">ATS Parsing...</span>}
                       </div>
-                      <label className="flex flex-col items-center justify-center h-20 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition cursor-pointer">
-                        <Upload size={18} className="text-gray-400 mb-1" />
-                        <span className="text-xs text-gray-300">Click to upload PDF or DOCX</span>
+                      <label className="flex flex-col items-center justify-center h-20 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] hover:bg-[#F0F4F2] transition cursor-pointer">
+                        <Upload size={18} className="text-[#52525B] mb-1" />
+                        <span className="text-xs text-[#52525B]">Click to upload PDF or DOCX</span>
                         <input type="file" onChange={handleResumeUpload} className="hidden" accept=".pdf,.docx" disabled={uploadingResume} />
                       </label>
                       {formData.resumeText && (
-                        <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 mt-2 font-medium">
+                        <div className="flex items-center gap-1.5 text-[10px] text-emerald-700 mt-2 font-medium">
                           <CheckCircle size={10} /> Resume details successfully integrated!
                         </div>
                       )}
@@ -978,35 +968,35 @@ function CareerDnaPageInner() {
                     />
 
                     {/* GitHub, LinkedIn & Portfolio Profile Links - Displayed upfront */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB]">
                       <div>
-                        <label className="block text-xs text-gray-300 mb-1.5 font-semibold">GitHub Profile URL</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-semibold">GitHub Profile URL</label>
                         <input
                           type="url"
                           value={formData.github}
                           onChange={e => setFormData({ ...formData, github: e.target.value })}
                           placeholder="e.g. https://github.com/username"
-                          className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-xs text-white"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-xs text-[#111827]"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-300 mb-1.5 font-semibold">LinkedIn Profile URL</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-semibold">LinkedIn Profile URL</label>
                         <input
                           type="url"
                           value={formData.linkedin}
                           onChange={e => setFormData({ ...formData, linkedin: e.target.value })}
                           placeholder="e.g. https://linkedin.com/in/username"
-                          className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-xs text-white"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-xs text-[#111827]"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-300 mb-1.5 font-semibold">Portfolio URL</label>
+                        <label className="block text-xs text-[#52525B] mb-1.5 font-semibold">Portfolio URL</label>
                         <input
                           type="url"
                           value={formData.portfolio}
                           onChange={e => setFormData({ ...formData, portfolio: e.target.value })}
                           placeholder="e.g. https://myportfolio.com"
-                          className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none text-xs text-white"
+                          className="w-full px-3 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#1E3A2F] focus:outline-none text-xs text-[#111827]"
                         />
                       </div>
                     </div>
@@ -1014,21 +1004,21 @@ function CareerDnaPageInner() {
                     {/* Languages Input */}
                     {/* Programming Languages Input */}
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1 font-medium">Programming Languages</label>
+                      <label className="block text-xs text-[#52525B] mb-1 font-medium">Programming Languages</label>
                       <div className="flex gap-1.5 sm:gap-2 mb-2">
                         <input
                           type="text"
                           value={langInput}
                           onChange={e => setLangInput(e.target.value)}
                           placeholder="Or type custom language..."
-                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-white/5 border border-white/10 focus:outline-none text-xs text-white placeholder:text-[11px] sm:placeholder:text-xs"
+                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] placeholder:text-[11px] sm:placeholder:text-xs"
                         />
                         <button
                           type="button"
                           onClick={() => {
                             setActiveDropdown(activeDropdown === "languages" ? null : "languages");
                           }}
-                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-medium hover:bg-white/10 flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] text-xs font-medium hover:bg-[#F0F4F2] flex items-center gap-1 cursor-pointer whitespace-nowrap"
                         >
                           Choose ▼
                         </button>
@@ -1040,7 +1030,7 @@ function CareerDnaPageInner() {
                               setLangInput("");
                             }
                           }}
-                          className="px-3 py-2 shrink-0 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
+                          className="px-3 py-2 shrink-0 rounded-xl bg-[#1E3A2F] text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
                         >
                           Add
                         </button>
@@ -1048,13 +1038,13 @@ function CareerDnaPageInner() {
 
                       {/* Dropdown Panel */}
                       {activeDropdown === "languages" && (
-                        <div className="p-3 bg-[#0a0712] border border-white/10 rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
+                        <div className="p-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
                           <input
                             type="text"
                             value={langSearch}
                             onChange={e => setLangSearch(e.target.value)}
                             placeholder="Search programming languages..."
-                            className="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 focus:outline-none text-xs text-white mb-2"
+                            className="w-full px-3 py-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] mb-2"
                           />
                           <div className="flex flex-wrap gap-1.5">
                             {PREDEFINED_LANGUAGES.filter(item => item.toLowerCase().includes(langSearch.toLowerCase())).map((item, idx) => {
@@ -1072,8 +1062,8 @@ function CareerDnaPageInner() {
                                   }}
                                   className={`text-[10px] px-2.5 py-1 rounded-lg border transition ${
                                     isSelected
-                                      ? "bg-purple-600/30 border-purple-500 text-purple-300 font-semibold"
-                                      : "bg-white/5 border-white/5 text-gray-400 hover:text-white"
+                                      ? "bg-[#F0F4F2] border-[#1E3A2F] text-[#1E3A2F] font-semibold"
+                                      : "bg-[#FAFAFA] border-[#E5E7EB] text-[#52525B] hover:text-[#B8890D]"
                                   }`}
                                 >
                                   {item} {isSelected ? "✓" : "+"}
@@ -1086,9 +1076,9 @@ function CareerDnaPageInner() {
 
                       <div className="flex flex-wrap gap-1">
                         {formData.languages.map((l, idx) => (
-                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-purple-500/10 border border-purple-500/20 text-purple-300 px-2 py-0.5 rounded">
+                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] px-2 py-0.5 rounded">
                             {l}
-                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, languages: prev.languages.filter(item => item !== l) }))} className="text-purple-400 hover:text-white font-bold ml-0.5">×</button>
+                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, languages: prev.languages.filter(item => item !== l) }))} className="text-[#1E3A2F] hover:text-[#B8890D] font-bold ml-0.5">×</button>
                           </span>
                         ))}
                       </div>
@@ -1096,21 +1086,21 @@ function CareerDnaPageInner() {
 
                     {/* Languages Known Input (Spoken/Written Languages) */}
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1 font-medium">Languages Known (Spoken/Written)</label>
+                      <label className="block text-xs text-[#52525B] mb-1 font-medium">Languages Known (Spoken/Written)</label>
                       <div className="flex gap-1.5 sm:gap-2 mb-2">
                         <input
                           type="text"
                           value={spokenInput}
                           onChange={e => setSpokenInput(e.target.value)}
                           placeholder="Or type custom spoken language..."
-                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-white/5 border border-white/10 focus:outline-none text-xs text-white placeholder:text-[11px] sm:placeholder:text-xs"
+                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] placeholder:text-[11px] sm:placeholder:text-xs"
                         />
                         <button
                           type="button"
                           onClick={() => {
                             setActiveDropdown(activeDropdown === "languagesKnown" ? null : "languagesKnown");
                           }}
-                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-medium hover:bg-white/10 flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] text-xs font-medium hover:bg-[#F0F4F2] flex items-center gap-1 cursor-pointer whitespace-nowrap"
                         >
                           Choose ▼
                         </button>
@@ -1122,7 +1112,7 @@ function CareerDnaPageInner() {
                               setSpokenInput("");
                             }
                           }}
-                          className="px-3 py-2 shrink-0 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
+                          className="px-3 py-2 shrink-0 rounded-xl bg-[#1E3A2F] text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
                         >
                           Add
                         </button>
@@ -1130,13 +1120,13 @@ function CareerDnaPageInner() {
 
                       {/* Dropdown Panel */}
                       {activeDropdown === "languagesKnown" && (
-                        <div className="p-3 bg-[#0a0712] border border-white/10 rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
+                        <div className="p-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
                           <input
                             type="text"
                             value={spokenSearch}
                             onChange={e => setSpokenSearch(e.target.value)}
                             placeholder="Search spoken languages..."
-                            className="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 focus:outline-none text-xs text-white mb-2"
+                            className="w-full px-3 py-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] mb-2"
                           />
                           <div className="flex flex-wrap gap-1.5">
                             {PREDEFINED_SPOKEN_LANGUAGES.filter(item => item.toLowerCase().includes(spokenSearch.toLowerCase())).map((item, idx) => {
@@ -1154,8 +1144,8 @@ function CareerDnaPageInner() {
                                   }}
                                   className={`text-[10px] px-2.5 py-1 rounded-lg border transition ${
                                     isSelected
-                                      ? "bg-purple-600/30 border-purple-500 text-purple-300 font-semibold"
-                                      : "bg-white/5 border-white/5 text-gray-400 hover:text-white"
+                                      ? "bg-[#F0F4F2] border-[#1E3A2F] text-[#1E3A2F] font-semibold"
+                                      : "bg-[#FAFAFA] border-[#E5E7EB] text-[#52525B] hover:text-[#B8890D]"
                                   }`}
                                 >
                                   {item} {isSelected ? "✓" : "+"}
@@ -1168,9 +1158,9 @@ function CareerDnaPageInner() {
 
                       <div className="flex flex-wrap gap-1">
                         {formData.languagesKnown.map((l, idx) => (
-                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-purple-500/10 border border-purple-500/20 text-purple-300 px-2 py-0.5 rounded">
+                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] px-2 py-0.5 rounded">
                             {l}
-                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, languagesKnown: prev.languagesKnown.filter(item => item !== l) }))} className="text-purple-400 hover:text-white font-bold ml-0.5">×</button>
+                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, languagesKnown: prev.languagesKnown.filter(item => item !== l) }))} className="text-[#1E3A2F] hover:text-[#B8890D] font-bold ml-0.5">×</button>
                           </span>
                         ))}
                       </div>
@@ -1179,21 +1169,21 @@ function CareerDnaPageInner() {
                     {/* Frameworks Input */}
                     {/* Frameworks Input */}
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1 font-medium">Frameworks</label>
+                      <label className="block text-xs text-[#52525B] mb-1 font-medium">Frameworks</label>
                       <div className="flex gap-1.5 sm:gap-2 mb-2">
                         <input
                           type="text"
                           value={frameworkInput}
                           onChange={e => setFrameworkInput(e.target.value)}
                           placeholder="Or type custom framework..."
-                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-white/5 border border-white/10 focus:outline-none text-xs text-white placeholder:text-[11px] sm:placeholder:text-xs"
+                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] placeholder:text-[11px] sm:placeholder:text-xs"
                         />
                         <button
                           type="button"
                           onClick={() => {
                             setActiveDropdown(activeDropdown === "frameworks" ? null : "frameworks");
                           }}
-                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-medium hover:bg-white/10 flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] text-xs font-medium hover:bg-[#F0F4F2] flex items-center gap-1 cursor-pointer whitespace-nowrap"
                         >
                           Choose ▼
                         </button>
@@ -1205,7 +1195,7 @@ function CareerDnaPageInner() {
                               setFrameworkInput("");
                             }
                           }}
-                          className="px-3 py-2 shrink-0 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
+                          className="px-3 py-2 shrink-0 rounded-xl bg-[#1E3A2F] text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
                         >
                           Add
                         </button>
@@ -1213,13 +1203,13 @@ function CareerDnaPageInner() {
 
                       {/* Dropdown Panel */}
                       {activeDropdown === "frameworks" && (
-                        <div className="p-3 bg-[#0a0712] border border-white/10 rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
+                        <div className="p-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
                           <input
                             type="text"
                             value={frameworkSearch}
                             onChange={e => setFrameworkSearch(e.target.value)}
                             placeholder="Search frameworks..."
-                            className="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 focus:outline-none text-xs text-white mb-2"
+                            className="w-full px-3 py-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] mb-2"
                           />
                           <div className="flex flex-wrap gap-1.5">
                             {PREDEFINED_FRAMEWORKS.filter(item => item.toLowerCase().includes(frameworkSearch.toLowerCase())).map((item, idx) => {
@@ -1237,8 +1227,8 @@ function CareerDnaPageInner() {
                                   }}
                                   className={`text-[10px] px-2.5 py-1 rounded-lg border transition ${
                                     isSelected
-                                      ? "bg-purple-600/30 border-purple-500 text-purple-300 font-semibold"
-                                      : "bg-white/5 border-white/5 text-gray-400 hover:text-white"
+                                      ? "bg-[#F0F4F2] border-[#1E3A2F] text-[#1E3A2F] font-semibold"
+                                      : "bg-[#FAFAFA] border-[#E5E7EB] text-[#52525B] hover:text-[#B8890D]"
                                   }`}
                                 >
                                   {item} {isSelected ? "✓" : "+"}
@@ -1251,9 +1241,9 @@ function CareerDnaPageInner() {
 
                       <div className="flex flex-wrap gap-1">
                         {formData.frameworks.map((f, idx) => (
-                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-purple-500/10 border border-purple-500/20 text-purple-300 px-2 py-0.5 rounded">
+                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] px-2 py-0.5 rounded">
                             {f}
-                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, frameworks: prev.frameworks.filter(item => item !== f) }))} className="text-purple-400 hover:text-white font-bold ml-0.5">×</button>
+                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, frameworks: prev.frameworks.filter(item => item !== f) }))} className="text-[#1E3A2F] hover:text-[#B8890D] font-bold ml-0.5">×</button>
                           </span>
                         ))}
                       </div>
@@ -1261,21 +1251,21 @@ function CareerDnaPageInner() {
 
                     {/* Tools Input */}
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1 font-medium">Tools</label>
+                      <label className="block text-xs text-[#52525B] mb-1 font-medium">Tools</label>
                       <div className="flex gap-1.5 sm:gap-2 mb-2">
                         <input
                           type="text"
                           value={toolInput}
                           onChange={e => setToolInput(e.target.value)}
                           placeholder="Or type custom tool..."
-                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-white/5 border border-white/10 focus:outline-none text-xs text-white placeholder:text-[11px] sm:placeholder:text-xs"
+                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] placeholder:text-[11px] sm:placeholder:text-xs"
                         />
                         <button
                           type="button"
                           onClick={() => {
                             setActiveDropdown(activeDropdown === "tools" ? null : "tools");
                           }}
-                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-medium hover:bg-white/10 flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] text-xs font-medium hover:bg-[#F0F4F2] flex items-center gap-1 cursor-pointer whitespace-nowrap"
                         >
                           Choose ▼
                         </button>
@@ -1287,7 +1277,7 @@ function CareerDnaPageInner() {
                               setToolInput("");
                             }
                           }}
-                          className="px-3 py-2 shrink-0 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
+                          className="px-3 py-2 shrink-0 rounded-xl bg-[#1E3A2F] text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
                         >
                           Add
                         </button>
@@ -1295,13 +1285,13 @@ function CareerDnaPageInner() {
 
                       {/* Dropdown Panel */}
                       {activeDropdown === "tools" && (
-                        <div className="p-3 bg-[#0a0712] border border-white/10 rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
+                        <div className="p-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
                           <input
                             type="text"
                             value={toolSearch}
                             onChange={e => setToolSearch(e.target.value)}
                             placeholder="Search tools..."
-                            className="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 focus:outline-none text-xs text-white mb-2"
+                            className="w-full px-3 py-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] mb-2"
                           />
                           <div className="flex flex-wrap gap-1.5">
                             {PREDEFINED_TOOLS.filter(item => item.toLowerCase().includes(toolSearch.toLowerCase())).map((item, idx) => {
@@ -1319,8 +1309,8 @@ function CareerDnaPageInner() {
                                   }}
                                   className={`text-[10px] px-2.5 py-1 rounded-lg border transition ${
                                     isSelected
-                                      ? "bg-purple-600/30 border-purple-500 text-purple-300 font-semibold"
-                                      : "bg-white/5 border-white/5 text-gray-400 hover:text-white"
+                                      ? "bg-[#F0F4F2] border-[#1E3A2F] text-[#1E3A2F] font-semibold"
+                                      : "bg-[#FAFAFA] border-[#E5E7EB] text-[#52525B] hover:text-[#B8890D]"
                                   }`}
                                 >
                                   {item} {isSelected ? "✓" : "+"}
@@ -1333,9 +1323,9 @@ function CareerDnaPageInner() {
 
                       <div className="flex flex-wrap gap-1">
                         {formData.tools.map((t, idx) => (
-                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-purple-500/10 border border-purple-500/20 text-purple-300 px-2 py-0.5 rounded">
+                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] px-2 py-0.5 rounded">
                             {t}
-                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, tools: prev.tools.filter(item => item !== t) }))} className="text-purple-400 hover:text-white font-bold ml-0.5">×</button>
+                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, tools: prev.tools.filter(item => item !== t) }))} className="text-[#1E3A2F] hover:text-[#B8890D] font-bold ml-0.5">×</button>
                           </span>
                         ))}
                       </div>
@@ -1343,21 +1333,21 @@ function CareerDnaPageInner() {
 
                     {/* Certifications Input */}
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1 font-medium">Certifications</label>
+                      <label className="block text-xs text-[#52525B] mb-1 font-medium">Certifications</label>
                       <div className="flex gap-1.5 sm:gap-2 mb-2">
                         <input
                           type="text"
                           value={certInput}
                           onChange={e => setCertInput(e.target.value)}
                           placeholder="Or type custom certification..."
-                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-white/5 border border-white/10 focus:outline-none text-xs text-white placeholder:text-[11px] sm:placeholder:text-xs"
+                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] placeholder:text-[11px] sm:placeholder:text-xs"
                         />
                         <button
                           type="button"
                           onClick={() => {
                             setActiveDropdown(activeDropdown === "certifications" ? null : "certifications");
                           }}
-                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-medium hover:bg-white/10 flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                          className="px-2.5 sm:px-3 py-2 shrink-0 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] text-xs font-medium hover:bg-[#F0F4F2] flex items-center gap-1 cursor-pointer whitespace-nowrap"
                         >
                           Choose ▼
                         </button>
@@ -1369,7 +1359,7 @@ function CareerDnaPageInner() {
                               setCertInput("");
                             }
                           }}
-                          className="px-3 py-2 shrink-0 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
+                          className="px-3 py-2 shrink-0 rounded-xl bg-[#1E3A2F] text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
                         >
                           Add
                         </button>
@@ -1377,13 +1367,13 @@ function CareerDnaPageInner() {
 
                       {/* Dropdown Panel */}
                       {activeDropdown === "certifications" && (
-                        <div className="p-3 bg-[#0a0712] border border-white/10 rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
+                        <div className="p-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl mb-3 space-y-2 max-h-48 overflow-y-auto animate-in slide-in-from-top-2 duration-150">
                           <input
                             type="text"
                             value={certSearch}
                             onChange={e => setCertSearch(e.target.value)}
                             placeholder="Search certifications..."
-                            className="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 focus:outline-none text-xs text-white mb-2"
+                            className="w-full px-3 py-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] mb-2"
                           />
                           <div className="flex flex-wrap gap-1.5">
                             {PREDEFINED_CERTS.filter(item => item.toLowerCase().includes(certSearch.toLowerCase())).map((item, idx) => {
@@ -1401,8 +1391,8 @@ function CareerDnaPageInner() {
                                   }}
                                   className={`text-[10px] px-2.5 py-1 rounded-lg border transition ${
                                     isSelected
-                                      ? "bg-purple-600/30 border-purple-500 text-purple-300 font-semibold"
-                                      : "bg-white/5 border-white/5 text-gray-400 hover:text-white"
+                                      ? "bg-[#F0F4F2] border-[#1E3A2F] text-[#1E3A2F] font-semibold"
+                                      : "bg-[#FAFAFA] border-[#E5E7EB] text-[#52525B] hover:text-[#B8890D]"
                                   }`}
                                 >
                                   {item} {isSelected ? "✓" : "+"}
@@ -1415,9 +1405,9 @@ function CareerDnaPageInner() {
 
                       <div className="flex flex-wrap gap-1">
                         {formData.certifications.map((c, idx) => (
-                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-purple-500/10 border border-purple-500/20 text-purple-300 px-2 py-0.5 rounded">
+                          <span key={idx} className="inline-flex items-center gap-1 text-[10px] bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] px-2 py-0.5 rounded">
                             {c}
-                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, certifications: prev.certifications.filter(item => item !== c) }))} className="text-purple-400 hover:text-white font-bold ml-0.5">×</button>
+                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, certifications: prev.certifications.filter(item => item !== c) }))} className="text-[#1E3A2F] hover:text-[#B8890D] font-bold ml-0.5">×</button>
                           </span>
                         ))}
                       </div>
@@ -1425,14 +1415,14 @@ function CareerDnaPageInner() {
 
                     {/* Projects Input */}
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1.5 font-medium">Key Projects</label>
+                      <label className="block text-xs text-[#52525B] mb-1.5 font-medium">Key Projects</label>
                       <div className="flex gap-1.5 sm:gap-2 mb-2">
                         <input
                           type="text"
                           value={projectInput}
                           onChange={e => setProjectInput(e.target.value)}
                           placeholder="e.g. Ecommerce Platform using MERN Stack"
-                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-white/5 border border-white/10 focus:outline-none text-xs text-white placeholder:text-[11px] sm:placeholder:text-xs"
+                          className="flex-1 min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] focus:outline-none text-xs text-[#111827] placeholder:text-[11px] sm:placeholder:text-xs"
                         />
                         <button
                           type="button"
@@ -1442,16 +1432,16 @@ function CareerDnaPageInner() {
                               setProjectInput("");
                             }
                           }}
-                          className="px-3 py-2 shrink-0 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
+                          className="px-3 py-2 shrink-0 rounded-xl bg-[#1E3A2F] text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer whitespace-nowrap"
                         >
                           Add
                         </button>
                       </div>
                       <div className="space-y-1">
                         {formData.projects.map((p, idx) => (
-                          <div key={idx} className="flex justify-between items-center text-[10px] bg-white/5 border border-white/10 text-gray-300 px-2 py-1.5 rounded">
+                          <div key={idx} className="flex justify-between items-center text-[10px] bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] px-2 py-1.5 rounded">
                             <span>{p}</span>
-                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, projects: prev.projects.filter(item => item !== p) }))} className="text-rose-400 hover:text-rose-300 font-bold ml-2">×</button>
+                            <button type="button" onClick={() => setFormData(prev => ({ ...prev, projects: prev.projects.filter(item => item !== p) }))} className="text-rose-600 hover:text-rose-700 font-bold ml-2">×</button>
                           </div>
                         ))}
                       </div>
@@ -1465,7 +1455,7 @@ function CareerDnaPageInner() {
                     <button
                       type="button"
                       onClick={() => setActiveStep(prev => prev - 1)}
-                      className="px-6 py-2.5 rounded-full border border-white/10 bg-white/5 text-gray-300 hover:text-white transition text-xs font-semibold cursor-pointer"
+                      className="px-6 py-2.5 rounded-full border border-[#E5E7EB] bg-[#FAFAFA] text-[#52525B] hover:text-[#B8890D] transition text-xs font-semibold cursor-pointer"
                     >
                       Back
                     </button>
@@ -1473,7 +1463,7 @@ function CareerDnaPageInner() {
                     <button
                       type="button"
                       onClick={() => { if (profile) setIsEditing(false); }}
-                      className="px-6 py-2.5 rounded-full border border-white/10 bg-white/5 text-gray-300 hover:text-white transition text-xs font-semibold cursor-pointer"
+                      className="px-6 py-2.5 rounded-full border border-[#E5E7EB] bg-[#FAFAFA] text-[#52525B] hover:text-[#B8890D] transition text-xs font-semibold cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1483,7 +1473,7 @@ function CareerDnaPageInner() {
                     <button
                       type="button"
                       onClick={handleContinue}
-                      className="px-6 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white transition text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                      className="px-6 py-2.5 rounded-full bg-[#1E3A2F] hover:bg-[#142921] text-white transition text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                     >
                       Continue <ArrowRight size={14} />
                     </button>
@@ -1492,7 +1482,7 @@ function CareerDnaPageInner() {
                       type="button"
                       onClick={handleSubmit}
                       disabled={analysing}
-                      className="px-6 py-2.5 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-semibold hover:shadow-sm transition-all text-xs flex items-center gap-2 cursor-pointer"
+                      className="px-6 py-2.5 rounded-full bg-[#1E3A2F] text-white font-semibold hover:shadow-sm transition-all text-xs flex items-center gap-2 cursor-pointer"
                     >
                       {analysing && <RefreshCw size={12} className="animate-spin" />}
                       {analysing ? "Analyzing Internship DNA..." : "Generate Internship DNA Analysis"}
@@ -1504,45 +1494,45 @@ function CareerDnaPageInner() {
 
             {/* Live Progress Preview (Right panel inside onboarding / edit mode) */}
             <div className="space-y-6">
-              <div className="rounded-[2.5rem] border border-white/5 bg-[#0f0a1a]/40 backdrop-blur-xl p-6 space-y-4">
+              <div className="rounded-2xl border border-[#E5E7EB] border-t-4 border-t-[#D4AF37] bg-[#FFFFFF] p-6 space-y-4 shadow-xs">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="text-purple-400" />
-                  <h3 className="text-md font-bold text-white">Live Progress Preview</h3>
+                  <TrendingUp className="text-[#D4AF37]" size={18} />
+                  <h3 className="text-base font-bold text-[#111827]">Live Progress Preview</h3>
                 </div>
                 
                 {/* Progress bar */}
                 <div className="space-y-1">
-                  <div className="flex justify-between text-xs text-gray-300">
+                  <div className="flex justify-between text-xs text-[#52525B]">
                     <span className="font-semibold">Completeness</span>
-                    <span className="font-bold text-purple-400">{progressMetrics.percentage}%</span>
+                    <span className="font-bold text-[#1E3A2F]">{progressMetrics.percentage}%</span>
                   </div>
-                  <div className="w-full h-3 rounded-full bg-white/5 overflow-hidden border border-white/10">
+                  <div className="w-full h-3 rounded-full bg-[#FAFAFA] overflow-hidden border border-[#E5E7EB]">
                     <div
-                      className="h-full bg-gradient-to-r from-purple-500 to-fuchsia-500 transition-all duration-300 ease-out"
+                      className="h-full bg-[#1E3A2F] transition-all duration-300 ease-out"
                       style={{ width: `${progressMetrics.percentage}%` }}
                     />
                   </div>
                 </div>
 
                 {/* Estimate */}
-                <div className="p-3 bg-purple-500/10 border border-purple-500/20 rounded-xl">
-                  <span className="block text-[9px] text-purple-300 font-bold uppercase tracking-wider mb-0.5">Estimated Improvement:</span>
-                  <span className="text-sm font-extrabold text-white">
+                <div className="p-3 bg-[#F0F4F2] border border-[#E5E7EB] rounded-xl">
+                  <span className="block text-[9px] text-[#1E3A2F] font-bold uppercase tracking-wider mb-0.5">Estimated Improvement:</span>
+                  <span className="text-sm font-extrabold text-[#111827]">
                     +{progressMetrics.estimatedImprovement}% after completing missing items
                   </span>
                 </div>
 
                 {/* Live Checklist */}
                 <div className="space-y-1.5 pt-2 border-t border-white/[0.05]">
-                  <span className="block text-[10px] text-gray-500 uppercase tracking-widest font-bold">Profile Checklist:</span>
+                  <span className="block text-[10px] text-[#52525B] uppercase tracking-widest font-bold">Profile Checklist:</span>
                   {progressMetrics.checklist.map((item, idx) => (
-                    <div key={idx} className="flex gap-2 text-xs items-center text-gray-300">
+                    <div key={idx} className="flex gap-2 text-xs items-center text-[#52525B]">
                       {item.checked ? (
-                        <CheckSquare size={13} className="text-purple-400 shrink-0" />
+                        <CheckSquare size={13} className="text-[#1E3A2F] shrink-0" />
                       ) : (
-                        <Square size={13} className="text-gray-600 shrink-0" />
+                        <Square size={13} className="text-[#52525B] shrink-0" />
                       )}
-                      <span className={item.checked ? "text-gray-300 font-medium" : "text-gray-500"}>{item.label}</span>
+                      <span className={item.checked ? "text-[#52525B] font-medium" : "text-[#52525B]"}>{item.label}</span>
                     </div>
                   ))}
                 </div>
@@ -1564,18 +1554,18 @@ function CareerDnaPageInner() {
               )}
 
               {/* CAREER PROGRESS SECTION (Placed right at the top of the feed) */}
-              <div className="rounded-[2.5rem] border border-white/5 bg-[#0f0a1a]/40 backdrop-blur-xl p-8 space-y-6 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-[40px] pointer-events-none"></div>
+              <div className="rounded-[2.5rem] border border-[#E5E7EB] bg-[#FFFFFF] backdrop-blur-xl p-8 space-y-6 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#F0F4F2] rounded-full blur-[40px] pointer-events-none"></div>
                 <div className="flex justify-between items-center">
-                  <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                    <TrendingUp className="text-purple-400" />
+                  <h3 className="text-xl font-bold text-[#111827] flex items-center gap-2">
+                    <TrendingUp className="text-[#1E3A2F]" />
                     Career Progress
                   </h3>
                   {analysis?.readinessLevel && (
                     <span className={`inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full font-bold border ${
-                      analysis.readinessLevel === "High Ready" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" :
+                      analysis.readinessLevel === "High Ready" ? "bg-emerald-500/10 text-emerald-700 border-emerald-500/20" :
                       analysis.readinessLevel === "Medium Ready" ? "bg-yellow-500/10 text-yellow-400 border-yellow-500/20" :
-                      "bg-rose-500/10 text-rose-400 border-rose-500/20"
+                      "bg-rose-500/10 text-rose-600 border-rose-500/20"
                     }`}>
                       {analysis.readinessLevel === "High Ready" ? (
                         <><Icon3D name="status-green" size={13} /><span>High Ready</span></>
@@ -1591,43 +1581,43 @@ function CareerDnaPageInner() {
                 <div className="space-y-4">
                   {/* Progress bar */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between text-xs text-gray-300">
+                    <div className="flex justify-between text-xs text-[#52525B]">
                       <span className="font-semibold">Profile Completeness</span>
-                      <span className="font-bold text-purple-400 text-sm">{progressMetrics.percentage}%</span>
+                      <span className="font-bold text-[#1E3A2F] text-sm">{progressMetrics.percentage}%</span>
                     </div>
-                    <div className="w-full h-3 rounded-full bg-white/5 overflow-hidden border border-white/10">
+                    <div className="w-full h-3 rounded-full bg-[#FAFAFA] overflow-hidden border border-[#E5E7EB]">
                       <div
-                        className="h-full bg-gradient-to-r from-purple-500 to-fuchsia-500 transition-all duration-300"
+                        className="h-full bg-[#1E3A2F] transition-all duration-300"
                         style={{ width: `${progressMetrics.percentage}%` }}
                       />
                     </div>
                   </div>
 
                   {/* Estimated profile improvement */}
-                  <div className="p-4 bg-purple-500/10 border border-purple-500/20 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="p-4 bg-[#F0F4F2] border border-[#E5E7EB] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <span className="block text-[10px] text-purple-400 font-bold uppercase tracking-wider mb-0.5">Estimated Improvement:</span>
-                      <p className="text-sm font-extrabold text-white">
+                      <span className="block text-[10px] text-[#1E3A2F] font-bold uppercase tracking-wider mb-0.5">Estimated Improvement:</span>
+                      <p className="text-sm font-extrabold text-[#111827]">
                         +{progressMetrics.estimatedImprovement}% after completing missing items
                       </p>
                     </div>
-                    <span className="text-[10px] text-gray-500 italic">Estimated from profile items</span>
+                    <span className="text-[10px] text-[#52525B] italic">Estimated from profile items</span>
                   </div>
 
                   {/* Checklist and missing suggestions grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/[0.05]">
                     {/* Checklist */}
                     <div className="space-y-2">
-                      <span className="block text-[10px] text-gray-500 uppercase tracking-widest font-bold">Profile Checklist:</span>
+                      <span className="block text-[10px] text-[#52525B] uppercase tracking-widest font-bold">Profile Checklist:</span>
                       <div className="space-y-1.5">
                         {progressMetrics.checklist.map((item, idx) => (
-                          <div key={idx} className="flex gap-2 text-xs items-center text-gray-300">
+                          <div key={idx} className="flex gap-2 text-xs items-center text-[#52525B]">
                             {item.checked ? (
-                              <CheckSquare size={14} className="text-purple-400 shrink-0" />
+                              <CheckSquare size={14} className="text-[#1E3A2F] shrink-0" />
                             ) : (
-                              <Square size={14} className="text-gray-600 shrink-0" />
+                              <Square size={14} className="text-[#52525B] shrink-0" />
                             )}
-                            <span className={item.checked ? "text-gray-300 font-semibold" : "text-gray-500"}>
+                            <span className={item.checked ? "text-[#52525B] font-semibold" : "text-[#52525B]"}>
                               {item.label}
                             </span>
                           </div>
@@ -1637,16 +1627,16 @@ function CareerDnaPageInner() {
 
                     {/* Suggestions recommendations */}
                     <div className="space-y-2">
-                      <span className="block text-[10px] text-gray-500 uppercase tracking-widest font-bold">Suggested Actions:</span>
+                      <span className="block text-[10px] text-[#52525B] uppercase tracking-widest font-bold">Suggested Actions:</span>
                       <div className="space-y-1.5">
                         {progressMetrics.suggestions.map((s, idx) => (
-                          <div key={idx} className="flex gap-2 text-xs items-start text-purple-300">
-                            <span className="text-purple-400">•</span>
+                          <div key={idx} className="flex gap-2 text-xs items-start text-[#1E3A2F]">
+                            <span className="text-[#1E3A2F]">•</span>
                             <span>{s}</span>
                           </div>
                         ))}
                         {progressMetrics.suggestions.length === 0 && (
-                          <div className="text-xs text-emerald-400 flex items-center gap-1 font-semibold">
+                          <div className="text-xs text-emerald-700 flex items-center gap-1 font-semibold">
                             <CheckCircle size={14} /> Congratulations! Your profile is 100% complete!
                           </div>
                         )}
@@ -1661,14 +1651,14 @@ function CareerDnaPageInner() {
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-2">
                   <div className="flex items-center gap-3">
-                    <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                      <Briefcase className="text-purple-400" />
+                    <h3 className="text-lg font-bold text-[#111827] flex items-center gap-2">
+                      <Briefcase className="text-[#1E3A2F]" />
                       Recommended Internships
                     </h3>
                     <button
                       onClick={() => triggerAnalysis(formData, true)}
                       disabled={analysing}
-                      className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-600/80 hover:bg-purple-600 border border-purple-500/30 text-white transition text-xs font-bold cursor-pointer shadow-sm hover:shadow-sm"
+                      className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0F4F2] hover:bg-[#1E3A2F] border border-[#E5E7EB] text-[#1E3A2F] hover:text-white transition text-xs font-bold cursor-pointer shadow-sm hover:shadow-sm"
                     >
                       <RefreshCw size={12} className={analysing ? "animate-spin" : ""} />
                       {analysing ? "Syncing..." : "Sync AI"}
@@ -1681,8 +1671,8 @@ function CareerDnaPageInner() {
                         onClick={() => setActiveFilter(f as any)}
                         className={`px-3 py-1.5 rounded-full border text-[10px] font-bold transition cursor-pointer ${
                           activeFilter === f
-                            ? "bg-purple-600 border-purple-500 text-white shadow-md shadow-purple-500/10"
-                            : "bg-white/5 border-white/5 text-gray-400 hover:text-white"
+                            ? "bg-[#1E3A2F] border-[#1E3A2F] text-white shadow-md shadow-purple-500/10"
+                            : "bg-[#FAFAFA] border-[#E5E7EB] text-[#52525B] hover:text-[#B8890D]"
                         }`}
                       >
                         {f}
@@ -1693,7 +1683,7 @@ function CareerDnaPageInner() {
 
                 <div className="grid grid-cols-1 gap-4">
                   {filteredOpportunities.length === 0 ? (
-                    <div className="text-center py-12 bg-white/[0.01] border border-white/5 rounded-2xl text-gray-500 text-sm">
+                    <div className="text-center py-12 bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl text-[#52525B] text-sm">
                       {(!analysis?.opportunities || analysis.opportunities.length === 0)
                         ? "No active internships matching your profile are currently available."
                         : activeFilter === "High Match"
@@ -1709,21 +1699,21 @@ function CareerDnaPageInner() {
                       {filteredOpportunities.slice(0, visibleCount).map((opp: CareerOpportunity) => (
                         <div
                           key={opp.id}
-                          className="p-6 rounded-[2rem] border border-white/5 bg-[#0f0a1a]/30 hover:bg-[#0f0a1a]/50 transition-all flex flex-col justify-between gap-4 relative overflow-hidden"
+                          className="p-6 rounded-[2rem] border border-[#E5E7EB] bg-[#FAFAFA] hover:bg-[#FAFAFA] transition-all flex flex-col justify-between gap-4 relative overflow-hidden"
                         >
                           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                             <div className="space-y-1.5">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-xs text-purple-300 font-extrabold tracking-wider">
+                                <span className="px-2.5 py-1 rounded-full bg-[#F0F4F2] border border-[#E5E7EB] text-xs text-[#1E3A2F] font-extrabold tracking-wider">
                                   {opp.matchScore || 85}% MATCH
                                 </span>
                                  {opp.stipend && !opp.stipend.toLowerCase().includes("unstop") && (
-                                   <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-300 font-bold">
+                                   <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-[#1E3A2F] font-bold">
                                      {opp.stipend}
                                    </span>
                                  )}
                                 {opp.duration && (
-                                  <span className="px-2 py-0.5 rounded bg-purple-500/10 border border-purple-500/20 text-[10px] text-purple-300 font-bold">
+                                  <span className="px-2 py-0.5 rounded bg-[#F0F4F2] border border-[#E5E7EB] text-[10px] text-[#1E3A2F] font-bold">
                                     {opp.duration}
                                   </span>
                                 )}
@@ -1734,16 +1724,16 @@ function CareerDnaPageInner() {
                                 )}
                               </div>
 
-                              <h4 className="text-lg font-bold text-white flex items-center gap-2 pt-1">
+                              <h4 className="text-lg font-bold text-[#111827] flex items-center gap-2 pt-1">
                                 {opp.role}
-                                {opp.verified !== false && <span className="text-emerald-400 text-xs" title="Verified Opportunity">✓</span>}
+                                {opp.verified !== false && <span className="text-emerald-700 text-xs" title="Verified Opportunity">✓</span>}
                               </h4>
-                              <p className="text-xs text-gray-400">
-                                <strong className="text-gray-200 font-semibold">{opp.company}</strong> · {opp.location}
+                              <p className="text-xs text-[#52525B]">
+                                <strong className="text-[#111827] font-semibold">{opp.company}</strong> · {opp.location}
                               </p>
 
                               {opp.deadline && (
-                                <p className="text-[11px] text-amber-300 font-semibold flex items-center gap-1">
+                                <p className="text-[11px] text-[#9E7600] font-semibold flex items-center gap-1">
                                   Registration Deadline: {new Date(opp.deadline).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" })}
                                 </p>
                               )}
@@ -1752,7 +1742,7 @@ function CareerDnaPageInner() {
                             <div className="flex gap-2 flex-wrap sm:flex-nowrap items-center shrink-0">
                               <button
                                 onClick={() => setSelectedEligibleMat(opp)}
-                                className="px-3.5 py-2 rounded-full border border-white/10 hover:border-white/20 text-gray-300 hover:text-white text-[10px] font-semibold cursor-pointer"
+                                className="px-3.5 py-2 rounded-full border border-[#E5E7EB] hover:border-white/20 text-[#52525B] hover:text-[#B8890D] text-[10px] font-semibold cursor-pointer"
                               >
                                 Match Details
                               </button>
@@ -1761,7 +1751,7 @@ function CareerDnaPageInner() {
                                   href={ensureDirectApplyUrl(opp.company, opp.applyLink, opp.role)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="px-5 py-2 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold shadow-sm transition-all cursor-pointer text-center inline-flex items-center gap-1.5"
+                                  className="px-5 py-2 rounded-full bg-[#1E3A2F]  text-white text-xs font-bold shadow-sm transition-all cursor-pointer text-center inline-flex items-center gap-1.5"
                                 >
                                   <span>Apply Now</span>
                                   <ExternalLink size={12} />
@@ -1769,7 +1759,7 @@ function CareerDnaPageInner() {
                               ) : (
                                 <button
                                   disabled
-                                  className="px-4 py-2 rounded-full bg-white/5 border border-white/5 text-gray-500 text-[10px] font-semibold cursor-not-allowed"
+                                  className="px-4 py-2 rounded-full bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] text-[10px] font-semibold cursor-not-allowed"
                                 >
                                   Registration link unavailable
                                 </button>
@@ -1778,35 +1768,35 @@ function CareerDnaPageInner() {
                           </div>
 
                           {/* Matched & Missing Skills Breakdown */}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/[0.015] border border-white/5 rounded-2xl p-3.5">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/[0.015] border border-[#E5E7EB] rounded-2xl p-3.5">
                             {/* Matched Skills */}
                             <div className="space-y-1">
-                              <span className="block text-[10px] text-emerald-400 font-bold uppercase tracking-wider">✓ Matched Skills:</span>
+                              <span className="block text-[10px] text-emerald-700 font-bold uppercase tracking-wider">✓ Matched Skills:</span>
                               <div className="flex flex-wrap gap-1">
                                 {(opp.matchedSkills || opp.matchReasons || []).length > 0 ? (
                                   (opp.matchedSkills || opp.matchReasons).map((sk: string, idx: number) => (
-                                    <span key={idx} className="text-[10px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2 py-0.5 rounded-lg font-medium">
+                                    <span key={idx} className="text-[10px] bg-emerald-500/10 text-[#1E3A2F] border border-emerald-500/20 px-2 py-0.5 rounded-lg font-medium">
                                       ✓ {sk}
                                     </span>
                                   ))
                                 ) : (
-                                  <span className="text-[10px] text-gray-500">General qualification match</span>
+                                  <span className="text-[10px] text-[#52525B]">General qualification match</span>
                                 )}
                               </div>
                             </div>
 
                             {/* Missing Skills */}
                             <div className="space-y-1">
-                              <span className="block text-[10px] text-rose-400 font-bold uppercase tracking-wider">✗ Missing Skills:</span>
+                              <span className="block text-[10px] text-rose-600 font-bold uppercase tracking-wider">✗ Missing Skills:</span>
                               <div className="flex flex-wrap gap-1">
                                 {opp.missingSkills && opp.missingSkills.length > 0 ? (
                                   opp.missingSkills.map((s, idx) => (
-                                    <span key={idx} className="text-[10px] bg-rose-500/10 text-rose-300 border border-rose-500/20 px-2 py-0.5 rounded-lg font-medium">
+                                    <span key={idx} className="text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/20 px-2 py-0.5 rounded-lg font-medium">
                                       ! {s}
                                     </span>
                                   ))
                                 ) : (
-                                  <span className="text-[10px] text-emerald-400 font-medium">No missing skills detected!</span>
+                                  <span className="text-[10px] text-emerald-700 font-medium">No missing skills detected!</span>
                                 )}
                               </div>
                             </div>
@@ -1817,12 +1807,12 @@ function CareerDnaPageInner() {
                         <div className="flex flex-col items-center justify-center pt-6 pb-2">
                           <button
                             onClick={() => setVisibleCount(prev => prev + 6)}
-                            className="px-6 py-3 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 font-bold text-xs transition-all flex items-center gap-2 cursor-pointer shadow-sm"
+                            className="px-6 py-3 rounded-full border border-[#E5E7EB] bg-[#F0F4F2] hover:bg-[#F0F4F2] text-[#1E3A2F] font-bold text-xs transition-all flex items-center gap-2 cursor-pointer shadow-sm"
                           >
                             <Layers size={14} />
                             Load More Opportunities ({filteredOpportunities.length - visibleCount} remaining)
                           </button>
-                          <p className="text-[11px] text-gray-500 mt-2 font-medium">
+                          <p className="text-[11px] text-[#52525B] mt-2 font-medium">
                             Showing {Math.min(visibleCount, filteredOpportunities.length)} of {filteredOpportunities.length} matched opportunities
                           </p>
                         </div>
@@ -1833,39 +1823,39 @@ function CareerDnaPageInner() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: AI Improvement Advisor & Hub integrations */}
+            {/* RIGHT COLUMN: Improvement Advisor & Hub integrations */}
             <div className="space-y-6">
               
-              {/* AI Improvement Advisor */}
-              <div className="rounded-[2.5rem] border border-white/5 bg-[#0f0a1a]/40 backdrop-blur-xl p-6 space-y-4">
-                <h3 className="text-md font-bold text-white flex items-center gap-2">
-                  AI Improvement Advisor
+              {/* Improvement Advisor */}
+              <div className="rounded-[2.5rem] border border-[#E5E7EB] bg-[#FFFFFF] backdrop-blur-xl p-6 space-y-4">
+                <h3 className="text-md font-bold text-[#111827] flex items-center gap-2">
+                  Improvement Advisor
                 </h3>
                 <div className="space-y-2.5">
                   {analysis?.suggestions?.map((s: string, idx: number) => (
-                    <div key={idx} className="flex gap-2.5 text-xs items-start text-gray-300 bg-white/[0.01] border border-white/5 rounded-xl p-3">
-                      <TrendingUp size={14} className="text-purple-400 flex-shrink-0 mt-0.5" />
+                    <div key={idx} className="flex gap-2.5 text-xs items-start text-[#52525B] bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-3">
+                      <TrendingUp size={14} className="text-[#1E3A2F] flex-shrink-0 mt-0.5" />
                       <span>{s}</span>
                     </div>
                   ))}
                   {(!analysis?.suggestions || analysis.suggestions.length === 0) && (
-                    <p className="text-xs text-gray-500">No suggestions available.</p>
+                    <p className="text-xs text-[#52525B]">No suggestions available.</p>
                   )}
                 </div>
               </div>
 
-              {/* AI Career Roadmap */}
+              {/* Career Roadmap */}
               {analysis?.roadmap && analysis.roadmap.length > 0 && (
-                <div className="rounded-[2.5rem] border border-white/5 bg-[#0f0a1a]/40 backdrop-blur-xl p-6 space-y-4">
-                  <h3 className="text-md font-bold text-white flex items-center gap-2">
-                    <TrendingUp className="text-purple-400" />
-                    AI Career Roadmap
+                <div className="rounded-[2.5rem] border border-[#E5E7EB] bg-[#FFFFFF] backdrop-blur-xl p-6 space-y-4">
+                  <h3 className="text-md font-bold text-[#111827] flex items-center gap-2">
+                    <TrendingUp className="text-[#1E3A2F]" />
+                    Career Roadmap
                   </h3>
-                  <div className="relative pl-4 border-l border-purple-500/30 space-y-4 py-1">
+                  <div className="relative pl-4 border-l border-[#E5E7EB] space-y-4 py-1">
                     {analysis.roadmap.map((step: string, idx: number) => (
-                      <div key={idx} className="relative text-xs text-gray-300">
+                      <div key={idx} className="relative text-xs text-[#52525B]">
                         <div className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-purple-500 border border-[#05030a] shadow-sm" />
-                        <span className="font-bold text-white block mb-0.5">Phase {formatSerial(idx + 1)}</span>
+                        <span className="font-bold text-[#111827] block mb-0.5">Phase {formatSerial(idx + 1)}</span>
                         <span>{step}</span>
                       </div>
                     ))}
@@ -1875,18 +1865,18 @@ function CareerDnaPageInner() {
 
               {/* Technical Skill Gaps & Course Recommendations */}
               {((analysis?.skillGap && analysis.skillGap.length > 0) || (analysis?.learningRecommendations && analysis.learningRecommendations.length > 0)) && (
-                <div className="rounded-[2.5rem] border border-white/5 bg-[#0f0a1a]/40 backdrop-blur-xl p-6 space-y-4">
-                  <h3 className="text-md font-bold text-white flex items-center gap-2">
-                    <Code className="text-purple-400" />
+                <div className="rounded-[2.5rem] border border-[#E5E7EB] bg-[#FFFFFF] backdrop-blur-xl p-6 space-y-4">
+                  <h3 className="text-md font-bold text-[#111827] flex items-center gap-2">
+                    <Code className="text-[#1E3A2F]" />
                     Skill Gaps & Learning
                   </h3>
                   <div className="space-y-3">
                     {analysis?.skillGap && analysis.skillGap.length > 0 && (
                       <div className="space-y-1.5">
-                        <span className="block text-[10px] text-rose-400 font-bold uppercase tracking-wider">Identified Skill Gaps:</span>
+                        <span className="block text-[10px] text-rose-600 font-bold uppercase tracking-wider">Identified Skill Gaps:</span>
                         <div className="flex flex-wrap gap-1.5">
                           {analysis.skillGap.map((gap: string, idx: number) => (
-                            <span key={idx} className="text-[10px] bg-rose-500/10 text-rose-300 border border-rose-500/20 px-2 py-0.5 rounded font-medium">
+                            <span key={idx} className="text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/20 px-2 py-0.5 rounded font-medium">
                               {gap}
                             </span>
                           ))}
@@ -1895,8 +1885,8 @@ function CareerDnaPageInner() {
                     )}
                     {analysis?.learningRecommendations && analysis.learningRecommendations.length > 0 && (
                       <div className="space-y-1.5 pt-2 border-t border-white/[0.05]">
-                        <span className="block text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Learning Suggestions:</span>
-                        <ul className="list-disc pl-4 text-xs text-gray-300 space-y-1">
+                        <span className="block text-[10px] text-emerald-700 font-bold uppercase tracking-wider">Learning Suggestions:</span>
+                        <ul className="list-disc pl-4 text-xs text-[#52525B] space-y-1">
                           {analysis.learningRecommendations.map((rec: string, idx: number) => (
                             <li key={idx}>{rec}</li>
                           ))}
@@ -1908,38 +1898,38 @@ function CareerDnaPageInner() {
               )}
 
               {/* Paperino Integration Hub */}
-              <div className="rounded-[2.5rem] border border-white/5 bg-[#0f0a1a]/40 backdrop-blur-xl p-6 space-y-4">
-                <h3 className="text-md font-bold text-white flex items-center gap-2">
-                  <Layers className="text-purple-400" />
+              <div className="rounded-[2.5rem] border border-[#E5E7EB] bg-[#FFFFFF] backdrop-blur-xl p-6 space-y-4">
+                <h3 className="text-md font-bold text-[#111827] flex items-center gap-2">
+                  <Layers className="text-[#1E3A2F]" />
                   Paperino Integration Hub
                 </h3>
                 <div className="grid grid-cols-1 gap-2 text-xs">
-                  <Link href="/ats" className="flex items-center justify-between p-3 rounded-xl border border-white/5 hover:border-white/10 hover:bg-white/5 text-gray-300 hover:text-white transition">
+                  <Link href="/ats" className="flex items-center justify-between p-3 rounded-xl border border-[#E5E7EB] hover:border-[#E5E7EB] hover:bg-[#FAFAFA] text-[#52525B] hover:text-[#B8890D] transition">
                     <span className="flex items-center gap-2">
-                      <Code size={14} className="text-purple-400" /> ATS Resume Analyzer
+                      <Code size={14} className="text-[#1E3A2F]" /> ATS Resume Analyzer
                     </span>
-                    <span className="text-[10px] text-gray-500">Scan score</span>
+                    <span className="text-[10px] text-[#52525B]">Scan score</span>
                   </Link>
 
-                  <Link href="/gpa" className="flex items-center justify-between p-3 rounded-xl border border-white/5 hover:border-white/10 hover:bg-white/5 text-gray-300 hover:text-white transition">
+                  <Link href="/gpa" className="flex items-center justify-between p-3 rounded-xl border border-[#E5E7EB] hover:border-[#E5E7EB] hover:bg-[#FAFAFA] text-[#52525B] hover:text-[#B8890D] transition">
                     <span className="flex items-center gap-2">
-                      <GraduationCap size={14} className="text-purple-400" /> GPA / CGPA Calculator
+                      <GraduationCap size={14} className="text-[#1E3A2F]" /> GPA / CGPA Calculator
                     </span>
-                    <span className="text-[10px] text-gray-500">Grade target</span>
+                    <span className="text-[10px] text-[#52525B]">Grade target</span>
                   </Link>
 
-                  <Link href="/attendance-mafia" className="flex items-center justify-between p-3 rounded-xl border border-white/5 hover:border-white/10 hover:bg-white/5 text-gray-300 hover:text-white transition">
+                  <Link href="/attendance-mafia" className="flex items-center justify-between p-3 rounded-xl border border-[#E5E7EB] hover:border-[#E5E7EB] hover:bg-[#FAFAFA] text-[#52525B] hover:text-[#B8890D] transition">
                     <span className="flex items-center gap-2">
-                      <Shield size={14} className="text-purple-400" /> Attendance Shield
+                      <Shield size={14} className="text-[#1E3A2F]" /> Attendance Shield
                     </span>
-                    <span className="text-[10px] text-gray-500">Alert bypass</span>
+                    <span className="text-[10px] text-[#52525B]">Alert bypass</span>
                   </Link>
 
-                  <Link href="/pulse" className="flex items-center justify-between p-3 rounded-xl border border-white/5 hover:border-white/10 hover:bg-white/5 text-gray-300 hover:text-white transition">
+                  <Link href="/pulse" className="flex items-center justify-between p-3 rounded-xl border border-[#E5E7EB] hover:border-[#E5E7EB] hover:bg-[#FAFAFA] text-[#52525B] hover:text-[#B8890D] transition">
                     <span className="flex items-center gap-2">
-                      <Bell size={14} className="text-purple-400" /> Paperino Pulse
+                      <Bell size={14} className="text-[#1E3A2F]" /> Paperino Pulse
                     </span>
-                    <span className="text-[10px] text-gray-500">Recruitment</span>
+                    <span className="text-[10px] text-[#52525B]">Recruitment</span>
                   </Link>
                 </div>
               </div>
@@ -1951,39 +1941,39 @@ function CareerDnaPageInner() {
 
       {/* ELIGIBILITY DIALOG MODAL */}
       {selectedEligibleMat && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm animate-in fade-in duration-200">
           <div className="absolute inset-0" onClick={() => setSelectedEligibleMat(null)}></div>
-          <div className="relative w-full max-w-md bg-[#0c0916] border border-white/10 rounded-[2.5rem] p-6 shadow-2xl z-10 space-y-4">
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+          <div className="relative w-full max-w-md bg-[#FFFFFF] border border-[#E5E7EB] rounded-[2.5rem] p-6 shadow-2xl z-10 space-y-4">
+            <h3 className="text-lg font-bold text-[#111827] flex items-center gap-2">
               <AlertTriangle className="text-yellow-400" />
               Eligibility Analysis
             </h3>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-[#52525B]">
               Breakdown of qualifications for **{selectedEligibleMat.role}** at **{selectedEligibleMat.company}**.
             </p>
 
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <span className="block text-[10px] text-gray-500 uppercase tracking-widest font-bold">Requirement checks:</span>
+                <span className="block text-[10px] text-[#52525B] uppercase tracking-widest font-bold">Requirement checks:</span>
                 {selectedEligibleMat.eligibilityBreakdown?.reasons?.map((r, idx) => (
-                  <div key={idx} className="flex gap-2 text-xs text-rose-300 items-start">
+                  <div key={idx} className="flex gap-2 text-xs text-rose-700 items-start">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0 mt-1.5"></span>
                     <span>{r}</span>
                   </div>
                 ))}
                 {(!selectedEligibleMat.eligibilityBreakdown?.reasons || selectedEligibleMat.eligibilityBreakdown.reasons.length === 0) && (
-                  <div className="flex gap-2 text-xs text-emerald-300 items-center">
-                    <span className="text-emerald-400 font-bold">✓</span> You meet all minimum criteria.
+                  <div className="flex gap-2 text-xs text-[#1E3A2F] items-center">
+                    <span className="text-emerald-700 font-bold">✓</span> You meet all minimum criteria.
                   </div>
                 )}
               </div>
 
               {selectedEligibleMat.eligibilityBreakdown?.suggestions && selectedEligibleMat.eligibilityBreakdown.suggestions.length > 0 && (
                 <div className="pt-2 border-t border-white/[0.05] space-y-1.5">
-                  <span className="block text-[10px] text-purple-400 uppercase tracking-widest font-bold">Action items to qualify:</span>
+                  <span className="block text-[10px] text-[#1E3A2F] uppercase tracking-widest font-bold">Action items to qualify:</span>
                   {selectedEligibleMat.eligibilityBreakdown.suggestions.map((s, idx) => (
-                    <div key={idx} className="flex gap-2 text-xs text-gray-300 items-start">
-                      <span className="text-purple-400">•</span>
+                    <div key={idx} className="flex gap-2 text-xs text-[#52525B] items-start">
+                      <span className="text-[#1E3A2F]">•</span>
                       <span>{s}</span>
                     </div>
                   ))}
@@ -1994,7 +1984,7 @@ function CareerDnaPageInner() {
             <div className="pt-4 flex justify-end">
               <button
                 onClick={() => setSelectedEligibleMat(null)}
-                className="px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold transition animate-hover"
+                className="px-5 py-2 rounded-full bg-[#FAFAFA] border border-[#E5E7EB] hover:bg-[#F0F4F2] text-xs font-semibold transition animate-hover"
               >
                 Close
               </button>
@@ -2007,18 +1997,18 @@ function CareerDnaPageInner() {
       {showProfileModal && profile && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
           <div className="absolute inset-0" onClick={() => setShowProfileModal(false)}></div>
-          <div className="relative w-full max-w-3xl max-h-[85vh] bg-[#0c0916] border border-white/10 rounded-[2.5rem] p-6 sm:p-8 shadow-2xl z-10 flex flex-col justify-between">
+          <div className="relative w-full max-w-3xl max-h-[85vh] bg-[#FFFFFF] border border-[#E5E7EB] rounded-[2.5rem] p-6 sm:p-8 shadow-2xl z-10 flex flex-col justify-between">
             <div className="flex justify-between items-center mb-6 border-b border-white/[0.05] pb-4">
               <div>
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                  <BrainCircuit className="text-purple-400" />
+                <h2 className="text-xl font-bold text-[#111827] flex items-center gap-2">
+                  <Compass className="text-[#1E3A2F]" />
                   Your Internship DNA Profile
                 </h2>
-                <p className="text-xs text-gray-500">Comprehensive structured summary of your professional assets.</p>
+                <p className="text-xs text-[#52525B]">Comprehensive structured summary of your professional assets.</p>
               </div>
               <button
                 onClick={() => setShowProfileModal(false)}
-                className="w-8 h-8 rounded-full bg-white/5 border border-white/10 text-gray-400 hover:text-white transition flex items-center justify-center"
+                className="w-8 h-8 rounded-full bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] hover:text-[#B8890D] transition flex items-center justify-center"
               >
                 <X size={16} />
               </button>
@@ -2028,128 +2018,128 @@ function CareerDnaPageInner() {
             <div className="flex-1 overflow-y-auto space-y-6 pr-2">
               
               {/* SECTION 1: Career Profile */}
-              <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-                <h3 className="text-xs font-bold text-purple-400 uppercase tracking-widest">01. Personal Profile</h3>
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-3">
+                <h3 className="text-xs font-bold text-[#1E3A2F] uppercase tracking-widest">01. Personal Profile</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <span className="text-gray-500 block mb-0.5">Full Name</span>
-                    <span className="font-semibold text-white">{profile.fullName}</span>
+                    <span className="text-[#52525B] block mb-0.5">Full Name</span>
+                    <span className="font-semibold text-[#111827]">{profile.fullName}</span>
                   </div>
                   <div>
-                    <span className="text-gray-500 block mb-0.5">College / Institute</span>
-                    <span className="font-semibold text-white">{profile.college}</span>
+                    <span className="text-[#52525B] block mb-0.5">College / Institute</span>
+                    <span className="font-semibold text-[#111827]">{profile.college}</span>
                   </div>
                   <div>
-                    <span className="text-gray-500 block mb-0.5">Department / Major</span>
-                    <span className="font-semibold text-white">{profile.department}</span>
+                    <span className="text-[#52525B] block mb-0.5">Department / Major</span>
+                    <span className="font-semibold text-[#111827]">{profile.department}</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <span className="text-gray-500 block mb-0.5">Current Year</span>
-                      <span className="font-semibold text-white">Year {profile.currentYear}</span>
+                      <span className="text-[#52525B] block mb-0.5">Current Year</span>
+                      <span className="font-semibold text-[#111827]">Year {profile.currentYear}</span>
                     </div>
                     <div>
-                      <span className="text-gray-500 block mb-0.5">Graduation Year</span>
-                      <span className="font-semibold text-white">{profile.graduationYear}</span>
+                      <span className="text-[#52525B] block mb-0.5">Graduation Year</span>
+                      <span className="font-semibold text-[#111827]">{profile.graduationYear}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* SECTION 2: Career Goals */}
-              <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-                <h3 className="text-xs font-bold text-purple-400 uppercase tracking-widest">02. Career Goals</h3>
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-3">
+                <h3 className="text-xs font-bold text-[#1E3A2F] uppercase tracking-widest">02. Career Goals</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <span className="text-gray-500 block mb-0.5">Dream Role</span>
-                    <span className="font-semibold text-white">{profile.dreamRole}</span>
+                    <span className="text-[#52525B] block mb-0.5">Dream Role</span>
+                    <span className="font-semibold text-[#111827]">{profile.dreamRole}</span>
                   </div>
                   <div>
-                    <span className="text-gray-500 block mb-0.5">Career Goal</span>
-                    <span className="font-semibold text-purple-300 uppercase tracking-wider">{profile.goal?.replace("_", " ")}</span>
+                    <span className="text-[#52525B] block mb-0.5">Career Goal</span>
+                    <span className="font-semibold text-[#1E3A2F] uppercase tracking-wider">{profile.goal?.replace("_", " ")}</span>
                   </div>
                 </div>
               </div>
 
               {/* SECTION 3: Academic Information */}
-              <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-                <h3 className="text-xs font-bold text-purple-400 uppercase tracking-widest">03. Academic Information</h3>
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-3">
+                <h3 className="text-xs font-bold text-[#1E3A2F] uppercase tracking-widest">03. Academic Information</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
                   <div>
-                    <span className="text-gray-500 block mb-0.5">Current CGPA</span>
-                    <span className="font-semibold text-white">{profile.cgpa.toFixed(2)}</span>
+                    <span className="text-[#52525B] block mb-0.5">Current CGPA</span>
+                    <span className="font-semibold text-[#111827]">{profile.cgpa.toFixed(2)}</span>
                   </div>
                   <div>
-                    <span className="text-gray-500 block mb-0.5">10th Score / %</span>
-                    <span className="font-semibold text-white">{profile.tenthPercentage}%</span>
+                    <span className="text-[#52525B] block mb-0.5">10th Score / %</span>
+                    <span className="font-semibold text-[#111827]">{profile.tenthPercentage}%</span>
                   </div>
                   <div>
-                    <span className="text-gray-500 block mb-0.5">12th Score / %</span>
-                    <span className="font-semibold text-white">{profile.twelfthPercentage}%</span>
+                    <span className="text-[#52525B] block mb-0.5">12th Score / %</span>
+                    <span className="font-semibold text-[#111827]">{profile.twelfthPercentage}%</span>
                   </div>
                   <div>
-                    <span className="text-gray-500 block mb-0.5">Active Backlogs</span>
-                    <span className={`font-semibold ${profile.activeBacklogs > 0 ? "text-rose-400" : "text-emerald-400"}`}>{profile.activeBacklogs}</span>
+                    <span className="text-[#52525B] block mb-0.5">Active Backlogs</span>
+                    <span className={`font-semibold ${profile.activeBacklogs > 0 ? "text-rose-600" : "text-emerald-700"}`}>{profile.activeBacklogs}</span>
                   </div>
                 </div>
               </div>
 
               {/* SECTION 4: Technical Profile */}
-              <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-                <h3 className="text-xs font-bold text-purple-400 uppercase tracking-widest">04. Technical Profile</h3>
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-3">
+                <h3 className="text-xs font-bold text-[#1E3A2F] uppercase tracking-widest">04. Technical Profile</h3>
                 
                 <div className="space-y-3 text-xs">
                   {/* Skill Badges */}
                   {profile.languages?.length > 0 && (
                     <div className="flex gap-2 items-center flex-wrap">
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider w-24 shrink-0">Programming:</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider w-24 shrink-0">Programming:</span>
                       {profile.languages.map((l, idx) => (
-                        <span key={idx} className="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[10px] text-gray-300 font-bold">{l}</span>
+                        <span key={idx} className="bg-[#FAFAFA] border border-[#E5E7EB] px-2 py-0.5 rounded text-[10px] text-[#52525B] font-bold">{l}</span>
                       ))}
                     </div>
                   )}
 
                   {profile.languagesKnown?.length > 0 && (
                     <div className="flex gap-2 items-center flex-wrap">
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider w-24 shrink-0">Languages Known:</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider w-24 shrink-0">Languages Known:</span>
                       {profile.languagesKnown.map((lk, idx) => (
-                        <span key={idx} className="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[10px] text-gray-300 font-bold">{lk}</span>
+                        <span key={idx} className="bg-[#FAFAFA] border border-[#E5E7EB] px-2 py-0.5 rounded text-[10px] text-[#52525B] font-bold">{lk}</span>
                       ))}
                     </div>
                   )}
 
                   {profile.frameworks?.length > 0 && (
                     <div className="flex gap-2 items-center flex-wrap">
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider w-24 shrink-0">Frameworks:</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider w-24 shrink-0">Frameworks:</span>
                       {profile.frameworks.map((f, idx) => (
-                        <span key={idx} className="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[10px] text-gray-300 font-bold">{f}</span>
+                        <span key={idx} className="bg-[#FAFAFA] border border-[#E5E7EB] px-2 py-0.5 rounded text-[10px] text-[#52525B] font-bold">{f}</span>
                       ))}
                     </div>
                   )}
 
                   {profile.tools?.length > 0 && (
                     <div className="flex gap-2 items-center flex-wrap">
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider w-24 shrink-0">Tools & Infra:</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider w-24 shrink-0">Tools & Infra:</span>
                       {profile.tools.map((t, idx) => (
-                        <span key={idx} className="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[10px] text-gray-300 font-bold">{t}</span>
+                        <span key={idx} className="bg-[#FAFAFA] border border-[#E5E7EB] px-2 py-0.5 rounded text-[10px] text-[#52525B] font-bold">{t}</span>
                       ))}
                     </div>
                   )}
 
                   {profile.certifications?.length > 0 && (
                     <div className="flex gap-2 items-center flex-wrap">
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider w-24 shrink-0">Certificates:</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider w-24 shrink-0">Certificates:</span>
                       {profile.certifications.map((c, idx) => (
-                        <span key={idx} className="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[10px] text-purple-300 font-bold">{c}</span>
+                        <span key={idx} className="bg-[#FAFAFA] border border-[#E5E7EB] px-2 py-0.5 rounded text-[10px] text-[#1E3A2F] font-bold">{c}</span>
                       ))}
                     </div>
                   )}
 
                   {profile.projects?.length > 0 && (
                     <div className="space-y-1 pt-1">
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider block">Key Projects:</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider block">Key Projects:</span>
                       {profile.projects.map((p, idx) => (
-                        <div key={idx} className="bg-white/5 border border-white/10 p-2 rounded-xl text-xs text-white leading-normal">
+                        <div key={idx} className="bg-[#FAFAFA] border border-[#E5E7EB] p-2 rounded-xl text-xs text-[#111827] leading-normal">
                           {p}
                         </div>
                       ))}
@@ -2159,35 +2149,35 @@ function CareerDnaPageInner() {
                   {/* Links */}
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-3 border-t border-white/[0.05]">
                     <div>
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider block mb-0.5">GitHub</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider block mb-0.5">GitHub</span>
                       {profile.github ? (
-                        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:underline truncate block">GitHub Profile</a>
+                        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="text-[#1E3A2F] hover:underline truncate block">GitHub Profile</a>
                       ) : (
-                        <span className="text-gray-600 italic block">Not provided</span>
+                        <span className="text-[#52525B] italic block">Not provided</span>
                       )}
                     </div>
                     <div>
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider block mb-0.5">LinkedIn</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider block mb-0.5">LinkedIn</span>
                       {profile.linkedin ? (
-                        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:underline truncate block">LinkedIn Profile</a>
+                        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#1E3A2F] hover:underline truncate block">LinkedIn Profile</a>
                       ) : (
-                        <span className="text-gray-600 italic block">Not provided</span>
+                        <span className="text-[#52525B] italic block">Not provided</span>
                       )}
                     </div>
                     <div>
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider block mb-0.5">Portfolio</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider block mb-0.5">Portfolio</span>
                       {profile.portfolio ? (
-                        <a href={profile.portfolio} target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:underline truncate block">Portfolio Website</a>
+                        <a href={profile.portfolio} target="_blank" rel="noopener noreferrer" className="text-[#1E3A2F] hover:underline truncate block">Portfolio Website</a>
                       ) : (
-                        <span className="text-gray-600 italic block">Not provided</span>
+                        <span className="text-[#52525B] italic block">Not provided</span>
                       )}
                     </div>
                     <div>
-                      <span className="text-[10px] text-gray-500 uppercase tracking-wider block mb-0.5">Resume</span>
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-wider block mb-0.5">Resume</span>
                       {profile.resumeText ? (
-                        <span className="text-emerald-400 font-semibold flex items-center gap-0.5">✓ Integrated</span>
+                        <span className="text-emerald-700 font-semibold flex items-center gap-0.5">✓ Integrated</span>
                       ) : (
-                        <span className="text-gray-600 italic block">Missing</span>
+                        <span className="text-[#52525B] italic block">Missing</span>
                       )}
                     </div>
                   </div>
@@ -2203,13 +2193,13 @@ function CareerDnaPageInner() {
                   setIsEditing(true);
                   setActiveStep(1);
                 }}
-                className="px-5 py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white transition cursor-pointer"
+                className="px-5 py-2 rounded-full bg-[#1E3A2F] hover:bg-[#142921] text-xs font-semibold text-white transition cursor-pointer"
               >
                 Edit Profile Settings
               </button>
               <button
                 onClick={() => setShowProfileModal(false)}
-                className="px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold transition"
+                className="px-5 py-2 rounded-full bg-[#FAFAFA] border border-[#E5E7EB] hover:bg-[#F0F4F2] text-xs font-semibold transition"
               >
                 Close
               </button>
@@ -2219,15 +2209,15 @@ function CareerDnaPageInner() {
       )}
 
       {/* ── CRAWLABLE SEO INFORMATIONAL & FAQ SECTIONS FOR INTERNSHIP DNA ── */}
-      <section className="w-full mt-20 space-y-12 border-t border-purple-500/20 pt-12 relative z-10">
+      <section className="w-full mt-20 space-y-12 border-t border-[#E5E7EB] pt-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* What Internship DNA Analyzes */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white/[0.02] border border-white/10 space-y-4">
-            <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <BrainCircuit className="text-purple-400" size={20} />
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-4">
+            <h2 className="text-xl font-bold text-[#111827] flex items-center gap-2">
+              <Compass className="text-[#1E3A2F]" size={20} />
               What Internship DNA Analyzes
             </h2>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-gray-300 list-disc list-inside leading-relaxed">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-[#52525B] list-disc list-inside leading-relaxed">
               <li>Technical skills (languages, frameworks & developer tools)</li>
               <li>Verified software engineering projects and code quality</li>
               <li>Resume readiness & academic records</li>
@@ -2240,56 +2230,56 @@ function CareerDnaPageInner() {
           </div>
 
           {/* How Internship DNA Helps Students */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white/[0.02] border border-white/10 space-y-4">
-            <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <TrendingUp className="text-emerald-400" size={20} />
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-4">
+            <h2 className="text-xl font-bold text-[#111827] flex items-center gap-2">
+              <TrendingUp className="text-emerald-700" size={20} />
               How Internship DNA Helps Students
             </h2>
-            <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
               Internship DNA gives students a clear, objective assessment of where their technical skills stand today. By comparing student profiles against industry standards, students can naturally understand which areas need targeted practice - such as building full-stack projects, learning backend APIs, or adding automated unit tests - before applying for competitive internships and campus placements.
             </p>
           </div>
         </div>
 
         {/* Frequently Asked Questions */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white/[0.02] border border-white/10 space-y-6">
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <HelpCircle className="text-cyan-400" size={20} />
+        <div className="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] space-y-6">
+          <h2 className="text-xl font-bold text-[#111827] flex items-center gap-2">
+            <HelpCircle className="text-[#1E3A2F]" size={20} />
             Frequently Asked Questions
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">What is Internship DNA?</h3>
-              <p className="text-gray-400 leading-relaxed">
+              <h3 className="font-bold text-[#1E3A2F] text-sm">What is Internship DNA?</h3>
+              <p className="text-[#52525B] leading-relaxed">
                 Paperino Internship DNA combines information about your skills, projects, resume and developer profile to create a structured view of your readiness for verified internships and tech opportunities.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">How does Internship DNA analyze student skills?</h3>
-              <p className="text-gray-400 leading-relaxed">
+              <h3 className="font-bold text-[#1E3A2F] text-sm">How does Internship DNA analyze student skills?</h3>
+              <p className="text-[#52525B] leading-relaxed">
                 Internship DNA evaluates programming languages, frameworks, tools, academic CGPA, certifications, resume details, and verified technical project evidence.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">Can Internship DNA analyze GitHub projects?</h3>
-              <p className="text-gray-400 leading-relaxed">
+              <h3 className="font-bold text-[#1E3A2F] text-sm">Can Internship DNA analyze GitHub projects?</h3>
+              <p className="text-[#52525B] leading-relaxed">
                 Yes! Internship DNA connects directly with Paperino GitHub Intelligence to inspect code depth, project evidence, and engineering quality from your public GitHub profile.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">Can Internship DNA help with internship preparation?</h3>
-              <p className="text-gray-400 leading-relaxed">
+              <h3 className="font-bold text-[#1E3A2F] text-sm">Can Internship DNA help with internship preparation?</h3>
+              <p className="text-[#52525B] leading-relaxed">
                 Yes, Internship DNA identifies skill gaps, strengths, and role matches so students can improve their technical background before applying for internships and placements.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-purple-300 text-sm">Does Internship DNA replace professional career advice?</h3>
-              <p className="text-gray-400 leading-relaxed">
+              <h3 className="font-bold text-[#1E3A2F] text-sm">Does Internship DNA replace professional career advice?</h3>
+              <p className="text-[#52525B] leading-relaxed">
                 No, Internship DNA provides data-driven career analysis and skill recommendations to guide your preparation, but is not a substitute for formal career counseling.
               </p>
             </div>
@@ -2297,12 +2287,12 @@ function CareerDnaPageInner() {
         </div>
 
         {/* Internal Link Banner */}
-        <div className="p-6 rounded-2xl bg-purple-950/20 border border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="p-6 rounded-2xl bg-[#F0F4F2] border border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div className="space-y-1">
-            <h4 className="font-bold text-white text-sm">Want deeper developer insights into your repositories?</h4>
-            <p className="text-gray-400">Explore your public project quality and engineering scores with GitHub Intelligence.</p>
+            <h4 className="font-bold text-[#111827] text-sm">Want deeper developer insights into your repositories?</h4>
+            <p className="text-[#52525B]">Explore your public project quality and engineering scores with GitHub Intelligence.</p>
           </div>
-          <a href="/github-intelligence" className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold transition-all shrink-0">
+          <a href="/github-intelligence" className="px-5 py-2.5 rounded-xl bg-[#1E3A2F]  text-white font-bold transition-all shrink-0">
             Explore GitHub Intelligence →
           </a>
         </div>

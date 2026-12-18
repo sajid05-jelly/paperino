@@ -180,8 +180,8 @@ export default function AdminUploadPage() {
   if (contextLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] w-full">
-        <Loader2 className="w-8 h-8 text-purple-400 animate-spin mb-4" />
-        <p className="text-gray-400">Syncing course options...</p>
+        <Loader2 className="w-8 h-8 text-[#1E3A2F] animate-spin mb-4" />
+        <p className="text-[#52525B]">Syncing course options...</p>
       </div>
     );
   }
@@ -196,45 +196,45 @@ export default function AdminUploadPage() {
   const errorCount = fileEntries.filter(f => f.status === "error").length;
 
   return (
-    <div className="glass-panel p-8 rounded-2xl w-full">
-      <h1 className="text-3xl font-bold text-white mb-2">Upload Materials (Google Drive)</h1>
-      <p className="text-gray-400 mb-8">Select multiple files at once. Each file uploads sequentially to Google Drive and is saved to Firestore.</p>
+    <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-2xl w-full">
+      <h1 className="text-3xl font-bold text-[#111827] mb-2">Upload Materials (Google Drive)</h1>
+      <p className="text-[#52525B] mb-8">Select multiple files at once. Each file uploads sequentially to Google Drive and is saved to Firestore.</p>
 
       <form onSubmit={handleUpload} className="space-y-6 max-w-3xl">
         {/* Department / Semester / Subject */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Department</label>
-            <select name="department" value={formData.department} onChange={handleChange} className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white outline-none focus:border-purple-500 cursor-pointer">
+            <label className="block text-sm font-medium text-[#52525B] mb-2">Department</label>
+            <select name="department" value={formData.department} onChange={handleChange} className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-lg p-3 text-[#111827] outline-none focus:border-purple-500 cursor-pointer">
               {approvedDepts.map(d => (
-                <option key={d.id} value={d.id} className="bg-[#0a0714] text-white">{d.name}</option>
+                <option key={d.id} value={d.id} className="bg-[#FFFFFF] text-[#111827]">{d.name}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Semester</label>
-            <select name="semester" value={formData.semester} onChange={handleChange} className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white outline-none focus:border-purple-500 cursor-pointer">
+            <label className="block text-sm font-medium text-[#52525B] mb-2">Semester</label>
+            <select name="semester" value={formData.semester} onChange={handleChange} className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-lg p-3 text-[#111827] outline-none focus:border-purple-500 cursor-pointer">
               {Array.from({ length: semCount }, (_, i) => i + 1).map(sem => (
-                <option key={sem} value={sem.toString()} className="bg-[#0a0714] text-white">Semester {sem}</option>
+                <option key={sem} value={sem.toString()} className="bg-[#FFFFFF] text-[#111827]">Semester {sem}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+            <label className="block text-sm font-medium text-[#52525B] mb-2">Subject</label>
             <select 
               name="subject" 
               value={formData.subject} 
               onChange={handleChange} 
               disabled={loadingSubjects || currentSubjects.length === 0}
-              className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white outline-none focus:border-purple-500 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-lg p-3 text-[#111827] outline-none focus:border-purple-500 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loadingSubjects ? (
-                <option value="" disabled className="bg-[#0a0714] text-gray-400">Loading subjects...</option>
+                <option value="" disabled className="bg-[#FFFFFF] text-[#52525B]">Loading subjects...</option>
               ) : currentSubjects.length === 0 ? (
-                <option value="" disabled className="bg-[#0a0714] text-gray-400">No subjects available for this semester</option>
+                <option value="" disabled className="bg-[#FFFFFF] text-[#52525B]">No subjects available for this semester</option>
               ) : (
                 currentSubjects.map(sub => (
-                  <option key={sub.id} value={sub.id} className="bg-[#0a0714] text-white">
+                  <option key={sub.id} value={sub.id} className="bg-[#FFFFFF] text-[#111827]">
                     {sub.name} {sub.code ? `(${sub.code})` : ""}
                   </option>
                 ))
@@ -245,35 +245,35 @@ export default function AdminUploadPage() {
 
         {/* Category */}
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">Category (applies to all files)</label>
+          <label className="block text-sm font-medium text-[#52525B] mb-2">Category (applies to all files)</label>
           <select 
             name="category" 
             value={allowedCategories.includes(formData.category) ? formData.category : (allowedCategories[0] || "pyq")} 
             onChange={handleChange} 
-            className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white outline-none focus:border-purple-500 cursor-pointer"
+            className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-lg p-3 text-[#111827] outline-none focus:border-purple-500 cursor-pointer"
           >
             {allowedCategories.includes("pyq") && (
-              <option value="pyq" className="bg-[#0a0714] text-white">Previous Year Question Papers (PYQs)</option>
+              <option value="pyq" className="bg-[#FFFFFF] text-[#111827]">Previous Year Question Papers (PYQs)</option>
             )}
             {allowedCategories.includes("notes") && (
-              <option value="notes" className="bg-[#0a0714] text-white">Study Notes</option>
+              <option value="notes" className="bg-[#FFFFFF] text-[#111827]">Study Notes</option>
             )}
             {allowedCategories.includes("questions") && (
-              <option value="questions" className="bg-[#0a0714] text-white">Important Questions</option>
+              <option value="questions" className="bg-[#FFFFFF] text-[#111827]">Important Questions</option>
             )}
           </select>
         </div>
 
         {/* File Drop Zone */}
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">Files (select multiple)</label>
+          <label className="block text-sm font-medium text-[#52525B] mb-2">Files (select multiple)</label>
           <div
-            className="border-2 border-dashed border-white/20 hover:border-purple-500/60 rounded-xl p-8 text-center transition-colors cursor-pointer"
+            className="border-2 border-dashed border-[#E5E7EB] hover:border-[#1E3A2F] rounded-xl p-8 text-center transition-colors cursor-pointer"
             onClick={() => fileInputRef.current?.click()}
           >
-            <Upload className="mx-auto mb-3 text-gray-400" size={32} />
-            <p className="text-gray-400 text-sm mb-3">Click to browse or drag &amp; drop multiple files here</p>
-            <span className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/30 rounded-lg text-purple-300 text-sm transition-colors">
+            <Upload className="mx-auto mb-3 text-[#52525B]" size={32} />
+            <p className="text-[#52525B] text-sm mb-3">Click to browse or drag &amp; drop multiple files here</p>
+            <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#1E3A2F]/20 hover:bg-[#1E3A2F]/30 border border-[#E5E7EB] rounded-lg text-[#1E3A2F] text-sm transition-colors">
               <Plus size={14} /> Add Files
             </span>
             <input
@@ -291,11 +291,11 @@ export default function AdminUploadPage() {
         {fileEntries.length > 0 && (
           <div className="space-y-2">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold text-gray-300">{fileEntries.length} file{fileEntries.length > 1 ? "s" : ""} queued</span>
+              <span className="text-sm font-semibold text-[#52525B]">{fileEntries.length} file{fileEntries.length > 1 ? "s" : ""} queued</span>
               <div className="flex gap-3 text-xs">
-                {doneCount > 0 && <span className="text-emerald-400">✓ {doneCount} done</span>}
-                {errorCount > 0 && <span className="text-red-400">✗ {errorCount} failed</span>}
-                {pendingCount > 0 && <span className="text-gray-400">{pendingCount} pending</span>}
+                {doneCount > 0 && <span className="text-emerald-700">✓ {doneCount} done</span>}
+                {errorCount > 0 && <span className="text-red-600">✗ {errorCount} failed</span>}
+                {pendingCount > 0 && <span className="text-[#52525B]">{pendingCount} pending</span>}
               </div>
             </div>
             <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
@@ -305,16 +305,16 @@ export default function AdminUploadPage() {
                   className={`flex items-center gap-3 p-3 rounded-xl border transition-colors ${
                     entry.status === "done" ? "bg-emerald-500/5 border-emerald-500/20" :
                     entry.status === "error" ? "bg-red-500/5 border-red-500/20" :
-                    entry.status === "uploading" ? "bg-purple-500/10 border-purple-500/30" :
-                    "bg-white/[0.03] border-white/10"
+                    entry.status === "uploading" ? "bg-[#F0F4F2] border-[#E5E7EB]" :
+                    "bg-[#FAFAFA] border-[#E5E7EB]"
                   }`}
                 >
                   {/* Status icon */}
                   <div className="shrink-0">
-                    {entry.status === "done" && <CheckCircle2 size={18} className="text-emerald-400" />}
-                    {entry.status === "error" && <AlertCircle size={18} className="text-red-400" />}
-                    {entry.status === "uploading" && <Loader2 size={18} className="text-purple-400 animate-spin" />}
-                    {entry.status === "pending" && <FileText size={18} className="text-gray-500" />}
+                    {entry.status === "done" && <CheckCircle2 size={18} className="text-emerald-700" />}
+                    {entry.status === "error" && <AlertCircle size={18} className="text-red-600" />}
+                    {entry.status === "uploading" && <Loader2 size={18} className="text-[#1E3A2F] animate-spin" />}
+                    {entry.status === "pending" && <FileText size={18} className="text-[#52525B]" />}
                   </div>
 
                   {/* Title input */}
@@ -325,11 +325,11 @@ export default function AdminUploadPage() {
                       onChange={e => handleTitleChange(entry.id, e.target.value)}
                       disabled={entry.status !== "pending"}
                       placeholder="Material title..."
-                      className="w-full bg-transparent text-sm text-white placeholder-gray-500 outline-none disabled:opacity-60"
+                      className="w-full bg-transparent text-sm text-[#111827] placeholder-gray-500 outline-none disabled:opacity-60"
                     />
-                    <p className="text-[10px] text-gray-600 truncate mt-0.5">{entry.file.name} · {(entry.file.size / 1024 / 1024).toFixed(1)}MB</p>
+                    <p className="text-[10px] text-[#52525B] truncate mt-0.5">{entry.file.name} · {(entry.file.size / 1024 / 1024).toFixed(1)}MB</p>
                     {entry.status === "error" && entry.error && (
-                      <p className="text-[10px] text-red-400 mt-0.5">{entry.error}</p>
+                      <p className="text-[10px] text-red-600 mt-0.5">{entry.error}</p>
                     )}
                   </div>
 
@@ -338,7 +338,7 @@ export default function AdminUploadPage() {
                     <button
                       type="button"
                       onClick={() => handleRemoveFile(entry.id)}
-                      className="shrink-0 text-gray-600 hover:text-red-400 transition cursor-pointer"
+                      className="shrink-0 text-[#52525B] hover:text-red-600 transition cursor-pointer"
                     >
                       <X size={14} />
                     </button>
@@ -353,7 +353,7 @@ export default function AdminUploadPage() {
         <button
           disabled={loading || pendingCount === 0 || !formData.subject}
           type="submit"
-          className="w-full bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold py-4 px-4 rounded-xl shadow-sm transition-all disabled:opacity-50 flex justify-center items-center gap-2"
+          className="w-full bg-[#1E3A2F]  text-white font-bold py-4 px-4 rounded-xl shadow-sm transition-all disabled:opacity-50 flex justify-center items-center gap-2"
         >
           {loading ? (
             <>
@@ -369,7 +369,7 @@ export default function AdminUploadPage() {
         </button>
 
         {doneCount > 0 && !loading && (
-          <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
+          <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 text-sm">
             ✓ {doneCount} material{doneCount > 1 ? "s" : ""} uploaded to Google Drive &amp; saved successfully!
           </div>
         )}

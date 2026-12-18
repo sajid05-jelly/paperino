@@ -194,35 +194,35 @@ export default function ManageMaterialsPage() {
     <div className="w-full">
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
-            <FileText className="text-purple-400" /> Manage Study Materials
+          <h1 className="text-3xl font-bold text-[#111827] mb-2 flex items-center gap-3">
+            <FileText className="text-[#1E3A2F]" /> Manage Study Materials
           </h1>
-          <p className="text-gray-400 text-sm">
+          <p className="text-[#52525B] text-sm">
             Search, view, download, or edit study materials across all subjects.
           </p>
         </div>
-        <div className="text-xs text-purple-300 font-semibold bg-purple-500/10 border border-purple-500/20 px-4 py-1.5 rounded-full shrink-0">
+        <div className="text-xs text-[#1E3A2F] font-semibold bg-[#F0F4F2] border border-[#E5E7EB] px-4 py-1.5 rounded-full shrink-0">
           {filteredMaterials.length} of {materials.length} Materials
         </div>
       </div>
 
       {/* Long Elongated Search Bar + Optional Category Filter */}
-      <div className="glass-panel p-3.5 rounded-2xl mb-8 flex flex-col sm:flex-row items-center gap-3 border border-white/5 shadow-sm">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-3.5 rounded-2xl mb-8 flex flex-col sm:flex-row items-center gap-3 border border-[#E5E7EB] shadow-sm">
         {/* Full-Width Search Input */}
         <div className="relative flex-1 w-full">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400 pointer-events-none" size={18} />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#1E3A2F] pointer-events-none" size={18} />
           <input 
             type="text" 
             placeholder="Search by subject name, code, title, or filename (e.g. Python, Maths, CLA 1)..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-black/40 border border-white/10 rounded-xl pl-11 pr-10 py-3 text-sm text-white placeholder-gray-400 outline-none focus:border-purple-500/60 focus:bg-white/5 focus:ring-1 focus:ring-purple-500/30 transition-all"
+            className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl pl-11 pr-10 py-3 text-sm text-[#111827] placeholder-gray-400 outline-none focus:border-[#1E3A2F] focus:bg-[#FAFAFA] focus:ring-1 focus:ring-purple-500/30 transition-all"
           />
           {searchTerm && (
             <button
               type="button"
               onClick={() => setSearchTerm("")}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#52525B] hover:text-[#111827] p-1 rounded-full hover:bg-[#F0F4F2] transition-colors"
             >
               <X size={15} />
             </button>
@@ -234,25 +234,25 @@ export default function ManageMaterialsPage() {
           <select 
             value={filterCat} 
             onChange={(e) => setFilterCat(e.target.value)} 
-            className="w-full sm:w-auto bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-gray-300 outline-none focus:border-purple-500/50 cursor-pointer"
+            className="w-full sm:w-auto bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-3 text-sm text-[#52525B] outline-none focus:border-[#1E3A2F] cursor-pointer"
           >
-            <option value="" className="bg-[#0a0714] text-white">All Categories</option>
-            <option value="pyq" className="bg-[#0a0714] text-white">PYQ</option>
-            <option value="notes" className="bg-[#0a0714] text-white">Notes</option>
-            <option value="questions" className="bg-[#0a0714] text-white">Important Questions</option>
+            <option value="" className="bg-[#FFFFFF] text-[#111827]">All Categories</option>
+            <option value="pyq" className="bg-[#FFFFFF] text-[#111827]">PYQ</option>
+            <option value="notes" className="bg-[#FFFFFF] text-[#111827]">Notes</option>
+            <option value="questions" className="bg-[#FFFFFF] text-[#111827]">Important Questions</option>
           </select>
         </div>
       </div>
 
       {loading ? (
         <div className="flex justify-center items-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#1E3A2F]" />
         </div>
       ) : filteredMaterials.length === 0 ? (
-        <div className="glass-panel p-12 text-center rounded-[2rem] border border-white/5 flex flex-col items-center">
-          <FileText size={48} className="text-gray-600 mb-4" />
-          <h3 className="text-xl font-medium text-white mb-2">No materials found</h3>
-          <p className="text-gray-400 text-sm">
+        <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-12 text-center rounded-[2rem] border border-[#E5E7EB] flex flex-col items-center">
+          <FileText size={48} className="text-[#52525B] mb-4" />
+          <h3 className="text-xl font-medium text-[#111827] mb-2">No materials found</h3>
+          <p className="text-[#52525B] text-sm">
             {searchTerm ? `No materials matching "${searchTerm}". Try another search query.` : "No study materials available."}
           </p>
         </div>
@@ -265,42 +265,42 @@ export default function ManageMaterialsPage() {
             );
 
             return (
-              <div key={mat.id} className="vision-glass p-5 rounded-2xl border border-white/5 hover:border-purple-500/20 transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+              <div key={mat.id} className="bg-[#FFFFFF] border border-[#E5E7EB] border-l-4 border-l-[#1E3A2F] hover:border-[#1E3A2F] p-5 rounded-2xl shadow-xs transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-bold text-white mb-1.5 truncate" title={mat.title}>{mat.title}</h3>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400">
+                  <h3 className="text-lg font-bold text-[#111827] mb-1.5 truncate" title={mat.title}>{mat.title}</h3>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#52525B]">
                     {subjectObj ? (
-                      <span className="bg-purple-500/10 border border-purple-500/20 text-purple-300 px-2.5 py-0.5 rounded font-semibold text-[11px]">
+                      <span className="bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] px-2.5 py-0.5 rounded font-semibold text-[11px]">
                         {subjectObj.name}
                       </span>
                     ) : mat.subjectId ? (
-                      <span className="bg-purple-500/10 border border-purple-500/20 text-purple-300 px-2.5 py-0.5 rounded font-semibold text-[11px]">
+                      <span className="bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] px-2.5 py-0.5 rounded font-semibold text-[11px]">
                         {mat.subjectId}
                       </span>
                     ) : null}
 
                     {subjectObj?.code && (
-                      <span className="bg-white/5 border border-white/10 text-gray-300 px-2 py-0.5 rounded text-[10px] font-mono">
+                      <span className="bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] px-2 py-0.5 rounded text-[10px] font-mono">
                         {subjectObj.code}
                       </span>
                     )}
 
-                    <span className="bg-white/5 px-2 py-0.5 rounded tracking-wider text-[10px] text-gray-400 font-bold border border-white/5">
+                    <span className="bg-[#FAFAFA] px-2 py-0.5 rounded tracking-wider text-[10px] text-[#52525B] font-bold border border-[#E5E7EB]">
                       {mat.category.toUpperCase()}
                     </span>
-                    <span className="truncate max-w-xs text-gray-400">{mat.fileName}</span>
+                    <span className="truncate max-w-xs text-[#52525B]">{mat.fileName}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <button onClick={() => triggerSecureDownload(mat, showToast, dismissToast)} className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white border border-white/5 cursor-pointer" title="Download">
+                  <button onClick={() => triggerSecureDownload(mat, showToast, dismissToast)} className="p-2 rounded-xl bg-[#FAFAFA] text-[#52525B] hover:text-[#111827] border border-[#E5E7EB] cursor-pointer" title="Download">
                     <Download size={16} />
                   </button>
-                  <button onClick={() => setEditingMat(mat)} className="p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white border border-white/5 cursor-pointer" title="Edit">
+                  <button onClick={() => setEditingMat(mat)} className="p-2 rounded-xl bg-[#FAFAFA] text-[#52525B] hover:text-[#111827] border border-[#E5E7EB] cursor-pointer" title="Edit">
                     <Edit2 size={16} />
                   </button>
                   {user?.email === "mohamedsajid.sa@gmail.com" && (
-                    <button onClick={() => handleDeleteMaterial(mat.id)} className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 hover:text-rose-300 border border-rose-500/20 cursor-pointer" title="Delete">
+                    <button onClick={() => handleDeleteMaterial(mat.id)} className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-100 text-rose-700 hover:text-rose-700 border border-rose-500/20 cursor-pointer" title="Delete">
                       <Trash2 size={16} />
                     </button>
                   )}
@@ -313,34 +313,34 @@ export default function ManageMaterialsPage() {
 
       {/* Edit Modal */}
       {editingMat && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#FAFAFA] backdrop-blur-sm animate-in fade-in duration-200">
           <div className="absolute inset-0" onClick={() => !actionLoading && setEditingMat(null)}></div>
-          <div className="relative w-full max-w-lg bg-[#07050d] border border-white/10 rounded-[2rem] p-6 shadow-2xl z-10">
+          <div className="relative w-full max-w-lg bg-[#FFFFFF] border border-[#E5E7EB] rounded-[2rem] p-6 shadow-2xl z-10">
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <Edit2 className="text-purple-400" size={20} /> Edit Material Details
+              <h3 className="text-xl font-bold text-[#111827] flex items-center gap-2">
+                <Edit2 className="text-[#1E3A2F]" size={20} /> Edit Material Details
               </h3>
-              <button onClick={() => setEditingMat(null)} className="text-gray-400 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors" disabled={actionLoading}>
+              <button onClick={() => setEditingMat(null)} className="text-[#52525B] hover:text-[#111827] p-2 rounded-full hover:bg-[#F0F4F2] transition-colors" disabled={actionLoading}>
                 <X size={20} />
               </button>
             </div>
             
             <form onSubmit={handleEditSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-gray-400 mb-1">Title</label>
-                <input required type="text" value={editingMat.title} onChange={e => setEditingMat({...editingMat, title: e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-sm text-white outline-none focus:border-purple-500/50" />
+                <label className="block text-xs font-medium text-[#52525B] mb-1">Title</label>
+                <input required type="text" value={editingMat.title} onChange={e => setEditingMat({...editingMat, title: e.target.value})} className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-sm text-[#111827] outline-none focus:border-[#1E3A2F]" />
               </div>
               
               <div>
-                <label className="block text-xs font-medium text-gray-400 mb-1">Subject</label>
+                <label className="block text-xs font-medium text-[#52525B] mb-1">Subject</label>
                 <select 
                   required 
                   value={editingMat.subjectId} 
                   onChange={e => setEditingMat({...editingMat, subjectId: e.target.value})} 
-                  className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-sm text-white outline-none focus:border-purple-500/50 cursor-pointer"
+                  className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-sm text-[#111827] outline-none focus:border-[#1E3A2F] cursor-pointer"
                 >
                   {allSubjectsList.map((sub: any) => (
-                    <option key={`${sub.id}_${sub.name}`} value={sub.id} className="bg-[#0a0714] text-white">
+                    <option key={`${sub.id}_${sub.name}`} value={sub.id} className="bg-[#FFFFFF] text-[#111827]">
                       {sub.name} {sub.code ? `(${sub.code})` : ""}
                     </option>
                   ))}
@@ -348,15 +348,15 @@ export default function ManageMaterialsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-400 mb-1">Category</label>
-                <select required value={editingMat.category} onChange={e => setEditingMat({...editingMat, category: e.target.value})} className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-sm text-white outline-none focus:border-purple-500/50 cursor-pointer">
-                  <option value="pyq" className="bg-[#0a0714] text-white">PYQ</option>
-                  <option value="notes" className="bg-[#0a0714] text-white">Notes</option>
-                  <option value="questions" className="bg-[#0a0714] text-white">Important Questions</option>
+                <label className="block text-xs font-medium text-[#52525B] mb-1">Category</label>
+                <select required value={editingMat.category} onChange={e => setEditingMat({...editingMat, category: e.target.value})} className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3 text-sm text-[#111827] outline-none focus:border-[#1E3A2F] cursor-pointer">
+                  <option value="pyq" className="bg-[#FFFFFF] text-[#111827]">PYQ</option>
+                  <option value="notes" className="bg-[#FFFFFF] text-[#111827]">Notes</option>
+                  <option value="questions" className="bg-[#FFFFFF] text-[#111827]">Important Questions</option>
                 </select>
               </div>
 
-              <button type="submit" disabled={actionLoading} className="w-full bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-sm">
+              <button type="submit" disabled={actionLoading} className="w-full bg-[#1E3A2F]  text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-sm">
                 {actionLoading ? "Saving..." : "Save Changes"}
               </button>
             </form>

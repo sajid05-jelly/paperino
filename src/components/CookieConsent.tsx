@@ -36,44 +36,41 @@ export default function CookieConsent() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 animate-in fade-in slide-in-from-bottom-5 duration-500">
-      <div className="glass-panel p-5 rounded-2xl border border-violet-500/30 bg-[#0c0818]/95 backdrop-blur-xl shadow-sm flex flex-col gap-3 relative overflow-hidden">
-        {/* Glow backdrop */}
-        <div className="absolute -right-10 -top-10 w-32 h-32 bg-violet-600/20 rounded-full blur-2xl pointer-events-none" />
-
+      <div className="p-5 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] shadow-lg flex flex-col gap-3 relative overflow-hidden">
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-violet-400 shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-[#F0F4F2] border border-[#E5E7EB] flex items-center justify-center text-[#1E3A2F] shrink-0">
             <Cookie size={18} />
           </div>
           <div className="flex-1 pr-6">
-            <h4 className="text-sm font-bold text-white flex items-center gap-1.5 mb-1">
+            <h4 className="text-sm font-bold text-[#111827] flex items-center gap-1.5 mb-1">
               Cookie &amp; Privacy Notice
             </h4>
-            <p className="text-xs text-violet-200/75 leading-relaxed">
+            <p className="text-xs text-[#52525B] leading-relaxed">
               We use cookies to enhance your experience, analyze student traffic, and support Google personalized services. Learn more in our{" "}
-              <Link href="/privacy" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">
+              <Link href="/privacy" className="text-[#1E3A2F] hover:underline underline-offset-2 font-medium">
                 Privacy Policy
               </Link>.
             </p>
           </div>
           <button
             onClick={handleDecline}
-            className="text-gray-400 hover:text-white transition-colors p-1"
+            className="text-[#52525B] hover:text-[#111827] transition-colors p-1 cursor-pointer"
             aria-label="Dismiss cookie notice"
           >
             <X size={16} />
           </button>
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-white/5">
+        <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#E5E7EB]">
           <button
             onClick={handleDecline}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-gray-400 hover:text-white transition-colors"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#52525B] hover:text-[#111827] hover:bg-[#FAFAFA] transition-colors cursor-pointer"
           >
             Necessary Only
           </button>
           <button
             onClick={handleAccept}
-            className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white text-xs font-bold transition-all shadow-md shadow-violet-900/40 border border-violet-400/30"
+            className="px-4 py-1.5 rounded-lg bg-[#1E3A2F] hover:bg-[#142921] text-white text-xs font-semibold transition-all shadow-sm cursor-pointer"
           >
             Accept All
           </button>

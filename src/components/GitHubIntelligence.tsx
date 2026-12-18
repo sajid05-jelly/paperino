@@ -248,14 +248,9 @@ export default function GitHubIntelligence({
           boxShadow: "0 0 40px rgba(139,92,246,0.22), inset 0 1px 0 rgba(255,255,255,0.1)",
         }}
       >
-        {/* Animated Background AI Particles & Neon Glow */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-purple-500/20 rounded-full blur-[70px] pointer-events-none group-hover:bg-fuchsia-500/25 transition-all duration-700" />
-        <div className="absolute bottom-0 left-0 w-60 h-60 bg-cyan-500/15 rounded-full blur-[60px] pointer-events-none group-hover:bg-purple-500/20 transition-all duration-700" />
-
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-gradient-to-r from-purple-500/20 to-fuchsia-500/20 text-purple-300 border border-purple-500/30">
-              <Sparkles size={13} className="text-amber-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-widest bg-zinc-900 text-zinc-300 border border-zinc-800">
               <span>Full Developer Dashboard Preview</span>
             </div>
 

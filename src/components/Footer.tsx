@@ -1,74 +1,58 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Heart } from "lucide-react";
-import Icon3D from "@/components/Icon3D";
+import Logo, { SantaLogoCap } from "@/components/Logo";
 
 export default function Footer() {
   return (
-    <footer className="w-full relative mt-auto border-t border-violet-500/20 shadow-[0_-10px_40px_rgba(var(--primary-rgb),0.05)] bg-[#05030a] z-10 pt-20 pb-12">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[2px] bg-gradient-to-r from-transparent via-violet-500/60 to-transparent shadow-sm"></div>
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[radial-gradient(ellipse_at_top,rgba(var(--primary-rgb),0.12),transparent_70%)] pointer-events-none blur-[50px]"></div>
-
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-12 px-6 md:flex-row relative z-10">
-        <div className="flex flex-col items-center md:items-start gap-4">
-          <div className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-violet-400" aria-hidden="true" /> Paperino
-          </div>
-          
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/5 border border-violet-500/10 shadow-sm">
-            <Heart className="w-3.5 h-3.5 text-rose-400 animate-pulse" aria-hidden="true" />
-            <span className="text-xs font-light text-violet-200 tracking-wider inline-flex items-center gap-1.5">
-              Built for SRM students with passion, innovation &amp; Christmas cheer
-              <Icon3D name="tree" size={14} />
-              <Icon3D name="sparkle" size={14} />
+    <footer className="w-full relative mt-auto border-t border-[#E5E7EB] bg-[#FFFFFF] z-10 py-10 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 md:flex-row relative z-10">
+        <div className="flex flex-col items-center md:items-start gap-2.5">
+          <div className="text-lg font-semibold tracking-tight text-[#111827] flex items-center gap-2.5">
+            <span className="relative shrink-0">
+              <SantaLogoCap className="w-8 h-[22px] absolute -top-2.5 -left-1 -rotate-12 z-20 drop-shadow-xs" />
+              <span className="w-9 h-9 rounded-full bg-[#1E3A2F] text-white flex items-center justify-center shadow-xs overflow-hidden shrink-0 border border-[#D4AF37]/40">
+                <Logo className="w-full h-full object-cover scale-[1.25] rounded-full" aria-hidden="true" />
+              </span>
             </span>
+            <span>Paperino</span>
           </div>
-
-
+          <p className="text-xs text-[#52525B] max-w-xs text-center md:text-left leading-relaxed">
+            Free study materials, previous year question papers, and academic utilities for university students.
+          </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6 md:gap-8 text-sm text-gray-400 font-medium">
+        <div className="flex flex-wrap justify-center gap-5 md:gap-7 text-xs font-medium">
           {[
-            { label: "About", href: "/about", external: false },
-            { label: "Blog", href: "/blog", external: false },
-            { label: "Advertise", href: "/advertise", external: false },
-            { label: "Contact", href: "/contact", external: false },
-            { label: "Privacy Policy", href: "/privacy", external: false },
-            { label: "Terms", href: "/terms", external: false },
-            { label: "Disclaimer", href: "/disclaimer", external: false },
-            { label: "Developer", href: "/developer", external: false },
+            { label: "About", href: "/about" },
+            { label: "Blog", href: "/blog" },
+            { label: "Advertise", href: "/advertise" },
+            { label: "Contact", href: "/contact" },
+            { label: "Privacy Policy", href: "/privacy" },
+            { label: "Terms", href: "/terms" },
+            { label: "Disclaimer", href: "/disclaimer" },
+            { label: "Developer", href: "/developer" },
           ].map((link, i) => (
-            link.external ? (
-              <a 
-                key={i} 
-                href={link.href as string}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative group py-1 text-gray-400 hover:text-white transition-colors duration-300"
-              >
-                <span className="pointer-events-none">{link.label}</span>
-                <span className="absolute left-0 bottom-0 w-0 h-px bg-violet-400 transition-all duration-300 group-hover:w-full shadow-sm pointer-events-none"></span>
-              </a>
-            ) : (
-              <Link 
-                key={i} 
-                href={link.href as string} 
-                className="relative group py-1 text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer"
-              >
-                {link.label}
-                <span className="absolute left-0 bottom-0 w-0 h-px bg-violet-400 transition-all duration-300 group-hover:w-full shadow-sm"></span>
-              </Link>
-            )
+            <Link
+              key={i}
+              href={link.href}
+              className="py-1 text-[#52525B] hover:text-[#B8890D] transition-colors duration-200 cursor-pointer"
+            >
+              {link.label}
+            </Link>
           ))}
         </div>
       </div>
 
       {/* Copyright */}
-      <div className="w-full mt-16 pt-8 border-t border-white/5 flex items-center justify-center relative z-10">
-        <p className="text-xs text-gray-600 font-light tracking-widest uppercase">
-          © {new Date().getFullYear()} Paperino. All rights reserved.
+      <div className="mx-auto max-w-7xl mt-8 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-3 relative z-10">
+        <p className="text-xs text-[#52525B]">
+          © {new Date().getFullYear()} Paperino Academic Portal. Built for university students.
         </p>
+        <div className="flex items-center gap-5 text-xs text-[#52525B]">
+          <span>2021 Regulation</span>
+          <span>2026 Regulation</span>
+        </div>
       </div>
     </footer>
   );

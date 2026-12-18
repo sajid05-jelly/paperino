@@ -204,8 +204,8 @@ export default function SubjectRequestsAdminPage() {
   if (loading) {
     return (
       <div className="h-64 flex flex-col items-center justify-center space-y-4">
-        <Loader2 className="w-12 h-12 text-purple-400 animate-spin" />
-        <p className="text-gray-400 animate-pulse">Loading subject requests...</p>
+        <Loader2 className="w-12 h-12 text-[#1E3A2F] animate-spin" />
+        <p className="text-[#52525B] animate-pulse">Loading subject requests...</p>
       </div>
     );
   }
@@ -214,49 +214,49 @@ export default function SubjectRequestsAdminPage() {
     <div className="w-full space-y-8 animate-in fade-in duration-500">
       
       {/* Unified Queue Notice */}
-      <div className="p-5 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-[#F0F4F2] border border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-300 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#F0F4F2] flex items-center justify-center text-[#1E3A2F] shrink-0">
             <Sparkles size={20} />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-white">Unified Subject + Material Review Flow</h4>
-            <p className="text-xs text-gray-400">Empty subjects are no longer created without content. Students now submit subjects with attached study materials directly to the Pending Reviews queue.</p>
+            <h4 className="text-sm font-bold text-[#111827]">Unified Subject + Material Review Flow</h4>
+            <p className="text-xs text-[#52525B]">Empty subjects are no longer created without content. Students now submit subjects with attached study materials directly to the Pending Reviews queue.</p>
           </div>
         </div>
         <Link
           href="/admin/reviews"
-          className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs whitespace-nowrap transition-all shadow-sm"
+          className="px-4 py-2 rounded-xl bg-[#1E3A2F] hover:bg-[#142921] text-white font-bold text-xs whitespace-nowrap transition-all shadow-sm"
         >
           Go to Pending Reviews →
         </Link>
       </div>
 
       {/* Header Panel */}
-      <div className="glass-panel p-8 rounded-3xl border border-white/10 relative overflow-hidden">
-        <div className="absolute -right-20 -top-20 w-64 h-64 bg-purple-500/10 blur-[80px] rounded-full pointer-events-none"></div>
-        <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
-          <BookOpen className="text-purple-400" /> Subject Recommendations
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-3xl border border-[#E5E7EB] relative overflow-hidden">
+        <div className="absolute -right-20 -top-20 w-64 h-64 bg-[#F0F4F2] blur-[80px] rounded-full pointer-events-none"></div>
+        <h1 className="text-3xl font-bold text-[#111827] mb-2 flex items-center gap-3">
+          <BookOpen className="text-[#1E3A2F]" /> Subject Recommendations
         </h1>
-        <p className="text-gray-400 max-w-2xl">
+        <p className="text-[#52525B] max-w-2xl">
           Review subject suggestions submitted by students. Approve and configuration-link them in the course list.
         </p>
       </div>
 
       {requests.length === 0 ? (
-        <div className="glass-panel p-12 text-center rounded-2xl border border-white/5 flex flex-col items-center">
-          <AlertCircle className="text-gray-600 mb-4" size={48} />
-          <h3 className="text-lg font-medium text-white">No Requests Found</h3>
-          <p className="text-gray-400 text-sm mt-1">Students haven't suggested any subjects yet.</p>
+        <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-12 text-center rounded-2xl border border-[#E5E7EB] flex flex-col items-center">
+          <AlertCircle className="text-[#52525B] mb-4" size={48} />
+          <h3 className="text-lg font-medium text-[#111827]">No Requests Found</h3>
+          <p className="text-[#52525B] text-sm mt-1">Students haven't suggested any subjects yet.</p>
         </div>
       ) : (
-        <div className="glass-panel rounded-2xl border border-white/5 overflow-hidden shadow-2xl">
+        <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs rounded-2xl border border-[#E5E7EB] overflow-hidden shadow-2xl">
           
           {/* Desktop Table View */}
           <div className="hidden lg:block">
             <table className="w-full text-left border-collapse table-fixed">
               <thead>
-                <tr className="border-b border-white/10 bg-white/5 text-purple-400 text-xs font-semibold uppercase tracking-wider">
+                <tr className="border-b border-[#E5E7EB] bg-[#FAFAFA] text-[#1E3A2F] text-xs font-semibold uppercase tracking-wider">
                   <th className="py-4 px-4 w-[25%]">Subject</th>
                   <th className="py-4 px-4 w-[25%]">Department / Course</th>
                   <th className="py-4 px-4 whitespace-nowrap">Semester</th>
@@ -265,28 +265,28 @@ export default function SubjectRequestsAdminPage() {
                   <th className="py-4 px-4 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
-              <tbody className="text-gray-300 text-sm font-medium">
+              <tbody className="text-[#52525B] text-sm font-medium">
                 {requests.map((req) => (
-                  <tr key={req.id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
+                  <tr key={req.id} className="border-b border-[#E5E7EB] hover:bg-[#FAFAFA] transition-colors">
                     <td className="py-4 px-4">
-                      <p className="text-white font-bold">{req.subjectName}</p>
-                      {req.subjectCode && <p className="text-xs text-purple-400 font-bold tracking-widest mt-0.5">{req.subjectCode}</p>}
-                      {req.notes && <p className="text-xs text-gray-500 italic font-light mt-1.5 max-w-[200px] md:max-w-xs">{req.notes}</p>}
+                      <p className="text-[#111827] font-bold">{req.subjectName}</p>
+                      {req.subjectCode && <p className="text-xs text-[#1E3A2F] font-bold tracking-widest mt-0.5">{req.subjectCode}</p>}
+                      {req.notes && <p className="text-xs text-[#52525B] italic font-light mt-1.5 max-w-[200px] md:max-w-xs">{req.notes}</p>}
                     </td>
                     <td className="py-4 px-4">
-                      <p className="text-white">{req.departmentName}</p>
-                      <p className="text-xs text-gray-500">{req.courseName}</p>
+                      <p className="text-[#111827]">{req.departmentName}</p>
+                      <p className="text-xs text-[#52525B]">{req.courseName}</p>
                     </td>
-                    <td className="py-4 px-4 text-purple-400 font-bold whitespace-nowrap">{req.semesterName}</td>
+                    <td className="py-4 px-4 text-[#1E3A2F] font-bold whitespace-nowrap">{req.semesterName}</td>
                     <td className="py-4 px-4">
-                      <div className="flex items-center gap-1.5 text-white truncate">
+                      <div className="flex items-center gap-1.5 text-[#111827] truncate">
                         <User size={13} className="flex-shrink-0" /> <span className="truncate">{req.requestedBy}</span>
                       </div>
-                      <p className="text-xs text-gray-500 truncate w-full">{req.userEmail}</p>
+                      <p className="text-xs text-[#52525B] truncate w-full">{req.userEmail}</p>
                     </td>
                     <td className="py-4 px-4 whitespace-nowrap">
                       <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-                        req.status === "completed" ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"
+                        req.status === "completed" ? "bg-[#F0F4F2] text-emerald-700" : "bg-amber-500/20 text-[#B8890D]"
                       }`}>
                         {req.status}
                       </span>
@@ -296,7 +296,7 @@ export default function SubjectRequestsAdminPage() {
                         <button
                           onClick={() => handleMarkCompleted(req.id)}
                           disabled={actioningId === req.id}
-                          className="p-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
+                          className="p-2 rounded-lg bg-emerald-500/10 hover:bg-[#F0F4F2] border border-emerald-500/20 text-emerald-700 hover:text-[#1E3A2F] transition-colors cursor-pointer"
                           title="Mark as Completed"
                         >
                           <CheckCircle2 size={16} />
@@ -305,7 +305,7 @@ export default function SubjectRequestsAdminPage() {
                       <button
                         onClick={() => handleDeleteRequest(req.id)}
                         disabled={actioningId === req.id}
-                        className="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
+                        className="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-100 border border-rose-500/20 text-rose-700 hover:text-rose-700 transition-colors cursor-pointer"
                         title="Delete Request"
                       >
                         <Trash2 size={16} />
@@ -320,47 +320,47 @@ export default function SubjectRequestsAdminPage() {
           {/* Mobile Card Layout */}
           <div className="block lg:hidden divide-y divide-white/5">
             {requests.map((req) => (
-              <div key={req.id} className="p-6 space-y-4 hover:bg-white/5 transition-colors">
+              <div key={req.id} className="p-6 space-y-4 hover:bg-[#FAFAFA] transition-colors">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h3 className="text-lg font-bold text-white leading-tight">{req.subjectName}</h3>
-                    {req.subjectCode && <p className="text-xs text-purple-400 font-bold tracking-widest mt-1">{req.subjectCode}</p>}
+                    <h3 className="text-lg font-bold text-[#111827] leading-tight">{req.subjectName}</h3>
+                    {req.subjectCode && <p className="text-xs text-[#1E3A2F] font-bold tracking-widest mt-1">{req.subjectCode}</p>}
                   </div>
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                    req.status === "completed" ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"
+                    req.status === "completed" ? "bg-[#F0F4F2] text-emerald-700" : "bg-amber-500/20 text-[#B8890D]"
                   }`}>
                     {req.status}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-y-2 text-xs text-gray-400">
+                <div className="grid grid-cols-2 gap-y-2 text-xs text-[#52525B]">
                   <div>
-                    <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block">Department</span>
-                    <span className="text-white mt-0.5 block">{req.departmentName}</span>
+                    <span className="text-[10px] text-[#52525B] uppercase tracking-widest font-semibold block">Department</span>
+                    <span className="text-[#111827] mt-0.5 block">{req.departmentName}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block">Semester</span>
-                    <span className="text-purple-400 font-bold mt-0.5 block">{req.semesterName}</span>
+                    <span className="text-[10px] text-[#52525B] uppercase tracking-widest font-semibold block">Semester</span>
+                    <span className="text-[#1E3A2F] font-bold mt-0.5 block">{req.semesterName}</span>
                   </div>
                   <div className="col-span-2 pt-1">
-                    <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block">Requested By</span>
-                    <span className="text-white mt-0.5 block">{req.requestedBy} ({req.userEmail})</span>
+                    <span className="text-[10px] text-[#52525B] uppercase tracking-widest font-semibold block">Requested By</span>
+                    <span className="text-[#111827] mt-0.5 block">{req.requestedBy} ({req.userEmail})</span>
                   </div>
                   {req.notes && (
-                    <div className="col-span-2 bg-white/[0.02] border border-white/5 p-3 rounded-xl mt-1">
-                      <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block mb-1">Notes</span>
-                      <p className="text-xs text-gray-300 italic leading-relaxed font-light">{req.notes}</p>
+                    <div className="col-span-2 bg-[#FFFFFF] border border-[#E5E7EB] p-3 rounded-xl mt-1">
+                      <span className="text-[10px] text-[#52525B] uppercase tracking-widest font-semibold block mb-1">Notes</span>
+                      <p className="text-xs text-[#52525B] italic leading-relaxed font-light">{req.notes}</p>
                     </div>
                   )}
                 </div>
 
-                <div className="flex items-center justify-end pt-2 border-t border-white/5">
+                <div className="flex items-center justify-end pt-2 border-t border-[#E5E7EB]">
                   <div className="flex gap-2">
                     {req.status === "pending" && (
                       <button
                         onClick={() => handleMarkCompleted(req.id)}
                         disabled={actioningId === req.id}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:text-emerald-300 text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 hover:text-[#1E3A2F] text-xs font-bold rounded-xl transition-colors cursor-pointer"
                       >
                         <CheckCircle2 size={13} /> Complete
                       </button>
@@ -368,7 +368,7 @@ export default function SubjectRequestsAdminPage() {
                     <button
                       onClick={() => handleDeleteRequest(req.id)}
                       disabled={actioningId === req.id}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-500/10 border border-rose-500/20 text-rose-400 hover:text-rose-300 text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-500/10 border border-rose-500/20 text-rose-700 hover:text-rose-700 text-xs font-bold rounded-xl transition-colors cursor-pointer"
                     >
                       <Trash2 size={13} /> Delete
                     </button>

@@ -22,11 +22,12 @@ export default function ContributorLayout({ children }: { children: React.ReactN
   }, [user, loading, router]);
 
   if (loading || !user) {
-    return <div className="flex items-center justify-center min-h-[50vh] text-fuchsia-400 animate-pulse">Loading Contributor Dashboard...</div>;
+    return <div className="flex items-center justify-center min-h-[50vh] bg-[#11261B] text-[#E5C76B]">Loading Contributor Dashboard...</div>;
   }
 
   return (
-    <div className="flex flex-col md:flex-row w-full max-w-7xl mx-auto px-6 py-8 gap-8 animate-in fade-in duration-500">
+    <div className="w-full min-h-[calc(100vh-80px)] bg-[#11261B] text-white">
+    <div className="flex flex-col md:flex-row w-full max-w-7xl mx-auto px-6 py-8 gap-8 animate-in fade-in duration-300">
       {/* Contributor Sidebar */}
       <div className="w-full md:w-64 flex-shrink-0">
         <div className="glass-panel p-6 rounded-2xl md:sticky top-24 border border-fuchsia-500/20 shadow-sm space-y-6">
@@ -81,6 +82,7 @@ export default function ContributorLayout({ children }: { children: React.ReactN
       </div>
 
       <CreateCourseModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+    </div>
     </div>
   );
 }

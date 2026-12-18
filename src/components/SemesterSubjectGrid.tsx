@@ -55,16 +55,16 @@ export default function SemesterSubjectGrid({ initialData, deptId, semId }: Seme
 
   if (displaySubjects.length === 0) {
     return (
-      <div className="glass-panel p-12 text-center rounded-2xl border border-white/5 flex flex-col items-center">
-        <Book className="text-gray-600 mb-4" size={48} />
-        <h2 className="text-xl font-medium text-white mb-2">No Subjects Listed</h2>
-        <p className="text-gray-400">Subjects for Semester {semId} will appear here as they are added.</p>
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] p-12 text-center rounded-2xl flex flex-col items-center shadow-xs">
+        <Book className="text-[#1E3A2F] mb-4" size={40} />
+        <h2 className="font-serif text-2xl text-[#111827] mb-2">No Subjects Listed</h2>
+        <p className="text-[#52525B] text-sm">Subjects for Semester {semId} will appear here as they are added.</p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {displaySubjects.map((sub) => {
         // Format object correctly for getSubjectSeoPath
         const seoPath = getSubjectSeoPath(sub);
@@ -73,25 +73,25 @@ export default function SemesterSubjectGrid({ initialData, deptId, semId }: Seme
             key={sub.id} 
             href={seoPath}
             prefetch={false}
-            className="vision-glass p-6 h-full block group cursor-pointer relative overflow-hidden vision-hover border border-white/5 hover:border-purple-500/30 transition-all text-left no-underline"
+            className="p-6 rounded-2xl bg-[#FFFFFF] h-full block group cursor-pointer relative overflow-hidden border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 shadow-xs transition-all text-left no-underline"
           >
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:bg-purple-500/20 transition-colors">
-                <Book size={24} />
+              <div className="w-10 h-10 rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/15 flex items-center justify-center text-[#1E3A2F] transition-colors">
+                <Book size={18} />
               </div>
-              <ChevronRight size={20} className="text-gray-600 group-hover:text-purple-400 transition-colors" />
+              <ChevronRight size={18} className="text-[#52525B] group-hover:text-[#111827] transition-colors" />
             </div>
             {/* Department on Top */}
             <div className="flex items-center gap-1.5 flex-wrap mb-2">
-              <span className="text-[10px] md:text-[11px] font-semibold text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 rounded-md uppercase tracking-wider">
+              <span className="text-[10px] font-semibold text-[#1E3A2F] bg-[#F0F4F2] border border-[#1E3A2F]/15 px-2 py-0.5 rounded uppercase tracking-wider">
                 {currentDeptName}
               </span>
             </div>
-            <h2 className="text-xl font-semibold text-white mb-2">{sub.name}</h2>
+            <h2 className="text-lg font-semibold text-[#111827] mb-1.5">{sub.name}</h2>
             {sub.code && (
-              <p className="text-xs font-bold text-purple-400 uppercase tracking-widest mb-3">{sub.code}</p>
+              <p className="text-xs font-medium text-[#1E3A2F] uppercase tracking-widest mb-2.5">{sub.code}</p>
             )}
-            <p className="text-sm text-gray-400">View PYQs, Notes, and Important Questions.</p>
+            <p className="text-xs text-[#52525B]">View PYQs, Notes, and Important Questions.</p>
           </Link>
         );
       })}

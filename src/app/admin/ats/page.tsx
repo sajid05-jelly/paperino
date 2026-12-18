@@ -94,7 +94,7 @@ export default function ATSManagement() {
     return (
       <div className="h-64 flex flex-col items-center justify-center space-y-4">
         <div className="w-12 h-12 border-4 border-emerald-500/30 border-t-emerald-400 rounded-full animate-spin"></div>
-        <p className="text-emerald-400 font-mono animate-pulse">Loading ATS Configuration...</p>
+        <p className="text-emerald-700 font-mono animate-pulse">Loading ATS Configuration...</p>
       </div>
     );
   }
@@ -103,12 +103,12 @@ export default function ATSManagement() {
     <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
       
       {/* Header */}
-      <div className="glass-panel p-8 rounded-3xl border border-emerald-500/20 relative overflow-hidden shadow-sm">
-        <div className="absolute -right-20 -top-20 w-64 h-64 bg-emerald-500/20 blur-[80px] rounded-full pointer-events-none"></div>
-        <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
-          <Bot className="text-emerald-400" /> ATS Management
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-3xl border border-emerald-500/20 relative overflow-hidden shadow-sm">
+        <div className="absolute -right-20 -top-20 w-64 h-64 bg-[#F0F4F2] blur-[80px] rounded-full pointer-events-none"></div>
+        <h1 className="text-3xl font-bold text-[#111827] mb-2 flex items-center gap-3">
+          <Bot className="text-emerald-700" /> ATS Management
         </h1>
-        <p className="text-emerald-200/60 max-w-2xl">
+        <p className="text-[#1E3A2F]/60 max-w-2xl">
           Control public access to the AI Resume Analyzer and configure maintenance messages.
         </p>
       </div>
@@ -117,16 +117,16 @@ export default function ATSManagement() {
         
         {/* Left Col: Controls */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="glass-panel p-8 rounded-3xl border border-white/10">
-            <h2 className="text-xl font-semibold text-white flex items-center gap-2 mb-6">
-              <Power className="text-fuchsia-400" /> System Status
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-8 rounded-3xl border border-[#E5E7EB]">
+            <h2 className="text-xl font-semibold text-[#111827] flex items-center gap-2 mb-6">
+              <Power className="text-[#1E3A2F]" /> System Status
             </h2>
             
             {/* Status Toggle */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-black/40 border border-white/5 mb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] mb-4">
               <div>
-                <h3 className="text-lg font-medium text-white mb-1">ATS Analyzer Mode</h3>
-                <p className="text-sm text-gray-400">
+                <h3 className="text-lg font-medium text-[#111827] mb-1">ATS Analyzer Mode</h3>
+                <p className="text-sm text-[#52525B]">
                   {atsEnabled 
                     ? "Currently LIVE and accepting user resumes." 
                     : "Currently DISABLED. Showing maintenance screen."}
@@ -143,20 +143,20 @@ export default function ATSManagement() {
             </div>
 
             {/* Admin Test Mode Toggle */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-black/40 border border-purple-500/20 bg-purple-500/5 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] bg-[#F0F4F2] mb-8">
               <div>
-                <h3 className="text-lg font-medium text-purple-200 mb-1 flex items-center gap-2">
+                <h3 className="text-lg font-medium text-[#111827] mb-1 flex items-center gap-2">
                   Admin Test Mode
-                  {atsAdminTestMode && <span className="text-[10px] bg-purple-500/30 text-purple-300 font-bold px-2 py-0.5 rounded-full border border-purple-500/40">TEST MODE ACTIVE</span>}
+                  {atsAdminTestMode && <span className="text-[10px] bg-purple-500/30 text-[#1E3A2F] font-bold px-2 py-0.5 rounded-full border border-[#1E3A2F]/30">TEST MODE ACTIVE</span>}
                 </h3>
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-[#52525B]">
                   Allows admins to preview experimental ATS analyzer features without exposing them to public students.
                 </p>
               </div>
               <div className="flex justify-end w-full sm:w-auto shrink-0">
                 <button 
                   onClick={() => setAtsAdminTestMode(!atsAdminTestMode)}
-                  className={`relative inline-flex h-8 w-16 items-center rounded-full transition-colors focus:outline-none ${atsAdminTestMode ? 'bg-purple-600' : 'bg-gray-600'}`}
+                  className={`relative inline-flex h-8 w-16 items-center rounded-full transition-colors focus:outline-none ${atsAdminTestMode ? 'bg-[#1E3A2F]' : 'bg-gray-600'}`}
                 >
                   <span className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${atsAdminTestMode ? 'translate-x-9' : 'translate-x-1'}`} />
                 </button>
@@ -165,46 +165,46 @@ export default function ATSManagement() {
 
             {/* Maintenance Settings */}
             <div className={`space-y-5 transition-opacity duration-300 ${atsEnabled ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}>
-              <h3 className="text-lg font-medium text-white flex items-center gap-2">
-                <AlertCircle className="text-amber-400" size={18} /> Maintenance Screen Content
+              <h3 className="text-lg font-medium text-[#111827] flex items-center gap-2">
+                <AlertCircle className="text-[#B8890D]" size={18} /> Maintenance Screen Content
               </h3>
               
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Display Title</label>
+                <label className="block text-sm font-medium text-[#52525B] mb-2">Display Title</label>
                 <input 
                   type="text" 
                   value={maintenanceTitle}
                   onChange={(e) => setMaintenanceTitle(e.target.value)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-3 text-[#111827] focus:outline-none focus:border-emerald-500/50"
                   placeholder="e.g. ATS Analyzer Building in Progress"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Detailed Message</label>
+                <label className="block text-sm font-medium text-[#52525B] mb-2">Detailed Message</label>
                 <textarea 
                   value={maintenanceMessage}
                   onChange={(e) => setMaintenanceMessage(e.target.value)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white h-32 focus:outline-none focus:border-emerald-500/50 resize-none"
+                  className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl px-4 py-3 text-[#111827] h-32 focus:outline-none focus:border-emerald-500/50 resize-none"
                   placeholder="Explain why the system is offline..."
                 />
               </div>
             </div>
 
-            {error && <p className="text-red-400 mt-4 text-sm">{error}</p>}
+            {error && <p className="text-red-600 mt-4 text-sm">{error}</p>}
             
             {/* Action Bar */}
-            <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
-              <div className="text-sm text-gray-400">
-                Last updated: <span className="text-gray-300">{lastUpdated}</span>
+            <div className="mt-8 pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
+              <div className="text-sm text-[#52525B]">
+                Last updated: <span className="text-[#52525B]">{lastUpdated}</span>
               </div>
               <button 
                 onClick={handleSave}
                 disabled={saving}
-                className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-xl font-medium transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3 rounded-xl font-medium transition-colors disabled:opacity-50"
               >
                 {saving ? (
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                  <div className="w-5 h-5 border-2 border-[#1E3A2F]/40 border-t-[#1E3A2F] rounded-full animate-spin"></div>
                 ) : (
                   <Save size={18} />
                 )}
@@ -216,24 +216,24 @@ export default function ATSManagement() {
 
         {/* Right Col: Stats */}
         <div className="space-y-6">
-          <div className="glass-panel p-6 rounded-3xl border border-white/10 relative overflow-hidden">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs p-6 rounded-3xl border border-[#E5E7EB] relative overflow-hidden">
              <div className="absolute top-0 right-0 p-4 opacity-10">
                <Activity size={100} />
              </div>
-             <h3 className="text-lg font-semibold text-white mb-6 relative z-10">Usage Statistics</h3>
+             <h3 className="text-lg font-semibold text-[#111827] mb-6 relative z-10">Usage Statistics</h3>
              
-             <div className="bg-black/30 border border-white/5 p-5 rounded-2xl relative z-10">
-               <div className="text-sm text-gray-400 mb-1">Total Resumes Analyzed</div>
-               <div className="text-4xl font-bold text-zinc-100 ">
+             <div className="bg-[#FAFAFA] border border-[#E5E7EB] p-5 rounded-2xl relative z-10">
+               <div className="text-sm text-[#52525B] mb-1">Total Resumes Analyzed</div>
+               <div className="text-4xl font-bold text-[#111827] ">
                  {atsUsage.toLocaleString()}
                </div>
              </div>
 
-             <div className="mt-6 p-4 rounded-xl bg-violet-500/10 border border-violet-500/20">
-               <h4 className="flex items-center gap-2 text-violet-300 font-medium text-sm mb-2">
+             <div className="mt-6 p-4 rounded-xl bg-[#F0F4F2] border border-[#E5E7EB]">
+               <h4 className="flex items-center gap-2 text-[#1E3A2F] font-medium text-sm mb-2">
                  <ShieldCheck size={16} /> Security Note
                </h4>
-               <p className="text-xs text-violet-200/70 leading-relaxed">
+               <p className="text-xs text-[#52525B] leading-relaxed">
                  When disabled, the backend API instantly returns a 403 Forbidden status. This prevents bypass attempts via DevTools or direct POST requests.
                </p>
              </div>

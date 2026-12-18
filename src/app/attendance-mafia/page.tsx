@@ -73,7 +73,7 @@ export default function AttendanceShieldPage() {
     switch (riskStatus) {
       case "Safe":
         return {
-          color: "text-emerald-400 border-emerald-500/20 bg-emerald-500/5",
+          color: "text-emerald-700 border-emerald-500/20 bg-emerald-500/5",
           ringColor: "stroke-emerald-400",
           shadow: "shadow-sm",
           label: "Safe",
@@ -81,7 +81,7 @@ export default function AttendanceShieldPage() {
         };
       case "Warning":
         return {
-          color: "text-amber-400 border-emerald-500/20 bg-amber-500/5",
+          color: "text-[#CA9A04] border-emerald-500/20 bg-amber-500/5",
           ringColor: "stroke-amber-400",
           shadow: "shadow-sm",
           label: "Warning",
@@ -89,7 +89,7 @@ export default function AttendanceShieldPage() {
         };
       case "Critical":
         return {
-          color: "text-red-400 border-red-500/20 bg-red-500/5",
+          color: "text-red-600 border-red-500/20 bg-red-500/5",
           ringColor: "stroke-red-500",
           shadow: "shadow-sm",
           label: "Critical",
@@ -101,38 +101,22 @@ export default function AttendanceShieldPage() {
   const risk = getRiskDetails();
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-b from-[rgba(var(--primary-rgb),0.15)] via-[var(--background)] to-[var(--background)] text-white py-8 relative overflow-hidden selection:bg-violet-500/30">
-      
-      {/* --- Ambient Background Glows --- */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[850px] h-[850px] bg-[radial-gradient(circle,rgba(var(--primary-rgb),0.32)_0%,transparent_70%)] rounded-full mix-blend-screen filter blur-[130px] pointer-events-none z-0" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[750px] h-[750px] bg-[radial-gradient(circle,rgba(var(--secondary-rgb),0.25)_0%,transparent_70%)] rounded-full mix-blend-screen filter blur-[140px] pointer-events-none z-0" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.007)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.007)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none z-0" />
-      </div>
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 py-12 md:py-16">
+    <div className="w-full min-h-screen bg-transparent text-[#111827] py-10 relative overflow-hidden selection:bg-[#F0F4F2] selection:text-[#1E3A2F]">
+      <div className="relative z-10 max-w-5xl mx-auto px-6 py-8 md:py-12">
         
         {/* Header */}
         <div className="text-center mb-12 animate-in fade-in slide-in-from-bottom-6 duration-500 relative">
-          
-          {/* Ambient Aurora Light Streak Behind Hero */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[400px] bg-[radial-gradient(circle_at_center,rgba(var(--primary-rgb),0.28)_0%,transparent_60%)] -z-10 pointer-events-none blur-[70px]" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#52525B] mb-3.5">
+            Paperino Labs · Attendance Planner
+          </p>
 
-          {/* Pulsing AI Target Orb */}
-          <div className="flex justify-center mb-8">
-            <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-[rgba(var(--primary-rgb),0.35)] blur-[25px] animate-pulse" />
-              <div className="absolute -inset-3 rounded-full bg-[rgba(var(--primary-rgb),0.18)] blur-[18px] animate-pulse [animation-delay:1s]" />
-              <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-[rgba(var(--primary-rgb),0.35)] via-[rgba(var(--secondary-rgb),0.25)] to-[rgba(var(--primary-rgb),0.35)] backdrop-blur-xl border border-[rgba(var(--primary-rgb),0.28)] flex items-center justify-center shadow-sm">
-                <Target size={36} className="text-[rgb(var(--primary-rgb))] drop-shadow-sm animate-pulse" />
-              </div>
-            </div>
-          </div>
-
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-100  mb-4 drop-shadow-sm">
-            Attendance Shield
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl tracking-tight text-[#111827] mb-4">
+            Attendance{" "}
+            <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">
+              Shield
+            </span>
           </h1>
-          <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#52525B] text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             Know exactly how many classes you can skip before your attendance falls below the required percentage.
           </p>
         </div>
@@ -141,15 +125,15 @@ export default function AttendanceShieldPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Inputs Panel (Left) */}
-          <div className="lg:col-span-5 backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 hover:border-violet-500/40 rounded-3xl p-6 md:p-8 shadow-sm space-y-6 transition-all duration-300">
-            <h3 className="text-lg font-bold text-white border-b border-white/[0.08] pb-3 flex items-center gap-2">
-              <Calendar size={18} className="text-violet-400" />
+          <div className="lg:col-span-5 backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E3A2F] rounded-3xl p-6 md:p-8 shadow-sm space-y-6 transition-all duration-300">
+            <h3 className="text-lg font-bold text-[#111827] border-b border-[#E5E7EB] pb-3 flex items-center gap-2">
+              <Calendar size={18} className="text-[#1E3A2F]" />
               <span>Attendance Stats</span>
             </h3>
 
             {/* Total Classes */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Total Classes Conducted</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">Total Classes Conducted</label>
               <input 
                 type="number" 
                 min={0}
@@ -159,13 +143,13 @@ export default function AttendanceShieldPage() {
                   e.target.value = clean;
                   setTotalClasses(Math.max(0, parseInt(clean) || 0));
                 }}
-                className="w-full bg-black/50 border border-white/[0.1] focus:border-violet-500/40 rounded-xl p-3.5 text-white outline-none focus:shadow-sm transition-all font-medium"
+                className="w-full bg-[#FAFAFA] border border-white/[0.1] focus:border-[#1E3A2F] rounded-xl p-3.5 text-[#111827] outline-none focus:shadow-sm transition-all font-medium"
               />
             </div>
 
             {/* Classes Attended */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Classes Attended</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">Classes Attended</label>
               <input 
                 type="number" 
                 min={0}
@@ -176,13 +160,13 @@ export default function AttendanceShieldPage() {
                   e.target.value = clean;
                   setAttendedClasses(Math.min(totalClasses, Math.max(0, parseInt(clean) || 0)));
                 }}
-                className="w-full bg-black/50 border border-white/[0.1] focus:border-violet-500/40 rounded-xl p-3.5 text-white outline-none focus:shadow-sm transition-all font-medium"
+                className="w-full bg-[#FAFAFA] border border-white/[0.1] focus:border-[#1E3A2F] rounded-xl p-3.5 text-[#111827] outline-none focus:shadow-sm transition-all font-medium"
               />
             </div>
 
             {/* Target Attendance Option */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Target Attendance Percentage</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-3">Target Attendance Percentage</label>
               <div className="grid grid-cols-3 gap-3">
                 {[75, 80, 85].map((pct) => (
                   <button
@@ -190,8 +174,8 @@ export default function AttendanceShieldPage() {
                     onClick={() => setTargetAttendance(pct)}
                     className={`py-3 rounded-xl border text-xs font-bold transition-all ${
                       targetAttendance === pct 
-                        ? "bg-violet-600 border-violet-500 text-white shadow-sm" 
-                        : "bg-white/[0.04] border-white/[0.08] text-gray-400 hover:bg-white/[0.08]"
+                        ? "bg-[#1E3A2F] border-[#1E3A2F] text-white shadow-sm" 
+                        : "bg-[#FAFAFA] border-[#E5E7EB] text-[#52525B] hover:bg-[#F0F4F2]"
                     }`}
                   >
                     {pct}%
@@ -205,7 +189,7 @@ export default function AttendanceShieldPage() {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Main Stats Card */}
-            <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8 relative overflow-hidden transition-all duration-300">
+            <div className="backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8 relative overflow-hidden transition-all duration-300">
               
               {/* Circular Progress Ring */}
               <div className="relative w-44 h-44 flex items-center justify-center shrink-0">
@@ -222,7 +206,7 @@ export default function AttendanceShieldPage() {
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   <span className="text-3xl font-black tracking-tight">{currentAttendance}%</span>
-                  <span className="text-[10px] text-gray-400 font-bold mt-1 uppercase tracking-wider">Attendance</span>
+                  <span className="text-[10px] text-[#52525B] font-bold mt-1 uppercase tracking-wider">Attendance</span>
                 </div>
               </div>
 
@@ -232,12 +216,12 @@ export default function AttendanceShieldPage() {
                   <span className={`inline-block px-3 py-1 rounded-full border text-xs font-bold uppercase tracking-wider mb-2.5 ${risk.color} ${risk.shadow}`}>
                     Status: {risk.label}
                   </span>
-                  <p className="text-sm text-gray-300 leading-relaxed font-medium">
+                  <p className="text-sm text-[#52525B] leading-relaxed font-medium">
                     {risk.message}
                   </p>
                 </div>
                 <div className="h-px bg-white/[0.08] w-full" />
-                <p className="text-xs text-gray-500 font-medium leading-relaxed">
+                <p className="text-xs text-[#52525B] font-medium leading-relaxed">
                   Your current metrics are calculated on the basis of <strong>{attendedClasses}</strong> attendance records out of <strong>{totalClasses}</strong> total conducted sessions.
                 </p>
               </div>
@@ -247,45 +231,45 @@ export default function AttendanceShieldPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               
               {/* Safe Skips */}
-              <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 flex items-center gap-4 hover:border-emerald-500/30 shadow-sm transition-all">
-                <span className="flex items-center justify-center w-12 h-12 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 text-emerald-400"><CheckCircle2 size={26} /></span>
+              <div className="backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-6 flex items-center gap-4 hover:border-emerald-500/30 shadow-sm transition-all">
+                <span className="flex items-center justify-center w-12 h-12 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 text-emerald-700"><CheckCircle2 size={26} /></span>
                 <div>
-                  <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Classes You Can Skip</span>
-                  <p className="text-2xl font-black text-emerald-400">{classesToSkip}</p>
+                  <span className="text-[10px] font-bold text-[#52525B] uppercase tracking-wider block mb-0.5">Classes You Can Skip</span>
+                  <p className="text-2xl font-black text-emerald-700">{classesToSkip}</p>
                 </div>
               </div>
 
               {/* Required Attendance */}
-              <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 flex items-center gap-4 hover:border-red-500/30 shadow-sm transition-all">
-                <span className="flex items-center justify-center w-12 h-12 bg-red-500/10 rounded-2xl border border-red-500/20 text-red-400"><AlertTriangle size={26} /></span>
+              <div className="backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-6 flex items-center gap-4 hover:border-red-500/30 shadow-sm transition-all">
+                <span className="flex items-center justify-center w-12 h-12 bg-red-500/10 rounded-2xl border border-red-500/20 text-red-600"><AlertTriangle size={26} /></span>
                 <div>
-                  <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Must Attend Consecutively</span>
-                  <p className="text-2xl font-black text-red-400">{classesToAttend}</p>
+                  <span className="text-[10px] font-bold text-[#52525B] uppercase tracking-wider block mb-0.5">Must Attend Consecutively</span>
+                  <p className="text-2xl font-black text-red-600">{classesToAttend}</p>
                 </div>
               </div>
             </div>
 
             {/* Smart Insights & Projections */}
-            <div className="backdrop-blur-3xl bg-white/[0.05] border border-violet-500/20 rounded-3xl p-6 md:p-8 space-y-4 shadow-sm">
-              <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                <Sparkles size={16} className="text-violet-400" />
-                <span>Smart Predictions & Suggestions</span>
+            <div className="backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-6 md:p-8 space-y-4 shadow-sm">
+              <h4 className="text-sm font-bold text-[#111827] flex items-center gap-2">
+                <Target size={16} className="text-[#1E3A2F]" />
+                <span>Attendance Projections</span>
               </h4>
-              <ul className="space-y-3 text-xs md:text-sm text-gray-300">
+              <ul className="space-y-3 text-xs md:text-sm text-[#52525B]">
                 <li className="flex gap-2">
-                  <span className="text-violet-400">•</span>
+                  <span className="text-[#1E3A2F]">•</span>
                   <span>
                     <strong>Projected Trend:</strong> If you skip the next 3 sessions, your attendance will drop to <strong>{Math.round(((attendedClasses) / (totalClasses + 3)) * 1000) / 10}%</strong>.
                   </span>
                 </li>
                 <li className="flex gap-2">
-                  <span className="text-violet-400">•</span>
+                  <span className="text-[#1E3A2F]">•</span>
                   <span>
                     <strong>Semester End Prediction:</strong> Based on historical patterns, attending all remaining sessions will yield a theoretical peak of <strong>{Math.round(((attendedClasses + 15) / (totalClasses + 15)) * 1000) / 10}%</strong> attendance.
                   </span>
                 </li>
                 <li className="flex gap-2">
-                  <span className="text-violet-400">•</span>
+                  <span className="text-[#1E3A2F]">•</span>
                   <span>
                     <strong>Shield Advice:</strong> {classesToSkip > 0 
                       ? `You are in the green! You have a buffer of ${classesToSkip} sessions. Use them wisely.`

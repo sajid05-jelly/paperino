@@ -4,11 +4,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { 
   PenTool, 
   BookOpen, 
-  Bot, 
+  Compass, 
   BookOpenCheck, 
   Rocket, 
   GraduationCap, 
-  Brain, 
+  Lightbulb, 
   Sailboat, 
   Telescope, 
   Bird,
@@ -41,16 +41,16 @@ interface UserAvatarProps {
 }
 
 export const AVATARS = [
-  { id: 'pen-paper', name: 'Pen & Paper', icon: PenTool, color: 'text-orange-400', bg: 'bg-orange-500/10' },
-  { id: 'neon-notebook', name: 'Neon Notebook', icon: BookOpen, color: 'text-fuchsia-400', bg: 'bg-fuchsia-500/10' },
-  { id: 'ai-robot', name: 'AI Robot', icon: Bot, color: 'text-cyan-400', bg: 'bg-cyan-500/10' },
-  { id: 'cyber-book', name: 'Cyber Book', icon: BookOpenCheck, color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
-  { id: 'violet-rocket', name: 'Violet Rocket', icon: Rocket, color: 'text-violet-400', bg: 'bg-violet-500/10' },
-  { id: 'graduation-cap', name: 'Graduation Cap', icon: GraduationCap, color: 'text-yellow-400', bg: 'bg-yellow-500/10' },
-  { id: 'hologram-brain', name: 'Hologram Brain', icon: Brain, color: 'text-pink-400', bg: 'bg-pink-500/10' },
-  { id: 'minimal-boat', name: 'Minimal Paper Boat', icon: Sailboat, color: 'text-blue-400', bg: 'bg-blue-500/10' },
-  { id: 'galaxy-student', name: 'Galaxy Student', icon: Telescope, color: 'text-indigo-400', bg: 'bg-indigo-500/10' },
-  { id: 'futuristic-owl', name: 'Futuristic Owl', icon: Bird, color: 'text-rose-400', bg: 'bg-rose-500/10' },
+  { id: 'pen-paper', name: 'Pen & Paper', icon: PenTool, color: 'text-amber-700', bg: 'bg-amber-50' },
+  { id: 'neon-notebook', name: 'Study Notebook', icon: BookOpen, color: 'text-[#1E3A2F]', bg: 'bg-[#F0F4F2]' },
+  { id: 'ai-robot', name: 'Campus Explorer', icon: Compass, color: 'text-teal-700', bg: 'bg-teal-50' },
+  { id: 'cyber-book', name: 'Reference Guide', icon: BookOpenCheck, color: 'text-emerald-700', bg: 'bg-emerald-50' },
+  { id: 'violet-rocket', name: 'Launch Rocket', icon: Rocket, color: 'text-slate-700', bg: 'bg-slate-100' },
+  { id: 'graduation-cap', name: 'Graduation Cap', icon: GraduationCap, color: 'text-[#B8890D]', bg: 'bg-[#FFFBEB]' },
+  { id: 'hologram-brain', name: 'Bright Idea', icon: Lightbulb, color: 'text-amber-600', bg: 'bg-amber-50' },
+  { id: 'minimal-boat', name: 'Paper Boat', icon: Sailboat, color: 'text-sky-700', bg: 'bg-sky-50' },
+  { id: 'galaxy-student', name: 'Sky Gazer', icon: Telescope, color: 'text-indigo-700', bg: 'bg-indigo-50' },
+  { id: 'futuristic-owl', name: 'Night Scholar', icon: Bird, color: 'text-rose-700', bg: 'bg-rose-50' },
 ];
 
 export default function UserAvatar({ avatarId, frameId = "none", companionId = "none", hideCrown = false, className = "", size = 20, plan = "free" }: UserAvatarProps) {
@@ -88,12 +88,11 @@ export default function UserAvatar({ avatarId, frameId = "none", companionId = "
 
   const renderIcon = () => {
     if (!avatar) {
-      return <User size={iconSize} className="text-gray-400" />;
+      return <User size={iconSize} className="text-[#52525B]" />;
     }
     const Icon = avatar.icon;
     return (
       <div className={`w-full h-full flex items-center justify-center rounded-full ${avatar.bg} relative overflow-hidden`}>
-        <div className={`absolute inset-0 ${avatar.color.replace('text-', 'bg-')} opacity-20 blur-md rounded-full`}></div>
         <Icon size={iconSize} className={`${avatar.color} relative z-10`} />
       </div>
     );

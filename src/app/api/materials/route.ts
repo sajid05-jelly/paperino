@@ -150,10 +150,10 @@ export async function GET(req: NextRequest) {
 
     const materials: MaterialRecord[] = [];
 
-    // PRIORITY 1: Check MongoDB Atlas with bounded timeout (enough headroom for 2.8s+ cold SRV/TLS handshake)
+    // PRIORITY 1: Check MongoDB Atlas with bounded timeout (enough headroom for cold SRV/TLS handshake)
     const mongoMaterials = await withTimeout(
       getMongoMaterials(departmentId, semId, candidateSubjectIds),
-      4800,
+      8000,
       []
     );
     if (mongoMaterials.length > 0) {
@@ -192,7 +192,7 @@ export async function GET(req: NextRequest) {
           });
         }
 
-        const snapshots = await withTimeout<any[] | null>(Promise.all(queries), 1800, null);
+        const snapshots = await withTimeout<any[] | null>(Promise.all(queries), 4500, null);
         const seenIds = new Set<string>();
 
         if (snapshots && Array.isArray(snapshots)) {
@@ -274,8 +274,10 @@ export async function GET(req: NextRequest) {
     // Sort newest first
     materials.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
 
-    // Cache the result
-    materialsApiCache.set(cacheKey, { materials, timestamp: now });
+    // Cache non-empty results (never cache transient empty results from DB timeouts)
+    if (materials.length > 0) {
+      materialsApiCache.set(cacheKey, { materials, timestamp: now });
+    }
 
     const availableSections = Array.from(
       new Set([

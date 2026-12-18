@@ -19,6 +19,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/components/Toast";
 import { REPEATED_VAULT_SUBJECTS, VaultSubject } from "@/data/repeatedVaultCatalog";
+import AlpineContourSvg from "@/components/AlpineContourSvg";
 
 type Tier = "free" | "plus" | "pro" | "premium";
 
@@ -197,57 +198,51 @@ export default function RepeatedVaultPage() {
   const remainingFree = activeTier === "premium" ? Math.max(0, 2 - usedToday) : 0;
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden">
-      {/* Pink & Violet Neon Radial Shading (GPU-lightweight, zero blur filters) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_15%_15%,rgba(217,70,239,0.22)_0%,transparent_45%),radial-gradient(circle_at_85%_25%,rgba(139,92,246,0.24)_0%,transparent_48%),radial-gradient(circle_at_50%_85%,rgba(236,72,153,0.16)_0%,transparent_52%)]"
-      />
-      <div className="relative z-10 px-4 sm:px-6 py-10 md:py-16 max-w-7xl mx-auto">
+    <div className="relative min-h-screen w-full overflow-hidden bg-transparent text-[#111827]">
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-10 md:py-16 max-w-7xl mx-auto">
       {/* Hero + Sample Preview & Trust Methodology */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
-        <div className="lg:col-span-7 flex flex-col items-start text-left">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-xs font-bold uppercase tracking-widest mb-4">
-            <Flame size={14} className="text-purple-400" />
-            <span>4-Year Repeated Q&amp;A Vault • 2026</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
+      <div className="relative overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 shadow-xs">
+        <div className="relative z-10 lg:col-span-7 flex flex-col items-start text-left">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] bg-[linear-gradient(110deg,#9E7600_0%,#D4AF37_50%,#A67C00_100%)] bg-clip-text text-transparent mb-3">
+            4-Year Repeated Q&amp;A Vault · 2026
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#111827] tracking-tight mb-4 leading-tight">
             Repeated Questions{" "}
-            <span className="text-zinc-100 ">
+            <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">
               Vault
             </span>
           </h1>
-          <p className="text-gray-400 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
+          <p className="text-[#52525B] text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
             Stop guessing what comes in the exam. We analyzed 4 years of SRM question papers to
             extract only the highest-frequency Part B &amp; Part C questions - formatted like a real
             2026 exam paper.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
-            <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5">
-              <div className="flex items-center gap-2 text-purple-300 text-xs font-bold mb-1">
-                <FileText size={14} />
+            <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] p-3.5 text-[#111827]">
+              <div className="flex items-center gap-2 text-[#1E3A2F] text-xs font-semibold mb-1">
+                <FileText size={14} className="text-[#1E3A2F]" />
                 <span>4 Years of PYQs</span>
               </div>
-              <p className="text-[11px] text-gray-400 leading-snug">
+              <p className="text-[11px] text-[#52525B] leading-snug">
                 Compiled directly from authentic SRM semester question papers.
               </p>
             </div>
-            <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5">
-              <div className="flex items-center gap-2 text-fuchsia-300 text-xs font-bold mb-1">
-                <Repeat size={14} />
+            <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] p-3.5 text-[#111827]">
+              <div className="flex items-center gap-2 text-[#1E3A2F] text-xs font-semibold mb-1">
+                <Repeat size={14} className="text-[#1E3A2F]" />
                 <span>Repeat-Ranked</span>
               </div>
-              <p className="text-[11px] text-gray-400 leading-snug">
+              <p className="text-[11px] text-[#52525B] leading-snug">
                 Clustered by question similarity &amp; ranked by repeat count.
               </p>
             </div>
-            <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5">
-              <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold mb-1">
-                <ShieldCheck size={14} />
+            <div className="rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] p-3.5 text-[#111827]">
+              <div className="flex items-center gap-2 text-[#1E3A2F] text-xs font-semibold mb-1">
+                <ShieldCheck size={14} className="text-[#1E3A2F]" />
                 <span>Part B &amp; C Only</span>
               </div>
-              <p className="text-[11px] text-gray-400 leading-snug">
+              <p className="text-[11px] text-[#52525B] leading-snug">
                 Clean questions-only PDF with Paperino cover &amp; watermark.
               </p>
             </div>
@@ -255,15 +250,15 @@ export default function RepeatedVaultPage() {
         </div>
 
         {/* Sample PDF Preview Card */}
-        <div className="lg:col-span-5">
-          <div className="rounded-2xl bg-[#110F1C]/95 border border-purple-500/30 p-4 shadow-2xl">
-            <div className="flex items-center justify-between text-[11px] text-gray-400 mb-2.5 px-1">
-              <span className="font-semibold text-purple-300 uppercase tracking-wider">
+        <div className="relative z-10 lg:col-span-5">
+          <div className="rounded-2xl bg-[#1E3A2F] border border-[#142921] p-4 shadow-md">
+            <div className="flex items-center justify-between text-[11px] text-white/80 mb-2.5 px-1">
+              <span className="font-semibold text-white uppercase tracking-wider">
                 Sample PDF Preview (Page 2)
               </span>
               <span>2026 Format</span>
             </div>
-            <div className="relative rounded-xl bg-white text-gray-900 p-4 overflow-hidden shadow-inner select-none">
+            <div className="paper-preview-sheet relative rounded-xl bg-white text-gray-900 p-4 overflow-hidden shadow-inner select-none">
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-10 -rotate-12">
                 <span className="text-lg font-extrabold tracking-widest text-gray-800">
                   PAPERINO • paperino.site
@@ -284,7 +279,7 @@ export default function RepeatedVaultPage() {
                 <div className="flex justify-between gap-2 text-gray-800">
                   <span>
                     1. Find the eigenvalues and eigenvectors of the given symmetric matrix.{" "}
-                    <strong className="text-purple-700">[Repeated 4x]</strong>
+                    <strong className="bg-[linear-gradient(110deg,#9E7600_0%,#D4AF37_50%,#A67C00_100%)] bg-clip-text text-transparent">[Repeated 4x]</strong>
                   </span>
                   <span className="shrink-0 font-semibold">8 / 13</span>
                 </div>
@@ -306,23 +301,23 @@ export default function RepeatedVaultPage() {
       </div>
 
       {/* Tier Status Banner */}
-      <div className="liquid-glass rounded-2xl p-5 mb-8 border border-purple-500/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-[#FFFFFF] rounded-2xl p-5 mb-8 border border-[#E5E7EB] text-[#111827] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-300 shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/15 flex items-center justify-center text-[#1E3A2F] shrink-0">
             {activeTier === "premium" ? <Crown size={20} /> : <ShieldCheck size={20} />}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-white uppercase tracking-wide">
+              <span className="text-sm font-semibold text-[#111827] uppercase tracking-wide">
                 Current Tier: {activeTier}
               </span>
               {activeTier === "premium" && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F0F4F2] text-[#1E3A2F] border border-[#1E3A2F]/15">
                   {remainingFree} / 2 Free Left Today
                 </span>
               )}
             </div>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="text-xs text-[#52525B] mt-0.5">
               {activeTier === "premium"
                 ? `Used ${usedToday} of ${dailyLimit} free downloads today. Additional PDFs cost ₹20 each.`
                 : "Free, Plus & Pro tiers pay ₹20 per subject PDF download. Upgrade to Premium for 2 free PDFs daily."}
@@ -331,29 +326,29 @@ export default function RepeatedVaultPage() {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#52525B]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search code or subject..."
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-sm text-[#111827] placeholder-[#52525B] focus:outline-none focus:border-[#1E3A2F]"
           />
         </div>
       </div>
 
       {/* Top Subject Request Banner */}
-      <div className="mb-6 rounded-2xl border border-purple-500/25 bg-purple-950/20 backdrop-blur-md p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="mb-6 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 shrink-0">
+          <div className="p-2 rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/15 text-[#1E3A2F] shrink-0">
             <Mail size={16} />
           </div>
-          <p className="text-xs text-slate-300">
-            <span className="font-semibold text-white">Need repeated questions for another subject?</span>{" "}
+          <p className="text-xs text-[#52525B]">
+            <span className="font-semibold text-[#111827]">Need repeated questions for another subject?</span>{" "}
             Email{" "}
             <a
               href="mailto:paperino.study@gmail.com?subject=Repeated%20Vault%20Subject%20Request"
-              className="text-purple-300 hover:text-purple-200 underline underline-offset-2 font-medium"
+              className="text-[#1E3A2F] hover:underline underline-offset-2 font-semibold"
             >
               paperino.study@gmail.com
             </a>{" "}
@@ -362,7 +357,7 @@ export default function RepeatedVaultPage() {
         </div>
         <a
           href="mailto:paperino.study@gmail.com?subject=Repeated%20Vault%20Subject%20Request"
-          className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors"
+          className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1E3A2F] hover:bg-[#142921] text-white text-xs font-medium transition-colors shadow-xs"
         >
           <Mail size={13} />
           <span>Request Subject</span>
@@ -377,26 +372,26 @@ export default function RepeatedVaultPage() {
           return (
             <div
               key={sub.code}
-              className="rounded-2xl bg-[#110F1C]/95 border border-purple-500/20 hover:border-purple-400/45 p-5 flex flex-col justify-between transition-colors"
+              className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-gray-300 p-5 flex flex-col justify-between transition-colors shadow-xs"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-400/25 text-purple-300 text-xs font-bold tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded bg-[#F0F4F2] border border-[#1E3A2F]/15 text-[#1E3A2F] text-xs font-semibold tracking-wider">
                     {sub.code}
                   </span>
-                  <span className="text-[11px] font-medium text-gray-400">{sub.regulation}</span>
+                  <span className="text-[11px] font-medium text-[#52525B]">{sub.regulation}</span>
                 </div>
 
-                <h2 className="text-base font-bold text-white leading-snug mb-3">{sub.name}</h2>
+                <h2 className="text-base font-semibold text-[#111827] leading-snug mb-3">{sub.name}</h2>
 
                 <div className="flex flex-wrap items-center gap-2 mb-5">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-gray-300">
-                    <FileText size={11} className="text-purple-400" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAFAFA] border border-[#E5E7EB] text-[11px] text-[#52525B] font-medium">
+                    <FileText size={11} className="text-[#1E3A2F]" />
                     Part B &amp; Part C (2026)
                   </span>
                   {sub.repeatedCount > 0 && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-300 font-semibold">
-                      <Repeat size={11} />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F0F4F2] border border-[#1E3A2F]/15 text-[11px] text-[#1E3A2F] font-semibold">
+                      <Repeat size={11} className="text-[#1E3A2F]" />
                       {sub.repeatedCount} Repeated
                     </span>
                   )}
@@ -407,10 +402,10 @@ export default function RepeatedVaultPage() {
                 type="button"
                 disabled={sub.totalQuestions === 0 || isDownloading || statusLoading}
                 onClick={() => void triggerDownload(sub)}
-                className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                className={`w-full py-2.5 px-4 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
                   sub.totalQuestions === 0
-                    ? "bg-white/5 border border-white/10 text-gray-400 cursor-not-allowed"
-                    : "bg-gradient-to-r from-purple-600 to-violet-600 hover:brightness-110 disabled:opacity-60 text-white cursor-pointer"
+                    ? "bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] cursor-not-allowed"
+                    : "anna-gold-btn bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] border border-[#A67C00]/45 hover:brightness-105 disabled:opacity-60 text-[#111827] cursor-pointer shadow-xs"
                 }`}
               >
                 {sub.totalQuestions === 0 ? (
@@ -441,20 +436,20 @@ export default function RepeatedVaultPage() {
       </div>
 
       {/* Subject Request Banner */}
-      <div className="mt-10 rounded-2xl border border-purple-500/25 bg-purple-950/20 backdrop-blur-md p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="mt-10 rounded-2xl border border-[#142921] bg-[#1E3A2F] text-white p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-start gap-3">
-          <div className="p-2.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 shrink-0">
+          <div className="p-2.5 rounded-xl bg-[#142921] border border-white/15 text-white shrink-0">
             <Mail size={18} />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-white">
               Need repeated questions for another subject?
             </h3>
-            <p className="text-xs text-slate-300 mt-0.5">
+            <p className="text-xs text-white/80 mt-0.5">
               Send your subject code &amp; name to{" "}
               <a
                 href="mailto:paperino.study@gmail.com?subject=Repeated%20Vault%20Subject%20Request"
-                className="text-purple-300 hover:text-purple-200 underline underline-offset-2 font-medium"
+                className="text-white hover:underline underline-offset-2 font-semibold"
               >
                 paperino.study@gmail.com
               </a>{" "}
@@ -464,7 +459,7 @@ export default function RepeatedVaultPage() {
         </div>
         <a
           href="mailto:paperino.study@gmail.com?subject=Repeated%20Vault%20Subject%20Request"
-          className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors"
+          className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFFFFF] hover:bg-[#F0F4F2] text-[#1E3A2F] text-xs font-semibold transition-colors shadow-xs"
         >
           <Mail size={14} />
           <span>Request Subject</span>

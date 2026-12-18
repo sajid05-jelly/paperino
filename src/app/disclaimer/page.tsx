@@ -1,15 +1,15 @@
 "use client";
 
-import { AlertTriangle, FileSearch, GraduationCap, ExternalLink, Cpu, ShieldOff, Shield, Heart } from "lucide-react";
+import { AlertTriangle, FileSearch, GraduationCap, ExternalLink, Compass, ShieldOff, Shield, Heart } from "lucide-react";
 
 export default function DisclaimerPage() {
   const sections = [
     {
       id: "general-disclaimer",
       title: "1. General Disclaimer",
-      icon: <AlertTriangle className="text-violet-400" size={24} />,
+      icon: <AlertTriangle className="text-[#1E3A2F]" size={20} />,
       content: (
-        <p className="mt-4 text-violet-200/70 leading-relaxed">
+        <p className="text-sm text-[#52525B] leading-relaxed">
           Paperino is an independent student-built academic platform. It is not officially affiliated with, endorsed by, or operated by SRM Institute of Science and Technology. All university names and trademarks belong to their respective owners.
         </p>
       )
@@ -17,19 +17,19 @@ export default function DisclaimerPage() {
     {
       id: "content-accuracy",
       title: "2. Content Accuracy",
-      icon: <FileSearch className="text-fuchsia-400" size={24} />,
+      icon: <FileSearch className="text-[#1E3A2F]" size={20} />,
       content: (
-        <p className="mt-4 text-fuchsia-200/70 leading-relaxed">
-          Study materials, notes, and question papers are contributed by students and community members. While we review submissions, Paperino does not guarantee the accuracy, completeness, or currency of any material. Always verify with official university sources.
+        <p className="text-sm text-[#52525B] leading-relaxed">
+          Study materials, notes, and question papers are contributed by students and compiled for exam preparation. While submissions are reviewed, Paperino does not guarantee completeness or currency. Always verify with official university sources.
         </p>
       )
     },
     {
       id: "academic-use-only",
       title: "3. Academic Use Only",
-      icon: <GraduationCap className="text-cyan-400" size={24} />,
+      icon: <GraduationCap className="text-[#1E3A2F]" size={20} />,
       content: (
-        <p className="mt-4 text-cyan-200/70 leading-relaxed">
+        <p className="text-sm text-[#52525B] leading-relaxed">
           All content on Paperino is intended solely for personal academic preparation. Do not use materials for any commercial purpose or academic dishonesty.
         </p>
       )
@@ -37,95 +37,84 @@ export default function DisclaimerPage() {
     {
       id: "third-party-links",
       title: "4. Third-Party Links",
-      icon: <ExternalLink className="text-emerald-400" size={24} />,
+      icon: <ExternalLink className="text-[#1E3A2F]" size={20} />,
       content: (
-        <p className="mt-4 text-emerald-200/70 leading-relaxed">
+        <p className="text-sm text-[#52525B] leading-relaxed">
           Paperino may contain links to external websites or services. We are not responsible for the content, privacy practices, or availability of those external resources.
         </p>
       )
     },
     {
-      id: "ai-powered-tools",
-      title: "5. AI-Powered Tools",
-      icon: <Cpu className="text-orange-400" size={24} />,
+      id: "automated-study-tools",
+      title: "5. Automated Study & Career Tools",
+      icon: <Compass className="text-[#1E3A2F]" size={20} />,
       content: (
-        <p className="mt-4 text-orange-200/70 leading-relaxed">
-          Certain features such as the ATS analyzer and career tools use artificial intelligence. AI-generated outputs are provided as guidance only and should not be considered professional advice.
+        <p className="text-sm text-[#52525B] leading-relaxed">
+          Certain utilities such as the ATS resume checker and career readiness tools generate automated insights. Outputs are provided strictly as study and career guidance, not formal professional advice.
         </p>
       )
     },
     {
       id: "no-warranty",
       title: "6. No Warranty",
-      icon: <ShieldOff className="text-rose-400" size={24} />,
+      icon: <ShieldOff className="text-[#1E3A2F]" size={20} />,
       content: (
-        <p className="mt-4 text-rose-200/70 leading-relaxed">
-          Paperino is provided on an as-is basis without warranties of any kind, express or implied. We do not warrant uninterrupted service or that the platform will be free of errors. Use Paperino at your own discretion.
+        <p className="text-sm text-[#52525B] leading-relaxed">
+          Paperino is provided on an as-is basis without warranties of any kind, express or implied. We do not warrant uninterrupted service or error-free availability. Use Paperino at your own discretion.
         </p>
       )
     }
   ];
 
   return (
-    <div className="min-h-screen bg-[#05030a] relative overflow-hidden py-24 px-6 sm:px-12 selection:bg-violet-500/30">
-      <div className="absolute top-[-10%] left-[20%] w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(var(--primary-rgb),0.15)_0%,transparent_70%)] rounded-full mix-blend-screen filter blur-[120px] animate-[pulse_8s_ease-in-out_infinite] pointer-events-none"></div>
-      <div className="absolute bottom-[10%] right-[-10%] w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(var(--secondary-rgb),0.1)_0%,transparent_70%)] rounded-full mix-blend-screen filter blur-[140px] animate-[pulse_10s_ease-in-out_infinite_reverse] pointer-events-none"></div>
+    <div className="min-h-screen bg-transparent text-[#111827] relative overflow-hidden pt-12 md:pt-16 pb-20 px-4 sm:px-8 lg:px-12 selection:bg-[#F0F4F2] selection:text-[#1E3A2F]">
+      <div className="max-w-4xl mx-auto relative z-10">
+        <div className="text-center mb-14">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] bg-[linear-gradient(110deg,#9E7600_0%,#D4AF37_50%,#A67C00_100%)] bg-clip-text text-transparent mb-4">
+            Legal Notice
+          </p>
 
-      <div className="max-w-4xl mx-auto relative z-10 animate-in fade-in slide-in-from-bottom-10 duration-[1500ms]">
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center justify-center gap-2 px-5 py-1.5 rounded-full bg-violet-500/[0.05] border border-violet-500/[0.15] backdrop-blur-3xl mb-8 shadow-sm">
-            <Shield className="w-4 h-4 text-violet-400" />
-            <span className="text-xs font-light text-violet-100 uppercase tracking-[0.2em] pt-0.5">
-              Legal Notice
-            </span>
-          </div>
-
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
-            <span className="text-zinc-100 ">
+          <h1 className="font-serif text-4xl md:text-6xl tracking-tight text-[#111827] mb-4 leading-tight">
+            Platform{" "}
+            <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">
               Disclaimer
             </span>
           </h1>
 
-          <p className="text-xl text-violet-200/60 font-light max-w-2xl mx-auto">
-            Important information about the use of Paperino and its content.
+          <p className="text-base md:text-lg text-[#52525B] max-w-2xl mx-auto leading-relaxed">
+            Important information about the use of Paperino and its academic resources.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
-          {sections.map((section, index) => (
-            <div 
-              key={section.id} 
-              className={`relative group p-[1px] rounded-3xl bg-gradient-to-b from-white/[0.1] to-transparent overflow-hidden transition-all duration-700 hover:shadow-sm ${index === sections.length - 1 ? 'md:col-span-2' : ''}`}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+          {sections.map((section) => (
+            <div
+              key={section.id}
+              className="rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] shadow-xs transition-all duration-200 p-7 flex flex-col"
             >
-              <div className="absolute inset-0 bg-[#07050d]/80 backdrop-blur-xl transition-all duration-700 group-hover:bg-[#07050d]/60"></div>
-              <div className="absolute -inset-10 bg-violet-500/10 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
-
-              <div className="relative p-8 h-full flex flex-col">
-                <div className="flex items-center gap-4 mb-6 border-b border-white/5 pb-4">
-                  <div className="p-3 bg-white/[0.02] rounded-2xl border border-white/5 shadow-[inset_0_0_15px_rgba(var(--primary-rgb),0.05)]">
-                    {section.icon}
-                  </div>
-                  <h2 className="text-xl font-bold text-white tracking-wide">{section.title}</h2>
+              <div className="flex items-center gap-3.5 mb-4 pb-4 border-b border-[#E5E7EB]">
+                <div className="w-11 h-11 rounded-xl bg-[#F0F4F2] border border-[#E5E7EB] flex items-center justify-center shrink-0">
+                  {section.icon}
                 </div>
-                <div className="flex-1">
-                  {section.content}
-                </div>
+                <h2 className="font-serif text-2xl text-[#111827] tracking-tight">{section.title}</h2>
+              </div>
+              <div className="flex-1">
+                {section.content}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-violet-500/30 to-transparent mb-12"></div>
+        <div className="w-full h-px bg-[#E5E7EB] mb-10" />
 
         <div className="flex flex-col items-center justify-center text-center">
-          <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-violet-500/5 border border-violet-500/10 shadow-sm">
-            <Heart className="w-4 h-4 text-rose-500 animate-pulse" />
-            <span className="text-sm font-medium text-violet-200 tracking-wider">
-              Built with passion for students and innovation.
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] border border-[#E5E7EB] shadow-xs">
+            <Heart className="w-4 h-4 text-[#D4AF37]" />
+            <span className="text-xs font-medium text-[#52525B] tracking-wide">
+              Built for students, structured for clarity.
             </span>
           </div>
         </div>
-
       </div>
     </div>
   );

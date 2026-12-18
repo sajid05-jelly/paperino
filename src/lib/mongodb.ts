@@ -2,9 +2,9 @@ import { MongoClient, Db } from "mongodb";
 
 const uri = process.env.MONGODB_URI;
 const options = {
-  serverSelectionTimeoutMS: 4500,
-  connectTimeoutMS: 4500,
-  socketTimeoutMS: 6000,
+  serverSelectionTimeoutMS: 7500,
+  connectTimeoutMS: 7500,
+  socketTimeoutMS: 9000,
 };
 
 let client: MongoClient | null = null;

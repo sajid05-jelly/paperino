@@ -7,25 +7,51 @@ import {
   Plus, 
   X, 
   BookOpen, 
-  GraduationCap, 
   ChevronRight, 
   Loader2, 
-  Sparkles,
   FileText,
   Building2,
-  Repeat
+  Repeat,
+  ArrowLeft
 } from "lucide-react";
 import { useSubjects } from "@/context/SubjectsContext";
-import AmbientOrbs from "@/components/AmbientOrbs";
 import AddSubjectModal from "@/components/AddSubjectModal";
 import { getSubjectSeoPath } from "@/lib/seoUtils";
 import PartnerSlot from "@/components/ads/PartnerSlot";
-import Icon3D from "@/components/Icon3D";
+import AlpineContourSvg from "@/components/AlpineContourSvg";
 
 export default function CoursesPage() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedUni, setSelectedUni] = useState<"srm" | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const { allSubjectsList, departments, loading, refreshSubjects } = useSubjects();
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("uni") === "srm") setSelectedUni("srm");
+    }
+  }, []);
+
+  const handleSelectSrm = () => {
+    setSelectedUni("srm");
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("uni", "srm");
+      window.history.pushState({}, "", url.toString());
+    }
+  };
+
+  const handleBackToUniversities = () => {
+    setSelectedUni(null);
+    setSearchQuery("");
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("uni");
+      url.searchParams.delete("q");
+      window.history.pushState({}, "", url.toString());
+    }
+  };
 
   // Load subjects catalog cleanly reusing client/CDN cache (mutations force-refresh via refreshSubjects(true))
   useEffect(() => {
@@ -66,43 +92,51 @@ export default function CoursesPage() {
   const handleSearchChange = useCallback((val: string) => {
     setSearchQuery(val);
     if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (selectedUni) url.searchParams.set("uni", selectedUni);
       if (val.trim()) {
-        const newUrl = `${window.location.pathname}?q=${encodeURIComponent(val.trim())}`;
-        window.history.replaceState({ ...window.history.state, as: newUrl, url: newUrl }, "", newUrl);
+        url.searchParams.set("q", val.trim());
       } else {
-        window.history.replaceState({ ...window.history.state, as: window.location.pathname, url: window.location.pathname }, "", window.location.pathname);
+        url.searchParams.delete("q");
       }
+      window.history.replaceState({ ...window.history.state }, "", url.toString());
     }
-  }, []);
+  }, [selectedUni]);
 
   const handleClearSearch = useCallback(() => {
     setSearchQuery("");
     if (typeof window !== "undefined") {
-      window.history.replaceState({ ...window.history.state, as: window.location.pathname, url: window.location.pathname }, "", window.location.pathname);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("q");
+      window.history.replaceState({ ...window.history.state }, "", url.toString());
     }
   }, []);
 
-  // Case-insensitive real-time search across subject name, code, and id
+  // Strictly isolate SRM subjects: never show Anna University subjects in SRM search or grid
+  const srmSubjects = useMemo(() => {
+    return allSubjectsList.filter((sub) => {
+      const deptIdLower = String(sub.departmentId || "").toLowerCase();
+      const deptNameLower = String(deptMap[sub.departmentId] || "").toLowerCase();
+      const uniLower = String((sub as any).university || "").toLowerCase();
+      return !deptIdLower.includes("anna") && !deptNameLower.includes("anna") && !uniLower.includes("anna");
+    });
+  }, [allSubjectsList, deptMap]);
+
+  // Case-insensitive real-time search across SRM subject name, code, and id only
   const filteredSubjects = useMemo(() => {
     const searchLower = searchQuery.toLowerCase().trim();
-    if (!searchLower) return allSubjectsList;
+    if (!searchLower) return srmSubjects;
 
-    return allSubjectsList.filter((sub) => {
+    return srmSubjects.filter((sub) => {
       const nameMatch = (sub.name || "").toLowerCase().includes(searchLower);
       const codeMatch = (sub.code || "").toLowerCase().includes(searchLower);
       const idMatch = (sub.id || "").toLowerCase().includes(searchLower);
       return nameMatch || codeMatch || idMatch;
     });
-  }, [allSubjectsList, searchQuery]);
+  }, [srmSubjects, searchQuery]);
 
   return (
-    <div className="flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-10 relative min-h-[85vh]">
-      <AmbientOrbs />
-      
-      {/* Background glow effects */}
-      <div className="text-glow absolute -top-40 -left-40 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none"></div>
-      <div className="text-glow absolute top-1/3 -right-40 w-96 h-96 bg-fuchsia-500/10 rounded-full blur-[100px] pointer-events-none"></div>
-
+    <div className="flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative min-h-[85vh] bg-transparent text-[#111827]">
       {/* Main Header & Flanking Ads Row */}
       <div className="w-full relative z-10 mb-8 sm:mb-10">
         <div className="flex items-center justify-center gap-4 lg:gap-6 xl:gap-8 w-full max-w-7xl mx-auto">
@@ -114,25 +148,23 @@ export default function CoursesPage() {
 
           {/* Central Column: Main Header */}
           <div className="flex-1 w-full max-w-2xl xl:max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 shadow-sm">
-              <BookOpen size={14} className="text-purple-400" />
-              <span>STUDY MATERIALS LIBRARY • 2021 &amp; 2026 REGULATIONS</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-zinc-100  mb-4 tracking-tight text-glow">
-              All Subjects & Materials
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#52525B] mb-3.5">
+              Study Materials Library · 2021 &amp; 2026 Regulations
+            </p>
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-[#111827] mb-4 tracking-tight leading-tight">
+              All Subjects &amp; <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">Materials</span>
             </h1>
-            <p className="text-gray-400 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
+            <p className="text-[#52525B] text-sm sm:text-base font-normal leading-relaxed max-w-2xl mx-auto">
               Directly access previous year question papers (PYQs), lecture notes, and exam guides. We are actively uploading subjects and materials for both 2021 and the new 2026 Regulation.
             </p>
-            <div className="mt-5 flex justify-center">
+            <div className="mt-6 flex justify-center">
               <Link
                 href="/repeated-vault"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 !text-black text-xs sm:text-sm font-extrabold shadow-[0_4px_20px_rgba(251,191,36,0.45),inset_0_-2px_0_rgba(0,0,0,0.2)] transition-all cursor-pointer"
-                style={{ color: "#000000" }}
+                className="anna-gold-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] border border-[#A67C00]/45 hover:brightness-105 text-[#111827] text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer"
               >
-                <Repeat size={16} className="text-black" />
+                <Repeat size={15} />
                 <span>4x Repeated Question Vault</span>
-                <ChevronRight size={16} className="text-black" />
+                <ChevronRight size={15} />
               </Link>
             </div>
           </div>
@@ -151,24 +183,77 @@ export default function CoursesPage() {
         className="block lg:hidden w-44 sm:w-52 aspect-square mx-auto mb-6 relative z-10"
       />
 
-      {/* Search Bar & Add Subject Action Bar (Centered cleanly below heading section) */}
+      {!selectedUni && !searchQuery ? (
+        <div className="w-full max-w-2xl mx-auto mb-16 relative z-10">
+          <div className="grid grid-cols-1 gap-5">
+            <button
+              type="button"
+              onClick={handleSelectSrm}
+              className="group text-left rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] transition-all cursor-pointer shadow-xs"
+            >
+              <div className="h-full p-6 sm:p-7 flex flex-col justify-between gap-5">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/15 flex items-center justify-center shrink-0">
+                    <Building2 size={22} className="text-[#1E3A2F]" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#1E3A2F] bg-[#F0F4F2] border border-[#1E3A2F]/15 px-2.5 py-0.5 rounded">
+                        SRM IST
+                      </span>
+                      <span className="text-[10px] text-emerald-700 font-medium bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+                        ● Active
+                      </span>
+                    </div>
+                    <h2 className="text-xl font-semibold text-[#111827]">
+                      SRM University
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#52525B] mt-1 leading-relaxed">
+                      Access all SRM 2021 &amp; 2026 Regulation departments, semesters, PYQs, notes, and lab manuals.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center justify-end">
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E3A2F] group-hover:bg-[#142921] text-xs font-medium text-white transition-colors shadow-xs">
+                    <span>Access Materials</span>
+                    <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="w-full max-w-3xl mx-auto mb-4 relative z-10">
+            <button
+              type="button"
+              onClick={handleBackToUniversities}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FAFAFA] border border-[#E5E7EB] text-xs font-medium text-[#111827] transition-colors cursor-pointer shadow-xs"
+            >
+              <ArrowLeft size={14} />
+              <span>Back to Universities</span>
+            </button>
+          </div>
+
+          {/* Search Bar & Add Subject Action Bar (Centered cleanly below heading section) */}
       <div className="w-full max-w-3xl mx-auto mb-10 relative z-10">
         <div className="flex flex-col sm:flex-row items-center gap-3">
           {/* Search Input Box */}
           <div className="relative flex-1 w-full">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400 pointer-events-none" size={20} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#52525B] pointer-events-none" size={18} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Search any subject by name or code (e.g. Python, Maths, 21CSE354T)..."
-              className="w-full pl-12 pr-11 py-3.5 rounded-2xl bg-[#120924]/80 border border-purple-500/30 text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/40 text-sm md:text-base backdrop-blur-md transition-all shadow-sm"
+              placeholder="Search any SRM subject by name or code (e.g. Python, Maths, 21CSE354T)..."
+              className="w-full pl-11 pr-10 py-3 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] text-[#111827] placeholder-[#52525B] focus:outline-none focus:border-[#1E3A2F] text-sm transition-colors shadow-xs"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={handleClearSearch}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#52525B] hover:text-[#111827] p-1 rounded-full hover:bg-[#FAFAFA] transition-colors"
                 aria-label="Clear search"
               >
                 <X size={16} />
@@ -180,18 +265,17 @@ export default function CoursesPage() {
           <button
             type="button"
             onClick={() => setIsAddModalOpen(true)}
-            className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:via-fuchsia-500 hover:to-pink-500 text-white font-bold text-sm tracking-wide transition-all shadow-sm hover:shadow-sm cursor-pointer active:scale-95 whitespace-nowrap"
+            className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1E3A2F] hover:bg-[#142921] text-white font-medium text-sm transition-colors cursor-pointer whitespace-nowrap shadow-xs"
           >
-            <Plus size={18} className="stroke-[2.5]" />
+            <Plus size={17} />
             <span>Add Subject</span>
-            <Icon3D name="snowflake" size={15} />
           </button>
         </div>
 
         {/* Search status (shown only when searching) */}
         {searchQuery && (
-          <div className="flex items-center justify-between text-xs text-gray-400 mt-3 px-2">
-            <span className="text-purple-400/80">
+          <div className="flex items-center justify-between text-xs text-[#52525B] mt-3 px-1 font-medium">
+            <span>
               Matching &ldquo;{searchQuery}&rdquo; ({filteredSubjects.length} found)
             </span>
           </div>
@@ -202,23 +286,23 @@ export default function CoursesPage() {
       <div className="w-full max-w-6xl mx-auto relative z-10">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24 w-full">
-            <Loader2 className="w-10 h-10 text-purple-400 animate-spin mb-4" />
-            <p className="text-gray-400 text-sm">Loading study library...</p>
+            <Loader2 className="w-8 h-8 text-[#1E3A2F] animate-spin mb-4" />
+            <p className="text-[#52525B] text-sm">Loading study library...</p>
           </div>
         ) : filteredSubjects.length === 0 ? (
           /* Empty Search State */
-          <div className="vision-glass p-10 md:p-14 text-center rounded-3xl w-full max-w-2xl mx-auto border border-white/10 my-8 animate-in fade-in zoom-in-95">
-            <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mx-auto mb-5 shadow-sm">
-              <BookOpen size={30} />
+          <div className="p-10 md:p-14 text-center rounded-2xl w-full max-w-2xl mx-auto border border-[#E5E7EB] bg-[#FFFFFF] my-8 shadow-xs">
+            <div className="w-12 h-12 rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/15 flex items-center justify-center text-[#1E3A2F] mx-auto mb-5">
+              <BookOpen size={22} />
             </div>
-            <h3 className="text-xl md:text-2xl font-bold text-white mb-2">No subjects found</h3>
-            <p className="text-gray-400 text-sm md:text-base mb-6 max-w-md mx-auto">
-              We couldn&apos;t find any subject matching <span className="text-purple-300 font-semibold">&ldquo;{searchQuery}&rdquo;</span>.
+            <h3 className="font-serif text-2xl text-[#111827] mb-2">No subjects found</h3>
+            <p className="text-[#52525B] text-sm md:text-base mb-6 max-w-md mx-auto">
+              We couldn&apos;t find any subject matching <span className="text-[#111827] font-medium">&ldquo;{searchQuery}&rdquo;</span>.
             </p>
             <button
               type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1E3A2F] hover:bg-[#142921] text-white font-medium text-sm transition-colors cursor-pointer shadow-xs"
             >
               <Plus size={16} />
               <span>Add &ldquo;{searchQuery}&rdquo; as a new subject</span>
@@ -226,7 +310,7 @@ export default function CoursesPage() {
           </div>
         ) : (
           /* Subjects Cards Grid */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
             {filteredSubjects.map((sub, index) => {
               const rawHref = getSubjectSeoPath(sub);
               const href = searchQuery.trim()
@@ -237,42 +321,40 @@ export default function CoursesPage() {
 
               return (
                 <Link key={`${sub.departmentId}_${sub.semesterId}_${sub.id}_${index}`} href={href} prefetch={false} className="flex subject-card-contain">
-                  <div className="vision-glass p-6 rounded-[2rem] w-full border border-white/10 hover:border-purple-500/40 bg-[#0f0a1a]/60 hover:bg-[#150d28]/90 transition-all duration-300 group cursor-pointer relative overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-sm hover:-translate-y-1">
-                    <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-violet-600/10 to-fuchsia-600/10 rounded-full blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-
+                  <div className="p-6 rounded-2xl w-full border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] transition-all duration-200 group cursor-pointer relative overflow-hidden flex flex-col justify-between shadow-xs">
                     <div>
                       {/* Top Badges Row */}
-                      <div className="flex items-center justify-between gap-2 mb-3 relative z-10">
-                        <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-purple-400 group-hover:bg-purple-500/20 group-hover:border-purple-500/30 group-hover:scale-110 transition-all">
-                          <FileText size={18} />
+                      <div className="flex items-center justify-between gap-2 mb-3.5 relative z-10">
+                        <div className="w-9 h-9 rounded-lg bg-[#F0F4F2] border border-[#1E3A2F]/15 flex items-center justify-center text-[#1E3A2F]">
+                          <FileText size={17} />
                         </div>
                         {sub.code && (
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-purple-300 bg-purple-500/10 border border-purple-500/20 px-2.5 py-0.5 rounded-full">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#111827] bg-[#FAFAFA] border border-[#E5E7EB] px-2.5 py-0.5 rounded">
                             {sub.code}
                           </span>
                         )}
                       </div>
 
                       {/* Department on Top */}
-                      <div className="flex items-center gap-1.5 flex-wrap mb-2.5 relative z-10">
-                        <span className="inline-flex items-center gap-1 text-[10px] md:text-[11px] font-semibold text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider">
-                          <Building2 size={11} className="text-purple-400 shrink-0" />
+                      <div className="flex items-center gap-1.5 flex-wrap mb-2 relative z-10">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#1E3A2F] bg-[#F0F4F2] border border-[#1E3A2F]/15 px-2 py-0.5 rounded uppercase tracking-wider">
+                          <Building2 size={10} className="text-[#1E3A2F] shrink-0" />
                           <span className="truncate max-w-[170px]">{deptName}</span>
                         </span>
                       </div>
 
                       {/* Subject Name */}
-                      <h3 className="text-lg md:text-xl font-bold text-white mb-3 tracking-tight group-hover:text-purple-300 transition-colors line-clamp-2 relative z-10">
+                      <h3 className="text-base md:text-lg font-semibold text-[#111827] mb-3 tracking-tight line-clamp-2 relative z-10">
                         {sub.name}
                       </h3>
                     </div>
 
                     {/* Bottom Row */}
-                    <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-400 group-hover:text-gray-300 transition-colors relative z-10">
-                      <span className="text-gray-400 font-light text-[11px] tracking-wide">
+                    <div className="pt-3.5 border-t border-[#E5E7EB] flex items-center justify-between text-xs text-[#52525B] group-hover:text-[#111827] transition-colors relative z-10">
+                      <span className="text-[#52525B] text-[11px]">
                         PYQs &amp; Notes
                       </span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-purple-400 group-hover:text-purple-300 group-hover:translate-x-1 transition-all">
+                      <span className="inline-flex items-center gap-1 font-medium text-[#1E3A2F] group-hover:translate-x-0.5 transition-all">
                         <span>View Materials</span>
                         <ChevronRight size={14} />
                       </span>
@@ -284,6 +366,8 @@ export default function CoursesPage() {
           </div>
         )}
       </div>
+        </>
+      )}
 
       {/* Add Subject Modal */}
       <AddSubjectModal

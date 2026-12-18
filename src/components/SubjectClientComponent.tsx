@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { db } from "@/lib/firebase";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import Link from "next/link";
-import { FileText, Loader2, Download, Check, History, BookOpen, HelpCircle, Upload, Sparkles, Clock, Lock, Eye, Trash2, Plus, ArrowLeft, Award } from "lucide-react";
+import { FileText, Loader2, Download, Check, History, BookOpen, HelpCircle, Upload, Clock, Lock, Eye, Trash2, Plus, ArrowLeft, Award } from "lucide-react";
 import { useSubjects } from "@/context/SubjectsContext";
 import { useAuth } from "@/context/AuthContext";
 import dynamic from "next/dynamic";
@@ -577,25 +577,25 @@ export default function SubjectClientComponent({
       label: "Question Papers",
       shortLabel: "PYQs",
       icon: History,
-      color: "text-purple-400",
-      bg: "bg-purple-500/10 border-purple-500/30 text-purple-300",
-      btnColor: "hover:bg-purple-500/20 text-purple-300 border-purple-500/30"
+      color: "text-[#F0F4F2]",
+      bg: "bg-[#1E3A2F] border-white/15 text-white",
+      btnColor: "hover:bg-[#142921] text-white border-white/15"
     },
     notes: {
       label: "Notes",
       shortLabel: "Notes",
       icon: BookOpen,
-      color: "text-blue-400",
-      bg: "bg-blue-500/10 border-blue-500/30 text-blue-300",
-      btnColor: "hover:bg-blue-500/20 text-blue-300 border-blue-500/30"
+      color: "text-[#F0F4F2]",
+      bg: "bg-[#1E3A2F] border-white/15 text-white",
+      btnColor: "hover:bg-[#142921] text-white border-white/15"
     },
     questions: {
       label: "Important Questions",
       shortLabel: "Questions",
       icon: HelpCircle,
-      color: "text-amber-400",
-      bg: "bg-amber-500/10 border-amber-500/30 text-amber-300",
-      btnColor: "hover:bg-amber-500/20 text-amber-300 border-amber-500/30"
+      color: "text-[#F0F4F2]",
+      bg: "bg-[#1E3A2F] border-white/15 text-white",
+      btnColor: "hover:bg-[#142921] text-white border-white/15"
     }
   };
 
@@ -639,20 +639,20 @@ export default function SubjectClientComponent({
     const driveId = extractDriveFileId(mat.fileId || "") || extractDriveFileId(mat.fileUrl || "");
     const driveViewHref = driveId ? getDriveViewUrl(driveId) : "";
     return (
-      <div key={mat.id} className="p-3 bg-white/[0.02] border border-white/5 hover:border-white/10 rounded-xl flex items-center justify-between transition-all group">
+      <div key={mat.id} className="p-3 bg-[#142921] border border-white/15 hover:border-white/35 rounded-xl flex items-center justify-between transition-colors group">
         <div className="min-w-0 pr-2">
           <p className="text-sm text-white font-medium truncate" title={`${subjectName} ${mat.title}`} aria-label={`${subjectName} ${mat.title}`}>{mat.title}</p>
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-[10px] text-gray-500 font-semibold truncate">{mat.fileName}</span>
+            <span className="text-[10px] text-white/65 font-semibold truncate">{mat.fileName}</span>
             {getStatusBadge(mat.status)}
           </div>
           {creditName && (
             <div className="mt-1.5 flex items-center">
               <span
-                className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full max-w-full truncate"
+                className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#F0F4F2] bg-white/10 border border-white/20 px-2 py-0.5 rounded-full max-w-full truncate"
                 title={`Contributed by ${creditName}`}
               >
-                <Award size={10} className="shrink-0 text-emerald-400" />
+                <Award size={10} className="shrink-0 text-[#F0F4F2]" />
                 <span className="truncate">Contributed by {creditName}</span>
               </span>
             </div>
@@ -664,7 +664,7 @@ export default function SubjectClientComponent({
               href={driveViewHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10 rounded-xl transition-all border border-white/5 cursor-pointer inline-flex items-center justify-center"
+              className="p-2.5 text-white/85 hover:text-[#1E3A2F] bg-white/10 hover:bg-[#FFFFFF] rounded-xl transition-colors border border-white/15 hover:border-white cursor-pointer inline-flex items-center justify-center"
               title={`View in Google Drive — ${subjectName} ${mat.title}`}
               aria-label={`View ${subjectName} ${mat.title}`}
             >
@@ -673,7 +673,7 @@ export default function SubjectClientComponent({
           ) : (
             <button
               onClick={() => handlePreviewClick(mat)}
-              className="p-2.5 text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10 rounded-xl transition-all border border-white/5 cursor-pointer"
+              className="p-2.5 text-white/85 hover:text-[#1E3A2F] bg-white/10 hover:bg-[#FFFFFF] rounded-xl transition-colors border border-white/15 hover:border-white cursor-pointer inline-flex items-center justify-center"
               title={`View ${subjectName} ${mat.title}`}
               aria-label={`View ${subjectName} ${mat.title}`}
             >
@@ -691,16 +691,16 @@ export default function SubjectClientComponent({
                   setDownloadedId(prev => (prev === mat.id ? null : prev));
                 }, 2500);
               }}
-              className={`p-2.5 rounded-xl transition-all border border-white/5 cursor-pointer inline-flex items-center justify-center ${
+              className={`p-2.5 rounded-xl transition-colors border cursor-pointer inline-flex items-center justify-center ${
                 downloadedId === mat.id
-                  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                  : "text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10"
+                  ? "text-[#1E3A2F] bg-[#F0F4F2] border-white"
+                  : "text-[#1E3A2F] bg-[#FFFFFF] hover:bg-[#F0F4F2] border-white/20"
               }`}
               title={`Open in Google Drive — ${subjectName} ${mat.title}`}
               aria-label={`Download ${subjectName} ${mat.title}`}
             >
               {downloadedId === mat.id ? (
-                <Check size={14} className="text-emerald-400" />
+                <Check size={14} className="text-[#1E3A2F]" />
               ) : (
                 <Download size={14} />
               )}
@@ -709,10 +709,10 @@ export default function SubjectClientComponent({
             <button 
               disabled={downloadingId === mat.id}
               onClick={() => handleDownloadMaterial(mat)} 
-              className={`p-2.5 rounded-xl transition-all border border-white/5 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed ${
+              className={`p-2.5 rounded-xl transition-colors border cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed inline-flex items-center justify-center ${
                 downloadedId === mat.id
-                  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                  : "text-gray-400 hover:text-purple-400 bg-white/5 hover:bg-purple-500/10"
+                  ? "text-[#1E3A2F] bg-[#F0F4F2] border-white"
+                  : "text-[#1E3A2F] bg-[#FFFFFF] hover:bg-[#F0F4F2] border-white/20"
               }`}
               title={
                 downloadingId === mat.id
@@ -724,9 +724,9 @@ export default function SubjectClientComponent({
               aria-label={`Download ${subjectName} ${mat.title}`}
             >
               {downloadingId === mat.id ? (
-                <Loader2 size={14} className="text-purple-400 animate-spin" />
+                <Loader2 size={14} className="text-[#1E3A2F] animate-spin" />
               ) : downloadedId === mat.id ? (
-                <Check size={14} className="text-emerald-400" />
+                <Check size={14} className="text-[#1E3A2F]" />
               ) : (
                 <Download size={14} />
               )}
@@ -738,29 +738,15 @@ export default function SubjectClientComponent({
   };
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-b from-[rgba(var(--primary-rgb),0.12)] via-[var(--background)] to-[var(--background)] text-white py-12 relative overflow-hidden selection:bg-purple-500/20">
-      {/* ── Background Ambient Glow Layers (Responsive GPU-optimized) ── */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Primary violet orb - top-left */}
-        <div className="absolute top-[-10%] left-[-10%] w-[350px] sm:w-[500px] md:w-[900px] h-[350px] sm:h-[500px] md:h-[900px] bg-[radial-gradient(circle,rgba(var(--primary-rgb),0.22)_0%,transparent_65%)] rounded-full md:mix-blend-screen filter blur-[40px] sm:blur-[60px] md:blur-[100px]" />
-        {/* Secondary cyan orb - bottom-right */}
-        <div className="absolute bottom-[-10%] right-[-10%] w-[300px] sm:w-[450px] md:w-[800px] h-[300px] sm:h-[450px] md:h-[800px] bg-[radial-gradient(circle,rgba(var(--secondary-rgb),0.16)_0%,transparent_65%)] rounded-full md:mix-blend-screen filter blur-[40px] sm:blur-[60px] md:blur-[120px]" />
-        {/* Center hero glow */}
-        <div className="absolute top-[5%] left-1/2 -translate-x-1/2 w-[300px] sm:w-[450px] md:w-[700px] h-[200px] sm:h-[300px] md:h-[400px] bg-[radial-gradient(ellipse,rgba(var(--primary-rgb),0.18)_0%,transparent_70%)] filter blur-[35px] sm:blur-[50px] md:blur-[80px]" />
-        {/* Subtle mid-page violet wash (Desktop only to prevent mobile overdraw) */}
-        <div className="hidden md:block absolute top-[40%] left-[20%] w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(var(--primary-rgb),0.08)_0%,transparent_70%)] filter blur-[90px]" />
-        {/* Cyan accent - right side (Desktop only to prevent mobile overdraw) */}
-        <div className="hidden md:block absolute top-[30%] right-[-5%] w-[400px] h-[600px] bg-[radial-gradient(circle,rgba(var(--secondary-rgb),0.10)_0%,transparent_70%)] filter blur-[100px]" />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
+    <div className="alpine-subject-root w-full min-h-screen bg-transparent text-[#111827] py-12 relative overflow-hidden">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Top Navigation & Admin Actions */}
         <div className="flex items-center justify-between gap-4 mb-8">
           <Link 
             href={backUrl}
             onClick={handleBackToMaterials}
-            className="group inline-flex items-center gap-2 text-xs font-semibold text-gray-400 hover:text-white transition-all bg-white/[0.04] backdrop-blur-md px-4.5 py-2 rounded-full border border-white/[0.08] hover:-translate-x-0.5 shadow-sm cursor-pointer"
+            className="group inline-flex items-center gap-2 text-xs font-medium text-[#111827] hover:text-[#1E3A2F] transition-colors bg-[#FFFFFF] px-4 py-2 rounded-lg border border-[#E5E7EB] hover:border-gray-300 shadow-xs cursor-pointer"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
             <span>Back to Materials</span>
@@ -769,7 +755,7 @@ export default function SubjectClientComponent({
           {isAdmin && (
             <button
               onClick={() => setShowDeleteSubjectModal(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-semibold transition-all cursor-pointer shadow-sm hover:border-rose-500/50"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold transition-colors cursor-pointer shadow-xs"
               title="Admin: Delete this entire subject and all its materials"
             >
               <Trash2 size={13} />
@@ -778,27 +764,25 @@ export default function SubjectClientComponent({
           )}
         </div>
 
-        {/* Header with Premium Glow */}
-        <div className="mb-12 animate-in fade-in slide-in-from-top-4 duration-500 relative">
-          <div className="absolute -top-8 -left-8 w-[300px] h-[200px] bg-[radial-gradient(ellipse,rgba(var(--primary-rgb),0.20)_0%,transparent_70%)] filter blur-[60px] pointer-events-none" />
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--primary-400)] mb-1 relative z-10">SRM University • {currentDeptName}{!(subject as any)?.hideSemester ? ` • Semester ${semId}` : ""}</p>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-2 relative z-10 drop-shadow-sm">{subjectName}</h1>
-          <p className="text-gray-400 text-sm md:text-base max-w-xl leading-relaxed relative z-10">
+        {/* Header */}
+        <div className="mb-10 relative">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3A2F] mb-2 relative z-10">SRM University • {currentDeptName}{!(subject as any)?.hideSemester ? ` • Semester ${semId}` : ""}</p>
+          <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-[#111827] mb-3 relative z-10">{subjectName}</h1>
+          <p className="text-[#52525B] text-sm md:text-base max-w-2xl leading-relaxed relative z-10">
             Access {subjectName} notes, syllabus, previous year question papers (PYQs), important questions and study materials for SRM Institute of Science and Technology students on Paperino.
           </p>
 
           {/* Visible Subject Overview Card */}
           {serverOverview && (
-            <div className="mt-8 vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-[rgba(var(--primary-rgb),0.06)] to-transparent pointer-events-none" />
+            <div className="mt-8 vision-glass p-6 rounded-2xl border border-[#142921] relative overflow-hidden">
               <div className="relative z-10">
-                <div className="flex flex-wrap gap-3 mb-4">
+                <div className="flex flex-wrap gap-2.5 mb-4">
                   {serverOverview.subjectCode && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-300 bg-purple-500/10 border border-purple-500/20 px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#1E3A2F] bg-[#FFFFFF] px-2.5 py-1 rounded">
                       {serverOverview.subjectCode}
                     </span>
                   )}
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 bg-purple-500/10 border border-purple-500/20 px-2.5 py-1 rounded-full">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-white bg-[#142921] border border-white/15 px-2.5 py-1 rounded">
                     {serverOverview.universityName}
                   </span>
                 </div>
@@ -809,7 +793,7 @@ export default function SubjectClientComponent({
                   const qCount = materials.length > 0 ? materials.filter((m: any) => m.category === "questions").length : (serverOverview.questionsCount || 0);
 
                   return (
-                    <p className="text-gray-300 text-sm leading-relaxed">
+                    <p className="text-white/90 text-sm leading-relaxed">
                       Study materials, lecture notes, and previous year question papers for {serverOverview.subjectName} at {serverOverview.universityName}.
                       {mCount > 0
                         ? ` This subject currently has ${mCount} verified study ${mCount === 1 ? 'resource' : 'resources'} available on Paperino, including ${nCount > 0 ? `${nCount} set${nCount === 1 ? '' : 's'} of notes` : ''}${nCount > 0 && pCount > 0 ? ', ' : ''}${pCount > 0 ? `${pCount} previous year question paper${pCount === 1 ? '' : 's'}` : ''}${(nCount > 0 || pCount > 0) && qCount > 0 ? ', and ' : ''}${qCount > 0 ? `${qCount} question bank${qCount === 1 ? '' : 's'}` : ''}.`
@@ -831,7 +815,7 @@ export default function SubjectClientComponent({
 
                   return (
                     <>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-white/[0.06] text-xs text-gray-400">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-white/15 text-xs text-white/80">
                         <div>
                           <h2 className="text-white font-semibold mb-1">{guide.focusHeading}</h2>
                           <p className="leading-relaxed">{guide.focusBody}</p>
@@ -847,7 +831,7 @@ export default function SubjectClientComponent({
                             {guide.guideLinks.map((gLink, idx) => (
                               <span key={gLink.href}>
                                 {idx > 0 && (idx === guide.guideLinks.length - 1 ? " and " : ", ")}
-                                <Link href={gLink.href} className="text-purple-400 hover:text-purple-300 underline">
+                                <Link href={gLink.href} className="text-white hover:underline underline">
                                   {gLink.label}
                                 </Link>
                               </span>
@@ -858,11 +842,11 @@ export default function SubjectClientComponent({
                       </div>
 
                       {guide.highlights.length > 0 && (
-                        <div className="mt-4 pt-4 border-t border-white/[0.06]">
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-purple-300 mb-2">
+                        <div className="mt-4 pt-4 border-t border-white/15">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-white/90 mb-2">
                             Available Study Resources for {serverOverview.subjectName}
                           </p>
-                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-gray-400">
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-white/80">
                             {guide.highlights.map((item, idx) => (
                               <li key={idx} className="truncate">• {item}</li>
                             ))}
@@ -891,17 +875,17 @@ export default function SubjectClientComponent({
                   key={key}
                   id={`section-btn-${key}`}
                   onClick={() => handleSectionClick(key)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border shadow-xs ${
                     isEnabled
-                      ? "bg-purple-600/15 border-purple-500/40 text-purple-200 shadow-sm hover:bg-purple-600/25"
-                      : "bg-white/[0.03] hover:bg-white/[0.08] border-white/10 text-gray-400 hover:text-white"
+                      ? "bg-[#1E3A2F] border-[#142921] text-white hover:bg-[#142921]"
+                      : "bg-[#FFFFFF] hover:bg-[#FAFAFA] border-[#E5E7EB] text-[#111827]"
                   }`}
                   title={isEnabled ? `${conf.label} (Active)` : `Upload to create ${conf.label} section`}
                 >
-                  <Icon size={14} className={isEnabled ? conf.color : "text-gray-400"} />
+                  <Icon size={14} className={isEnabled ? "text-white" : "text-[#1E3A2F]"} />
                   <span>{conf.label}</span>
                   {!isEnabled && (
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/5 text-gray-400 border border-white/10">
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#F0F4F2] text-[#1E3A2F] border border-[#1E3A2F]/15">
                       + Upload
                     </span>
                   )}
@@ -912,12 +896,12 @@ export default function SubjectClientComponent({
         )}
 
         {fetchError ? (
-          <div className="py-16 text-center max-w-md mx-auto vision-glass p-8 rounded-3xl border border-red-500/20 bg-red-500/5">
-            <p className="text-white font-medium mb-2">{fetchError}</p>
-            <p className="text-xs text-gray-400 mb-6">Network or server error occurred while retrieving study materials.</p>
+          <div className="py-16 text-center max-w-md mx-auto bg-[#FFFFFF] p-8 rounded-2xl border border-[#E5E7EB] shadow-xs">
+            <p className="text-[#111827] font-semibold mb-2">{fetchError}</p>
+            <p className="text-xs text-[#52525B] mb-6">Network or server error occurred while retrieving study materials.</p>
             <button
               onClick={() => fetchMaterials(true)}
-              className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-[#1E3A2F] hover:bg-[#142921] text-white text-xs font-medium transition-colors shadow-xs cursor-pointer"
             >
               Retry Loading
             </button>
@@ -925,28 +909,28 @@ export default function SubjectClientComponent({
         ) : loading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-pulse" data-testid="section-loading-skeleton">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] min-h-[300px] flex flex-col justify-between">
+              <div key={i} className="vision-glass p-6 rounded-2xl border border-[#142921] min-h-[300px] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="h-6 w-36 bg-white/10 rounded-lg" />
-                    <div className="h-6 w-16 bg-white/5 rounded-lg" />
+                    <div className="h-6 w-36 bg-white/15 rounded-lg" />
+                    <div className="h-6 w-16 bg-white/10 rounded-lg" />
                   </div>
                   <div className="space-y-3">
-                    <div className="h-12 bg-white/5 rounded-xl border border-white/5" />
-                    <div className="h-12 bg-white/5 rounded-xl border border-white/5" />
-                    <div className="h-12 bg-white/5 rounded-xl border border-white/5" />
+                    <div className="h-12 bg-white/10 rounded-xl border border-white/10" />
+                    <div className="h-12 bg-white/10 rounded-xl border border-white/10" />
+                    <div className="h-12 bg-white/10 rounded-xl border border-white/10" />
                   </div>
                 </div>
-                <div className="h-9 bg-white/5 rounded-xl mt-4" />
+                <div className="h-9 bg-white/10 rounded-xl mt-4" />
               </div>
             ))}
           </div>
         ) : activeSections.length === 0 ? (
-          <div className="py-14 text-center max-w-2xl mx-auto vision-glass p-8 rounded-3xl border border-white/10 animate-in fade-in duration-500 space-y-6" data-testid="section-empty-state">
+          <div className="py-14 text-center max-w-2xl mx-auto vision-glass p-8 rounded-2xl border border-[#142921] space-y-6" data-testid="section-empty-state">
             <div>
-              <FileText className="mx-auto mb-3 text-purple-400/60" size={42} />
-              <h3 className="text-xl font-bold text-white mb-2">No Material Sections Enabled Yet</h3>
-              <p className="text-xs text-gray-400 max-w-md mx-auto">
+              <FileText className="mx-auto mb-3 text-white/80" size={40} />
+              <h3 className="font-serif text-2xl text-white mb-2">No Material Sections Enabled Yet</h3>
+              <p className="text-xs text-white/80 max-w-md mx-auto">
                 Submit study material for any category below to initiate section creation:
               </p>
             </div>
@@ -960,15 +944,15 @@ export default function SubjectClientComponent({
                   <button
                     key={key}
                     onClick={() => openUploadModal(key)}
-                    className="p-5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-purple-500/40 flex flex-col items-center justify-center gap-2.5 transition-all group cursor-pointer"
+                    className="p-5 rounded-xl bg-[#142921] hover:bg-[#142921]/80 border border-white/15 hover:border-white/40 flex flex-col items-center justify-center gap-2.5 transition-colors group cursor-pointer"
                   >
-                    <div className="p-3 rounded-xl bg-white/5 group-hover:bg-purple-500/20 transition-colors">
-                      <Icon size={22} className={conf.color} />
+                    <div className="p-3 rounded-lg bg-[#1E3A2F] border border-white/15">
+                      <Icon size={20} className="text-white" />
                     </div>
-                    <span className="text-xs font-bold text-white group-hover:text-purple-300">
+                    <span className="text-xs font-semibold text-white">
                       {conf.label}
                     </span>
-                    <span className="text-[10px] text-gray-400 flex items-center gap-1">
+                    <span className="text-[10px] text-white/75 flex items-center gap-1">
                       <Upload size={10} /> Upload Material
                     </span>
                   </button>
@@ -977,10 +961,10 @@ export default function SubjectClientComponent({
             </div>
 
             {isAdmin && (
-              <div className="pt-4 border-t border-white/5">
+              <div className="pt-4 border-t border-white/15">
                 <Link
                   href="/admin/subjects"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white text-xs font-semibold transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFFFFF] hover:bg-[#F0F4F2] text-[#1E3A2F] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Manage All Subjects in Admin
                 </Link>
@@ -988,31 +972,31 @@ export default function SubjectClientComponent({
             )}
           </div>
         ) : (
-          <div className={`grid ${gridLayoutClass} gap-8 items-start animate-in fade-in duration-500`}>
+          <div className={`grid ${gridLayoutClass} gap-6 items-start`}>
             
             {/* PYQ Section */}
             {activeSections.includes("pyq") && (
-              <div id="section-card-pyq" className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative flex flex-col justify-between min-h-[300px] shadow-sm transition-all duration-300">
+              <div id="section-card-pyq" className="vision-glass p-6 rounded-2xl border border-[#142921] relative flex flex-col justify-between min-h-[300px] shadow-xs transition-colors duration-200">
                 <div>
                   <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                      <History className="text-purple-400" /> Past Papers (PYQs)
+                    <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+                      <History className="text-white/85" size={18} /> Past Papers (PYQs)
                     </h2>
                     {user && (
-                      <button onClick={() => openUploadModal("pyq")} className="text-xs text-purple-400 hover:text-white flex items-center gap-1 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/5 hover:bg-purple-500/20 transition-all cursor-pointer">
+                      <button onClick={() => openUploadModal("pyq")} className="text-xs text-[#1E3A2F] bg-[#FFFFFF] hover:bg-[#F0F4F2] font-semibold flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer">
                         <Upload size={12} /> Upload
                       </button>
                     )}
                   </div>
 
                   {loading ? (
-                    <div className="py-12 text-center text-gray-400 space-y-2">
-                      <Loader2 className="animate-spin text-purple-400 mx-auto" size={24} />
+                    <div className="py-12 text-center text-white/80 space-y-2">
+                      <Loader2 className="animate-spin text-white mx-auto" size={24} />
                       <p className="text-xs font-mono">Loading PYQs...</p>
                     </div>
                   ) : pyqs.length === 0 ? (
-                    <div className="py-12 text-center text-gray-500">
-                      <FileText className="mx-auto mb-2 opacity-30" size={36} />
+                    <div className="py-12 text-center text-white/70">
+                      <FileText className="mx-auto mb-2 opacity-40" size={36} />
                       <p className="text-sm">Help Build the PYQ Library</p>
                     </div>
                   ) : (
@@ -1026,27 +1010,27 @@ export default function SubjectClientComponent({
 
             {/* Notes Section */}
             {activeSections.includes("notes") && (
-              <div id="section-card-notes" className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative flex flex-col justify-between min-h-[300px] shadow-sm transition-all duration-300">
+              <div id="section-card-notes" className="vision-glass p-6 rounded-2xl border border-[#142921] relative flex flex-col justify-between min-h-[300px] shadow-xs transition-colors duration-200">
                 <div>
                   <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                      <BookOpen className="text-purple-400" /> Syllabus & Notes
+                    <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+                      <BookOpen className="text-white/85" size={18} /> Syllabus &amp; Notes
                     </h2>
                     {user && (
-                      <button onClick={() => openUploadModal("notes")} className="text-xs text-purple-400 hover:text-white flex items-center gap-1 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/5 hover:bg-purple-500/20 transition-all cursor-pointer">
+                      <button onClick={() => openUploadModal("notes")} className="text-xs text-[#1E3A2F] bg-[#FFFFFF] hover:bg-[#F0F4F2] font-semibold flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer">
                         <Upload size={12} /> Upload
                       </button>
                     )}
                   </div>
 
                   {loading ? (
-                    <div className="py-12 text-center text-gray-400 space-y-2">
-                      <Loader2 className="animate-spin text-purple-400 mx-auto" size={24} />
+                    <div className="py-12 text-center text-white/80 space-y-2">
+                      <Loader2 className="animate-spin text-white mx-auto" size={24} />
                       <p className="text-xs font-mono">Loading Notes...</p>
                     </div>
                   ) : notes.length === 0 ? (
-                    <div className="py-12 text-center text-gray-500">
-                      <FileText className="mx-auto mb-2 opacity-30" size={36} />
+                    <div className="py-12 text-center text-white/70">
+                      <FileText className="mx-auto mb-2 opacity-40" size={36} />
                       <p className="text-sm">Expand the Notes Library</p>
                     </div>
                   ) : (
@@ -1060,27 +1044,27 @@ export default function SubjectClientComponent({
 
             {/* Important Questions Section */}
             {activeSections.includes("questions") && (
-              <div id="section-card-questions" className="vision-glass p-6 rounded-[2rem] border border-white/[0.08] relative flex flex-col justify-between min-h-[300px] shadow-sm transition-all duration-300">
+              <div id="section-card-questions" className="vision-glass p-6 rounded-2xl border border-[#142921] relative flex flex-col justify-between min-h-[300px] shadow-xs transition-colors duration-200">
                 <div>
                   <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                      <HelpCircle className="text-purple-400" /> Key Questions & Guides
+                    <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+                      <HelpCircle className="text-white/85" size={18} /> Key Questions &amp; Guides
                     </h2>
                     {user && (
-                      <button onClick={() => openUploadModal("questions")} className="text-xs text-purple-400 hover:text-white flex items-center gap-1 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/5 hover:bg-purple-500/20 transition-all cursor-pointer">
+                      <button onClick={() => openUploadModal("questions")} className="text-xs text-[#1E3A2F] bg-[#FFFFFF] hover:bg-[#F0F4F2] font-semibold flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer">
                         <Upload size={12} /> Upload
                       </button>
                     )}
                   </div>
 
                   {loading ? (
-                    <div className="py-12 text-center text-gray-400 space-y-2">
-                      <Loader2 className="animate-spin text-purple-400 mx-auto" size={24} />
+                    <div className="py-12 text-center text-white/80 space-y-2">
+                      <Loader2 className="animate-spin text-white mx-auto" size={24} />
                       <p className="text-xs font-mono">Loading Key Questions...</p>
                     </div>
                   ) : questions.length === 0 ? (
-                    <div className="py-12 text-center text-gray-500">
-                      <FileText className="mx-auto mb-2 opacity-30" size={36} />
+                    <div className="py-12 text-center text-white/70">
+                      <FileText className="mx-auto mb-2 opacity-40" size={36} />
                       <p className="text-sm">Build the Exam Guide</p>
                     </div>
                   ) : (
@@ -1112,23 +1096,23 @@ export default function SubjectClientComponent({
 
       {/* Admin Subject Delete Confirmation Modal */}
       {showDeleteSubjectModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#120d1d] border border-rose-500/30 p-6 rounded-3xl max-w-md w-full shadow-sm animate-in zoom-in-95 duration-200">
-            <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-4">
-              <Trash2 size={24} />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] p-6 rounded-2xl max-w-md w-full shadow-xl">
+            <div className="w-11 h-11 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-red-700 mb-4">
+              <Trash2 size={20} />
             </div>
 
-            <h3 className="text-xl font-bold text-white mb-2">Delete Entire Subject?</h3>
+            <h3 className="font-serif text-2xl text-[#111827] mb-2">Delete Entire Subject?</h3>
             
-            <p className="text-sm text-gray-300 mb-4 leading-relaxed">
-              Are you sure you want to permanently delete <strong className="text-white">&ldquo;{subjectName}&rdquo;</strong>?
+            <p className="text-sm text-[#52525B] mb-4 leading-relaxed">
+              Are you sure you want to permanently delete <strong className="text-[#111827]">&ldquo;{subjectName}&rdquo;</strong>?
             </p>
 
-            <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl p-3.5 mb-6 text-xs text-rose-300 space-y-1">
+            <div className="bg-red-50 border border-red-200 rounded-xl p-3.5 mb-6 text-xs text-red-800 space-y-1">
               <p className="font-semibold flex items-center gap-1.5">
                 Permanent Subject Deletion
               </p>
-              <p className="text-rose-300/80">
+              <p className="text-red-700">
                 This will delete the subject from the platform and remove all study materials associated with it. This action cannot be undone.
               </p>
             </div>
@@ -1138,7 +1122,7 @@ export default function SubjectClientComponent({
                 type="button"
                 onClick={() => setShowDeleteSubjectModal(false)}
                 disabled={isDeletingSubject}
-                className="px-4 py-2.5 rounded-xl border border-white/10 text-gray-300 hover:text-white hover:bg-white/5 text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-lg border border-[#E5E7EB] text-[#111827] hover:bg-[#FAFAFA] text-sm font-medium transition-colors cursor-pointer disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -1147,7 +1131,7 @@ export default function SubjectClientComponent({
                 type="button"
                 onClick={handleDeleteSubject}
                 disabled={isDeletingSubject}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium shadow-xs transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isDeletingSubject ? (
                   <>

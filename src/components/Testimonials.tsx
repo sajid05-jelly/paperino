@@ -7,7 +7,7 @@ const REVIEWS = [
   { name: "Mahalakshmi", text: "The UI feels premium and very student-friendly. Loved the experience." },
   { name: "Priya Dharshini", text: "ATS Analyzer and GPA tools are honestly very useful." },
   { name: "Sushmitha", text: "Best academic platform created for SRM students." },
-  { name: "Daniel", text: "The dark futuristic design feels amazing while studying." },
+  { name: "Daniel", text: "The clean editorial layout makes studying effortless." },
   { name: "Sajitha", text: "Paperino saves so much time searching for materials." },
   { name: "Lenin", text: "Very clean platform with useful semester resources." },
   { name: "Francis", text: "Leaderboard and contributor system is a great motivation." },
@@ -25,49 +25,42 @@ export default function Testimonials() {
   const row2 = REVIEWS.slice(8, 15);
 
   const TestimonialCard = ({ review }: { review: { name: string, text: string } }) => (
-    <div className="w-[300px] md:w-[420px] shrink-0 p-6 md:p-8 rounded-[2rem] bg-[#0a0714]/90 md:bg-[#0a0714]/80 backdrop-blur-md md:backdrop-blur-xl border border-white/5 transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:z-20 hover:border-violet-500/40 hover:shadow-sm hover:bg-[#120b29]/90 group relative overflow-hidden flex flex-col justify-between h-full hardware-accelerated">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-full blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
-      
+    <div className="w-[300px] md:w-[400px] shrink-0 p-6 md:p-7 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-gray-300 shadow-sm transition-colors duration-200 group relative overflow-hidden flex flex-col justify-between h-full">
       <div>
-        <div className="flex items-center mb-6">
-          <div className="flex gap-1 text-fuchsia-400 shadow-sm rounded-full px-2.5 py-1 bg-fuchsia-500/5 border border-fuchsia-500/10">
+        <div className="flex items-center mb-5">
+          <div className="flex gap-1 text-[#EAB308] rounded-full px-2.5 py-1 bg-[#FAFAFA] border border-[#E5E7EB]">
             {[1, 2, 3, 4, 5].map((star) => (
-              <Star key={star} size={14} fill="currentColor" aria-hidden="true" />
+              <Star key={star} size={13} fill="currentColor" aria-hidden="true" />
             ))}
           </div>
         </div>
         
-        <p className="text-gray-300 group-hover:text-white transition-colors duration-500 text-base md:text-lg leading-relaxed mb-8 relative z-10 font-light">
-          &quot;{review.text}&quot;
+        <p className="text-[#111827] text-sm md:text-base leading-relaxed mb-6 relative z-10 font-normal">
+          &ldquo;{review.text}&rdquo;
         </p>
       </div>
       
-      <div className="flex items-center gap-4 relative z-10 mt-auto pt-6 border-t border-white/5">
-        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white font-bold text-sm md:text-base shadow-sm shrink-0">
+      <div className="flex items-center gap-3.5 relative z-10 mt-auto pt-4 border-t border-[#E5E7EB]">
+        <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#F0F4F2] border border-[#1E3A2F]/15 flex items-center justify-center text-[#1E3A2F] font-semibold text-sm shrink-0">
           {review.name[0]}
         </div>
         <div className="flex flex-col justify-center">
-          <span className="font-bold text-white tracking-wide text-sm md:text-base">{review.name}</span>
+          <span className="font-medium text-[#111827] text-sm">{review.name}</span>
         </div>
       </div>
     </div>
   );
 
   return (
-    <section className="w-screen relative py-24 md:py-32 overflow-hidden left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-[#05030a]/50">
-      {/* Background Glows - Hidden on Mobile */}
-      <div className="hidden md:block absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-fuchsia-500/10 blur-[150px] rounded-full pointer-events-none hardware-accelerated"></div>
-      <div className="hidden md:block absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[500px] bg-violet-500/10 blur-[150px] rounded-full pointer-events-none hardware-accelerated"></div>
-      <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-blue-500/5 blur-[150px] rounded-full pointer-events-none hardware-accelerated"></div>
-
+    <section className="w-screen relative py-20 md:py-28 overflow-hidden left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-transparent border-t border-[#E5E7EB]">
       {/* Header */}
-      <div className="flex flex-col items-center text-center mb-16 px-6 relative z-10 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 shadow-sm">
-          <span>Loved by Students</span>
-        </div>
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
+      <div className="flex flex-col items-center text-center mb-14 px-6 relative z-10">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] bg-[linear-gradient(110deg,#9E7600_0%,#D4AF37_50%,#A67C00_100%)] bg-clip-text text-transparent mb-3">
+          Loved by Students
+        </p>
+        <h2 className="font-serif text-4xl md:text-5xl text-[#111827] tracking-tight leading-tight">
           See what students are <br className="hidden md:block" />
-          <span className="text-zinc-100 ">saying about Paperino</span>
+          <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">saying about Paperino</span>
         </h2>
       </div>
 
@@ -97,7 +90,7 @@ export default function Testimonials() {
       `}} />
 
       {/* Marquee Container */}
-      <div className="relative w-full overflow-hidden flex flex-col gap-6 md:gap-8 z-10 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-6 md:before:w-24 lg:before:w-64 before:bg-gradient-to-r before:from-[#05030a] before:to-transparent before:z-20 after:absolute after:right-0 after:top-0 after:bottom-0 after:w-6 md:after:w-24 lg:after:w-64 after:bg-gradient-to-l after:from-[#05030a] after:to-transparent after:z-20">
+      <div className="testimonials-marquee-fade relative w-full overflow-hidden flex flex-col gap-5 md:gap-6 z-10 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-6 md:before:w-24 lg:before:w-48 before:bg-gradient-to-r before:from-[#EEF1EB] before:to-transparent before:z-20 after:absolute after:right-0 after:top-0 after:bottom-0 after:w-6 md:after:w-24 lg:after:w-48 after:bg-gradient-to-l after:from-[#EEF1EB] after:to-transparent after:z-20">
         
         {/* Top Row - Scrolls Right */}
         <div className="flex w-max animate-marquee-right gap-6 md:gap-8 pr-6 md:pr-8 items-stretch">

@@ -19,34 +19,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.95,
     },
     {
-      url: getAbsoluteUrl('/about'),
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: getAbsoluteUrl('/contact'),
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: getAbsoluteUrl('/pyq'),
+      url: getAbsoluteUrl('/repeated-vault'),
       lastModified: new Date(),
       changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: getAbsoluteUrl('/ats'),
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: getAbsoluteUrl('/gpa'),
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: getAbsoluteUrl('/grades'),
@@ -55,40 +37,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      url: getAbsoluteUrl('/team'),
+      url: getAbsoluteUrl('/attendance-mafia'),
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.6,
+      priority: 0.8,
     },
     {
-      url: getAbsoluteUrl('/career-dna'),
+      url: getAbsoluteUrl('/pulse'),
       lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
+      changeFrequency: 'daily',
+      priority: 0.85,
     },
     {
-      url: getAbsoluteUrl('/github-intelligence'),
+      url: getAbsoluteUrl('/pricing'),
       lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: getAbsoluteUrl('/privacy'),
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: getAbsoluteUrl('/terms'),
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: getAbsoluteUrl('/disclaimer'),
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
+      changeFrequency: 'monthly',
+      priority: 0.7,
     },
     {
       url: getAbsoluteUrl('/blog'),
@@ -126,32 +90,72 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     })),
+    {
+      url: getAbsoluteUrl('/about'),
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: getAbsoluteUrl('/advertise'),
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.55,
+    },
+    {
+      url: getAbsoluteUrl('/contact'),
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: getAbsoluteUrl('/developer'),
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: getAbsoluteUrl('/privacy'),
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: getAbsoluteUrl('/terms'),
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: getAbsoluteUrl('/disclaimer'),
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
   ];
 
-  // Fetch all unified courses, semesters, and subjects (100% Static Catalog Fallback: Zero Reads)
-  const { departments, subjects } = getStaticUnifiedData();
+  // Fetch all unified SRM courses, semesters, and subjects (100% Static Catalog Fallback)
+  const { subjects } = getStaticUnifiedData();
 
-  // Helper to format lastModified safely from Firestore timestamp, number, or Date
   const parseLastModified = (rawTs: any): Date => {
     if (!rawTs) return new Date();
-    if (typeof rawTs.toDate === "function") return rawTs.toDate();
+    if (typeof rawTs.toDate === 'function') return rawTs.toDate();
     if (rawTs instanceof Date) return rawTs;
-    if (typeof rawTs === "number" || typeof rawTs === "string") {
+    if (typeof rawTs === 'number' || typeof rawTs === 'string') {
       const d = new Date(rawTs);
       if (!isNaN(d.getTime())) return d;
     }
     return new Date();
   };
 
-  // Dynamically generate ALL Canonical Subject URLs across ALL courses & semesters
-  // (Course & semester wrapper URLs redirect to /courses, so only canonical 200 OK URLs are listed here)
+  // Dynamically generate ALL Canonical Subject URLs (only valid 200 OK canonical /srm/... routes)
   const subjectPages: MetadataRoute.Sitemap = [];
   const subjectUrlSet = new Set<string>();
 
   subjects.forEach((s) => {
     const lastMod = parseLastModified(s.updatedAt || s.createdAt);
     const seoUrl = getAbsoluteUrl(getSubjectSeoPath(s));
-    
+
     if (!subjectUrlSet.has(seoUrl)) {
       subjectUrlSet.add(seoUrl);
       subjectPages.push({

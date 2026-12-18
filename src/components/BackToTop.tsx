@@ -45,13 +45,13 @@ export default function BackToTop() {
         className={[
           // shape & spacing
           'flex items-center gap-1.5 px-4 py-2 rounded-full',
-          // glass dark bg
-          'bg-black/60 backdrop-blur-md',
+          // editorial surface
+          'bg-[#FFFFFF]/95 backdrop-blur-md shadow-sm',
           // border & text
-          'border border-violet-500/30 text-violet-300 text-xs font-medium',
+          'border border-[#E5E7EB] text-[#111827] text-xs font-semibold',
           // hover states
-          'hover:border-violet-400 hover:text-white',
-          'hover:shadow-sm',
+          'hover:border-[#1E3A2F] hover:text-[#1E3A2F]',
+          'hover:shadow-md',
           // smooth transitions
           'transition-all duration-200 ease-in-out',
           // cursor

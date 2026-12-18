@@ -259,23 +259,23 @@ function ExamEmergencyPageInner() {
     }
   }, [filteredSubjects, selectedSubject]);
 
-  if (plan === "free" || plan === "plus") {
+  if (!isAdmin && (plan === "free" || plan === "plus")) {
     return (
-      <div className="w-full min-h-screen bg-gradient-to-b from-[rgba(var(--primary-rgb),0.15)] via-[var(--background)] to-[var(--background)] text-white py-8 relative overflow-hidden flex items-center justify-center">
+      <div className="w-full min-h-screen bg-transparent text-[#111827] text-[#111827] py-8 relative overflow-hidden flex items-center justify-center">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.007)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.007)_1px,transparent_1px)] bg-[size:45px_45px]" />
         
-        <div className="backdrop-blur-3xl bg-white/[0.04] border border-purple-500/30 rounded-3xl p-12 max-w-xl mx-auto relative overflow-hidden flex flex-col items-center justify-center text-center z-10 shadow-sm">
-           <div className="absolute top-0 right-0 w-48 h-48 bg-purple-500/10 blur-[80px] rounded-full pointer-events-none" />
-           <div className="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mb-6 border border-purple-500/30">
-              <Lock className="w-8 h-8 text-purple-400" />
+        <div className="backdrop-blur-3xl bg-[#FAFAFA] border border-[#E5E7EB] rounded-3xl p-12 max-w-xl mx-auto relative overflow-hidden flex flex-col items-center justify-center text-center z-10 shadow-sm">
+           <div className="absolute top-0 right-0 w-48 h-48 bg-[#F0F4F2] blur-[80px] rounded-full pointer-events-none" />
+           <div className="w-16 h-16 bg-[#F0F4F2] rounded-full flex items-center justify-center mb-6 border border-[#E5E7EB]">
+              <Lock className="w-8 h-8 text-[#1E3A2F]" />
            </div>
-           <h1 className="text-3xl font-bold text-white mb-4">Exam Emergency Mode</h1>
-           <h2 className="text-xl font-semibold text-purple-300 mb-3">Locked Feature</h2>
-           <p className="text-gray-400 mb-8 max-w-sm">This feature is exclusively available on Paperino Pro and Premium.</p>
+           <h1 className="text-3xl font-bold text-[#111827] mb-4">Exam Emergency Mode</h1>
+           <h2 className="text-xl font-semibold text-[#1E3A2F] mb-3">Locked Feature</h2>
+           <p className="text-[#52525B] mb-8 max-w-sm">This feature is exclusively available on Paperino Pro and Premium.</p>
            
            <button 
              onClick={() => showPlanGate("Exam Emergency Mode", "pro", "Upgrade to Pro to access Exam Emergency Mode.")} 
-             className="px-8 py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 rounded-xl font-bold text-white shadow-sm transition-all hover:scale-105"
+             className="px-8 py-3.5 bg-[#1E3A2F]  rounded-xl font-bold text-white shadow-sm transition-all hover:scale-105"
            >
              Upgrade to Pro
            </button>
@@ -285,22 +285,14 @@ function ExamEmergencyPageInner() {
   }
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-b from-[rgba(var(--primary-rgb),0.15)] via-[var(--background)] to-[var(--background)] text-white py-8 relative overflow-hidden selection:bg-red-500/20">
-      
-      {/* ── Background Glow Layers ── */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[850px] h-[850px] bg-[radial-gradient(circle,rgba(var(--primary-rgb),0.32)_0%,transparent_70%)] rounded-full mix-blend-screen filter blur-[130px] pointer-events-none" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[750px] h-[750px] bg-[radial-gradient(circle,rgba(var(--secondary-rgb),0.25)_0%,transparent_70%)] rounded-full mix-blend-screen filter blur-[140px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.007)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.007)_1px,transparent_1px)] bg-[size:45px_45px]" />
-      </div>
-
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-12 md:py-16">
+    <div className="w-full min-h-screen bg-transparent text-[#111827] py-10 relative overflow-hidden selection:bg-[#F0F4F2] selection:text-[#1E3A2F]">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-8 md:py-12">
         
         {/* Header Back Button */}
         {activeDashboard && (
           <button 
             onClick={() => { setActiveDashboard(false); setError(""); }}
-            className="group flex items-center gap-2 text-xs font-semibold text-gray-400 hover:text-white transition-all bg-white/[0.04] backdrop-blur-md px-4 py-2 rounded-full border border-white/[0.08] mb-8 hover:-translate-x-0.5"
+            className="group flex items-center gap-2 text-xs font-semibold text-[#52525B] hover:text-[#1E3A2F] transition-all bg-[#FFFFFF] px-4 py-2 rounded-full border border-[#E5E7EB] mb-8 shadow-xs cursor-pointer"
           >
             <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
             Back to Configuration
@@ -309,62 +301,54 @@ function ExamEmergencyPageInner() {
 
         {!activeDashboard ? (
           /* ═══════════════ Activation Configuration View ═══════════════ */
-          <div className="max-w-3xl mx-auto text-center animate-in fade-in slide-in-from-bottom-8 duration-500 relative">
-            
-            {/* Ambient Aurora Light Streak Behind Hero */}
-            <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[radial-gradient(circle_at_center,rgba(var(--primary-rgb),0.28)_0%,transparent_60%)] -z-10 pointer-events-none blur-[70px]" />
+          <div className="max-w-3xl mx-auto text-center animate-in fade-in slide-in-from-bottom-6 duration-500 relative">
 
-            {/* Pulsing AI Alert Orb */}
-            <div className="flex justify-center mb-8">
-              <div className="relative">
-                <div className="absolute inset-0 rounded-full bg-[rgba(var(--primary-rgb),0.3)] blur-[25px] animate-pulse" />
-                <div className="absolute -inset-3 rounded-full bg-[rgba(var(--primary-rgb),0.15)] blur-[18px] animate-pulse [animation-delay:1s]" />
-                <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-[rgba(var(--primary-rgb),0.35)] via-[rgba(var(--secondary-rgb),0.2)] to-[rgba(var(--primary-rgb),0.35)] backdrop-blur-xl border border-[rgba(var(--primary-rgb),0.3)] flex items-center justify-center shadow-sm animate-bounce duration-3000">
-                  <ShieldAlert size={36} className="text-[rgb(var(--primary-rgb))] drop-shadow-sm animate-pulse" />
-                </div>
-              </div>
-            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#52525B] mb-3.5">
+              Paperino Labs · Focused Revision
+            </p>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-zinc-100  tracking-tight leading-tight mb-4 drop-shadow-sm">
-              Exam Emergency Mode
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#111827] tracking-tight leading-tight mb-4">
+              Exam Emergency{" "}
+              <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">
+                Mode
+              </span>
             </h1>
             
-            <p className="text-gray-200 text-lg md:text-xl font-medium mb-2">
-              Exam tomorrow? Don't panic.
+            <p className="text-[#111827] text-lg md:text-xl font-medium mb-2">
+              Exam tomorrow? Don&apos;t panic.
             </p>
-            <p className="text-gray-400 text-sm md:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+            <p className="text-[#52525B] text-sm md:text-base max-w-xl mx-auto mb-8 leading-relaxed">
               Paperino Emergency Mode helps you focus only on what matters most. Cut out the noise and prioritize high-probability topics immediately.
             </p>
 
             {/* Selector Card */}
-            <div className="backdrop-blur-3xl bg-white/[0.04] border border-violet-500/20 hover:border-violet-500/40 transition-all duration-500 rounded-3xl p-8 shadow-sm max-w-xl mx-auto relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-[rgba(var(--primary-rgb),0.06)] blur-[80px] rounded-full pointer-events-none" />
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E3A2F] transition-colors duration-300 rounded-2xl p-8 shadow-xs max-w-xl mx-auto relative overflow-hidden">
               
               {/* Monthly usage indicator */}
               <div className="mb-8">
                 {isAdmin || plan === "premium" ? (
-                  <div className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 font-bold text-xs shadow-md">
-                    <InfinityIcon size={14} className="text-violet-400" />
-                    {isAdmin ? "Admin" : "Premium"}: Unlimited Access
+                  <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#F0F4F2] border border-[#1E3A2F]/15 text-[#1E3A2F] font-semibold text-xs">
+                    <InfinityIcon size={14} className="text-[#D4AF37]" />
+                    {isAdmin ? "Admin Access · Unlimited" : "Premium: Unlimited Access"}
                   </div>
                 ) : !isEmergencyAllowed ? (
                   <div className="flex flex-col items-center gap-2">
-                    <div className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-300 font-bold text-xs shadow-md">
-                      <Lock size={14} className="text-purple-400" />
-                      Locked on {plan.toUpperCase()} - Requires Paperino Pro or Premium
+                    <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAFAFA] border border-[#E5E7EB] text-[#52525B] font-semibold text-xs">
+                      <Lock size={14} className="text-[#CA9A04]" />
+                      Locked on {plan.toUpperCase()} - Requires Paperino Premium
                     </div>
-                    <Link href="/pricing" className="text-xs text-purple-400 hover:text-purple-300 underline font-medium">
-                      Upgrade to access 11 uses/month →
+                    <Link href="/pricing" className="text-xs text-[#9E7600] hover:text-[#9E7600] underline font-medium">
+                      Upgrade to unlock →
                     </Link>
                   </div>
                 ) : (
-                  <div className={`inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full border text-xs font-bold transition-all ${
+                  <div className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-bold transition-all ${
                     getRemainingUses() === 0 
-                      ? "bg-red-500/10 border-red-500/25 text-red-400 shadow-sm" 
-                      : "bg-red-500/5 border-red-500/20 text-red-300/90 shadow-sm"
+                      ? "bg-red-500/10 border-red-500/25 text-red-600 shadow-sm" 
+                      : "bg-red-500/5 border-red-500/20 text-red-700/90 shadow-sm"
                   }`}>
-                    <Icon3D name="alert" size={14} />
-                    <span>Emergency Uses Remaining: {getRemainingUses()}/{monthlyLimit} (Pro Plan)</span>
+                    <AlertTriangle size={14} />
+                    <span>Emergency Uses Remaining: {getRemainingUses()}/{monthlyLimit}</span>
                   </div>
                 )}
               </div>
@@ -372,55 +356,55 @@ function ExamEmergencyPageInner() {
               <div className="space-y-5 text-left relative z-10">
                 {/* Department */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Select Department</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">Select Department</label>
                   <select 
                     value={selectedDept}
                     onChange={(e) => { setSelectedDept(e.target.value); setSelectedSem(""); setSelectedSubject(""); }}
-                    className="w-full bg-black/60 border border-white/[0.08] rounded-xl p-3.5 text-white outline-none focus:border-red-500/40 focus:shadow-sm transition-all cursor-pointer"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3.5 text-[#111827] outline-none focus:border-red-500/40 focus:shadow-sm transition-all cursor-pointer"
                   >
-                    <option value="" className="bg-gray-900">Choose Department...</option>
+                    <option value="" className="bg-[#FFFFFF]">Choose Department...</option>
                     {departments.filter(d => d.status === "approved").map(d => (
-                      <option key={d.id} value={d.id} className="bg-gray-900">{d.name}</option>
+                      <option key={d.id} value={d.id} className="bg-[#FFFFFF]">{d.name}</option>
                     ))}
                   </select>
                 </div>
 
                 {/* Semester */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Select Semester</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">Select Semester</label>
                   <select 
                     disabled={!selectedDept}
                     value={selectedSem}
                     onChange={(e) => { setSelectedSem(e.target.value); setSelectedSubject(""); }}
-                    className="w-full bg-black/60 border border-white/[0.08] rounded-xl p-3.5 text-white outline-none focus:border-red-500/40 focus:shadow-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3.5 text-[#111827] outline-none focus:border-red-500/40 focus:shadow-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    <option value="" className="bg-gray-900">Choose Semester...</option>
+                    <option value="" className="bg-[#FFFFFF]">Choose Semester...</option>
                     {semestersArray.map(sem => (
-                      <option key={sem} value={sem} className="bg-gray-900">Semester {sem}</option>
+                      <option key={sem} value={sem} className="bg-[#FFFFFF]">Semester {sem}</option>
                     ))}
                   </select>
                 </div>
 
                 {/* Subject */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Select Subject</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">Select Subject</label>
                   <select 
                     disabled={!selectedSem || loadingSubjects}
                     value={selectedSubject}
                     onChange={(e) => setSelectedSubject(e.target.value)}
-                    className="w-full bg-black/60 border border-white/[0.08] rounded-xl p-3.5 text-white outline-none focus:border-red-500/40 focus:shadow-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl p-3.5 text-[#111827] outline-none focus:border-red-500/40 focus:shadow-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {!selectedSem ? (
-                      <option value="" className="bg-gray-900">Choose Semester first...</option>
+                      <option value="" className="bg-[#FFFFFF]">Choose Semester first...</option>
                     ) : loadingSubjects ? (
-                      <option value="" className="bg-gray-900">Loading subjects...</option>
+                      <option value="" className="bg-[#FFFFFF]">Loading subjects...</option>
                     ) : filteredSubjects.length === 0 ? (
-                      <option value="" className="bg-gray-900">No subjects found for this semester</option>
+                      <option value="" className="bg-[#FFFFFF]">No subjects found for this semester</option>
                     ) : (
                       <>
-                        <option value="" className="bg-gray-900">Choose Subject...</option>
+                        <option value="" className="bg-[#FFFFFF]">Choose Subject...</option>
                         {filteredSubjects.map(s => (
-                          <option key={s.id} value={s.id} className="bg-gray-900">
+                          <option key={s.id} value={s.id} className="bg-[#FFFFFF]">
                             {s.name} {s.code ? `(${s.code})` : ""}
                           </option>
                         ))}
@@ -431,7 +415,7 @@ function ExamEmergencyPageInner() {
               </div>
 
               {error && (
-                <div className="mt-6 flex items-start gap-2.5 text-red-400 text-xs bg-red-500/[0.06] border border-red-500/15 p-4 rounded-xl text-left">
+                <div className="mt-6 flex items-start gap-2.5 text-red-600 text-xs bg-red-500/[0.06] border border-red-500/15 p-4 rounded-xl text-left">
                   <AlertTriangle size={15} className="shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
@@ -440,7 +424,7 @@ function ExamEmergencyPageInner() {
               <button 
                 onClick={handleActivateMode}
                 disabled={!selectedSubject || isActivating || loadingSubjects}
-                className="w-full mt-8 group relative disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 overflow-hidden bg-gradient-to-r from-red-600 via-red-500 to-red-600 shadow-sm hover:shadow-sm active:scale-[0.98]"
+                className="w-full mt-8 group relative disabled:opacity-40 disabled:cursor-not-allowed text-[#111827] font-bold py-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 overflow-hidden bg-gradient-to-r from-red-600 via-red-500 to-red-600 shadow-sm hover:shadow-sm active:scale-[0.98]"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out" />
                 <span className="relative z-10 tracking-wide uppercase text-sm">Activate Emergency Mode</span>
@@ -452,28 +436,28 @@ function ExamEmergencyPageInner() {
           <div className="animate-in fade-in slide-in-from-bottom-8 duration-600">
             
             {/* Dashboard Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/[0.08] pb-8 mb-10">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#E5E7EB] pb-8 mb-10">
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
-                  <h1 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                  <h1 className="text-3xl md:text-4xl font-extrabold text-[#111827] tracking-tight">
                     Emergency Survival Dashboard
                   </h1>
                 </div>
-                <p className="text-gray-400">
-                  Focused study plan for: <strong className="text-red-400">{subjectName}</strong>
+                <p className="text-[#52525B]">
+                  Focused study plan for: <strong className="text-red-600">{subjectName}</strong>
                 </p>
               </div>
 
               {/* Status Pill in Dashboard */}
               <div className="shrink-0">
                 {isAdmin ? (
-                  <div className="px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 font-bold text-xs shadow-md flex items-center gap-1.5">
-                    <InfinityIcon size={14} className="text-violet-400" />
+                  <div className="px-4 py-2 rounded-full bg-[#F0F4F2] border border-[#E5E7EB] text-[#1E3A2F] font-bold text-xs shadow-md flex items-center gap-1.5">
+                    <InfinityIcon size={14} className="text-[#1E3A2F]" />
                     Admin Access
                   </div>
                 ) : (
-                  <div className="px-4 py-2 rounded-full bg-red-500/5 border border-red-500/20 text-red-300 font-bold text-xs shadow-sm flex items-center gap-1.5">
-                    <Zap size={14} className="text-red-400" />
+                  <div className="px-4 py-2 rounded-full bg-red-500/5 border border-red-500/20 text-red-700 font-bold text-xs shadow-sm flex items-center gap-1.5">
+                    <Zap size={14} className="text-red-600" />
                     Limits Remaining: {getRemainingUses()}/{monthlyLimit}
                   </div>
                 )}
@@ -486,32 +470,32 @@ function ExamEmergencyPageInner() {
               {/* Left Column: Repeated, Probable Questions & Pass Kit */}
               <div className="lg:col-span-2 space-y-8">
                 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 md:p-8 transition-all duration-300">
-                  <h3 className="text-xl md:text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/[0.06] pb-4">
-                    <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/10 text-red-400 font-bold"><BookOpen size={18} /></span>
+                <div className="backdrop-blur-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#E5E7EB] hover:shadow-sm rounded-3xl p-6 md:p-8 transition-all duration-300">
+                  <h3 className="text-xl md:text-2xl font-bold text-[#111827] mb-6 flex items-center gap-3 border-b border-[#E5E7EB] pb-4">
+                    <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/10 text-red-600 font-bold"><BookOpen size={18} /></span>
                     Most Repeated Questions
                   </h3>
                   <div className="space-y-4">
                     {emergencyData.repeatedQuestions.map((q, i) => (
                       <div key={i} className="p-4 bg-white/[0.015] border border-white/[0.04] rounded-2xl hover:border-red-500/15 transition-all duration-200 flex gap-3.5 items-start">
-                        <span className="w-6 h-6 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 text-xs font-bold shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-600 text-xs font-bold shrink-0 mt-0.5">
                           {i + 1}
                         </span>
-                        <p className="text-gray-200 text-sm leading-relaxed">{q}</p>
+                        <p className="text-[#111827] text-sm leading-relaxed">{q}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 md:p-8 transition-all duration-300">
-                  <h3 className="text-xl md:text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/[0.06] pb-4">
+                <div className="backdrop-blur-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#E5E7EB] hover:shadow-sm rounded-3xl p-6 md:p-8 transition-all duration-300">
+                  <h3 className="text-xl md:text-2xl font-bold text-[#111827] mb-6 flex items-center gap-3 border-b border-[#E5E7EB] pb-4">
                     <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-orange-500/10 text-orange-400 font-bold"><Award size={18} /></span>
                     High Probability Questions
                   </h3>
                   <div className="space-y-4">
                     {emergencyData.highProbabilityQuestions.map((item, i) => (
                       <div key={i} className="p-5 bg-white/[0.015] border border-white/[0.04] rounded-2xl flex justify-between items-start gap-4 hover:border-orange-500/20 transition-all duration-200">
-                        <p className="text-gray-200 text-sm leading-relaxed">{item.q}</p>
+                        <p className="text-[#111827] text-sm leading-relaxed">{item.q}</p>
                         <span className="shrink-0 bg-orange-500/10 text-orange-400 px-3 py-1 rounded-full text-xs font-bold border border-orange-500/20">
                           Probable: {item.score}%
                         </span>
@@ -521,15 +505,15 @@ function ExamEmergencyPageInner() {
                 </div>
 
                 <div className="backdrop-blur-xl bg-red-500/[0.02] border border-red-500/15 hover:border-red-500/30 hover:shadow-sm rounded-3xl p-6 md:p-8 transition-all duration-300">
-                  <h3 className="text-xl md:text-2xl font-bold text-red-300 mb-6 flex items-center gap-3 border-b border-red-500/10 pb-4">
-                    <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/20 text-red-400 font-bold"><ShieldAlert size={18} /></span>
+                  <h3 className="text-xl md:text-2xl font-bold text-red-700 mb-6 flex items-center gap-3 border-b border-red-500/10 pb-4">
+                    <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/20 text-red-600 font-bold"><ShieldAlert size={18} /></span>
                     Pass Kit (Essential)
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {emergencyData.passKit.map((item, i) => (
                       <div key={i} className="p-4 bg-red-500/[0.03] border border-red-500/10 rounded-2xl flex gap-3 items-start">
-                        <CheckCircle size={16} className="text-red-400 shrink-0 mt-0.5" />
-                        <span className="text-xs text-gray-300 leading-relaxed font-semibold">{item}</span>
+                        <CheckCircle size={16} className="text-red-600 shrink-0 mt-0.5" />
+                        <span className="text-xs text-[#52525B] leading-relaxed font-semibold">{item}</span>
                       </div>
                     ))}
                   </div>
@@ -540,8 +524,8 @@ function ExamEmergencyPageInner() {
               {/* Right Column: Important Units, Revision, Notes & Formulas */}
               <div className="lg:col-span-1 space-y-8">
 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
-                  <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
+                <div className="backdrop-blur-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#E5E7EB] hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
+                  <h3 className="text-lg font-bold text-[#111827] mb-6 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
                     <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-yellow-500/10 text-yellow-400 font-bold"><Zap size={16} /></span>
                     Important Units
                   </h3>
@@ -549,10 +533,10 @@ function ExamEmergencyPageInner() {
                     {emergencyData.units.map((unit, i) => (
                       <div key={i}>
                         <div className="flex justify-between mb-1.5 text-xs">
-                          <span className="font-medium text-gray-300 truncate max-w-[80%]">{unit.name}</span>
+                          <span className="font-medium text-[#52525B] truncate max-w-[80%]">{unit.name}</span>
                           <span className="font-bold text-yellow-400">{unit.weight}%</span>
                         </div>
-                        <div className="w-full bg-white/[0.04] h-2 rounded-full overflow-hidden">
+                        <div className="w-full bg-[#FAFAFA] h-2 rounded-full overflow-hidden">
                           <div 
                             className="h-full rounded-full bg-gradient-to-r from-yellow-500 to-amber-500 shadow-sm transition-all duration-1000"
                             style={{ width: `${unit.weight}%` }}
@@ -563,48 +547,48 @@ function ExamEmergencyPageInner() {
                   </div>
                 </div>
 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
-                  <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
-                    <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-cyan-500/10 text-cyan-400 font-bold"><Clock size={16} /></span>
+                <div className="backdrop-blur-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#E5E7EB] hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
+                  <h3 className="text-lg font-bold text-[#111827] mb-6 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
+                    <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-cyan-500/10 text-[#1E3A2F] font-bold"><Clock size={16} /></span>
                     2-Hour Revision Plan
                   </h3>
-                  <div className="relative pl-4 border-l border-white/[0.08] space-y-5">
+                  <div className="relative pl-4 border-l border-[#E5E7EB] space-y-5">
                     {emergencyData.revisionPlan.map((plan, i) => (
                       <div key={i} className="relative">
                         {/* Timeline node */}
                         <div className="absolute -left-[21.5px] top-1 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-sm border border-black" />
                         <div>
-                          <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider block mb-0.5">{plan.duration}</span>
-                          <p className="text-xs text-gray-300 leading-relaxed">{plan.task}</p>
+                          <span className="text-[10px] font-bold text-[#1E3A2F] uppercase tracking-wider block mb-0.5">{plan.duration}</span>
+                          <p className="text-xs text-[#52525B] leading-relaxed">{plan.task}</p>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="backdrop-blur-xl bg-white/[0.05] border border-white/[0.08] hover:border-violet-500/20 hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
-                  <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2.5 border-b border-white/[0.06] pb-4">
-                    <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-violet-500/10 text-violet-400 font-bold"><BookOpen size={16} /></span>
+                <div className="backdrop-blur-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#E5E7EB] hover:shadow-sm rounded-3xl p-6 transition-all duration-300">
+                  <h3 className="text-lg font-bold text-[#111827] mb-6 flex items-center gap-2.5 border-b border-[#E5E7EB] pb-4">
+                    <span className="flex items-center justify-center w-7.5 h-7.5 rounded-lg bg-[#F0F4F2] text-[#1E3A2F] font-bold"><BookOpen size={16} /></span>
                     Formulas & Key Notes
                   </h3>
                   
                   {/* Formulas List */}
                   <div className="space-y-3.5 mb-6">
                     {emergencyData.formulas.map((item, i) => (
-                      <div key={i} className="p-3 bg-white/[0.015] border border-white/[0.04] rounded-xl hover:border-violet-500/25 transition-all">
-                        <span className="text-[10px] font-bold text-violet-400 tracking-wide uppercase block mb-1">{item.title}</span>
-                        <code className="text-xs text-gray-300 font-mono block break-all bg-black/40 p-2 rounded-lg">{item.formula}</code>
+                      <div key={i} className="p-3 bg-white/[0.015] border border-white/[0.04] rounded-xl hover:border-[#E5E7EB] transition-all">
+                        <span className="text-[10px] font-bold text-[#1E3A2F] tracking-wide uppercase block mb-1">{item.title}</span>
+                        <code className="text-xs text-[#52525B] font-mono block break-all bg-[#FAFAFA] p-2 rounded-lg">{item.formula}</code>
                       </div>
                     ))}
                   </div>
 
                   {/* Quick Summary Notes */}
-                  <div className="space-y-3 pt-4 border-t border-white/[0.06]">
-                    <span className="text-[10px] font-bold text-gray-400 tracking-wide uppercase block">Last Minute Revision Hacks</span>
+                  <div className="space-y-3 pt-4 border-t border-[#E5E7EB]">
+                    <span className="text-[10px] font-bold text-[#52525B] tracking-wide uppercase block">Last Minute Revision Hacks</span>
                     <ul className="space-y-2">
                       {emergencyData.lastMinuteNotes.map((note, i) => (
-                        <li key={i} className="flex gap-2 text-xs text-gray-400 leading-relaxed">
-                          <span className="text-red-400 font-bold">•</span>
+                        <li key={i} className="flex gap-2 text-xs text-[#52525B] leading-relaxed">
+                          <span className="text-red-600 font-bold">•</span>
                           <span>{note}</span>
                         </li>
                       ))}

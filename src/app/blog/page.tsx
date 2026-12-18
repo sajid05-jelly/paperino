@@ -16,59 +16,57 @@ const BLOG_POSTS = ALL_BLOG_POSTS_META;
 
 export default function BlogIndexPage() {
   return (
-    <div className="min-h-screen bg-[#05030a] relative overflow-hidden py-20 px-6 sm:px-12 selection:bg-violet-500/30">
-      {/* Ambient Glows */}
-      <div className="absolute top-[-10%] left-[20%] w-[700px] h-[700px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[10%] right-[-10%] w-[600px] h-[600px] bg-fuchsia-600/10 rounded-full blur-[140px] pointer-events-none" />
-
+    <div className="min-h-screen bg-transparent text-[#111827] relative overflow-hidden py-14 sm:py-20 px-4 sm:px-8 lg:px-12 selection:bg-[#F0F4F2] selection:text-[#1E3A2F]">
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Header */}
-        <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom-5 duration-700">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-widest mb-6">
-            <BookOpen size={14} className="text-violet-400" />
-            <span>Academic Knowledge Base</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-4">
-            Engineering Insights &amp; Study Guides
+        <div className="text-center mb-14 animate-in fade-in slide-in-from-bottom-5 duration-500">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#52525B] mb-3.5">
+            Academic Knowledge Base
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-[#111827] tracking-tight mb-4 leading-tight">
+            Engineering Insights &amp;{" "}
+            <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">
+              Study Guides
+            </span>
           </h1>
-          <p className="text-base sm:text-lg text-violet-200/60 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#52525B] max-w-2xl mx-auto leading-relaxed">
             Practical strategies, exam roadmaps, and career insights designed to help engineering students excel at SRM University.
           </p>
         </div>
 
         {/* Blog Posts Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {BLOG_POSTS.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="glass-panel p-7 rounded-3xl border border-white/10 hover:border-violet-500/40 bg-[#0d071a]/80 hover:bg-[#120a24] transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 shadow-sm hover:shadow-sm"
+              className="p-7 rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] transition-all duration-200 flex flex-col justify-between group shadow-xs"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-violet-300 bg-violet-500/15 border border-violet-500/30 px-3 py-1 rounded-full">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#1E3A2F] bg-[#F0F4F2] border border-[#1E3A2F]/15 px-2.5 py-0.5 rounded">
                     {post.category}
                   </span>
-                  <div className="flex items-center gap-3 text-xs text-gray-400">
+                  <div className="flex items-center gap-3 text-xs text-[#52525B]">
                     <span className="flex items-center gap-1">
-                      <Clock size={12} className="text-violet-400" /> {post.readTime}
+                      <Clock size={12} className="text-[#1E3A2F]" /> {post.readTime}
                     </span>
                   </div>
                 </div>
 
-                <h2 className="text-xl font-bold text-white group-hover:text-violet-200 transition-colors line-clamp-2 mb-3">
+                <h2 className="text-xl font-semibold text-[#111827] group-hover:text-[#1E3A2F] transition-colors line-clamp-2 mb-3 tracking-tight">
                   {post.title}
                 </h2>
-                <p className="text-sm text-violet-200/65 line-clamp-3 leading-relaxed mb-6">
+                <p className="text-sm text-[#52525B] line-clamp-3 leading-relaxed mb-6">
                   {post.summary}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-                <span className="text-xs text-gray-500 flex items-center gap-1.5">
+              <div className="pt-4 border-t border-[#E5E7EB] flex items-center justify-between">
+                <span className="text-xs text-[#52525B] flex items-center gap-1.5">
                   <Calendar size={13} /> {post.date}
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-violet-400 group-hover:text-violet-300 group-hover:translate-x-1 transition-all">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E3A2F] group-hover:text-[#B8890D] group-hover:translate-x-0.5 transition-all">
                   <span>Read Article</span>
                   <ArrowRight size={14} />
                 </span>

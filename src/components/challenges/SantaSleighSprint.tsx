@@ -8,10 +8,16 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  Award,
   Clock,
+  Compass,
+  Eye,
+  Lightbulb,
   Lock,
   Play,
   RotateCcw,
+  Scale,
+  Scissors,
   Trophy,
   Volume2,
   VolumeX,
@@ -57,20 +63,41 @@ interface SantaSleighSprintProps {
 type SprintPhase = "idle" | "playing" | "completed";
 type GateNumber = 1 | 2 | 3 | 4 | 5;
 
-const GATE_SPECS: { num: GateNumber; code: string; name: string; cue: string }[] = [
-  { num: 1, code: "01", name: "Odd Elf Out", cue: "4x4 visual scan" },
-  { num: 2, code: "02", name: "Chimney Lights", cue: "4-bulb memory" },
-  { num: 3, code: "03", name: "Sleigh Balance", cue: "Quick weight math" },
-  { num: 4, code: "04", name: "Foggy Path", cue: "3x Stroop reflex" },
-  { num: 5, code: "05", name: "Gift Defuse", cue: "2-clue wire logic" },
+const GATE_SPECS: {
+  num: GateNumber;
+  code: string;
+  name: string;
+  cue: string;
+  badge: string;
+}[] = [
+  { num: 1, code: "01", name: "Odd Elf Out", cue: "4x4 visual scan", badge: "SPEED" },
+  { num: 2, code: "02", name: "Chimney Lights", cue: "4-bulb memory", badge: "MEMORY" },
+  { num: 3, code: "03", name: "Sleigh Balance", cue: "Quick weight math", badge: "LOGIC" },
+  { num: 4, code: "04", name: "Foggy Path", cue: "3x Stroop reflex", badge: "REFLEX" },
+  { num: 5, code: "05", name: "Gift Defuse", cue: "2-clue wire logic", badge: "DEFUSE" },
 ];
+
+function GateSpecIcon({ gate }: { gate: GateNumber }) {
+  switch (gate) {
+    case 1:
+      return <Eye className="w-3.5 h-3.5" />;
+    case 2:
+      return <Lightbulb className="w-3.5 h-3.5" />;
+    case 3:
+      return <Scale className="w-3.5 h-3.5" />;
+    case 4:
+      return <Compass className="w-3.5 h-3.5" />;
+    case 5:
+      return <Scissors className="w-3.5 h-3.5" />;
+  }
+}
 
 const SPRING_TACTILE = { type: "spring" as const, stiffness: 440, damping: 28 };
 const SPRING_SMOOTH = { type: "spring" as const, stiffness: 280, damping: 25 };
 
-/** Raycast-inspired tactile surface styling */
+/** Tactile arcade keycap styling (Day & Night adaptive via .challenges-keycap) */
 const KEYCAP_SURFACE =
-  "bg-gradient-to-b from-[#17181e] to-[#0e0f13] border border-[#262830] border-t-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_4px_12px_rgba(0,0,0,0.45)]";
+  "challenges-keycap bg-[#FFFFFF] border border-[#E5E7EB] border-b-[3px] shadow-xs hover:border-[#1E3A2F] hover:bg-[#F8FAF8] active:border-b active:translate-y-[2px]";
 
 /** Custom crisp Santa's Sleigh SVG for the flight telemetry rail */
 function SleighSvg({ className = "w-7 h-5" }: { className?: string }) {
@@ -78,20 +105,20 @@ function SleighSvg({ className = "w-7 h-5" }: { className?: string }) {
     <svg viewBox="0 0 40 28" fill="none" className={className} aria-hidden="true">
       <path
         d="M4 22H33C36 22 38 19.5 38 17"
-        stroke="#f59e0b"
+        stroke="#B8890D"
         strokeWidth="2.4"
         strokeLinecap="round"
       />
-      <path d="M11 18V22M26 18V22" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" />
+      <path d="M11 18V22M26 18V22" stroke="#B8890D" strokeWidth="2" strokeLinecap="round" />
       <path
         d="M5 10C5 10 8 18 14 18H28C31 18 33 14.5 33 11H24L21 7H9L5 10Z"
         fill="#dc2626"
-        stroke="#fca5a5"
+        stroke="#991b1b"
         strokeWidth="1.2"
         strokeLinejoin="round"
       />
-      <rect x="13" y="3" width="6" height="5" rx="1" fill="#06b6d4" />
-      <rect x="20" y="5" width="5" height="5" rx="1" fill="#8b5cf6" />
+      <rect x="13" y="3" width="6" height="5" rx="1" fill="#1E3A2F" />
+      <rect x="20" y="5" width="5" height="5" rx="1" fill="#D4AF37" />
     </svg>
   );
 }
@@ -123,12 +150,12 @@ function Gate1IconSvg({
         <path
           d="M10 32C11 20 18 11 27 9C31 8 36 12 37 18L35 32H10Z"
           fill="#dc2626"
-          stroke="#fca5a5"
-          strokeWidth="1.5"
+          stroke="#991b1b"
+          strokeWidth="1.4"
           strokeLinejoin="round"
         />
-        <rect x="8" y="30" width="29" height="7" rx="3.5" fill="#f8fafc" />
-        {!missingPom && <circle cx="37.5" cy="18.5" r="4.2" fill="#f8fafc" />}
+        <rect x="8" y="30" width="29" height="7" rx="3.5" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.3" />
+        {!missingPom && <circle cx="37.5" cy="18.5" r="4.2" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.3" />}
       </svg>
     );
   }
@@ -144,8 +171,14 @@ function Gate1IconSvg({
     >
       <path
         d="M18 40V18C18 12.5 22.5 8 28 8C32.4 8 36 11.6 36 16"
-        stroke="#f8fafc"
-        strokeWidth="7"
+        stroke="#94A3B8"
+        strokeWidth="8.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M18 40V18C18 12.5 22.5 8 28 8C32.4 8 36 11.6 36 16"
+        stroke="#FFFFFF"
+        strokeWidth="6.2"
         strokeLinecap="round"
       />
       <path
@@ -539,6 +572,14 @@ export default function SantaSleighSprint({
   const timePenaltyPts = Math.round(elapsedSeconds * 20);
   const mistakePenaltyPts = wrongTaps * 40;
   const finalScore = calculateSantaSprintScore(elapsedSeconds, wrongTaps);
+  const sprintRankBadge =
+    finalScore >= 950
+      ? { grade: "S-RANK", label: "Grandmaster Pilot" }
+      : finalScore >= 800
+      ? { grade: "A-RANK", label: "Express Flyer" }
+      : finalScore >= 600
+      ? { grade: "B-RANK", label: "Steady Navigator" }
+      : { grade: "CLEAR", label: "Mission Complete" };
   const currentGate4Round = runData.gate4.rounds[gate4RoundIdx] || runData.gate4.rounds[0];
 
   return (
@@ -548,48 +589,64 @@ export default function SantaSleighSprint({
       transition={SPRING_SMOOTH}
       className="w-full max-w-3xl mx-auto select-none"
     >
-      {/* Unified Obsidian Command Stage */}
+      {/* Unified Paperino Gamified Command Stage */}
       <motion.div
         animate={isShaking ? { x: [0, -10, 10, -7, 7, -3, 3, 0] } : { x: 0 }}
         transition={{ duration: 0.36, ease: "easeInOut" }}
         data-shake-tick={shakeCount}
-        className={`relative rounded-3xl bg-[#0F1014]/92 backdrop-blur-2xl border border-t-white/15 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_28px_80px_-12px_rgba(0,0,0,0.88)] overflow-hidden transition-colors ${
-          isShaking ? "border-red-500/65" : "border-[#23252C]"
+        className={`relative rounded-2xl bg-[#FFFFFF] border shadow-md overflow-hidden transition-colors ${
+          isShaking ? "border-red-500" : "border-[#E5E7EB]"
         }`}
       >
-        {/* Crisp Top Hairline Brand Highlight */}
-        <div className="h-[2px] w-full bg-gradient-to-r from-violet-500 via-cyan-400 to-amber-400 opacity-90" />
+        {/* Adaptive Top Hairline Brand Highlight */}
+        <div className="challenges-accent-bar h-[3px] w-full bg-gradient-to-r from-[#1E3A2F] via-[#D4AF37] to-[#1E3A2F]" />
 
-        {/* Integrated Telemetry HUD Bar */}
-        <div className="px-4 sm:px-6 pt-4 pb-3.5 border-b border-white/[0.07] bg-[#0B0C10]/70">
+        {/* Integrated Arcade Telemetry HUD Bar */}
+        <div className="px-4 sm:px-6 pt-4 pb-3.5 border-b border-[#E5E7EB] bg-[#FAFAFA]">
           <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
-            {/* Jitter-Free Tabular Monospace Clock (cyan glow ONLY while running) */}
+            {/* Jitter-Free Tabular Monospace Clock */}
             <div
               className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border transition-all ${
                 phase === "playing"
-                  ? "bg-cyan-950/35 border-cyan-400/60 shadow-sm"
-                  : "bg-[#13141a] border-[#24262f]"
+                  ? "bg-[#F0F4F2] border-[#1E3A2F]/40 shadow-xs"
+                  : "bg-[#FFFFFF] border-[#E5E7EB]"
               }`}
             >
-              <Clock
-                className={`w-4 h-4 ${
-                  phase === "playing" ? "text-cyan-400" : "text-gray-400"
-                }`}
-              />
-              <span className="font-mono tabular-nums text-lg sm:text-xl font-bold tracking-tight text-[#f7f8f8]">
+              {phase === "playing" ? (
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" aria-hidden="true" />
+              ) : (
+                <Clock className="w-4 h-4 text-[#52525B]" />
+              )}
+              <span className="font-mono tabular-nums text-lg sm:text-xl font-bold tracking-tight text-[#111827]">
                 {formatSprintClock(elapsedMs)}
               </span>
+              {phase === "playing" && (
+                <span className="hidden sm:inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#E5E7EB] text-[#B8890D] tabular-nums">
+                  {finalScore} PTS
+                </span>
+              )}
             </div>
 
             {/* Active Telemetry Gate Pill */}
-            <div className="text-xs sm:text-sm font-semibold text-[#d0d6e0] bg-[#14151b] border border-[#252730] border-t-white/15 px-3.5 py-1.5 rounded-xl">
-              {phase === "completed"
-                ? "Run Complete • 5 / 5 Gates"
-                : phase === "playing"
-                ? `Gate ${GATE_SPECS[currentGate - 1].code} / 05 • ${GATE_SPECS[currentGate - 1].name}`
-                : isPracticeMode
-                ? "Command Deck • Practice"
-                : "Command Deck • Official"}
+            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#111827] bg-[#FFFFFF] border border-[#E5E7EB] px-3.5 py-1.5 rounded-xl shadow-xs">
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  phase === "completed"
+                    ? "bg-[#D4AF37]"
+                    : phase === "playing"
+                    ? "bg-[#1E3A2F] animate-pulse"
+                    : "bg-[#D4AF37]"
+                }`}
+              />
+              <span>
+                {phase === "completed"
+                  ? "Run Complete • 5 / 5 Gates"
+                  : phase === "playing"
+                  ? `Stage ${GATE_SPECS[currentGate - 1].code} / 05 • ${GATE_SPECS[currentGate - 1].name}`
+                  : isPracticeMode
+                  ? "Arcade Deck • Practice"
+                  : "Arcade Deck • Official"}
+              </span>
             </div>
 
             {/* Right Group: Mistakes + Sound Mute Toggle */}
@@ -597,18 +654,18 @@ export default function SantaSleighSprint({
               <div
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-bold tabular-nums transition-colors ${
                   isShaking
-                    ? "bg-red-500/25 border-red-400 text-red-100"
+                    ? "bg-red-100 border-red-400 text-red-800"
                     : wrongTaps > 0
-                    ? "bg-red-950/40 border-red-500/35 text-red-300"
-                    : "bg-[#13141a] border-[#24262f] text-gray-300"
+                    ? "bg-red-50 border-red-300 text-red-700"
+                    : "bg-[#FFFFFF] border-[#E5E7EB] text-[#52525B]"
                 }`}
               >
-                <AlertTriangle className="w-3.5 h-3.5 text-red-400" />
+                <AlertTriangle className="w-3.5 h-3.5 text-red-600" />
                 <span>
                   {wrongTaps} {wrongTaps === 1 ? "Mistake" : "Mistakes"}
                 </span>
                 {wrongTaps > 0 && (
-                  <span className="text-red-400 font-mono">(-{mistakePenaltyPts})</span>
+                  <span className="text-red-600 font-mono">(-{mistakePenaltyPts})</span>
                 )}
               </div>
 
@@ -617,10 +674,10 @@ export default function SantaSleighSprint({
                 onClick={() => setSoundEnabled((s) => !s)}
                 aria-label={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
                 title={soundEnabled ? "Sound On" : "Sound Off"}
-                className="p-2 rounded-xl bg-[#13141a] border border-[#24262f] hover:border-white/25 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E3A2F] text-[#52525B] hover:text-[#1E3A2F] transition-colors cursor-pointer"
               >
                 {soundEnabled ? (
-                  <Volume2 className="w-4 h-4 text-cyan-400" />
+                  <Volume2 className="w-4 h-4 text-[#1E3A2F]" />
                 ) : (
                   <VolumeX className="w-4 h-4" />
                 )}
@@ -630,9 +687,9 @@ export default function SantaSleighSprint({
 
           {/* Horizontal Flight Track + Spring-Gliding Sleigh */}
           <div className="relative pt-4 pb-1 px-2">
-            <div className="h-1.5 w-full rounded-full bg-white/[0.07] overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-[#E5E7EB] overflow-hidden">
               <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-violet-500 via-cyan-400 to-amber-400"
+                className="challenges-track-fill h-full rounded-full bg-gradient-to-r from-[#1E3A2F] via-[#2C5343] to-[#D4AF37]"
                 initial={false}
                 animate={{ width: `${Math.max(5, progressRatio * 100)}%` }}
                 transition={SPRING_SMOOTH}
@@ -645,7 +702,7 @@ export default function SantaSleighSprint({
               animate={{ left: `${4 + progressRatio * 92}%` }}
               transition={SPRING_SMOOTH}
             >
-              <SleighSvg className="w-7 h-5 drop-shadow-[0_2px_10px_rgba(245,158,11,0.6)]" />
+              <SleighSvg className="w-7 h-5" />
             </motion.div>
 
             <div className="flex justify-between mt-2.5">
@@ -654,14 +711,14 @@ export default function SantaSleighSprint({
                   phase === "completed" || (phase === "playing" && currentGate > spec.num);
                 const active = phase === "playing" && currentGate === spec.num;
                 return (
-                  <div key={spec.num} className="flex flex-col items-center">
+                  <div key={spec.num} className="flex flex-col items-center gap-1">
                     <span
                       className={`w-6 h-6 rounded-full text-[10px] font-mono font-bold flex items-center justify-center border transition-all ${
                         cleared
-                          ? "bg-emerald-500/20 border-emerald-400/70 text-emerald-300"
+                          ? "challenges-node-cleared bg-[#1E3A2F] border-[#1E3A2F] text-white"
                           : active
-                          ? "bg-cyan-500/25 border-cyan-400 text-cyan-100 ring-2 ring-cyan-400/30"
-                          : "bg-[#121318] border-[#262830] text-gray-500"
+                          ? "challenges-node-active bg-[#FFFBEB] border-[#D4AF37] text-[#B8890D] ring-2 ring-[#D4AF37]/25"
+                          : "bg-[#FFFFFF] border-[#E5E7EB] text-[#52525B]"
                       }`}
                     >
                       {spec.code}
@@ -682,7 +739,7 @@ export default function SantaSleighSprint({
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mb-4 px-3.5 py-2 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs sm:text-sm font-bold text-center"
+                className="mb-4 px-3.5 py-2 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs sm:text-sm font-bold text-center"
               >
                 Snowstorm Freeze - Penalty (-40 PTS)
               </motion.div>
@@ -690,7 +747,7 @@ export default function SantaSleighSprint({
           </AnimatePresence>
 
           <AnimatePresence mode="wait">
-            {/* PHASE 1: COHESIVE MISSION BRIEFING (ZERO DUPLICATE HEADLINE) */}
+            {/* PHASE 1: GAMIFIED MISSION STAGE BRIEFING */}
             {phase === "idle" && (
               <motion.div
                 key="phase-idle"
@@ -699,8 +756,8 @@ export default function SantaSleighSprint({
                 exit={{ opacity: 0, y: -8 }}
                 transition={SPRING_SMOOTH}
               >
-                {/* 5 Recessed Linear/Raycast Gate Cards (`01` to `05`) */}
-                <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-6">
+                {/* 5 Interactive Mission Cards (`01` to `05`) */}
+                <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-5">
                   {GATE_SPECS.map((spec, idx) => {
                     const isArmed = spec.num === 1;
                     return (
@@ -709,38 +766,55 @@ export default function SantaSleighSprint({
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ ...SPRING_SMOOTH, delay: idx * 0.045 }}
-                        className={`rounded-2xl border border-t-white/15 p-3.5 flex sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-2 transition-colors ${
+                        className={`rounded-xl border p-3.5 flex sm:flex-col items-center sm:items-start justify-between sm:justify-between gap-2.5 transition-all ${
                           isArmed
-                            ? "bg-gradient-to-b from-violet-500/18 to-cyan-500/[0.06] border-cyan-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
-                            : "bg-[#14151a] border-[#252730] text-gray-400"
+                            ? "bg-[#F0F4F2] border-[#1E3A2F]/40 shadow-xs"
+                            : "bg-[#FAFAFA] border-[#E5E7EB] text-[#52525B]"
                         }`}
                       >
                         <div className="flex items-center justify-between w-auto sm:w-full gap-2">
                           <span
-                            className={`text-[11px] font-mono font-bold tracking-wider ${
-                              isArmed ? "text-cyan-300" : "text-gray-500"
+                            className={`inline-flex items-center gap-1 text-[10px] font-mono font-bold tracking-wider ${
+                              isArmed ? "text-[#1E3A2F]" : "text-[#52525B]"
                             }`}
                           >
-                            GATE {spec.code}
+                            <GateSpecIcon gate={spec.num} />
+                            <span>{spec.code}</span>
                           </span>
                           {!isArmed ? (
-                            <Lock className="w-3 h-3 text-gray-500 shrink-0" />
+                            <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#E5E7EB] text-[#52525B]">
+                              <Lock className="w-2.5 h-2.5 shrink-0" />
+                              <span className="hidden sm:inline">{spec.badge}</span>
+                            </span>
                           ) : (
-                            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-sm" />
+                            <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-[#FFFBEB] border border-[#D4AF37]/45 text-[#B8890D]">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+                              READY
+                            </span>
                           )}
                         </div>
                         <div className="text-right sm:text-left">
-                          <div className="text-xs sm:text-sm font-bold text-[#f7f8f8] tracking-tight leading-tight">
+                          <div className="text-xs sm:text-sm font-bold text-[#111827] tracking-tight leading-tight">
                             {spec.name}
                           </div>
-                          <div className="text-[11px] text-[#8a8f98] mt-0.5">{spec.cue}</div>
+                          <div className="text-[11px] text-[#52525B] mt-0.5">{spec.cue}</div>
                         </div>
                       </motion.div>
                     );
                   })}
                 </div>
 
-                {/* High-Contrast Violet-to-Cyan Primary CTA + Clean Outline Leaderboard */}
+                {/* Speedrun Scoring Formula Pill */}
+                <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mb-6 px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-[11px] font-mono text-[#52525B]">
+                  <span className="font-bold text-[#111827]">SCORING RULES:</span>
+                  <span>Start 1200 PTS</span>
+                  <span>•</span>
+                  <span>-20 PTS / sec</span>
+                  <span>•</span>
+                  <span className="text-red-600 font-semibold">-40 PTS / mistake</span>
+                </div>
+
+                {/* Tactile Arcade Start CTA + Clean Outline Leaderboard */}
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                   <motion.button
                     type="button"
@@ -749,15 +823,15 @@ export default function SantaSleighSprint({
                     whileTap={{ scale: 0.97 }}
                     transition={SPRING_TACTILE}
                     onClick={() => handleStartSprint(hasCompletedOfficialToday)}
-                    className="w-full sm:w-auto min-h-[50px] px-8 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 border border-white/15 border-t-white/30 text-white font-bold text-sm sm:text-base tracking-tight shadow-sm hover:shadow-sm transition-shadow inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 touch-manipulation"
+                    className="challenges-cta w-full sm:w-auto min-h-[50px] px-8 py-3 rounded-xl bg-[#1E3A2F] hover:bg-[#142921] text-white font-semibold text-sm sm:text-base tracking-tight shadow-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 touch-manipulation"
                   >
-                    <Play className="w-4 h-4 fill-current" />
+                    <Play className="w-4 h-4 fill-current text-[#E5C76B]" />
                     <span>
                       {isStarting
                         ? "Launching Sprint..."
                         : hasCompletedOfficialToday
                         ? "Start Practice Sprint"
-                        : "Start Sprint"}
+                        : "Start Official Sprint"}
                     </span>
                   </motion.button>
 
@@ -768,9 +842,9 @@ export default function SantaSleighSprint({
                       whileTap={{ scale: 0.97 }}
                       transition={SPRING_TACTILE}
                       onClick={onOpenLeaderboard}
-                      className="w-full sm:w-auto min-h-[50px] px-6 py-3 rounded-xl bg-transparent hover:bg-white/[0.06] border border-[#2a2c36] border-t-white/20 text-[#d0d6e0] font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                      className="w-full sm:w-auto min-h-[50px] px-6 py-3 rounded-xl bg-[#FFFFFF] hover:bg-[#FAFAFA] border border-[#E5E7EB] hover:border-[#1E3A2F] text-[#111827] font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
                     >
-                      <Trophy className="w-4 h-4 text-amber-400" />
+                      <Trophy className="w-4 h-4 text-[#D4AF37]" />
                       <span>Leaderboard</span>
                     </motion.button>
                   )}
@@ -791,10 +865,10 @@ export default function SantaSleighSprint({
                 {currentGate === 1 && (
                   <div>
                     <div className="text-center mb-4">
-                      <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight">
+                      <h2 className="font-serif text-xl sm:text-2xl text-[#111827] tracking-tight">
                         Gate 01 - Odd Elf Out
                       </h2>
-                      <p className="text-xs sm:text-sm text-[#8a8f98]">
+                      <p className="text-xs sm:text-sm text-[#52525B]">
                         Spot and tap the single flawed icon in the 4x4 grid.
                       </p>
                     </div>
@@ -809,11 +883,11 @@ export default function SantaSleighSprint({
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ ...SPRING_TACTILE, delay: idx * 0.012 }}
-                            whileHover={{ scale: 1.04, borderColor: "rgba(34,211,238,0.55)" }}
+                            whileHover={{ scale: 1.04, borderColor: "#1E3A2F" }}
                             whileTap={{ scale: 0.93 }}
                             onClick={() => handleGate1Tap(idx)}
                             aria-label={`Elf icon ${idx + 1}`}
-                            className={`aspect-square min-h-[56px] rounded-2xl ${KEYCAP_SURFACE} flex items-center justify-center transition-colors cursor-pointer touch-manipulation`}
+                            className={`aspect-square min-h-[56px] rounded-xl ${KEYCAP_SURFACE} flex items-center justify-center transition-colors cursor-pointer touch-manipulation`}
                           >
                             <Gate1IconSvg
                               theme={runData.gate1.theme}
@@ -830,12 +904,12 @@ export default function SantaSleighSprint({
                 {/* GATE 2: CHIMNEY LIGHT SEQUENCE */}
                 {currentGate === 2 && (
                   <div className="text-center">
-                    <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight mb-1">
+                    <h2 className="font-serif text-xl sm:text-2xl text-[#111827] tracking-tight mb-1">
                       Gate 02 - Chimney Light Sequence
                     </h2>
                     <p
                       className={`text-sm font-semibold mb-5 ${
-                        isShowingSequence ? "text-amber-300" : "text-emerald-300"
+                        isShowingSequence ? "text-[#B8890D]" : "text-[#1E3A2F]"
                       }`}
                     >
                       {isShowingSequence
@@ -849,10 +923,12 @@ export default function SantaSleighSprint({
                           key={step}
                           animate={{
                             scale: step < bulbInputIdx ? 1.08 : 1,
-                            backgroundColor:
-                              step < bulbInputIdx ? "#10b981" : "rgba(255,255,255,0.12)",
                           }}
-                          className="h-2.5 w-9 rounded-full"
+                          className={`h-2.5 w-9 rounded-full transition-colors ${
+                            step < bulbInputIdx
+                              ? "challenges-node-cleared bg-[#1E3A2F]"
+                              : "bg-[#E5E7EB]"
+                          }`}
                         />
                       ))}
                     </div>
@@ -871,34 +947,35 @@ export default function SantaSleighSprint({
                             whileHover={!isShowingSequence ? { scale: 1.04 } : undefined}
                             whileTap={!isShowingSequence ? { scale: 0.94 } : undefined}
                             onClick={() => handleGate2Tap(bulb.id)}
-                            className={`relative flex flex-col items-center justify-center gap-2 p-2.5 sm:p-3 min-h-[100px] rounded-2xl ${KEYCAP_SURFACE} transition-colors cursor-pointer disabled:cursor-not-allowed touch-manipulation`}
+                            className={`relative flex flex-col items-center justify-center gap-2 p-2.5 sm:p-3 min-h-[100px] rounded-xl ${KEYCAP_SURFACE} ${
+                              lit ? "bg-[#F0F4F2]" : ""
+                            } transition-colors cursor-pointer disabled:cursor-not-allowed touch-manipulation`}
                             style={
                               lit
                                 ? {
-                                    background: "rgba(255,255,255,0.12)",
                                     borderColor: bulb.color,
-                                    boxShadow: `0 0 28px ${bulb.glow}`,
+                                    boxShadow: `0 4px 16px ${bulb.glow}`,
                                   }
                                 : undefined
                             }
                           >
-                            <span className="hidden sm:inline-block absolute top-2 right-2 text-[9px] font-mono text-gray-500">
+                            <span className="hidden sm:inline-block absolute top-2 right-2 text-[9px] font-mono text-[#52525B]">
                               {idx + 1}
                             </span>
-                            <span className="w-5 h-2 rounded-t bg-zinc-400 block -mb-2" />
+                            <span className="w-5 h-2 rounded-t bg-zinc-500 block -mb-2" />
                             <motion.span
                               animate={{
                                 scale: lit ? 1.18 : 1,
-                                opacity: lit ? 1 : 0.42,
+                                opacity: lit ? 1 : 0.45,
                               }}
                               transition={SPRING_TACTILE}
-                              className="w-9 h-9 sm:w-11 sm:h-11 rounded-full block"
+                              className="w-9 h-9 sm:w-11 sm:h-11 rounded-full block border border-black/15"
                               style={{
                                 backgroundColor: bulb.color,
-                                boxShadow: lit ? `0 0 22px ${bulb.color}` : "none",
+                                boxShadow: lit ? `0 0 18px ${bulb.color}` : "none",
                               }}
                             />
-                            <span className="text-[11px] font-bold text-[#e2e8f0]">
+                            <span className="text-[11px] font-bold text-[#111827]">
                               {bulb.label}
                             </span>
                           </motion.button>
@@ -911,46 +988,46 @@ export default function SantaSleighSprint({
                 {/* GATE 3: SLEIGH WEIGHT BALANCE */}
                 {currentGate === 3 && (
                   <div className="text-center">
-                    <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight mb-1">
+                    <h2 className="font-serif text-xl sm:text-2xl text-[#111827] tracking-tight mb-1">
                       Gate 03 - Sleigh Weight Balance
                     </h2>
-                    <p className="text-xs sm:text-sm text-[#8a8f98] mb-5">
+                    <p className="text-xs sm:text-sm text-[#52525B] mb-5">
                       Tap the gift crate weight needed to balance the scale.
                     </p>
 
-                    <div className="rounded-2xl bg-[#0B0C10] border border-[#24262f] border-t-white/15 p-4 sm:p-5 mb-5 max-w-xl mx-auto">
+                    <div className="rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] p-4 sm:p-5 mb-5 max-w-xl mx-auto">
                       {/* Crisp Balance Beam Illustration */}
                       <div className="relative flex items-center justify-center mb-3">
-                        <div className="w-3/4 h-1 rounded-full bg-gradient-to-r from-violet-400/60 via-amber-400 to-cyan-400/60" />
+                        <div className="w-3/4 h-1 rounded-full bg-gradient-to-r from-[#1E3A2F]/40 via-[#D4AF37] to-[#1E3A2F]/40" />
                       </div>
                       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-                        <div className="rounded-xl bg-violet-500/10 border border-violet-500/30 p-3">
-                          <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-300 mb-1.5">
+                        <div className="rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/20 p-3">
+                          <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1E3A2F] mb-1.5">
                             Left Pan
                           </div>
-                          <div className="text-xs sm:text-sm font-bold text-white tabular-nums">
+                          <div className="text-xs sm:text-sm font-bold text-[#111827] tabular-nums">
                             {runData.gate3.leftItems[0].name} ({runData.gate3.leftItems[0].weight}kg)
                           </div>
-                          <div className="text-xs text-gray-500 my-0.5">+</div>
-                          <div className="text-xs sm:text-sm font-bold text-white tabular-nums">
+                          <div className="text-xs text-[#52525B] my-0.5">+</div>
+                          <div className="text-xs sm:text-sm font-bold text-[#111827] tabular-nums">
                             {runData.gate3.leftItems[1].name} ({runData.gate3.leftItems[1].weight}kg)
                           </div>
                         </div>
 
                         <div className="flex flex-col items-center">
-                          <span className="text-lg font-extrabold text-amber-400">=</span>
-                          <div className="w-0 h-0 border-l-[10px] border-r-[10px] border-b-[14px] border-l-transparent border-r-transparent border-b-amber-400/80 mt-1" />
+                          <span className="text-lg font-extrabold text-[#B8890D]">=</span>
+                          <div className="w-0 h-0 border-l-[10px] border-r-[10px] border-b-[14px] border-l-transparent border-r-transparent border-b-[#D4AF37] mt-1" />
                         </div>
 
-                        <div className="rounded-xl bg-cyan-500/10 border border-cyan-500/30 p-3">
-                          <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-300 mb-1.5">
+                        <div className="rounded-xl bg-[#FFFBEB] border border-[#D4AF37]/40 p-3">
+                          <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#B8890D] mb-1.5">
                             Right Pan
                           </div>
-                          <div className="text-xs sm:text-sm font-bold text-white tabular-nums">
+                          <div className="text-xs sm:text-sm font-bold text-[#111827] tabular-nums">
                             {runData.gate3.rightKnown.name} ({runData.gate3.rightKnown.weight}kg)
                           </div>
-                          <div className="text-xs text-gray-500 my-0.5">+</div>
-                          <div className="inline-block px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-mono font-bold text-sm">
+                          <div className="text-xs text-[#52525B] my-0.5">+</div>
+                          <div className="inline-block px-3 py-1 rounded-lg bg-[#1E3A2F] text-white font-mono font-bold text-sm">
                             ? kg
                           </div>
                         </div>
@@ -965,18 +1042,18 @@ export default function SantaSleighSprint({
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ ...SPRING_TACTILE, delay: idx * 0.04 }}
-                          whileHover={{ scale: 1.03, y: -2, borderColor: "rgba(245,158,11,0.55)" }}
+                          whileHover={{ scale: 1.03, y: -2, borderColor: "#D4AF37" }}
                           whileTap={{ scale: 0.95 }}
                           onClick={() => handleGate3Tap(wt)}
-                          className={`relative min-h-[66px] rounded-2xl ${KEYCAP_SURFACE} p-3 flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer touch-manipulation`}
+                          className={`relative min-h-[66px] rounded-xl ${KEYCAP_SURFACE} p-3 flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer touch-manipulation`}
                         >
-                          <span className="hidden sm:inline-block absolute top-2 right-2.5 text-[9px] font-mono text-gray-500">
+                          <span className="hidden sm:inline-block absolute top-2 right-2.5 text-[9px] font-mono text-[#52525B]">
                             {idx + 1}
                           </span>
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#B8890D]">
                             Gift Crate
                           </span>
-                          <span className="text-lg font-mono tabular-nums font-extrabold text-white">
+                          <span className="text-lg font-mono tabular-nums font-extrabold text-[#111827]">
                             {wt} kg
                           </span>
                         </motion.button>
@@ -988,14 +1065,14 @@ export default function SantaSleighSprint({
                 {/* GATE 4: FOGGY RUDOLPH PATH */}
                 {currentGate === 4 && currentGate4Round && (
                   <div className="text-center">
-                    <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight mb-2">
+                    <h2 className="font-serif text-xl sm:text-2xl text-[#111827] tracking-tight mb-2">
                       Gate 04 - Foggy Rudolph Path ({gate4RoundIdx + 1} / 3)
                     </h2>
 
-                    <div className="inline-block rounded-xl bg-[#0B0C10] border border-[#24262f] px-3.5 py-2 text-xs sm:text-sm font-bold text-gray-200 mb-5">
-                      <span className="text-emerald-400">GREEN</span> = Tap SAME direction
-                      <span className="mx-2 text-gray-600">|</span>
-                      <span className="text-red-400">RED</span> = Tap OPPOSITE direction
+                    <div className="inline-block rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] px-3.5 py-2 text-xs sm:text-sm font-bold text-[#111827] mb-5">
+                      <span className="stroop-green text-emerald-700">GREEN</span> = Tap SAME direction
+                      <span className="mx-2 text-[#E5E7EB]">|</span>
+                      <span className="text-red-600">RED</span> = Tap OPPOSITE direction
                     </div>
 
                     <div className="flex flex-col items-center justify-center mb-6">
@@ -1004,10 +1081,10 @@ export default function SantaSleighSprint({
                         initial={{ scale: 0.84, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={SPRING_TACTILE}
-                        className={`w-28 h-28 sm:w-32 sm:h-32 rounded-3xl flex items-center justify-center border-2 ${
+                        className={`w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center border-2 ${
                           currentGate4Round.color === "green"
-                            ? "bg-emerald-500/15 border-emerald-400 text-emerald-400 shadow-sm"
-                            : "bg-red-500/15 border-red-400 text-red-400 shadow-sm"
+                            ? "stroop-green-box bg-emerald-50 border-emerald-600 text-emerald-700 shadow-xs"
+                            : "bg-red-50 border-red-500 text-red-600 shadow-xs"
                         }`}
                       >
                         {currentGate4Round.arrowDir === "up" && (
@@ -1037,13 +1114,13 @@ export default function SantaSleighSprint({
                         <motion.button
                           key={id}
                           type="button"
-                          whileHover={{ scale: 1.03, borderColor: "rgba(139,92,246,0.55)" }}
+                          whileHover={{ scale: 1.03, borderColor: "#1E3A2F" }}
                           whileTap={{ scale: 0.94 }}
                           transition={SPRING_TACTILE}
                           onClick={() => handleGate4Tap(id)}
-                          className={`min-h-[58px] rounded-2xl ${KEYCAP_SURFACE} text-[#f7f8f8] font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer touch-manipulation`}
+                          className={`min-h-[58px] rounded-xl ${KEYCAP_SURFACE} text-[#111827] font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer touch-manipulation`}
                         >
-                          <Icon className="w-5 h-5" />
+                          <Icon className="w-5 h-5 text-[#1E3A2F]" />
                           <span>{label}</span>
                         </motion.button>
                       ))}
@@ -1055,10 +1132,10 @@ export default function SantaSleighSprint({
                 {currentGate === 5 && (
                   <div>
                     <div className="text-center mb-5">
-                      <h2 className="text-lg sm:text-xl font-bold text-[#f7f8f8] tracking-tight mb-1">
+                      <h2 className="font-serif text-xl sm:text-2xl text-[#111827] tracking-tight mb-1">
                         Gate 05 - North Pole Gift Defuse
                       </h2>
-                      <p className="text-xs sm:text-sm text-[#8a8f98]">
+                      <p className="text-xs sm:text-sm text-[#52525B]">
                         Deduce and tap the one safe wire to stop the clock.
                       </p>
                     </div>
@@ -1070,12 +1147,12 @@ export default function SantaSleighSprint({
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ ...SPRING_SMOOTH, delay: i * 0.06 }}
-                          className="rounded-xl bg-[#13141c] border border-violet-500/30 border-t-white/15 p-3.5 text-left"
+                          className="rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/20 p-3.5 text-left"
                         >
-                          <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-300 mb-1">
+                          <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#B8890D] mb-1">
                             Clue 0{i + 1}
                           </div>
-                          <p className="text-sm font-semibold text-[#f7f8f8] leading-snug">{clue}</p>
+                          <p className="text-sm font-semibold text-[#111827] leading-snug">{clue}</p>
                         </motion.div>
                       ))}
                     </div>
@@ -1088,29 +1165,29 @@ export default function SantaSleighSprint({
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ ...SPRING_TACTILE, delay: idx * 0.045 }}
-                          whileHover={{ scale: 1.03, y: -2, borderColor: "rgba(255,255,255,0.4)" }}
+                          whileHover={{ scale: 1.03, y: -2, borderColor: "#1E3A2F" }}
                           whileTap={{ scale: 0.94 }}
                           onClick={() => handleGate5Tap(wire.id)}
-                          className={`relative min-h-[126px] rounded-2xl ${KEYCAP_SURFACE} p-3 flex flex-col items-center justify-between transition-colors cursor-pointer touch-manipulation`}
+                          className={`relative min-h-[126px] rounded-xl ${KEYCAP_SURFACE} p-3 flex flex-col items-center justify-between transition-colors cursor-pointer touch-manipulation`}
                         >
-                          <span className="text-[10px] font-mono text-[#8a8f98]">
+                          <span className="text-[10px] font-mono text-[#52525B]">
                             SLOT {idx + 1}
                           </span>
 
                           {/* Copper Terminal Cap */}
-                          <span className="w-6 h-1.5 rounded-sm bg-amber-500/80 block mt-1" />
+                          <span className="w-6 h-1.5 rounded-sm bg-[#B8890D] block mt-1" />
 
                           <div
-                            className="w-4 flex-1 my-0.5 rounded-sm relative overflow-hidden border border-white/25"
+                            className="w-4 flex-1 my-0.5 rounded-sm relative overflow-hidden border border-[#CBD5E1]"
                             style={{ backgroundColor: wire.hex }}
                           >
-                            <div className="w-full h-1 bg-black/40 absolute top-1/2 -translate-y-1/2" />
+                            <div className="w-full h-1 bg-black/25 absolute top-1/2 -translate-y-1/2" />
                           </div>
 
                           {/* Copper Bottom Clamp */}
-                          <span className="w-6 h-1.5 rounded-sm bg-amber-500/80 block mb-1" />
+                          <span className="w-6 h-1.5 rounded-sm bg-[#B8890D] block mb-1" />
 
-                          <span className="text-xs sm:text-sm font-bold text-[#f7f8f8]">
+                          <span className="text-xs sm:text-sm font-bold text-[#111827]">
                             {wire.label}
                           </span>
                         </motion.button>
@@ -1130,14 +1207,20 @@ export default function SantaSleighSprint({
                 transition={SPRING_SMOOTH}
                 className="text-center py-2 sm:py-4"
               >
-                <div className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider mb-3">
-                  5 / 5 Gates Cleared
+                <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F0F4F2] border border-[#1E3A2F]/25 text-[#1E3A2F] text-xs font-mono font-bold uppercase tracking-wider">
+                    5 / 5 Gates Cleared
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#D4AF37]/50 text-[#B8890D] text-xs font-mono font-extrabold uppercase tracking-wider">
+                    <Award className="w-3.5 h-3.5" />
+                    <span>{sprintRankBadge.grade} · {sprintRankBadge.label}</span>
+                  </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#f7f8f8] tracking-tight mb-1.5">
+                <h2 className="font-display font-extrabold text-3xl text-[#111827] tracking-[-0.03em] mb-1.5">
                   Sprint Complete
                 </h2>
-                <p className="text-xs sm:text-sm text-[#8a8f98] mb-6">
+                <p className="text-xs sm:text-sm text-[#52525B] mb-6">
                   {submitting
                     ? "Recording score to leaderboard..."
                     : submittedResult?.isOfficial
@@ -1154,12 +1237,12 @@ export default function SantaSleighSprint({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ ...SPRING_SMOOTH, delay: 0.05 }}
-                    className="rounded-2xl bg-[#111218] border border-cyan-500/30 border-t-white/15 p-3.5"
+                    className="rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] p-3.5"
                   >
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300 mb-1">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1E3A2F] mb-1">
                       Total Time
                     </div>
-                    <div className="text-lg sm:text-2xl font-mono font-extrabold text-white tabular-nums">
+                    <div className="text-lg sm:text-2xl font-mono font-extrabold text-[#111827] tabular-nums">
                       {elapsedSeconds.toFixed(2)}s
                     </div>
                   </motion.div>
@@ -1168,12 +1251,12 @@ export default function SantaSleighSprint({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ ...SPRING_SMOOTH, delay: 0.1 }}
-                    className="rounded-2xl bg-[#111218] border border-red-500/30 border-t-white/15 p-3.5"
+                    className="rounded-xl bg-red-50/70 border border-red-200 p-3.5"
                   >
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-red-300 mb-1">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-red-700 mb-1">
                       Mistakes
                     </div>
-                    <div className="text-lg sm:text-2xl font-mono font-extrabold text-white tabular-nums">
+                    <div className="text-lg sm:text-2xl font-mono font-extrabold text-[#111827] tabular-nums">
                       {wrongTaps}
                     </div>
                   </motion.div>
@@ -1182,23 +1265,23 @@ export default function SantaSleighSprint({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ ...SPRING_SMOOTH, delay: 0.15 }}
-                    className="rounded-2xl bg-[#111218] border border-amber-400/45 border-t-white/15 p-3.5"
+                    className="rounded-xl bg-[#FFFBEB] border border-[#D4AF37]/50 p-3.5"
                   >
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-300 mb-1">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#B8890D] mb-1">
                       Final Score
                     </div>
-                    <div className="text-lg sm:text-2xl font-mono font-extrabold text-amber-300 tabular-nums">
+                    <div className="text-lg sm:text-2xl font-mono font-extrabold text-[#B8890D] tabular-nums">
                       {finalScore} PTS
                     </div>
                   </motion.div>
                 </div>
 
                 {/* Transparent Telemetry Breakdown */}
-                <div className="max-w-lg mx-auto mb-7 rounded-xl bg-[#0B0C10] border border-[#23252C] px-4 py-2.5 flex items-center justify-between text-[11px] font-mono text-[#8a8f98] tabular-nums">
+                <div className="max-w-lg mx-auto mb-7 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] px-4 py-2.5 flex items-center justify-between text-[11px] font-mono text-[#52525B] tabular-nums">
                   <span>Base 1200</span>
                   <span>Time -{timePenaltyPts}</span>
                   <span>Mistakes -{mistakePenaltyPts}</span>
-                  <span className="text-white font-bold">Total {finalScore}</span>
+                  <span className="text-[#1E3A2F] font-bold">Total {finalScore}</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -1208,9 +1291,9 @@ export default function SantaSleighSprint({
                     whileTap={{ scale: 0.97 }}
                     transition={SPRING_TACTILE}
                     onClick={() => handleStartSprint(true)}
-                    className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 border border-white/15 border-t-white/25 text-white font-bold text-sm shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                    className="challenges-cta w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#1E3A2F] hover:bg-[#142921] text-white font-semibold text-sm shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
                   >
-                    <RotateCcw className="w-4 h-4" />
+                    <RotateCcw className="w-4 h-4 text-[#E5C76B]" />
                     <span>Play Again (Practice)</span>
                   </motion.button>
 
@@ -1221,9 +1304,9 @@ export default function SantaSleighSprint({
                       whileTap={{ scale: 0.97 }}
                       transition={SPRING_TACTILE}
                       onClick={onOpenLeaderboard}
-                      className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-transparent hover:bg-white/[0.06] border border-[#2a2c36] text-[#f7f8f8] font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                      className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#FFFFFF] hover:bg-[#FAFAFA] border border-[#E5E7EB] hover:border-[#1E3A2F] text-[#111827] font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
                     >
-                      <Trophy className="w-4 h-4 text-amber-400" />
+                      <Trophy className="w-4 h-4 text-[#D4AF37]" />
                       <span>View Leaderboard</span>
                     </motion.button>
                   )}

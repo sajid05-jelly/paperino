@@ -788,25 +788,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }}>
       {children}
       {showTimeoutWarning && (
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-300">
-          <div className="relative w-full max-w-md bg-[#0a0714] border border-purple-500/20 rounded-[2rem] p-8 text-center shadow-sm">
-            <div className="w-16 h-16 bg-purple-500/10 border border-purple-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-purple-400">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-bounce"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#0F0F0F]/45 backdrop-blur-xs p-4 animate-in fade-in duration-300">
+          <div className="relative w-full max-w-md bg-[#FFFFFF] border border-[#E5E7EB] border-t-4 border-t-[#1E3A2F] rounded-2xl p-8 text-center shadow-xl">
+            <div className="w-14 h-14 bg-[#F0F4F2] border border-[#D4AF37]/40 rounded-2xl flex items-center justify-center mx-auto mb-5 text-[#1E3A2F]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             </div>
-            <h3 className="text-xl font-bold text-white mb-2">Session Expiring Soon</h3>
-            <p className="text-gray-400 text-sm mb-6 leading-relaxed">
-              For your security, your session will automatically log out in <span className="text-purple-400 font-bold">{countdown} seconds</span> due to inactivity.
+            <h3 className="font-serif text-2xl text-[#111827] mb-2">Session Expiring Soon</h3>
+            <p className="text-[#52525B] text-sm mb-6 leading-relaxed">
+              For your security, your session will automatically log out in <span className="text-[#B8890D] font-bold">{countdown} seconds</span> due to inactivity.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <button 
                 onClick={handleContinueSession}
-                className="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-sm hover:shadow-sm cursor-pointer"
+                className="flex-1 bg-[#1E3A2F] hover:bg-[#142921] text-white font-semibold py-3 px-4 rounded-xl transition-colors shadow-xs cursor-pointer"
               >
                 Continue Session
               </button>
               <button 
                 onClick={() => { logout(); setShowTimeoutWarning(false); }}
-                className="flex-1 bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold py-3 px-4 rounded-xl transition-all cursor-pointer"
+                className="flex-1 bg-[#FAFAFA] hover:bg-red-50 text-[#52525B] hover:text-red-700 border border-[#E5E7EB] hover:border-red-200 font-semibold py-3 px-4 rounded-xl transition-colors cursor-pointer"
               >
                 Logout
               </button>

@@ -14,6 +14,22 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'paperino.site' }],
+        destination: 'https://www.paperino.site/:path*',
+        permanent: true,
+      },
+      {
+        source: '/internship-dna',
+        destination: '/career-dna',
+        permanent: true,
+      },
+      {
+        source: '/internship-dna/:path*',
+        destination: '/career-dna/:path*',
+        permanent: true,
+      },
+      {
         source: '/srm',
         destination: '/courses',
         permanent: true,
@@ -62,14 +78,6 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      {
-        source: '/internship-dna',
-        destination: '/career-dna',
-      },
-      {
-        source: '/internship-dna/:path*',
-        destination: '/career-dna/:path*',
-      },
       {
         source: '/api/internship-dna',
         destination: '/api/career-dna',
