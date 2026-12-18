@@ -177,7 +177,7 @@ const fetchCachedServerMaterials = cache(async function fetchServerMaterials(
     const materials: any[] = [];
 
     // Priority 1: MongoDB Atlas with semester cache + tight bounded timeout (0 Firestore reads)
-    const mongoTimeoutMs = verified.length > 0 ? 1200 : 2200;
+    const mongoTimeoutMs = verified.length > 0 ? 400 : 2000;
     await withTimeout(
       (async () => {
         try {
@@ -186,7 +186,7 @@ const fetchCachedServerMaterials = cache(async function fetchServerMaterials(
           if (semCached && Date.now() - semCached.timestamp < SERVER_SEM_CACHE_TTL) {
             docs = semCached.docs;
           } else {
-            const mongoDb = await getMongoDb("paperino", verified.length > 0 ? 1000 : 2000);
+            const mongoDb = await getMongoDb("paperino", verified.length > 0 ? 350 : 1800);
             if (!mongoDb) return;
             const numSem = parseInt(cleanSemId, 10);
             docs = await mongoDb.collection("materials").find(

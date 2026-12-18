@@ -27,6 +27,7 @@ export default function CoursesPage() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedUni, setSelectedUni] = useState<"srm" | null>(null);
+  const [visibleCount, setVisibleCount] = useState(48);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const { allSubjectsList, departments, loading, refreshSubjects } = useSubjects();
 
@@ -95,6 +96,7 @@ export default function CoursesPage() {
   // Update search query and browser URL smoothly without sticky session lock
   const handleSearchChange = useCallback((val: string) => {
     setSearchQuery(val);
+    setVisibleCount(48);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
       if (selectedUni) url.searchParams.set("uni", selectedUni);
@@ -138,6 +140,11 @@ export default function CoursesPage() {
       return nameMatch || codeMatch || idMatch;
     });
   }, [srmSubjects, searchQuery]);
+
+  // Keep DOM lightweight (48 cards initially) so clicking a subject transitions immediately without main-thread freeze
+  const displayedSubjects = useMemo(() => {
+    return filteredSubjects.slice(0, visibleCount);
+  }, [filteredSubjects, visibleCount]);
 
   return (
     <div className="flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative min-h-[85vh] bg-transparent text-[#111827]">
@@ -314,8 +321,9 @@ export default function CoursesPage() {
           </div>
         ) : (
           /* Subjects Cards Grid */
+          <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
-            {filteredSubjects.map((sub, index) => {
+            {displayedSubjects.map((sub, index) => {
               const rawHref = getSubjectSeoPath(sub);
               const href = searchQuery.trim()
                 ? `${rawHref}${rawHref.includes("?") ? "&" : "?"}refSearch=${encodeURIComponent(searchQuery.trim())}`
@@ -385,6 +393,31 @@ export default function CoursesPage() {
               );
             })}
           </div>
+
+          {displayedSubjects.length < filteredSubjects.length && (
+            <div className="mt-8 flex flex-col items-center gap-3">
+              <p className="text-xs text-[#52525B]">
+                Showing {displayedSubjects.length} of {filteredSubjects.length} subjects
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 48)}
+                  className="px-5 py-2.5 rounded-xl bg-[#1E3A2F] hover:bg-[#142921] text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer shadow-xs"
+                >
+                  Load More Subjects (+{Math.min(48, filteredSubjects.length - displayedSubjects.length)})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filteredSubjects.length)}
+                  className="px-4 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FAFAFA] border border-[#E5E7EB] text-[#111827] text-xs sm:text-sm font-medium transition-colors cursor-pointer shadow-xs"
+                >
+                  Show All ({filteredSubjects.length})
+                </button>
+              </div>
+            </div>
+          )}
+          </>
         )}
       </div>
         </>
