@@ -19,7 +19,7 @@ export function warmSubjectMaterials(params: {
   const subjectId = String(params.subjectId || "").trim();
   if (!subjectId) return;
 
-  const cacheKey = `paperino_subject_v7_cache_${deptId}_${semId}_${subjectId}`;
+  const cacheKey = `paperino_subject_v8_cache_${deptId}_${semId}_${subjectId}`;
   if (warmedMaterialKeys.has(cacheKey)) return;
   warmedMaterialKeys.add(cacheKey);
 
@@ -63,6 +63,7 @@ export function warmSubjectMaterials(params: {
               sections,
               timestamp: Date.now(),
               fetched: true,
+              isLive: true,
             })
           );
         } catch {}

@@ -173,92 +173,97 @@ export async function GET(req: NextRequest) {
     }
 
     const materials: MaterialRecord[] = [];
-    const mongoTimeout = verifiedList.length > 0 ? 3500 : 5000;
+    const mongoTimeout = verifiedList.length > 0 ? 2500 : 4000;
+    const fsTimeout = verifiedList.length > 0 ? 2200 : 3000;
 
-    // PRIORITY 1: Check MongoDB Atlas with semester cache + bounded timeout
-    const mongoMaterials = await withTimeout(
-      getMongoMaterials(departmentId, semId, candidateSubjectIds, forceRefresh, mongoTimeout - 300),
-      mongoTimeout,
-      []
-    );
-    if (mongoMaterials.length > 0) {
-      materials.push(...mongoMaterials);
-    }
+    // Query MongoDB Atlas and Firestore IN PARALLEL so SRM (Firestore) never waits sequentially on MongoDB
+    const [mongoMaterials, firestoreMaterials] = await Promise.all([
+      withTimeout(
+        getMongoMaterials(departmentId, semId, candidateSubjectIds, forceRefresh, mongoTimeout - 200),
+        mongoTimeout,
+        []
+      ),
+      (async (): Promise<MaterialRecord[]> => {
+        if (!adminDb) return [];
+        const fsResults: MaterialRecord[] = [];
+        try {
+          const materialsRef = adminDb.collection("materials");
+          const numericSemId = parseInt(semId, 10);
+          const queries: Promise<any>[] = [];
 
-    // PRIORITY 2: If MongoDB returned no materials, query Firestore with strict timeout so quota exhaustion never 504s
-    if (materials.length === 0 && adminDb) {
-      try {
-        const materialsRef = adminDb.collection("materials");
-        const numericSemId = parseInt(semId, 10);
-        const queries: Promise<any>[] = [];
-
-        const idList = Array.from(candidateSubjectIds);
-        if (idList.length === 0) {
-          queries.push(materialsRef.where("semesterId", "==", semId).get());
-          if (!isNaN(numericSemId)) {
-            queries.push(materialsRef.where("semesterId", "==", numericSemId).get());
-          }
-        } else {
-          idList.forEach((sId) => {
-            queries.push(
-              materialsRef
-                .where("semesterId", "==", semId)
-                .where("subjectId", "==", sId)
-                .get()
-            );
+          const idList = Array.from(candidateSubjectIds);
+          if (idList.length === 0) {
+            queries.push(materialsRef.where("semesterId", "==", semId).get());
             if (!isNaN(numericSemId)) {
+              queries.push(materialsRef.where("semesterId", "==", numericSemId).get());
+            }
+          } else {
+            idList.forEach((sId) => {
               queries.push(
                 materialsRef
-                  .where("semesterId", "==", numericSemId)
+                  .where("semesterId", "==", semId)
                   .where("subjectId", "==", sId)
                   .get()
               );
-            }
-          });
-        }
+              if (!isNaN(numericSemId)) {
+                queries.push(
+                  materialsRef
+                    .where("semesterId", "==", numericSemId)
+                    .where("subjectId", "==", sId)
+                    .get()
+                );
+              }
+            });
+          }
 
-        const snapshots = await withTimeout<any[] | null>(Promise.all(queries), verifiedList.length > 0 ? 2000 : 3000, null);
-        const seenIds = new Set<string>();
+          const snapshots = await withTimeout<any[] | null>(Promise.all(queries), fsTimeout, null);
+          const seenIds = new Set<string>();
 
-        if (snapshots && Array.isArray(snapshots)) {
-          snapshots.forEach((snap: any) => {
-            if (snap && snap.docs) {
-              snap.docs.forEach((doc: any) => {
-                if (!seenIds.has(doc.id)) {
-                  seenIds.add(doc.id);
-                  const data = doc.data();
+          if (snapshots && Array.isArray(snapshots)) {
+            snapshots.forEach((snap: any) => {
+              if (snap && snap.docs) {
+                snap.docs.forEach((doc: any) => {
+                  if (!seenIds.has(doc.id)) {
+                    seenIds.add(doc.id);
+                    const data = doc.data();
 
-                  const isApproved = data.status === "approved" || (!data.status && !data.rejectedAt);
-                  if (!isApproved) return;
+                    const isApproved = data.status === "approved" || (!data.status && !data.rejectedAt);
+                    if (!isApproved) return;
 
-                  if (departmentId && departmentId !== "all" && data.departmentId) {
-                    if (!isMatchingDepartment(departmentId, data.departmentId)) {
-                      return;
+                    if (departmentId && departmentId !== "all" && data.departmentId) {
+                      if (!isMatchingDepartment(departmentId, data.departmentId)) {
+                        return;
+                      }
                     }
+
+                    const createdAtMillis = data.createdAt?.toMillis
+                      ? data.createdAt.toMillis()
+                      : typeof data.createdAt === "number"
+                      ? data.createdAt
+                      : data.createdAt
+                      ? new Date(data.createdAt).getTime()
+                      : 0;
+
+                    const safePublicData = sanitizePublicMaterialAttribution(data);
+                    fsResults.push({
+                      id: doc.id,
+                      ...safePublicData,
+                      createdAt: createdAtMillis,
+                    });
                   }
-
-                  const createdAtMillis = data.createdAt?.toMillis
-                    ? data.createdAt.toMillis()
-                    : typeof data.createdAt === "number"
-                    ? data.createdAt
-                    : data.createdAt
-                    ? new Date(data.createdAt).getTime()
-                    : 0;
-
-                  const safePublicData = sanitizePublicMaterialAttribution(data);
-                  materials.push({
-                    id: doc.id,
-                    ...safePublicData,
-                    createdAt: createdAtMillis,
-                  });
-                }
-              });
-            }
-          });
+                });
+              }
+            });
+          }
+        } catch (firestoreErr) {
+          console.warn("[Materials API Firestore Fallback Warn]:", firestoreErr);
         }
-      } catch (firestoreErr) {
-        console.warn("[Materials API Firestore Fallback Warn]:", firestoreErr);
-      }
+        return fsResults;
+      })(),
+    ]);
+
+    if (firestoreMaterials.length > 0 || mongoMaterials.length > 0) {
+      materials.push(...mergeMaterialRecords(firestoreMaterials, mongoMaterials));
     }
 
     // Check configured sections store to supplement sections or provide fallback

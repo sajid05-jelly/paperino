@@ -58,7 +58,7 @@ const setCachedContributorLevel = (uid: string, level: string) => {
     } catch {}
   }
 };
-const subjectDataCache: Record<string, { materials: any[], sections?: string[], timestamp: number, fetched?: boolean }> = {};
+const subjectDataCache: Record<string, { materials: any[], sections?: string[], timestamp: number, fetched?: boolean, isLive?: boolean }> = {};
 const CACHE_TTL_MS = 2 * 60 * 1000; // 2-minute fresh window; older caches still render immediately via SWR
 
 interface ServerOverview {
@@ -219,7 +219,7 @@ export default function SubjectClientComponent({
   const subjectName = subject?.name || subjectId.replace(/([a-zA-Z]+)(\d+)/, '$1 $2').toUpperCase();
 
   const fetchMaterials = useCallback(async (forceRefetch = false) => {
-    const cacheKey = `paperino_subject_v7_cache_${deptId}_${semId}_${realSubjectId}`;
+    const cacheKey = `paperino_subject_v8_cache_${deptId}_${semId}_${realSubjectId}`;
     
     if (forceRefetch) {
       delete subjectDataCache[cacheKey];
@@ -253,7 +253,7 @@ export default function SubjectClientComponent({
       setFetchError(null);
       setLoading(false);
 
-      if (!isAdmin && (now - cachedData.timestamp < CACHE_TTL_MS)) {
+      if (!isAdmin && cachedData.isLive === true && (now - cachedData.timestamp < CACHE_TTL_MS)) {
         logFirestoreCacheHit(`SubjectClientComponent (${cacheKey})`, "Serving materials from session cache");
         return;
       }
@@ -401,7 +401,8 @@ export default function SubjectClientComponent({
         materials: combinedMaterials,
         sections: categoriesWithApprovedMaterials,
         timestamp: Date.now(),
-        fetched: true
+        fetched: true,
+        isLive: true
       };
 
       if (combinedMaterials.length > 0) {
@@ -465,10 +466,13 @@ export default function SubjectClientComponent({
     }
   }, [deptId, semId, realSubjectId, subjectId, initialMaterials]);
 
-  // Synchronize cache ONLY when initialMaterials actually has content from SSR
+  // Synchronize cache ONLY when SSR initialMaterials includes live DB records (never mark static baseline as live-fetched)
   useEffect(() => {
     if (Array.isArray(initialMaterials) && initialMaterials.length > 0) {
-      const cacheKey = `paperino_subject_v7_cache_${deptId}_${semId}_${realSubjectId}`;
+      const hasLiveSource = initialMaterials.some((m: any) => !m.isVerifiedStore);
+      if (!hasLiveSource) return;
+
+      const cacheKey = `paperino_subject_v8_cache_${deptId}_${semId}_${realSubjectId}`;
       const approvedCats = Array.from(
         new Set(
           initialMaterials
@@ -481,7 +485,8 @@ export default function SubjectClientComponent({
         materials: initialMaterials,
         sections: approvedCats,
         timestamp: Date.now(),
-        fetched: true
+        fetched: true,
+        isLive: true
       };
       subjectDataCache[cacheKey] = cachePayload;
       if (typeof window !== "undefined") {
