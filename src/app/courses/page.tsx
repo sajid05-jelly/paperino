@@ -21,6 +21,7 @@ import AddSubjectModal from "@/components/AddSubjectModal";
 import { getSubjectSeoPath } from "@/lib/seoUtils";
 import PartnerSlot from "@/components/ads/PartnerSlot";
 import AlpineContourSvg from "@/components/AlpineContourSvg";
+import CoursesEditorialGuide from "@/components/CoursesEditorialGuide";
 
 export default function CoursesPage() {
   const router = useRouter();
@@ -388,6 +389,8 @@ export default function CoursesPage() {
       </div>
         </>
       )}
+
+      <CoursesEditorialGuide />
 
       {/* Add Subject Modal */}
       <AddSubjectModal

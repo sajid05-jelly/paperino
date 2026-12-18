@@ -35,6 +35,19 @@ export function getSubjectSlug(subject: { name: string; code?: string; id: strin
   return cleanName || subject.id.toLowerCase();
 }
 
+export const CANONICAL_DEPT_ALIASES: Record<string, string> = {
+  "me-computer-science-engineering": "me-cse",
+  "me-structural-engineering": "me-se",
+  "b---sc": "science",
+  "bachelor-of-occupational-therapy--bot-": "allied-health-sciences",
+  "be-cse": "be",
+};
+
+export function canonicalizeDeptSlug(deptId?: string | null): string {
+  const clean = (deptId || "btech").toLowerCase().trim();
+  return CANONICAL_DEPT_ALIASES[clean] || clean;
+}
+
 export function getSubjectSeoPath(subject: {
   id: string;
   name?: string;
@@ -42,7 +55,7 @@ export function getSubjectSeoPath(subject: {
   departmentId: string;
   semesterId: string | number;
 }): string {
-  const deptSlug = (subject.departmentId || "btech").toLowerCase();
+  const deptSlug = canonicalizeDeptSlug(subject.departmentId);
   const semNum = String(subject.semesterId || "1");
   const slug = getSubjectSlug({ name: subject.name || subject.id, code: subject.code, id: subject.id });
   return `/srm/${deptSlug}/semester-${semNum}/${slug}`;
@@ -71,8 +84,9 @@ export function matchSubjectBySlug(
   subjects: UnifiedSubject[]
 ): UnifiedSubject | null {
   const cleanSemId = String(semId || "").replace(/^semester-/, "");
+  const targetDept = canonicalizeDeptSlug(deptId);
   const deptSubjects = subjects.filter(
-    s => s.departmentId.toLowerCase() === deptId.toLowerCase() && String(s.semesterId) === cleanSemId
+    s => canonicalizeDeptSlug(s.departmentId) === targetDept && String(s.semesterId) === cleanSemId
   );
 
   if (deptSubjects.length === 0) return null;

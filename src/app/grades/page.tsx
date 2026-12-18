@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getAbsoluteUrl } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -69,6 +70,52 @@ export default function GradesPage() {
           </table>
         </div>
       </div>
+
+      <section className="mt-10 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-6 sm:p-8 shadow-xs space-y-6">
+        <div>
+          <h2 className="font-serif text-2xl text-[#111827] mb-2">
+            Understanding Grade Points, SGPA &amp; Result Codes
+          </h2>
+          <p className="text-sm text-[#52525B] leading-relaxed">
+            In the choice-based credit system (CBCS) followed across B.Tech, MCA, MBA, and postgraduate regulations, each final percentage mark out of 100 maps to a letter grade and a corresponding 10-point grade value used to compute semester GPA (SGPA) and cumulative CGPA.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-[#52525B] leading-relaxed">
+          <div className="space-y-2">
+            <h3 className="font-semibold text-[#111827]">Letter Grade to Point Mapping</h3>
+            <ul className="space-y-1.5 list-disc pl-4">
+              <li><strong className="text-[#111827]">O (Outstanding):</strong> 10 Grade Points (91% and above)</li>
+              <li><strong className="text-[#111827]">A+ (Excellent):</strong> 9 Grade Points (81% – 90%)</li>
+              <li><strong className="text-[#111827]">A (Very Good):</strong> 8 Grade Points (71% – 80%)</li>
+              <li><strong className="text-[#111827]">B+ (Good):</strong> 7 Grade Points (61% – 70%)</li>
+              <li><strong className="text-[#111827]">B (Above Average):</strong> 6 Grade Points (56% – 60%)</li>
+              <li><strong className="text-[#111827]">C (Average Pass):</strong> 5 Grade Points (50% – 55%)</li>
+            </ul>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="font-semibold text-[#111827]">Minimum Pass &amp; Special Status Rules</h3>
+            <p>
+              To earn a passing grade (C or above), students must secure at least 50% overall aggregate combining continuous internal assessments (Cycle Tests, assignments, and lab records) and the end-semester university examination.
+            </p>
+            <p>
+              Codes such as <strong className="text-[#111827]">Ab</strong> (Absent), <strong className="text-[#111827]">I</strong> (Incomplete / Detention), <strong className="text-[#111827]">W</strong> (Withdrawn), and <strong className="text-[#111827]">*</strong> (Result Withheld) carry 0 grade points until cleared in subsequent supplementary or arrear exams.
+            </p>
+            <p className="pt-1">
+              Ready to compute your semester score? Try the{" "}
+              <Link href="/gpa" className="text-[#1E3A2F] font-semibold underline underline-offset-2">
+                Paperino SRM GPA &amp; CGPA Calculator
+              </Link>{" "}
+              or read our{" "}
+              <Link href="/blog/how-to-score-9-cgpa-in-srm" className="text-[#1E3A2F] font-semibold underline underline-offset-2">
+                9+ CGPA Strategy Guide
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

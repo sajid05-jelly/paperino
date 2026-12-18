@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import FormattedDescription from "@/components/FormattedDescription";
 import PartnerSlot from "@/components/ads/PartnerSlot";
+import PulseEditorialGuide from "@/components/PulseEditorialGuide";
 
 import { usePulseNotifications } from "@/context/NotificationContext";
 
@@ -721,6 +722,8 @@ export default function PulsePage() {
           )}
         </main>
       </div>
+
+      <PulseEditorialGuide />
 
       {/* ── DELETE MODAL ── */}
       {deleteConfirmId && (

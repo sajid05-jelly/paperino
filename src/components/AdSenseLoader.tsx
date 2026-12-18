@@ -19,7 +19,6 @@ const AD_ELIGIBLE_EXACT = new Set([
   "/about",
   "/advertise",
   "/contact",
-  "/developer",
   "/privacy",
   "/terms",
   "/disclaimer",
@@ -50,7 +49,8 @@ export default function AdSenseLoader() {
 
     const robotsMeta = document.querySelector('meta[name="robots"]');
     const robotsContent = robotsMeta?.getAttribute("content")?.toLowerCase() || "";
-    if (robotsContent.includes("noindex")) {
+    const disabledContainer = document.querySelector('[data-adsense-disabled="true"]');
+    if (robotsContent.includes("noindex") || disabledContainer) {
       setAllowLoad(false);
       return;
     }

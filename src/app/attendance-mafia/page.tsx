@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { 
   Zap, 
   Activity, 
@@ -282,6 +283,53 @@ export default function AttendanceShieldPage() {
           </div>
 
         </div>
+
+        {/* Educational Guide on University 75% Attendance Rules */}
+        <section className="mt-12 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1E3A2F] mb-1.5">
+              Attendance Guidelines
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#111827]">
+              How the 75% Attendance Requirement Works
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm text-[#52525B] leading-relaxed">
+            <div className="space-y-1.5">
+              <h3 className="font-semibold text-[#111827]">Per-Course Calculation</h3>
+              <p>
+                University attendance eligibility is evaluated per subject rather than as a semester-wide average. Missing multiple back-to-back lab sessions or two-credit theory courses reduces percentages faster than high-credit core subjects.
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="font-semibold text-[#111827]">Medical &amp; OD Buffers</h3>
+              <p>
+                While medical condonation or On-Duty (OD) approvals typically cover narrow shortfalls between 65% and 74% with valid hospital or faculty documentation, maintaining a 78%–80% buffer protects you against surprise timetable changes before end-semester exams.
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="font-semibold text-[#111827]">Related Exam Tools</h3>
+              <p>
+                Explore our{" "}
+                <Link href="/blog/srm-attendance-75-percent-policy-calculator-guide" className="text-[#1E3A2F] font-semibold underline underline-offset-2">
+                  Complete 75% Attendance Policy Guide
+                </Link>
+                , estimate semester credits in the{" "}
+                <Link href="/gpa" className="text-[#1E3A2F] font-semibold underline underline-offset-2">
+                  GPA Calculator
+                </Link>
+                , or browse subject notes under{" "}
+                <Link href="/courses" className="text-[#1E3A2F] font-semibold underline underline-offset-2">
+                  Study Materials
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
 
       </div>
     </div>

@@ -85,11 +85,12 @@ export async function generateMetadata({
     false
   );
   const hasMaterials = serverMaterials.length > 0;
+  const isAliasDept = !canonicalUrl.toLowerCase().includes(`/srm/${courseSlug.toLowerCase()}/`);
 
   return {
     title,
     description,
-    robots: hasMaterials
+    robots: hasMaterials && !isAliasDept
       ? {
           index: true,
           follow: true,
@@ -97,7 +98,7 @@ export async function generateMetadata({
           "max-snippet": -1,
         }
       : {
-          // Prevent Thin Content indexing when a subject has zero approved materials yet
+          // Prevent Thin Content or alias department indexing when a subject has zero approved materials yet
           index: false,
           follow: Boolean(subject),
         },
@@ -368,8 +369,10 @@ export default async function SubjectSeoPage({
     questionsCount: questions.length,
   };
 
+  const isAliasDept = !canonicalUrl.toLowerCase().includes(`/srm/${courseSlug.toLowerCase()}/`);
+
   return (
-    <>
+    <div data-adsense-disabled={serverMaterials.length === 0 || isAliasDept ? "true" : undefined}>
       {/* JSON-LD Structured Data for Googlebot */}
       <script
         type="application/ld+json"
@@ -378,6 +381,6 @@ export default async function SubjectSeoPage({
 
       {/* Main Interactive Paperino Interface - all content rendered visibly */}
       <SubjectClientComponent params={clientParams} serverOverview={serverOverview} initialMaterials={serverMaterials} />
-    </>
+    </div>
   );
 }
