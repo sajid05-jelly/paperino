@@ -352,6 +352,295 @@ export const NEW_BLOG_ARTICLES: Record<string, BlogArticleSpec> = {
       { label: "Analyze GitHub Profile", href: "/github-intelligence" },
     ],
   },
+  "srm-arrear-and-supplementary-exam-clearance-guide": {
+    slug: "srm-arrear-and-supplementary-exam-clearance-guide",
+    title: "How to Clear Arrears & Supplementary Exams Without Overloading Your Current Semester",
+    description:
+      "A practical plan for engineering students to clear pending arrear papers alongside regular semester subjects using high-yield PYQs and structured revision.",
+    summary:
+      "Learn how to prioritize backlog papers, avoid burnout during regular semesters, and clear supplementary exams on your very next attempt.",
+    date: "December 19, 2026",
+    readTime: "6 min read",
+    category: "Exam Strategy",
+    intro:
+      "Getting an arrear in one or two tough papers like Calculus, Signals, or Theory of Computation is more common than most students admit. The real mistake is trying to re-read every textbook from page one while juggling five new semester subjects. A calm, focused plan built around high-weightage units and past question papers helps you clear backlogs without hurting your current SGPA.",
+    sections: [
+      {
+        heading: "1. Triage Your Pending Papers by Credit & Exam Gap",
+        paragraphs: [
+          "List every backlog subject with its credit weight and check your upcoming timetable gaps. Clearing a 4-credit core backlog lifts your CGPA and placement eligibility far faster than worrying about every minor elective at once.",
+          "If you have more than two arrears, focus intensely on clearing two to three highest-impact papers in one cycle instead of spreading your revision thin across all of them.",
+        ],
+      },
+      {
+        heading: "2. Focus on Repeated 12-Mark & 15-Mark Patterns First",
+        paragraphs: [
+          "Unlike regular semester classes where you have four months to explore theory, arrear preparation is about scoring reliably above the pass threshold. Collect the last four to five end-semester papers and group questions by unit.",
+        ],
+        bullets: [
+          {
+            label: "Units 1 & 2 (Foundation)",
+            detail: "Usually carry predictable definitions, standard derivations, and repeatable numerical templates.",
+          },
+          {
+            label: "Formula & Step Marks",
+            detail: "Always write given data, standard equations, neat diagrams, and final units clearly to protect partial credit.",
+          },
+        ],
+      },
+      {
+        heading: "3. Balance 30 Minutes Daily Alongside Regular Classes",
+        paragraphs: [
+          "Dedicate just 30 to 45 minutes a day—ideally in the morning before regular assignments pile up—to solving two past-paper questions from your backlog subject. Consistency over six weeks beats pulling two sleepless nights before the exam.",
+        ],
+      },
+    ],
+    keyTakeaway:
+      "Prioritize high-credit arrears, drill the last 4–5 years of repeated Part-B/Part-C questions for 30 minutes daily, and keep your current semester internals strong.",
+    relatedLinks: [
+      { label: "Browse Subject PYQs", href: "/courses" },
+      { label: "Check 4x Repeated Question Vault", href: "/repeated-vault" },
+    ],
+  },
+  "engineering-mini-project-and-final-year-report-guide": {
+    slug: "engineering-mini-project-and-final-year-report-guide",
+    title: "Engineering Mini-Project & Final-Year Report Guide: Topic, Architecture & Reviews",
+    description:
+      "How to pick a practical engineering mini-project topic, prepare clean architecture diagrams, survive Review 1–3 faculty questions, and format your final report.",
+    summary:
+      "Practical tips on selecting feasible project topics, splitting team responsibilities, building working demos, and writing a crisp final-year project report.",
+    date: "December 19, 2026",
+    readTime: "7 min read",
+    category: "Projects & Labs",
+    intro:
+      "Whether it is a 2nd-year mini-project or your final-year capstone, panels care far less about buzzwords and far more about whether your system actually works, solves a clear problem, and can be explained clearly by every member of the team.",
+    sections: [
+      {
+        heading: "1. Pick a Problem You Can Scope and Demo Reliably",
+        paragraphs: [
+          "Avoid overly broad titles like 'AI-Based Smart City Platform' that never get past a PowerPoint deck. Choose a tight, testable workflow—for example a dataset-backed predictor, a campus workflow tracker, or an embedded sensor prototype—where you can show real input, processing, and output live.",
+        ],
+      },
+      {
+        heading: "2. Nail Review 1, Review 2 & Final Viva",
+        paragraphs: [
+          "Most project marks are lost because teams prepare slides the night before review without testing their live demo on the presentation laptop or college Wi-Fi.",
+        ],
+        bullets: [
+          {
+            label: "Architecture Diagram",
+            detail: "Include a clean data-flow diagram showing user input, API/backend logic, database storage, and output.",
+          },
+          {
+            label: "Backup Video Recording",
+            detail: "Always keep a 60-second screen recording of your working demo in case campus internet or local servers act up.",
+          },
+          {
+            label: "Role Clarity",
+            detail: "Every teammate should be able to explain their own module plus the overall system pipeline during viva.",
+          },
+        ],
+      },
+      {
+        heading: "3. Keep the Report Structured and Original",
+        paragraphs: [
+          "Follow your department's exact margin, font, and citation template. Include real screenshots of your application, a concise literature comparison table, test cases with expected versus actual results, and honest limitations with future scope.",
+        ],
+      },
+    ],
+    keyTakeaway:
+      "A small, deployed project with a clean architecture diagram and working live demo always outscores an unfinished buzzword-heavy presentation.",
+    relatedLinks: [
+      { label: "Explore Study Guides", href: "/blog" },
+      { label: "Check Campus Updates", href: "/pulse" },
+    ],
+  },
+  "srm-semester-exam-week-study-timetable": {
+    slug: "srm-semester-exam-week-study-timetable",
+    title: "Realistic 7-Day Exam Week Study Timetable for Engineering Students",
+    description:
+      "A balanced 7-day university exam revision schedule covering unit blocks, active recall, previous year papers, sleep hygiene, and last-minute formula reviews.",
+    summary:
+      "Stop cramming at 2 AM before every exam—use this repeatable 7-day revision block schedule to cover all 5 units calmly and retain what you study.",
+    date: "December 19, 2026",
+    readTime: "6 min read",
+    category: "Academic Success",
+    intro:
+      "Most exam timetables fail because they schedule 14 straight hours of reading with zero breaks. By day three, focus collapses and anxiety takes over. A realistic timetable built around three focused blocks per day lets you cover five units cleanly while still sleeping properly before the exam.",
+    sections: [
+      {
+        heading: "1. Use the 3-Block Daily Structure",
+        paragraphs: [
+          "Divide your study day into three manageable 2.5-hour blocks with real breaks between them. Use your highest-energy morning block for tough numericals or derivations, the afternoon block for theory units and diagrams, and the evening block exclusively for solving past papers under a timer.",
+        ],
+        bullets: [
+          {
+            label: "Days 1–4: Cover All 5 Units",
+            detail: "Aim for roughly 1 to 1.5 units per day using concise notes instead of rewriting whole chapters.",
+          },
+          {
+            label: "Days 5–6: Full PYQ Drills",
+            detail: "Solve at least two full previous year question papers to catch weak spots and practice pacing.",
+          },
+          {
+            label: "Day 7: Light Revision & Sleep",
+            detail: "Review only your formula sheet, key diagrams, and repeated questions—never start a brand-new chapter late at night.",
+          },
+        ],
+      },
+      {
+        heading: "2. Switch from Passive Reading to Active Recall",
+        paragraphs: [
+          "Reading highlighted PDFs feels productive, but writing down key formulas, block diagrams, and step outlines from memory reveals instantly what you actually know. Fix gaps immediately rather than rereading pages you already understand.",
+        ],
+      },
+    ],
+    keyTakeaway:
+      "Three focused 2.5-hour blocks per day plus timed PYQ practice and proper sleep beats all-night cramming every single semester.",
+    relatedLinks: [
+      { label: "Download Subject Notes & PYQs", href: "/courses" },
+      { label: "Calculate Target SGPA", href: "/gpa" },
+    ],
+  },
+  "how-to-choose-engineering-electives-and-minors": {
+    slug: "how-to-choose-engineering-electives-and-minors",
+    title: "How to Choose Professional Electives, Open Electives & Minors Strategically",
+    description:
+      "How engineering students should evaluate professional electives, open electives, credit load, grading trends, and career alignment before course registration.",
+    summary:
+      "Make smarter course registration choices by balancing career relevance, realistic workload, project overlap, and scoring potential.",
+    date: "December 19, 2026",
+    readTime: "6 min read",
+    category: "Regulation Guide",
+    intro:
+      "Every semester registration window, group chats explode with the same question: which elective is easiest to score an O in? While workload matters, picking electives blindly can either overload your semester or waste credits on topics that add nothing to your resume or interviews.",
+    sections: [
+      {
+        heading: "1. Match Professional Electives to Your Target Role",
+        paragraphs: [
+          "Use professional electives to deepen skills directly related to the roles you plan to apply for. Students aiming for software engineering benefit from Distributed Systems, Cloud Computing, or Security, while data-focused students gain more from Applied Machine Learning, NLP, or Data Visualization.",
+        ],
+      },
+      {
+        heading: "2. Check Workload Balance Before Registering",
+        paragraphs: [
+          "Look closely at course code suffixes before locking your timetable. Taking too many J-component (theory + lab) courses in the same semester stacks multiple weekly lab records and practical vivas right on top of Cycle Tests.",
+        ],
+        bullets: [
+          {
+            label: "Overlap With Projects",
+            detail: "If an elective requires a mini-project, pick one whose tech stack aligns with your GitHub portfolio or capstone.",
+          },
+          {
+            label: "Senior Feedback",
+            detail: "Ask seniors from the previous batch about syllabus clarity, internal evaluation fairness, and reference material availability.",
+          },
+        ],
+      },
+    ],
+    keyTakeaway:
+      "Pair one career-focused professional elective with manageable lab/project load each semester so you build real skills without sacrificing your CGPA.",
+    relatedLinks: [
+      { label: "Review Grading Scale", href: "/grades" },
+      { label: "SRM 2021 vs 2026 Regulation Guide", href: "/blog/srm-2021-vs-2026-regulation-guide" },
+    ],
+  },
+  "srm-internship-application-and-cold-email-guide": {
+    slug: "srm-internship-application-and-cold-email-guide",
+    title: "Getting Your First Tech Internship: Cold Emails, Proof of Work & Tracking",
+    description:
+      "A realistic guide for college students to land their first software or engineering internship using concise cold emails, live project links, and clean tracking.",
+    summary:
+      "Move beyond blindly applying on crowded job portals—learn how to write short cold emails, showcase proof of work, and stay organized.",
+    date: "December 19, 2026",
+    readTime: "7 min read",
+    category: "Career & Placements",
+    intro:
+      "Applying to 200 internship listings with a generic resume rarely produces replies for 2nd- and 3rd-year students. Smaller startups, research labs, and product teams respond far better to a concise message showing something real you already built.",
+    sections: [
+      {
+        heading: "1. Build One Strong Proof-of-Work Link",
+        paragraphs: [
+          "Before emailing recruiters or founders, make sure you have at least one deployed project URL and a clean GitHub README with screenshots, tech stack, and setup steps. A working link separates you immediately from applicants listing only classroom assignments.",
+        ],
+      },
+      {
+        heading: "2. Keep Cold Emails Under 120 Words",
+        paragraphs: [
+          "Busy engineers and founders skim messages on their phones. Skip long introductions and get straight to who you are, what you built, and how you can help.",
+        ],
+        bullets: [
+          {
+            label: "Clear Subject Line",
+            detail: "Example: 'B.Tech CS Student — Built [Project] / Summer Intern Inquiry'.",
+          },
+          {
+            label: "One Relevant Example",
+            detail: "Share one specific project or feature relevant to the company's product instead of pasting ten links.",
+          },
+          {
+            label: "Simple Follow-Up",
+            detail: "Send one polite follow-up after 5–7 days if there is no reply, then move on cleanly.",
+          },
+        ],
+      },
+      {
+        heading: "3. Track Every Application in One Sheet",
+        paragraphs: [
+          "Keep columns for Company, Role, Date Applied, Contact Name, Status, and Follow-Up Date. Tracking prevents duplicate emails and keeps you consistent even during busy exam weeks.",
+        ],
+      },
+    ],
+    keyTakeaway:
+      "One live project link plus a clear, under-120-word email sent consistently beats mass-applying to hundreds of portals with a generic resume.",
+    relatedLinks: [
+      { label: "Browse Live Internships on Pulse", href: "/pulse" },
+      { label: "Campus Placement DSA Roadmap", href: "/blog/srm-campus-placement-dsa-and-projects-roadmap" },
+    ],
+  },
+  "effective-note-taking-for-engineering-lectures": {
+    slug: "effective-note-taking-for-engineering-lectures",
+    title: "Effective Note-Taking for Engineering Lectures, Formulas & Numerical Subjects",
+    description:
+      "Simple note-taking methods for college engineering courses so your notebooks stay useful for Cycle Tests, end-semester exams, and quick formula revision.",
+    summary:
+      "Stop copying entire slides word-for-word—structure lecture notes around derivations, diagrams, edge cases, and exam-ready summaries.",
+    date: "December 19, 2026",
+    readTime: "6 min read",
+    category: "Academic Success",
+    intro:
+      "Many students spend hours copying PowerPoint slides verbatim during lectures, only to find their notebooks completely unhelpful a week before exams. Engineering subjects demand structured notes that highlight formulas, assumptions, and problem-solving steps rather than paragraphs of textbook text.",
+    sections: [
+      {
+        heading: "1. Separate Concepts, Formulas & Worked Examples",
+        paragraphs: [
+          "Keep the final two pages of every unit dedicated solely to a 'Cheat-Sheet Summary': core equations, variable definitions, units, and common pitfalls. During exam week, reviewing two summary pages per unit gives you instant clarity before jumping into past papers.",
+        ],
+      },
+      {
+        heading: "2. Annotate Solved Numericals With the 'Why'",
+        paragraphs: [
+          "When copying a faculty-solved problem from the board, write a short margin note beside tricky transitions (such as why a boundary condition was chosen or how a matrix step simplified). Two months later, those tiny margin hints save you from getting stuck.",
+        ],
+        bullets: [
+          {
+            label: "Use Clean Block Diagrams",
+            detail: "Subjects like OS, DBMS, Computer Networks, and Digital Electronics are easier to recall visually.",
+          },
+          {
+            label: "Date & Tag Units",
+            detail: "Always mark unit numbers and lecture dates so matching notes against your syllabus takes seconds.",
+          },
+        ],
+      },
+    ],
+    keyTakeaway:
+      "Write concise, diagram-rich notes with margin hints and a one-page formula sheet per unit so revision before exams stays fast and stress-free.",
+    relatedLinks: [
+      { label: "Browse Verified Unit Notes", href: "/courses" },
+      { label: "Engineering Exam PYQ Guide", href: "/blog/engineering-exam-pyq-preparation-guide" },
+    ],
+  },
 };
 
 export const ALL_BLOG_POSTS_META = [
