@@ -372,7 +372,7 @@ export default function RepeatedVaultPage() {
           return (
             <div
               key={sub.code}
-              className="rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-gray-300 p-5 flex flex-col justify-between transition-colors shadow-xs"
+              className="alpine-feature-card rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-gray-300 p-5 flex flex-col justify-between transition-colors shadow-xs"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">

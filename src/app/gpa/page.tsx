@@ -186,7 +186,7 @@ export default function GPACalculatorPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-5 duration-500">
           
           {/* Main Input Panel */}
-          <div className="lg:col-span-2 bg-[#FFFFFF] border border-[#E5E7EB] p-6 md:p-8 rounded-2xl shadow-xs">
+          <div className="alpine-feature-card lg:col-span-2 bg-[#FFFFFF] border border-[#E5E7EB] p-6 md:p-8 rounded-2xl shadow-xs">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-serif text-2xl text-[#111827] flex items-center gap-2">
                 <Activity className="text-[#1E3A2F]" size={22} /> Semester Subjects
@@ -266,7 +266,7 @@ export default function GPACalculatorPage() {
 
           {/* Results Panel */}
           <div className="lg:col-span-1">
-            <div className="bg-[#FFFFFF] border border-[#E5E7EB] p-8 rounded-2xl border-t-4 border-t-[#1E3A2F] sticky top-24 shadow-xs">
+            <div className="alpine-feature-card bg-[#FFFFFF] border border-[#E5E7EB] p-8 rounded-2xl border-t-4 border-t-[#1E3A2F] sticky top-24 shadow-xs">
               <h3 className="font-serif text-2xl text-[#111827] mb-6 flex items-center gap-2">
                 <Award className="text-[#D4AF37]" size={20} /> Live Results
               </h3>
@@ -314,7 +314,7 @@ export default function GPACalculatorPage() {
 
       {activeTab === "cgpa" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-5 duration-500">
-          <div className="lg:col-span-2 bg-[#FFFFFF] border border-[#E5E7EB] p-6 md:p-8 rounded-2xl shadow-xs">
+          <div className="alpine-feature-card lg:col-span-2 bg-[#FFFFFF] border border-[#E5E7EB] p-6 md:p-8 rounded-2xl shadow-xs">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-serif text-2xl text-[#111827] flex items-center gap-2">
                 <Activity className="text-[#1E3A2F]" size={22} /> All Semesters
@@ -373,7 +373,7 @@ export default function GPACalculatorPage() {
           </div>
 
           <div className="lg:col-span-1">
-            <div className="bg-[#FFFFFF] border border-[#E5E7EB] p-8 rounded-2xl border-t-4 border-t-[#1E3A2F] sticky top-24 shadow-xs">
+            <div className="alpine-feature-card bg-[#FFFFFF] border border-[#E5E7EB] p-8 rounded-2xl border-t-4 border-t-[#1E3A2F] sticky top-24 shadow-xs">
               <h3 className="font-serif text-2xl text-[#111827] mb-6 flex items-center gap-2">
                 <Award className="text-[#D4AF37]" size={20} /> Final CGPA
               </h3>
@@ -546,7 +546,7 @@ export default function GPACalculatorPage() {
       )}
 
       {/* Educational SRM Grading Guide */}
-      <section className="w-full max-w-6xl mx-auto mt-14 bg-[#FFFFFF] p-6 md:p-8 rounded-2xl border border-[#E5E7EB] space-y-5 shadow-xs">
+      <section className="alpine-feature-card w-full max-w-6xl mx-auto mt-14 bg-[#FFFFFF] p-6 md:p-8 rounded-2xl border border-[#E5E7EB] space-y-5 shadow-xs">
         <h2 className="font-serif text-2xl md:text-3xl text-[#111827]">How SRM GPA &amp; CGPA Calculation Works</h2>
         <p className="text-sm text-[#52525B] leading-relaxed">
           SRM Institute of Science and Technology calculates Semester Grade Point Average (SGPA) using a credit-weighted average across all registered courses: multiply each subject&apos;s grade point by its credit value, sum those products, and divide by total credits attempted in that semester.

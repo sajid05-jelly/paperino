@@ -100,7 +100,7 @@ export default function AdvertisePage() {
             {placements.map((slot) => (
               <div
                 key={slot.code}
-                className="p-6 rounded-2xl border border-[#E5E7EB] border-t-4 border-t-[#1E3A2F] bg-[#FFFFFF] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 transition-all duration-200 shadow-xs flex flex-col justify-between group"
+                className="alpine-feature-card p-6 rounded-2xl border border-[#E5E7EB] border-t-4 border-t-[#1E3A2F] bg-[#FFFFFF] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 transition-all duration-200 shadow-xs flex flex-col justify-between group"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">

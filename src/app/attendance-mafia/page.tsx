@@ -126,7 +126,7 @@ export default function AttendanceShieldPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Inputs Panel (Left) */}
-          <div className="lg:col-span-5 backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E3A2F] rounded-3xl p-6 md:p-8 shadow-sm space-y-6 transition-all duration-300">
+          <div className="alpine-feature-card lg:col-span-5 backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E3A2F] rounded-3xl p-6 md:p-8 shadow-sm space-y-6 transition-all duration-300">
             <h3 className="text-lg font-bold text-[#111827] border-b border-[#E5E7EB] pb-3 flex items-center gap-2">
               <Calendar size={18} className="text-[#1E3A2F]" />
               <span>Attendance Stats</span>
@@ -190,7 +190,7 @@ export default function AttendanceShieldPage() {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Main Stats Card */}
-            <div className="backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8 relative overflow-hidden transition-all duration-300">
+            <div className="alpine-feature-card backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8 relative overflow-hidden transition-all duration-300">
               
               {/* Circular Progress Ring */}
               <div className="relative w-44 h-44 flex items-center justify-center shrink-0">
@@ -251,7 +251,7 @@ export default function AttendanceShieldPage() {
             </div>
 
             {/* Smart Insights & Projections */}
-            <div className="backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-6 md:p-8 space-y-4 shadow-sm">
+            <div className="alpine-feature-card backdrop-blur-3xl bg-[#FFFFFF] border border-[#E5E7EB] rounded-3xl p-6 md:p-8 space-y-4 shadow-sm">
               <h4 className="text-sm font-bold text-[#111827] flex items-center gap-2">
                 <Target size={16} className="text-[#1E3A2F]" />
                 <span>Attendance Projections</span>
@@ -285,7 +285,7 @@ export default function AttendanceShieldPage() {
         </div>
 
         {/* Educational Guide on University 75% Attendance Rules */}
-        <section className="mt-12 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] p-6 sm:p-8 shadow-sm space-y-5">
+        <section className="alpine-feature-card mt-12 rounded-3xl bg-[#FFFFFF] border border-[#E5E7EB] p-6 sm:p-8 shadow-sm space-y-5">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1E3A2F] mb-1.5">
               Attendance Guidelines

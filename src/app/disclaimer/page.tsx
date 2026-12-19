@@ -90,7 +90,7 @@ export default function DisclaimerPage() {
           {sections.map((section) => (
             <div
               key={section.id}
-              className="rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] shadow-xs transition-all duration-200 p-7 flex flex-col"
+              className="alpine-feature-card rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] shadow-xs transition-all duration-200 p-7 flex flex-col"
             >
               <div className="flex items-center gap-3.5 mb-4 pb-4 border-b border-[#E5E7EB]">
                 <div className="w-11 h-11 rounded-xl bg-[#F0F4F2] border border-[#E5E7EB] flex items-center justify-center shrink-0">

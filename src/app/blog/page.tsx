@@ -40,7 +40,7 @@ export default function BlogIndexPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="p-7 rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] transition-all duration-200 flex flex-col justify-between group shadow-xs"
+              className="alpine-feature-card p-7 rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] transition-all duration-200 flex flex-col justify-between group shadow-xs"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">

@@ -60,7 +60,7 @@ export default function BlogArticleLayout({ article }: { article: BlogArticleSpe
             </section>
           ))}
 
-          <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] shadow-xs my-8">
+          <div className="alpine-feature-card p-6 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] shadow-xs my-8">
             <h3 className="text-lg font-semibold text-[#111827] mb-2">Key Takeaway</h3>
             <p className="text-sm text-[#52525B] leading-relaxed">{article.keyTakeaway}</p>
           </div>

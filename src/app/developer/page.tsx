@@ -36,7 +36,7 @@ export default function DeveloperPage() {
             Lead Developer
           </p>
 
-          <div className="w-full max-w-2xl rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] shadow-xs transition-all duration-200">
+          <div className="alpine-feature-card w-full max-w-2xl rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] shadow-xs transition-all duration-200">
             <div className="p-8 md:p-10 flex flex-col items-center text-center">
               
               {/* Profile Image */}
@@ -112,7 +112,7 @@ export default function DeveloperPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             {/* Admin 1 */}
-            <div className="rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] p-8 flex flex-col items-center text-center shadow-xs transition-all">
+            <div className="alpine-feature-card rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] p-8 flex flex-col items-center text-center shadow-xs transition-all">
               <div className="w-24 h-24 mb-5 rounded-full border-2 border-[#E5E7EB] overflow-hidden">
                 <img 
                   src="/admin-photo.png" 
@@ -135,7 +135,7 @@ export default function DeveloperPage() {
             </div>
 
             {/* Admin 2 */}
-            <div className="rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] p-8 flex flex-col items-center text-center shadow-xs transition-all">
+            <div className="alpine-feature-card rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] p-8 flex flex-col items-center text-center shadow-xs transition-all">
               <div className="w-24 h-24 mb-5 rounded-full border-2 border-[#E5E7EB] overflow-hidden">
                 <img 
                   src="/admin2-profile.png" 
@@ -158,7 +158,7 @@ export default function DeveloperPage() {
             </div>
 
             {/* Admin 3 */}
-            <div className="rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] p-8 flex flex-col items-center text-center shadow-xs transition-all">
+            <div className="alpine-feature-card rounded-2xl border border-[#E5E7EB] hover:border-[#1E3A2F] hover:ring-1 hover:ring-[#1E3A2F]/20 bg-[#FFFFFF] p-8 flex flex-col items-center text-center shadow-xs transition-all">
               <div className="w-24 h-24 mb-5 rounded-full border-2 border-[#E5E7EB] overflow-hidden">
                 <img 
                   src="/admin3-profile.PNG" 
@@ -184,7 +184,7 @@ export default function DeveloperPage() {
         </div>
 
         {/* Platform Vision & Architecture Story */}
-        <div className="mt-14 max-w-4xl mx-auto rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-6 md:p-10 space-y-4 shadow-xs">
+        <div className="alpine-feature-card mt-14 max-w-4xl mx-auto rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] p-6 md:p-10 space-y-4 shadow-xs">
           <h2 className="font-serif text-2xl md:text-3xl text-[#111827]">About Building Paperino</h2>
           <p className="text-sm text-[#52525B] leading-relaxed">
             Paperino started at SRM Institute of Science and Technology to solve a practical everyday problem: scattered Google Drive folders, broken notes links, and unorganized previous year question papers during exam week. Together with our student contributors and resource managers, we structured semester-wise subjects, verified PYQs, a credit-weighted SRM GPA/CGPA calculator, and practical study and placement tools under one fast, free platform.
