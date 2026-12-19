@@ -422,9 +422,9 @@ function YouTubeStudyPageInner() {
                     >
                       <span>Type a custom subject...</span>
                     </button>
-                    {filteredSubjects.map((s) => (
+                    {filteredSubjects.map((s, idx) => (
                       <button
-                        key={s.id}
+                        key={`${s.id}-${idx}`}
                         onClick={() => {
                           setSubject(s.id);
                           setCustomSubject("");

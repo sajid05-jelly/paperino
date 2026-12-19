@@ -268,13 +268,6 @@ export default function Navbar() {
               {isLabsOpen && (
                 <div className="absolute left-0 mt-2 w-56 rounded-xl bg-[#FFFFFF] border border-[#E5E7EB] p-1.5 shadow-lg z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                   <Link
-                    href="/pyq"
-                    onClick={() => setIsLabsOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] text-[#111827] hover:text-[#B8890D] hover:bg-[#FAFAFA] transition-colors font-medium"
-                  >
-                    <FileSearch size={15} className="text-[#1E3A2F] shrink-0" /> PYQ Analyzer
-                  </Link>
-                  <Link
                     href="/repeated-vault"
                     onClick={() => setIsLabsOpen(false)}
                     className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] text-[#111827] hover:text-[#B8890D] hover:bg-[#FAFAFA] transition-colors font-medium"
@@ -661,14 +654,6 @@ export default function Navbar() {
                     
                     {isLabsMobileOpen && (
                       <div className="px-1.5 pb-1.5 pt-1 space-y-0.5 border-t border-[#E5E7EB] mt-1">
-                        <Link 
-                          onClick={() => { setIsMobileMenuOpen(false); setIsLabsMobileOpen(false); }} 
-                          href="/pyq" 
-                          className={`flex items-center gap-2.5 w-full px-3 py-2 rounded-md transition-colors text-xs font-medium ${pathname === '/pyq' ? 'bg-[#F0F4F2] text-[#1E3A2F] font-semibold' : 'text-[#52525B] hover:text-[#B8890D] hover:bg-[#FFFFFF]'}`}
-                        >
-                          <FileSearch size={14} className="text-[#1E3A2F] shrink-0" />
-                          <span>PYQ Analyzer</span>
-                        </Link>
                         <Link 
                           onClick={() => { setIsMobileMenuOpen(false); setIsLabsMobileOpen(false); }} 
                           href="/repeated-vault" 
