@@ -51,7 +51,7 @@ interface PulseUpdate {
   about?: string;
 }
 
-const CATEGORIES = ["All", "Internships", "Hackathons", "Placements", "Out of Date"];
+const CATEGORIES = ["All", "Internships", "Hackathons", "Placements"];
 
 // Categories that use the COMPACT structured card layout
 const STRUCTURED_CATEGORIES = ["Hackathons", "Placements"];

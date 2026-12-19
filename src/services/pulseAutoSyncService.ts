@@ -89,33 +89,17 @@ export async function syncPulseAllCategoriesToFirestore(): Promise<PulseAllSyncR
       ? d.outOfDateAt
       : null;
 
-    // Delete Workshops / Events remnants if any
-    if (d.category === "Workshops" || d.category === "Events") {
+    // Delete Workshops / Events / Out of Date remnants directly
+    if (d.category === "Workshops" || d.category === "Events" || d.category === "Out of Date") {
       await docSnap.ref.delete();
       result.expiredDeleted++;
       continue;
     }
 
-    // Auto-delete if Out of Date for 7+ days (or deadline passed 7+ days ago)
-    if (
-      (outOfDateAtMs && now - outOfDateAtMs >= sevenDaysMs) ||
-      (deadlineMs && now - deadlineMs >= sevenDaysMs)
-    ) {
+    // Delete expired items directly from Firestore (no Out of Date tab)
+    if (deadlineMs && deadlineMs < now) {
       await docSnap.ref.delete();
       result.expiredDeleted++;
-      continue;
-    }
-
-    // Move expired active items to "Out of Date"
-    if (deadlineMs && deadlineMs < now && d.category !== "Out of Date") {
-      await docSnap.ref.set(
-        {
-          category: "Out of Date",
-          outOfDateAt: admin.firestore.Timestamp.fromMillis(now),
-        },
-        { merge: true }
-      );
-      result.movedToOutOfDate++;
       continue;
     }
 
