@@ -3,6 +3,7 @@ import { db } from "@/lib/firebase";
 import { adminDb } from "@/lib/firebase-admin";
 import { getMongoDb } from "@/lib/mongodb";
 import { SUBJECTS as STATIC_SUBJECTS, COMPREHENSIVE_CATALOG, DEFAULT_DEPARTMENTS } from "@/lib/subjects";
+import { canonicalizeDeptSlug } from "@/lib/seoUtils";
 
 export interface UnifiedSubject {
   id: string; // subjectId (e.g., 'chem', 'ml')
@@ -110,12 +111,15 @@ export function getStaticUnifiedData(filterDeptId?: string, filterSemId?: string
   }
 
   if (filterDeptId || filterSemId) {
+    const targetCanonicalDept = filterDeptId ? canonicalizeDeptSlug(filterDeptId) : "";
     return {
       departments: filterDeptId
-        ? memoizedStaticUnifiedData.departments.filter(d => d.id === filterDeptId)
+        ? memoizedStaticUnifiedData.departments.filter(
+            d => d.id === filterDeptId || canonicalizeDeptSlug(d.id) === targetCanonicalDept
+          )
         : memoizedStaticUnifiedData.departments,
       subjects: memoizedStaticUnifiedData.subjects.filter(s => {
-        if (filterDeptId && s.departmentId !== filterDeptId) return false;
+        if (filterDeptId && canonicalizeDeptSlug(s.departmentId) !== targetCanonicalDept) return false;
         if (filterSemId && s.semesterId !== filterSemId) return false;
         return true;
       }),

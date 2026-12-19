@@ -2,6 +2,7 @@ import { cache } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getStaticUnifiedData } from "@/lib/unifiedSubjectData";
+import { getAllDynamicSubjectsAndDepts } from "@/lib/dynamicSubjectsStore";
 import { getSubjectSlug, matchSubjectBySlug, getSubjectCanonicalUrl, generateSubjectJsonLd } from "@/lib/seoUtils";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import SubjectClientComponent from "@/components/SubjectClientComponent";
@@ -46,7 +47,15 @@ export async function generateMetadata({
   const rawSemId = semesterSlug || "";
   const semId = rawSemId.replace(/^semester-/, "");
   const { subjects, departments } = getStaticUnifiedData(courseSlug, semId);
-  const subject = matchSubjectBySlug(courseSlug, semId, subjectSlug, subjects);
+  let subject = matchSubjectBySlug(courseSlug, semId, subjectSlug, subjects);
+  if (!subject) {
+    try {
+      const dynamicData = await withTimeout(getAllDynamicSubjectsAndDepts(false), 1800, null);
+      if (dynamicData && Array.isArray(dynamicData.subjects)) {
+        subject = matchSubjectBySlug(courseSlug, semId, subjectSlug, dynamicData.subjects as any);
+      }
+    } catch {}
+  }
 
   let validSubject = subject;
   if (!validSubject) {
@@ -297,6 +306,14 @@ export default async function SubjectSeoPage({
   const semId = rawSemId.replace(/^semester-/, "");
   const { subjects, departments } = getStaticUnifiedData(courseSlug, semId);
   let subject = matchSubjectBySlug(courseSlug, semId, subjectSlug, subjects);
+  if (!subject) {
+    try {
+      const dynamicData = await withTimeout(getAllDynamicSubjectsAndDepts(false), 1800, null);
+      if (dynamicData && Array.isArray(dynamicData.subjects)) {
+        subject = matchSubjectBySlug(courseSlug, semId, subjectSlug, dynamicData.subjects as any);
+      }
+    } catch {}
+  }
 
   const serverMaterials = await fetchCachedServerMaterials(
     subject ? subject.departmentId : courseSlug,
