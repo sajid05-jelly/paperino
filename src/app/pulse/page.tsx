@@ -51,10 +51,10 @@ interface PulseUpdate {
   about?: string;
 }
 
-const CATEGORIES = ["All", "Internships", "Hackathons", "Workshops", "Placements", "Events", "Out of Date"];
+const CATEGORIES = ["All", "Internships", "Hackathons", "Placements", "Out of Date"];
 
 // Categories that use the COMPACT structured card layout
-const STRUCTURED_CATEGORIES = ["Hackathons", "Workshops", "Events", "Placements"];
+const STRUCTURED_CATEGORIES = ["Hackathons", "Placements"];
 
 export default function PulsePage() {
   const [updates, setUpdates] = useState<PulseUpdate[]>([]);

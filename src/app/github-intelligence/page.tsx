@@ -1456,11 +1456,11 @@ function GitHubIntelligencePageInner() {
           {/* Internal Linking Banner */}
           <div className="p-6 rounded-2xl bg-[#F0F4F2] border border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div className="space-y-1">
-              <h4 className="font-bold text-[#111827] text-sm">Build a complete profile with Internship DNA</h4>
-              <p className="text-[#52525B]">Combine your GitHub intelligence with your resume, skills, and academic CGPA.</p>
+              <h4 className="font-bold text-[#111827] text-sm">Explore live internships &amp; hackathons on Paperino Pulse</h4>
+              <p className="text-[#52525B]">Browse daily updated Tamil Nadu internships, workshops, placements, and events.</p>
             </div>
-            <a href="/career-dna" className="px-5 py-2.5 rounded-xl bg-[#1E3A2F]  text-white font-bold transition-all shrink-0">
-              Build Internship DNA →
+            <a href="/pulse" className="px-5 py-2.5 rounded-xl bg-[#1E3A2F]  text-white font-bold transition-all shrink-0">
+              Open Paperino Pulse →
             </a>
           </div>
         </section>

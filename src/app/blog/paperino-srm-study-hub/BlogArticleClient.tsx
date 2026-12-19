@@ -78,9 +78,8 @@ function Section({
 }) {
   return (
     <section id={id} className="scroll-mt-24 mb-14 md:mb-16">
-      <div className="flex items-center gap-3 mb-5">
-        <div className="p-2 rounded-xl bg-[#F0F4F2] border border-[#E5E7EB]">{icon}</div>
-        <h2 className="font-serif text-2xl md:text-3xl text-[#111827]">{title}</h2>
+      <div className="mb-5 pl-3.5 border-l-2 border-[#1E3A2F]">
+        <h2 className="font-serif text-2xl md:text-3xl text-[#111827] leading-tight">{title}</h2>
       </div>
       <div className="text-[#52525B] leading-relaxed space-y-4 text-[15px] md:text-base">{children}</div>
     </section>
@@ -621,7 +620,14 @@ export default function BlogArticleClient() {
         {/* ─── AUTHOR ─── */}
         <div className="mt-10 p-6 rounded-2xl bg-[#FFFFFF] shadow-xs border border-[#E5E7EB]">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#1E3A2F] flex items-center justify-center text-white font-bold text-lg">S</div>
+            <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E5E7EB] bg-[#F0F4F2] shrink-0">
+              <img
+                src="/developer-profile.png"
+                alt="S. Mohamed Sajid"
+                onError={(e) => { e.currentTarget.src = "/developer-profile.jpeg"; }}
+                className="w-full h-full object-cover object-center rounded-full"
+              />
+            </div>
             <div>
               <p className="text-sm font-bold text-[#111827]">S. Mohamed Sajid</p>
               <p className="text-xs text-[#52525B]">B.Tech Computer Science, SRM University • Lead Developer, Paperino</p>

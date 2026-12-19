@@ -80,30 +80,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Clean Stats Row with Crisp Dividers */}
+      {/* Plain Editorial Summary Line (No AI Stats Box) */}
       {(() => {
         const totalSems = approvedDepts.reduce((sum, d) => sum + (d.totalSemesters || 8), 0);
         const semsDisplay = totalSems > 0 ? `${totalSems}+` : "15+";
 
         return (
-          <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] pb-20">
-            <div className="w-full border-t border-b border-[#E5E7EB] bg-[#FFFFFF]/85 shadow-xs">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-11 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E7EB]">
-                {[
-                  { label: "Semesters", value: semsDisplay, highlight: false },
-                  { label: "Study Materials", value: "500+", highlight: false },
-                  { label: "Study Tools", value: "7+", highlight: true }
-                ].map((stat, i) => (
-                  <div key={i} className="py-6 sm:py-0 sm:px-8 text-center flex flex-col items-center justify-center">
-                    <span className={`font-serif text-4xl sm:text-5xl tracking-tight mb-1.5 ${stat.highlight ? "inline-block pr-1 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent" : "text-[#111827]"}`}>
-                      {stat.value}
-                    </span>
-                    <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#52525B]">
-                      {stat.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+          <section className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div className="border-t border-b border-[#E5E7EB] py-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm text-[#52525B] text-center">
+              <span>
+                Covering <strong className="font-semibold text-[#111827]">{semsDisplay} semesters</strong> (B.Tech, MCA, MBA &amp; M.E)
+              </span>
+              <span aria-hidden="true" className="hidden sm:inline text-[#D4AF37]">•</span>
+              <span>
+                <strong className="font-semibold text-[#111827]">500+ PDFs</strong> (PYQs, notes &amp; manuals)
+              </span>
+              <span aria-hidden="true" className="hidden sm:inline text-[#D4AF37]">•</span>
+              <span>
+                <strong className="font-semibold text-[#1E3A2F]">7+ free tools</strong> for exam week
+              </span>
             </div>
           </section>
         );
@@ -228,16 +223,16 @@ export default function Home() {
             </div>
           </Link>
 
-          <Link href="/career-dna" className="w-full flex">
+          <Link href="/pulse" className="w-full flex">
             <div className="relative w-full h-full rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-gray-300 shadow-xs p-7 flex flex-col group cursor-pointer transition-colors duration-200">
               <div className="flex flex-col h-full">
                 <div className="w-11 h-11 rounded-xl bg-[#F0F4F2] border border-[#1E3A2F]/15 flex items-center justify-center text-[#1E3A2F] mb-6">
                   <GraduationCap size={20} aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-semibold text-[#111827] mb-2 tracking-tight">Internship DNA</h3>
-                <p className="text-[#52525B] flex-grow leading-relaxed text-sm">Build your academic profile. Map your parameters to placement readiness and explore focused internship pathways.</p>
+                <h3 className="text-lg font-semibold text-[#111827] mb-2 tracking-tight">Paperino Pulse</h3>
+                <p className="text-[#52525B] flex-grow leading-relaxed text-sm">Daily updated verified internships, hackathons, and placement openings in one clean feed.</p>
                 <div className="mt-6 inline-flex items-center gap-1.5 text-[#1E3A2F] font-medium text-xs group-hover:text-[#142921]">
-                  <span>Build Internship DNA</span>
+                  <span>Explore Pulse</span>
                   <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true" />
                 </div>
               </div>
@@ -289,53 +284,59 @@ export default function Home() {
       </section>
 
       <section id="about" className="w-full max-w-5xl mx-auto mb-24 px-4 sm:px-6 lg:px-8 cv-auto">
-        <div className="relative rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] overflow-hidden shadow-xs">
-          <div className="relative p-8 md:p-12 lg:p-14 flex flex-col items-center text-center z-10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#52525B] mb-4">
-              About The Platform
-            </p>
+        <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] shadow-xs overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Editorial Column */}
+            <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-[#E5E7EB]">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1E3A2F] mb-3">
+                  Why Paperino Exists
+                </p>
+                <h2 className="font-serif text-3xl sm:text-4xl tracking-tight text-[#111827] leading-tight mb-4">
+                  Built by students, for{" "}
+                  <span className="italic inline-block pr-1 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">
+                    exam week.
+                  </span>
+                </h2>
+                <p className="text-sm text-[#52525B] leading-relaxed">
+                  Instead of hunting through broken Drive links and crowded WhatsApp forwards before Cycle Tests, Paperino keeps semester-wise question papers, unit notes, lab manuals, and academic calculators organized under one clean roof.
+                </p>
+              </div>
 
-            <h2 className="font-serif text-3xl md:text-5xl tracking-tight text-[#111827] mb-5">
-              What is <span className="italic inline-block pr-1.5 bg-[linear-gradient(120deg,#A67C00_0%,#E3B92B_32%,#F7D959_50%,#C89A0E_68%,#E8C33C_86%,#997000_100%)] bg-clip-text text-transparent">Paperino?</span>
-            </h2>
-
-            <p className="text-sm sm:text-base md:text-lg text-[#52525B] max-w-2xl leading-relaxed mb-10">
-              <strong className="text-[#111827] font-semibold">Paperino</strong> is a focused academic platform built for university students to access semester-wise study materials, previous year question papers, lecture notes, GPA/CGPA calculators, and placement utilities in one fast place.
-            </p>
-
-            <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 mb-10">
-              {[
-                { icon: <BookOpen className="w-4 h-4 text-[#1E3A2F]" aria-hidden="true" />, title: "Semester-wise Materials" },
-                { icon: <FileText className="w-4 h-4 text-[#1E3A2F]" aria-hidden="true" />, title: "Previous Year Papers" },
-                { icon: <Calculator className="w-4 h-4 text-[#1E3A2F]" aria-hidden="true" />, title: "GPA & CGPA Calculator" },
-                { icon: <FileSearch className="w-4 h-4 text-[#1E3A2F]" aria-hidden="true" />, title: "ATS Resume Analyzer" },
-                { icon: <Download className="w-4 h-4 text-[#1E3A2F]" aria-hidden="true" />, title: "Instant Downloads" },
-                { icon: <GraduationCap className="w-4 h-4 text-[#1E3A2F]" aria-hidden="true" />, title: "Important Study Resources" },
-              ].map((feature, i) => (
-                <div key={i} className="flex items-center gap-3.5 p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB]">
-                  <div className="w-9 h-9 rounded-lg bg-[#F0F4F2] flex items-center justify-center border border-[#1E3A2F]/15 flex-shrink-0">
-                    {feature.icon}
-                  </div>
-                  <span className="text-sm font-medium text-[#111827] text-left">{feature.title}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="w-full max-w-md h-px bg-[#E5E7EB] mb-8" />
-
-            <div className="flex flex-col items-center max-w-2xl text-center space-y-5">
-              <p className="text-lg md:text-xl text-[#1E3A2F] font-serif italic tracking-wide">
-                &ldquo;Built to support students in preparing clearly and graduating with confidence.&rdquo;
-              </p>
-              
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm text-[#52525B] bg-[#FAFAFA] py-2.5 px-5 rounded-full border border-[#E5E7EB]">
-                <Heart className="w-4 h-4 text-[#1E3A2F] flex-shrink-0" aria-hidden="true" />
-                <p>
-                  Thank you for using Paperino. All the best for your semester exams and career.
+              <div className="pl-4 border-l-2 border-[#1E3A2F]">
+                <p className="text-sm text-[#111827] leading-relaxed">
+                  Simple, fast, and free for everyday revision — thank you for studying with us.
                 </p>
               </div>
             </div>
 
+            {/* Right Ruled Directory Column */}
+            <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+              <div className="divide-y divide-[#E5E7EB]">
+                {[
+                  { title: "Semester-wise Materials", desc: "Organized by regulation, degree, semester, and subject code." },
+                  { title: "Previous Year Papers", desc: "CT1, CT2, and end-semester papers grouped for quick revision." },
+                  { title: "GPA & CGPA Calculator", desc: "Credit-weighted SGPA/CGPA estimates matched to university grading." },
+                  { title: "ATS Resume Analyzer", desc: "Check formatting and keyword alignment before campus drives." },
+                  { title: "Direct PDF Access", desc: "Preview in browser or download verified PDFs without dead links." },
+                  { title: "Important Study Guides", desc: "Practical exam strategies, lab prep, and placement roadmaps." },
+                ].map((item, i) => (
+                  <div key={i} className="py-3.5 first:pt-1 last:pb-1 flex items-baseline gap-4">
+                    <span className="text-[11px] font-mono text-[#52525B] shrink-0">
+                      0{i + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-semibold text-[#111827]">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#52525B] mt-0.5 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

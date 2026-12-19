@@ -303,13 +303,6 @@ export default function Navbar() {
                     <ShieldCheck size={15} className="text-[#1E3A2F] shrink-0" /> Attendance Shield
                   </Link>
                   <Link
-                    href="/career-dna"
-                    onClick={() => setIsLabsOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] text-[#111827] hover:text-[#B8890D] hover:bg-[#FAFAFA] transition-colors font-medium"
-                  >
-                    <Compass size={15} className="text-[#1E3A2F] shrink-0" /> Internship DNA
-                  </Link>
-                  <Link
                     href="/github-intelligence"
                     onClick={() => setIsLabsOpen(false)}
                     className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] text-[#111827] hover:text-[#B8890D] hover:bg-[#FAFAFA] transition-colors font-medium"
@@ -707,14 +700,6 @@ export default function Navbar() {
                         >
                           <ShieldCheck size={14} className="text-[#1E3A2F] shrink-0" />
                           <span>Attendance Shield</span>
-                        </Link>
-                        <Link 
-                          onClick={() => { setIsMobileMenuOpen(false); setIsLabsMobileOpen(false); }} 
-                          href="/career-dna" 
-                          className={`flex items-center gap-2.5 w-full px-3 py-2 rounded-md transition-colors text-xs font-medium ${pathname === '/career-dna' ? 'bg-[#F0F4F2] text-[#1E3A2F] font-semibold' : 'text-[#52525B] hover:text-[#B8890D] hover:bg-[#FFFFFF]'}`}
-                        >
-                          <Compass size={14} className="text-[#1E3A2F] shrink-0" />
-                          <span>Internship DNA</span>
                         </Link>
                         <Link 
                           onClick={() => { setIsMobileMenuOpen(false); setIsLabsMobileOpen(false); }} 

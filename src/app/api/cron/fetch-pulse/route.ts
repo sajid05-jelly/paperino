@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
 import { syncHackathonsToFirestore } from "@/services/hackathonIngestionService";
+import { syncPulseAllCategoriesToFirestore } from "@/services/pulseAutoSyncService";
 
 export const maxDuration = 60;
 export const dynamic = 'force-dynamic';
@@ -37,14 +38,19 @@ export async function GET(req: Request) {
   // 1. Run physical cleanup for expired normal user notifications
   await cleanExpiredUserNotifications();
 
-  // 2. Run multi-source hackathon discovery and ingestion pipeline
+  // 2. Run Internships & Tamil Nadu Pulse Auto-Sync FIRST (fast, guarantees no empty tabs)
   try {
+    console.log("[Cron Fetch-Pulse] Running Internships & Tamil Nadu Pulse Auto-Sync...");
+    const allCategoriesResult = await syncPulseAllCategoriesToFirestore();
+    console.log(`[Cron Fetch-Pulse] All categories sync complete: ${allCategoriesResult.totalSynced} items synced.`);
+
     console.log("[Cron Fetch-Pulse] Running Multi-Source Hackathon Discovery Engine...");
     const hackathonSyncResult = await syncHackathonsToFirestore();
     console.log(`[Cron Fetch-Pulse] Hackathons sync complete: ${hackathonSyncResult.validActive} active, ${hackathonSyncResult.imported} imported, ${hackathonSyncResult.updated} updated.`);
 
     return NextResponse.json({
       success: true,
+      pulseCategories: allCategoriesResult,
       hackathons: hackathonSyncResult,
     });
   } catch (error: any) {

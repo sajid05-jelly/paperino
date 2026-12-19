@@ -24,7 +24,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const isLeadAdmin = isAdmin;
 
   // System Control Sub-menu Expand State - open by default so all controls are visible
-  const isSystemPath = ["/admin/system", "/admin/analytics", "/admin/header-message", "/admin/ats", "/admin/career-dna"].some(path => pathname?.startsWith(path));
+  const isSystemPath = ["/admin/system", "/admin/analytics", "/admin/header-message", "/admin/ats"].some(path => pathname?.startsWith(path));
   const [isSystemControlOpen, setIsSystemControlOpen] = useState(true);
 
   // Protected Lead-Admin-Only Routes
@@ -34,7 +34,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     "/admin/maintenance",
     "/admin/header-message",
     "/admin/ats",
-    "/admin/career-dna",
     "/admin/analytics"
   ];
 
@@ -185,17 +184,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       >
                         <FileText size={14} className="text-[#1E3A2F] shrink-0" />
                         <span>ATS Management</span>
-                      </Link>
-
-                      {/* 4. Internship DNA Admin */}
-                      <Link 
-                        href="/admin/career-dna" 
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                          pathname === "/admin/career-dna" ? "bg-[#F0F4F2] text-[#1E3A2F] font-semibold" : "text-[#52525B] hover:text-[#B8890D] hover:bg-[#FAFAFA]"
-                        }`}
-                      >
-                        <Compass size={14} className="text-[#1E3A2F] shrink-0" />
-                        <span>Internship DNA Admin</span>
                       </Link>
 
                       {/* Challenges Control */}
